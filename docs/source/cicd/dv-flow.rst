@@ -24,11 +24,16 @@ Tasks
      - Takes
      - Does
    * - ``covsight.Import``
-     - hdlsim ``TestResult`` / ``SimRunResult`` / ``SuiteResult``, or a
+     - hdlsim ``TestResult`` / ``SimRunResult`` / ``SuiteResult``, any
+       ``std.Result`` tree (a ``std.TestRunResult``, a suite, a case), or a
        ``simCovDb`` FileSet
      - Converts each coverage database (Verilator ``coverage.dat``) to an
        NCDB file (filetype ``covsightNCDB``), recording the test's name, seed
        and verdict. Reconverts only when the source or the importer changes.
+       In a Result tree it walks ``children`` (or the older ``results``) to
+       any depth and takes the artifacts with ``role=cov`` or filetype
+       ``simCovDb``, so each database keeps the name, seed and status of the
+       case it came from.
    * - ``covsight.Merge``
      - ``covsightNCDB`` FileSets
      - Merges them into one NCDB (``output``, default ``merged.cdb``).

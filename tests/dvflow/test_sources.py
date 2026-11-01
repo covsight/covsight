@@ -65,3 +65,32 @@ def test_ncdb_paths_and_safe_name():
              {"filetype": "simCovDb", "basedir": "/o", "files": ["c.dat"]}]
     assert ncdb_paths(items) == ["/o/a.cdb", "/o/b.cdb"]
     assert safe_name("t.c0 [x]/y") == "t.c0_x_y"
+
+
+def test_std_result_tree():
+    """A std.Result tree (the dv-flow run-record shape): nested children at
+    any depth, a bool `passed` on the suite, databases found by role=cov."""
+    def case(n, status):
+        return {"type": "std.TestResult", "name": n, "status": status,
+                "passed": status == "pass", "seed": 3,
+                "artifacts": [{"type": "std.FileSet", "filetype": "covData",
+                               "basedir": "/w/" + n, "files": ["cov.dat"],
+                               "attributes": ["role=cov", "format=vlt-dat"]}]}
+    root = {"type": "std.TestRunResult", "name": "tests", "status": "fail",
+            "children": [{"type": "hdlsim.SuiteResult", "name": "s", "passed": False,
+                          "counts": {"pass": 1, "fail": 1, "total": 2},
+                          "children": [case("a", "pass"), case("b", "fail")]}]}
+    srcs = collect_sources([root])
+    assert [(s.test_name, s.status, s.seed, s.origin) for s in srcs] == [
+        ("a", "pass", "3", "std.TestResult"), ("b", "fail", "3", "std.TestResult")]
+    assert srcs[0].covsight_format == "vltcov"
+
+
+def test_new_hdlsim_suite_shape_has_children_and_results():
+    """hdlsim's SuiteResult now carries the cases in `children` (and in
+    `results`, kept for one release): each database is found once."""
+    trs = [{"type": "hdlsim.TestResult", "name": n, "status": "pass",
+            "passed": True, "artifacts": [cov_fs("/w/" + n)]} for n in ("a", "b")]
+    sr = {"type": "hdlsim.SuiteResult", "passed": True, "npassed": 2,
+          "children": trs, "results": trs}
+    assert [s.test_name for s in collect_sources([sr])] == ["a", "b"]

@@ -6,10 +6,17 @@ read through :func:`_get`.
 
 Sources, in order of preference for test identity:
 
-* ``hdlsim.TestResult`` -- carries the verdict, case name and seed
+* a result node -- ``hdlsim.TestResult``, or any other ``std.Result`` (a
+  ``std.TestResult``, a formal or synthesis result ...) -- carries the
+  verdict, case name and seed
 * ``hdlsim.SimRunResult`` -- carries exit status and ``runinfo``
-* ``hdlsim.SuiteResult`` -- its ``results`` list of TestResults
+* a result tree -- ``hdlsim.SuiteResult``, ``std.TestRunResult`` or any
+  ``std.Result`` with ``children`` (``results`` is the older hdlsim
+  spelling), walked to any depth
 * a bare FileSet with ``filetype: simCovDb``
+
+A coverage database is an artifact FileSet with ``role=cov`` (the std role
+vocabulary) or ``filetype: simCovDb``.
 
 TestResult forwards its SimRunResult's artifacts, so the same database can
 arrive twice; it is imported once, with the richest identity available.
@@ -29,6 +36,13 @@ FORMAT_MAP = {
 }
 
 _RANK = {"hdlsim.TestResult": 3, "hdlsim.SimRunResult": 2, "std.FileSet": 1}
+
+
+def _rank(origin) -> int:
+    if origin in _RANK:
+        return _RANK[origin]
+    # Any other result node carries a verdict, like a TestResult
+    return 3 if str(origin).endswith("Result") else 0
 
 
 @dc.dataclass
@@ -67,7 +81,12 @@ def _fileset_paths(fs) -> List[str]:
 
 
 def _cov_filesets(artifacts) -> List[Any]:
-    return [a for a in artifacts or [] if _get(a, "filetype") == SIM_COV_DB]
+    return [a for a in artifacts or []
+            if _get(a, "filetype") == SIM_COV_DB or _attrs(a).get("role") == "cov"]
+
+
+def _children(item) -> List[Any]:
+    return list(_get(item, "children", None) or _get(item, "results", None) or [])
 
 
 def _test_result_identity(tr) -> Dict[str, Any]:
@@ -99,7 +118,7 @@ def collect_sources(inputs) -> List[CovSource]:
     def add(fs, identity, origin):
         fmt = _attrs(fs).get("format", "")
         for path in _fileset_paths(fs):
-            r = _RANK.get(origin, 0)
+            r = _rank(origin)
             if path in found and rank[path] >= r:
                 continue
             ident = dict(identity)
@@ -109,20 +128,28 @@ def collect_sources(inputs) -> List[CovSource]:
             found[path] = CovSource(path=path, format=fmt, origin=origin, **ident)
             rank[path] = r
 
-    for item in inputs or []:
-        itype = _get(item, "type", "")
-        if itype == "hdlsim.TestResult":
-            for fs in _cov_filesets(_get(item, "artifacts")):
-                add(fs, _test_result_identity(item), itype)
-        elif itype == "hdlsim.SuiteResult":
-            for tr in _get(item, "results", None) or []:
-                for fs in _cov_filesets(_get(tr, "artifacts")):
-                    add(fs, _test_result_identity(tr), "hdlsim.TestResult")
-        elif itype == "hdlsim.SimRunResult":
+    def visit(item):
+        itype = _get(item, "type", "") or ""
+        kids = _children(item)
+        if itype == "hdlsim.SimRunResult":
             for fs in _cov_filesets(_get(item, "artifacts")):
                 add(fs, _sim_run_identity(item), itype)
+        elif kids:
+            # A suite / run / any result tree: its own databases (a merged
+            # one) under its identity, then each child's.
+            for fs in _cov_filesets(_get(item, "artifacts")):
+                add(fs, _test_result_identity(item), itype)
+            for c in kids:
+                visit(c)
+        elif itype.endswith("Result"):
+            for fs in _cov_filesets(_get(item, "artifacts")):
+                add(fs, _test_result_identity(item),
+                    itype if itype != "hdlsim.SuiteResult" else "hdlsim.TestResult")
         elif _get(item, "filetype") == SIM_COV_DB:
             add(item, {}, "std.FileSet")
+
+    for item in inputs or []:
+        visit(item)
     return list(found.values())
 
 
