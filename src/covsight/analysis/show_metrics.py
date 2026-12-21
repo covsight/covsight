@@ -66,12 +66,12 @@ class ShowMetrics(ShowBase):
         
         if report.covergroups:
             for cg in report.covergroups:
-                if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                    for cp in cg.coverpoints:
+                if cg.items:
+                    for cp in cg.items:
                         if hasattr(cp, 'bins') and cp.bins:
                             for bin in cp.bins:
                                 total_bins += 1
-                                if bin.count > 0:
+                                if bin.covered:
                                     covered_bins += 1
                                 total_hits += bin.count
         
@@ -107,6 +107,7 @@ class ShowMetrics(ShowBase):
         
         return {
             "total_covergroups": total_covergroups,
+            "total_crosses": sum(len(cg.crosses) for cg in report.covergroups or []),
             "total_coverpoints": total_coverpoints,
             "fully_covered_coverpoints": fully_covered_coverpoints,
             "partially_covered_coverpoints": partial_coverpoints,
@@ -120,8 +121,8 @@ class ShowMetrics(ShowBase):
         
         if report.covergroups:
             for cg in report.covergroups:
-                if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                    for cp in cg.coverpoints:
+                if cg.items:
+                    for cp in cg.items:
                         if hasattr(cp, 'bins') and cp.bins:
                             for bin in cp.bins:
                                 hit_counts.append(bin.count)

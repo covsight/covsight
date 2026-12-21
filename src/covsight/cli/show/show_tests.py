@@ -15,7 +15,7 @@ class ShowTests(ShowBase):
     Shows:
     - List of all tests
     - Test status (passed/failed)
-    - Execution dates
+    - Execution dates and random seeds
     - Test hierarchy
     """
     
@@ -72,6 +72,11 @@ class ShowTests(ShowBase):
                 date = node.getDate()
                 if date:
                     info["date"] = date
+            
+            if hasattr(node, 'getSeed'):
+                seed = node.getSeed()
+                if seed not in (None, ""):
+                    info["seed"] = seed
             
             if hasattr(node, 'getToolCategory'):
                 tool = node.getToolCategory()

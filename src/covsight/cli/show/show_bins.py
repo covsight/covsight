@@ -4,6 +4,7 @@ Show Bins Command
 Displays detailed bin-level coverage information with filtering options.
 """
 from typing import Any, Dict, List
+from covsight.analysis.coverage_report import CoverageReport
 from covsight.cli.show_base import ShowBase
 
 
@@ -12,7 +13,8 @@ class ShowBins(ShowBase):
     Display bin-level coverage details.
     
     Shows:
-    - All bins with hit counts
+    - All bins of coverpoints and crosses, with hit counts.  A cross is
+      named under "coverpoint", and its bins are marked "cross": true
     - Filtering by covergroup/coverpoint
     - Sorting options
     """
@@ -70,8 +72,8 @@ class ShowBins(ShowBase):
             if cg_filter and cg.name != cg_filter:
                 continue
             
-            if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                for cp in cg.coverpoints:
+            if cg.items:
+                for cp in cg.items:
                     # Filter by coverpoint
                     if cp_filter and cp.name != cp_filter:
                         continue
@@ -84,14 +86,17 @@ class ShowBins(ShowBase):
                             if max_hits is not None and bin.count > max_hits:
                                 continue
                             
-                            bins.append({
+                            entry = {
                                 "covergroup": cg.name,
                                 "coverpoint": cp.name,
                                 "bin": bin.name,
                                 "count": bin.count,
                                 "at_least": getattr(bin, 'at_least', 1),
-                                "goal_met": bin.count >= getattr(bin, 'at_least', 1),
-                            })
+                                "goal_met": bin.covered,
+                            }
+                            if isinstance(cp, CoverageReport.Cross):
+                                entry["cross"] = True
+                            bins.append(entry)
         
         # Sort if requested
         sort_by = getattr(self.args, 'sort', None)

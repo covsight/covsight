@@ -1,0 +1,22 @@
+# SystemC::Coverage-3
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl24n14Bnormhprobe_pkg::xfer_cov::cg.cp_mode.norm' 576
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl24n31Bhshprobe_pkg::xfer_cov::cg.cp_mode.hs' 322
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl24n46Bllhprobe_pkg::xfer_cov::cg.cp_mode.ll' 102
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl25n22BbadBtillegalhprobe_pkg::xfer_cov::cg.cp_mode.bad' 0
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl28n14Bc[0]hprobe_pkg::xfer_cov::cg.cp_ch.c[0]' 246
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl28n14Bc[1]hprobe_pkg::xfer_cov::cg.cp_ch.c[1]' 263
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl28n14Bc[2]hprobe_pkg::xfer_cov::cg.cp_ch.c[2]' 243
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl28n14Bc[3]hprobe_pkg::xfer_cov::cg.cp_ch.c[3]' 248
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl29n21BhiBtignorehprobe_pkg::xfer_cov::cg.cp_ch.hi' 0
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<hs,c[0]>C1Cbhs,c[0]hprobe_pkg::xfer_cov::cg.x_mode_ch.<hs,c[0]>' 76
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<hs,c[1]>C1Cbhs,c[1]hprobe_pkg::xfer_cov::cg.x_mode_ch.<hs,c[1]>' 89
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<hs,c[2]>C1Cbhs,c[2]hprobe_pkg::xfer_cov::cg.x_mode_ch.<hs,c[2]>' 84
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<hs,c[3]>C1Cbhs,c[3]hprobe_pkg::xfer_cov::cg.x_mode_ch.<hs,c[3]>' 73
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<ll,c[0]>C1Cbll,c[0]hprobe_pkg::xfer_cov::cg.x_mode_ch.<ll,c[0]>' 30
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<ll,c[1]>C1Cbll,c[1]hprobe_pkg::xfer_cov::cg.x_mode_ch.<ll,c[1]>' 29
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<ll,c[2]>C1Cbll,c[2]hprobe_pkg::xfer_cov::cg.x_mode_ch.<ll,c[2]>' 21
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<ll,c[3]>C1Cbll,c[3]hprobe_pkg::xfer_cov::cg.x_mode_ch.<ll,c[3]>' 22
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<norm,c[0]>C1Cbnorm,c[0]hprobe_pkg::xfer_cov::cg.x_mode_ch.<norm,c[0]>' 140
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<norm,c[1]>C1Cbnorm,c[1]hprobe_pkg::xfer_cov::cg.x_mode_ch.<norm,c[1]>' 145
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<norm,c[2]>C1Cbnorm,c[2]hprobe_pkg::xfer_cov::cg.x_mode_ch.<norm,c[2]>' 138
+C 'tcovergrouppagev_covergroup/probe_pkg::xfer_cov::cgflabs_probe.svl31n19B<norm,c[3]>C1Cbnorm,c[3]hprobe_pkg::xfer_cov::cg.x_mode_ch.<norm,c[3]>' 153

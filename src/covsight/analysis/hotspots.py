@@ -78,8 +78,8 @@ class ShowHotspots(ShowBase):
             return incomplete
         
         for cg in report.covergroups:
-            if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                for cp in cg.coverpoints:
+            if cg.items:
+                for cp in cg.items:
                     if 0 < cp.coverage < 100:
                         # Count bins
                         total_bins = 0
@@ -87,7 +87,7 @@ class ShowHotspots(ShowBase):
                         if hasattr(cp, 'bins') and cp.bins:
                             for bin in cp.bins:
                                 total_bins += 1
-                                if bin.count == 0:
+                                if not bin.covered:
                                     uncovered_bins += 1
                         
                         incomplete.append({
@@ -114,15 +114,15 @@ class ShowHotspots(ShowBase):
             return targets
         
         for cg in report.covergroups:
-            if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                for cp in cg.coverpoints:
+            if cg.items:
+                for cp in cg.items:
                     if cp.coverage < 100:
                         # Calculate value score based on:
                         # - How close to completion (higher coverage = higher value)
                         # - Number of remaining bins (fewer = easier)
                         remaining_bins = 0
                         if hasattr(cp, 'bins') and cp.bins:
-                            remaining_bins = sum(1 for b in cp.bins if b.count == 0)
+                            remaining_bins = sum(1 for b in cp.bins if not b.covered)
                         
                         if remaining_bins > 0 and remaining_bins <= 5:
                             # High value if close to completion
@@ -167,12 +167,12 @@ class ShowHotspots(ShowBase):
         uncovered_bins = 0
         if report.covergroups:
             for cg in report.covergroups:
-                if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                    for cp in cg.coverpoints:
+                if cg.items:
+                    for cp in cg.items:
                         if hasattr(cp, 'bins') and cp.bins:
                             for bin in cp.bins:
                                 total_bins += 1
-                                if bin.count == 0:
+                                if not bin.covered:
                                     uncovered_bins += 1
         
         if uncovered_bins > 0:

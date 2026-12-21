@@ -75,13 +75,18 @@ Step 4 — Drill Down
     covsight show bins coverage.ncdb --covergroup addr_cg
     covsight show bins coverage.ncdb --status missed   # only uncovered bins
 
+Crosses are listed with the coverpoints: ``show covergroups`` has a
+``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
+``coverpoint`` and mark its bins ``"cross": true``.
+
 .. rubric:: Tests
 
 .. code-block:: bash
 
     covsight show tests coverage.ncdb
 
-Shows per-test pass/fail status and test-specific coverage contribution.
+Shows per-test pass/fail status and test-specific coverage contribution, and
+the random seed of each test that recorded one (``covsight convert --seed``).
 
 .. rubric:: Hierarchy
 

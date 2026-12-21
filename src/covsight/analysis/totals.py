@@ -19,17 +19,13 @@ from .metrics import BinStats
 KINDS = CODE_KINDS + ("covergroup",) + DIRECTIVE_KINDS
 
 
-def _bin_hit(b) -> bool:
-    return b.count >= max(getattr(b, "at_least", 1) or 0, 1)
-
-
 def covergroup_totals(db) -> BinStats:
     from .coverage_report_builder import CoverageReportBuilder
     stats = BinStats()
     for cg in CoverageReportBuilder.build(db).covergroups:
-        for item in list(cg.coverpoints) + list(cg.crosses):
+        for item in cg.items:
             for b in item.bins:
-                stats = stats + BinStats(1, int(_bin_hit(b)))
+                stats = stats + BinStats(1, int(b.covered))
     return stats
 
 

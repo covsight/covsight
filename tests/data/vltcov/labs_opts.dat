@@ -1,0 +1,21 @@
+# SystemC::Coverage-3
+C 'flabs_opts.svl22n11tlinepagev_line/labs_optsoblockS22hlabs_opts' 1
+C 'flabs_opts.svl23n12tlinepagev_line/labs_optsoblockS23hlabs_opts' 1
+C 'flabs_opts.svl24n3tlinepagev_line/labs_optsoblockS24-25,28-29hlabs_opts' 1
+C 'flabs_opts.svl25n5tlinepagev_line/labs_optsoblockS25-26hlabs_opts' 11
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl11n12Blow2Gw3hlabs_opts.cg.cp_b.lo' 4
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl11n27Bhiw2Gw3hlabs_opts.cg.cp_b.hi' 5
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl11n46BothBtdefaultw2Gw3hlabs_opts.cg.cp_b.oth' 2
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl13n11B<v[1],lo>C1Cbv[1],los2Gw3hlabs_opts.cg.x_ab.<v[1],lo>' 2
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl13n11B<v[2],hi>C1Cbv[2],his2Gw3hlabs_opts.cg.x_ab.<v[2],hi>' 2
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl13n11B<v[2],lo>C1Cbv[2],los2Gw3hlabs_opts.cg.x_ab.<v[2],lo>' 0
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl13n11B<v[3],hi>C1Cbv[3],his2Gw3hlabs_opts.cg.x_ab.<v[3],hi>' 1
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl13n11B<v[3],lo>C1Cbv[3],los2Gw3hlabs_opts.cg.x_ab.<v[3],lo>' 0
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl15n7BigC1Btignores2Gw3hlabs_opts.cg.x_ab.ig' 3
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl16n7BbothC1s2Gw3hlabs_opts.cg.x_ab.both' 1
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl8n52Bv[0]s3Gw3hlabs_opts.cg.cp_a.v[0]' 3
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl8n52Bv[1]s3Gw3hlabs_opts.cg.cp_a.v[1]' 3
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl8n52Bv[2]s3Gw3hlabs_opts.cg.cp_a.v[2]' 3
+C 'tcovergrouppagev_covergroup/labs_opts.cgflabs_opts.svl8n52Bv[3]s3Gw3hlabs_opts.cg.cp_a.v[3]' 2
+C 'tcovergrouppagev_covergroup/labs_opts.cg2flabs_opts.svl20n29Bzhlabs_opts.cg2.cp.z' 3
+C 'tcovergrouppagev_covergroup/labs_opts.cg2flabs_opts.svl20n43Bnzhlabs_opts.cg2.cp.nz' 8

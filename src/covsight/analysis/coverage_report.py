@@ -74,6 +74,11 @@ class CoverageReport(object):
             #: This is only populated when `self` is a type covergroup
             self.covergroup_m : Dict[str,CoverageReport.Covergroup] = {}
             
+        @property
+        def items(self) -> 'List[CoverageReport.CoverItem]':
+            """Everything that holds bins: the coverpoints, then the crosses."""
+            return self.coverpoints + self.crosses
+
         def add_coverpoint(self, cp)->'Coverpoint':
             self.coverpoints.append(cp)
             self.coverpoint_m[cp.name] = cp
@@ -99,6 +104,9 @@ class CoverageReport(object):
         def __init__(self, name):
             super().__init__(name)
             self.bins = []
+
+            #: Names of the crossed coverpoints
+            self.coverpoints : List[str] = []
             
     class CoverBin(object):
         
@@ -111,5 +119,10 @@ class CoverageReport(object):
         @property            
         def hit(self):
             return self.count >= self.goal
+
+        @property
+        def covered(self):
+            """Hit often enough to count; never true for a bin with no hits."""
+            return self.count >= max(self.at_least or 0, 1)
         
 

@@ -151,8 +151,8 @@ class ShowCompare(ShowBase):
             return bins
         
         for cg in report.covergroups:
-            if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                for cp in cg.coverpoints:
+            if cg.items:
+                for cp in cg.items:
                     if hasattr(cp, 'bins') and cp.bins:
                         for bin in cp.bins:
                             key = f"{cg.name}.{cp.name}.{bin.name}"

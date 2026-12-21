@@ -158,6 +158,10 @@ class CoverageReportBuilder(object):
 
     def build_cross(self, cr_n : Cross):
         cr_r = CoverageReport.Cross(cr_n.getScopeName())
+        cr_r.weight = cr_n.getWeight()
+        cr_r.coverpoints = [
+            cr_n.getIthCrossedCoverpoint(i).getScopeName()
+            for i in range(cr_n.getNumCrossedCoverpoints())]
         
         # Read in bins
         num_hit = 0

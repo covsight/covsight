@@ -97,19 +97,20 @@ class ShowSummary(ShowBase):
         
         # Count coverpoints and bins
         total_coverpoints = 0
+        total_crosses = 0
         total_bins = 0
         covered_bins = 0
         
         if report.covergroups:
             for cg in report.covergroups:
-                if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                    total_coverpoints += len(cg.coverpoints)
-                    for cp in cg.coverpoints:
-                        if hasattr(cp, 'bins') and cp.bins:
-                            total_bins += len(cp.bins)
-                            covered_bins += sum(1 for bin in cp.bins if bin.count > 0)
+                total_coverpoints += len(cg.coverpoints)
+                total_crosses += len(cg.crosses)
+                for item in cg.items:
+                    total_bins += len(item.bins)
+                    covered_bins += sum(1 for bin in item.bins if bin.covered)
         
         stats['total_coverpoints'] = total_coverpoints
+        stats['total_crosses'] = total_crosses
         stats['total_bins'] = total_bins
         stats['covered_bins'] = covered_bins
         
