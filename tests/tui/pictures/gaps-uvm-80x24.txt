@@ -1,0 +1,24 @@
+ Gaps: uvm.cdb
+4 of 10 bins uncovered, 60.00% covered
+ Hits  Goal  Kind   Uncovered bin
+    0     1  point  dma_cg.mode.burst
+    1     2  point  dma_cg.size.large
+    0     1  cross  dma_cg.mode_x_size.burst,small
+    0     1  cross  dma_cg.mode_x_size.burst,large
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+no source position recorded
+dma_cg.size.large
+$ covsight show gaps uvm.cdb
+ q Quit  ? Help  / Filter  Enter Source

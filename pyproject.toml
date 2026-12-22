@@ -11,7 +11,8 @@ license = "Apache-2.0"
 dependencies = [
     "covsight-core>=0.2.3",
     "pyyaml>=5.1",
-    "rich>=13.0",
+    "rich>=14.2",
+    "textual>=8.2.8,<9",
 ]
 
 [project.scripts]
@@ -43,7 +44,8 @@ where = ["src"]
 root = "."
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "pytest-cov"]
+# The stored pictures of `covsight view` need exactly these textual and rich.
+dev = ["pytest>=7.0", "pytest-cov", "pytest-xdist", "pyte", "textual==8.2.8", "rich==15.0.0"]
 dvflow = ["dv-flow-mgr"]
 
 [tool.pytest.ini_options]

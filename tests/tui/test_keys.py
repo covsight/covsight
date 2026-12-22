@@ -1,0 +1,231 @@
+"""Each key does what the key table, and so the help and the manual, says."""
+import re
+
+import pytest
+
+from covsight.tui.app import HelpScreen, SourceScreen
+from covsight.tui.keys import KEYS, PLACES, help_sections, key_name
+from covsight.tui.script import parse_keys
+from tests.tui.support import drive, lines
+
+CHECKS = {}
+
+
+def checks(place, action):
+    """Mark an async function ``(app, pilot, key)`` as the test of a table entry."""
+    def add(fn):
+        CHECKS[place, action] = fn
+        return fn
+    return add
+
+
+def test_every_entry_of_the_table_has_a_check():
+    assert {(k.place, k.action) for k in KEYS} == set(CHECKS)
+    assert {k.place for k in KEYS} == set(PLACES)
+
+
+@pytest.mark.parametrize("entry,key", [
+    pytest.param(e, k, id="%s-%s" % (e.place, k)) for e in KEYS for k in e.keys])
+def test_key(entry, key):
+    async def script(app, pilot):
+        if entry.place == "filter":
+            await pilot.press("slash", "c", "g")
+        elif entry.place == "source":
+            await pilot.press("enter")
+        elif entry.place == "help":
+            await pilot.press("question_mark")
+        await CHECKS[entry.place, entry.action](app, pilot, key)
+    # Small, so that the list, the source and the help all scroll
+    drive("regress", script, size=(80, 15), source_root=SOURCE)
+
+
+@pytest.fixture(autouse=True, scope="module")
+def source_file(tmp_path_factory):
+    """A file with the name the database records; its real one is private."""
+    global SOURCE
+    SOURCE = str(tmp_path_factory.mktemp("src"))
+    with open(SOURCE + "/wb_dma_coverage.svh", "w") as fp:
+        fp.writelines("// line %d\n" % n for n in range(1, 1001))
+
+
+SOURCE = None
+
+
+@checks("everywhere", "quit")
+@checks("everywhere", "force_quit")
+async def _(app, pilot, key):
+    assert app.return_value is None and not app._exit
+    await pilot.press(key)
+    assert app._exit
+
+
+@checks("everywhere", "help")
+async def _(app, pilot, key):
+    await pilot.press(key)
+    assert isinstance(app.screen, HelpScreen)
+
+
+@checks("everywhere", "view('gaps')")
+async def _(app, pilot, key):
+    await pilot.press("question_mark", key)
+    assert app.screen is app.main and app.main.view.id == "gaps"
+
+
+@checks("list", "filter")
+async def _(app, pilot, key):
+    await pilot.press(key, *"cg_arb")
+    assert app.main.view.match == "cg_arb"
+    assert [b["covergroup"].split("::")[-1] for b in app.main.view.items] == ["cg_arb"]
+
+
+@checks("list", "clear_filter")
+async def _(app, pilot, key):
+    total = len(app.main.view.items)
+    await pilot.press("slash", *"cg_arb", "enter")
+    assert len(app.main.view.items) < total
+    await pilot.press(key)
+    assert len(app.main.view.items) == total and app.main.view.match is None
+
+
+@checks("list", "open")
+async def _(app, pilot, key):
+    b = app.main.view.selected
+    place, = app.main.view.data.places(b["covergroup"], b["coverpoint"])
+    await pilot.press(key)
+    assert isinstance(app.screen, SourceScreen)
+    text = "\n".join(lines(app))
+    assert "%s:%d" % place in text.replace("\n", "")
+    assert "// line %d\n" % place.line in text
+
+
+@checks("filter", "accept")
+async def _(app, pilot, key):
+    await pilot.press(key, "down")
+    assert app.main.view.match == "cg" and app.main.view.table.cursor == 1
+
+
+@checks("filter", "cancel")
+async def _(app, pilot, key):
+    await pilot.press(key, "down")
+    assert app.main.view.match is None and app.main.view.table.cursor == 1
+
+
+@checks("source", "close")
+@checks("help", "close")
+async def _(app, pilot, key):
+    assert app.screen is not app.main
+    await pilot.press(key)
+    assert app.screen is app.main
+
+
+@checks("source", "next_place")
+async def _(app, pilot, key):
+    # No test database declares a bin in two places, so give the window two.
+    app.screen.places = app.screen.places + [app.screen.places[0]._replace(line=7)]
+    await pilot.press(key)
+    assert app.screen.query_one("RowTable").cursor == 6
+    await pilot.press(key)
+    assert app.screen.query_one("RowTable").cursor != 6
+
+
+def moves(action, start, expect):
+    async def check(app, pilot, key):
+        table = app.screen.query_one("RowTable")
+        assert len(table.rows) > 50 and table.page > 2
+        table.move_to(start(table))
+        await pilot.press(key)
+        assert table.cursor == expect(table)
+        text = "\n".join(lines(app))
+        assert table.rows[table.cursor][-1][-12:] in text  # the cursor is on screen
+    for place in ("list", "source"):
+        checks(place, action)(check)
+
+
+moves("cursor_down", lambda t: 20, lambda t: 21)
+moves("cursor_up", lambda t: 20, lambda t: 19)
+moves("page_down", lambda t: 20, lambda t: 20 + t.page)
+moves("page_up", lambda t: 20, lambda t: 20 - t.page)
+moves("first", lambda t: 20, lambda t: 0)
+moves("last", lambda t: 20, lambda t: len(t.rows) - 1)
+
+
+def without_scrollbar(app):
+    return [line[:78].rstrip() for line in lines(app)]
+
+
+@checks("help", "scroll_down")
+async def _(app, pilot, key):
+    before = without_scrollbar(app)
+    await pilot.press(key)
+    assert without_scrollbar(app)[1:-2] == before[2:-1]
+
+
+@checks("help", "scroll_up")
+async def _(app, pilot, key):
+    before = without_scrollbar(app)
+    await pilot.press("down")
+    assert without_scrollbar(app) != before
+    await pilot.press(key)
+    assert without_scrollbar(app) == before
+
+
+def test_help_shows_the_whole_table():
+    async def script(app, pilot):
+        await pilot.press("question_mark")
+        text = "\n".join(lines(app))
+        for title, keys in help_sections():
+            assert title in text
+            for names, what in keys:
+                assert re.search(re.escape(names) + " +" + re.escape(what), text)
+    drive("empty", script, size=(80, 60))
+
+
+def test_letters_typed_in_the_filter_do_not_act_as_keys():
+    async def script(app, pilot):
+        await pilot.press("slash", *"q?3")
+        assert app.main.view.match == "q?3" and app.screen is app.main
+        await pilot.press("escape", "q")
+        assert app._exit
+    drive("regress", script)
+
+
+def test_bin_without_a_position_says_so():
+    async def script(app, pilot):
+        await pilot.press("enter")
+        assert "does not record where" in "\n".join(lines(app))
+    drive("uvm", script)
+
+
+def test_missing_source_file_names_the_option():
+    async def script(app, pilot):
+        await pilot.press("enter")
+        assert "--source-root" in "\n".join(lines(app))
+    drive("regress", script)
+
+
+def test_click_selects_and_a_second_click_opens():
+    async def script(app, pilot):
+        await pilot.click("RowTable", offset=(10, 4))
+        assert app.main.view.table.cursor == 3
+        await pilot.click("RowTable", offset=(10, 4))
+        assert isinstance(app.screen, SourceScreen)
+    drive("regress", script)
+
+
+@pytest.mark.parametrize("script,keys", [
+    ("3 / cg_stop enter", ["3", "/", *"cg_stop", "enter"]),
+    ("/ text:down escape", ["/", *"down", "escape"]),
+    ("ctrl+c G", ["ctrl+c", "G"]),
+    ("", []),
+])
+def test_parse_keys(script, keys):
+    assert parse_keys(script) == keys
+
+
+def test_parse_keys_refuses_an_unknown_combination():
+    with pytest.raises(ValueError, match="ctrl.nope"):
+        parse_keys("ctrl+nope")
+
+
+def test_key_names_are_readable():
+    assert not [k for e in KEYS for k in e.keys if "_" in key_name(k)]

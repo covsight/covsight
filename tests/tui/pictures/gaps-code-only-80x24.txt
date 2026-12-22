@@ -1,0 +1,24 @@
+ Gaps: code_only.cdb
+This database has no covergroup bins
+ Hits  Goal  Kind  Uncovered bin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+No gaps: there is no covergroup bin below its goal
+$ covsight show gaps code_only.cdb
+ q Quit  ? Help  / Filter  Enter Source

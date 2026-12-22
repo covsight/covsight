@@ -1,0 +1,24 @@
+ Gaps: regress.cdb
+330 of 1018 bins uncovered, 67.58% covered; filter shows 14
+ cg_stop
+ Hits  Goal  Kind   Uncovered bin
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.between
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.before_first
+    0     1  point  …v_pkg::wb_dma_coverage::cg_stop.target.target_other_running
+    0     1  cross  …kg::wb_dma_coverage::cg_stop.point_x_mode.<before_first,hs>
+    0     1  cross  …kg::wb_dma_coverage::cg_stop.point_x_mode.<before_first,sw>
+    0     1  cross  …env_pkg::wb_dma_coverage::cg_stop.point_x_mode.<between,hs>
+    0     1  cross  …env_pkg::wb_dma_coverage::cg_stop.point_x_mode.<between,sw>
+    0     1  cross  …_pkg::wb_dma_coverage::cg_stop.point_x_mode.<first_word,hs>
+    0     1  cross  …v_pkg::wb_dma_coverage::cg_stop.point_x_mode.<last_word,hs>
+    0     1  cross  …kg::wb_dma_coverage::cg_stop.point_x_ars.<before_first,off>
+    0     1  cross  …pkg::wb_dma_coverage::cg_stop.point_x_ars.<before_first,on>
+    0     1  cross  …env_pkg::wb_dma_coverage::cg_stop.point_x_ars.<between,off>
+    0     1  cross  …_env_pkg::wb_dma_coverage::cg_stop.point_x_ars.<between,on>
+    0     1  cross  …v_pkg::wb_dma_coverage::cg_stop.point_x_ars.<first_word,on>
+
+────────────────────────────────────────────────────────────────────────────────
+/work/bench/bench/env/wb_dma_coverage.svh:150
+wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.between
+$ covsight show gaps regress.cdb --match cg_stop
+ Ctrl+C Quit  Enter Keep  Escape Remove

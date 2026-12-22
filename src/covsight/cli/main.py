@@ -17,6 +17,7 @@ def build_parser():
     from covsight.cli.cmd_report import register as reg_report
     from covsight.cli.cmd_history import register as reg_history
     from covsight.cli.cmd_testplan import register as reg_testplan
+    from covsight.cli.cmd_view import register as reg_view
 
     reg_convert(subparsers)
     reg_merge(subparsers)
@@ -24,6 +25,7 @@ def build_parser():
     reg_report(subparsers)
     reg_history(subparsers)
     reg_testplan(subparsers)
+    reg_view(subparsers)
 
     for ep in entry_points(group="covsight.cli"):
         try:

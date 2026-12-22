@@ -1,0 +1,156 @@
+"""Widgets shared by the views."""
+from typing import List, NamedTuple, Sequence
+
+from rich.segment import Segment
+from rich.style import Style
+from textual.binding import Binding
+from textual.geometry import Size
+from textual.message import Message
+from textual.scroll_view import ScrollView
+from textual.strip import Strip
+from textual.widget import Widget
+
+from covsight.tui.keys import hints, keys_in
+from covsight.tui.text import clean, fit
+
+
+_BOLD = Style(bold=True)
+
+
+def bindings(place: str, priority: bool = False) -> List[Binding]:
+    """Textual bindings for the keys of ``place`` in the key table."""
+    return [Binding(",".join(k.keys), k.action, k.help, show=False, priority=priority)
+            for k in keys_in(place)]
+
+
+class Column(NamedTuple):
+    title: str
+    right: bool = False  # align right
+    keep: str = "start"  # which part of a long text stays; last column only
+
+
+class RowTable(ScrollView, can_focus=True, inherit_bindings=False):
+    """Rows with a cursor. Draws only the rows on screen, so 100,000 are no slower.
+
+    All columns but the last are as wide as their longest cell, always. The last
+    one, a name or a line of source, gets the rest and is cut to fit.
+    """
+
+    COMPONENT_CLASSES = {"table--header", "table--cursor", "table--row"}
+    DEFAULT_CSS = """
+    RowTable { height: 1fr; overflow-x: hidden; overflow-y: auto; scrollbar-size-vertical: 1; }
+    RowTable > .table--row { color: $foreground; }
+    RowTable > .table--header { text-style: bold; color: $primary; }
+    RowTable > .table--cursor { background: $primary 30%; text-style: bold; }
+    RowTable:focus > .table--cursor { background: $primary; color: $text; }
+    """
+
+    class Moved(Message):
+        """The cursor is on another row, or the rows changed."""
+
+    class Opened(Message):
+        """The user clicked the row the cursor was on."""
+
+    def __init__(self, columns: Sequence[Column], place: str = "list", **kwargs):
+        super().__init__(**kwargs)
+        self.columns = list(columns)
+        self.rows: List[Sequence[str]] = []
+        self.cursor = 0
+        self._widths: List[int] = []
+        for k in keys_in(place):
+            if hasattr(self, "action_" + k.action):
+                for key in k.keys:
+                    self._bindings.bind(key, k.action, k.help, show=False)
+        self.set_rows([])
+
+    def set_rows(self, rows: Sequence[Sequence[str]], cursor: int = 0):
+        """Show ``rows``; the last cell of a row may be of any length."""
+        self.rows = [[clean(c) for c in row] for row in rows]
+        self._widths = [max([len(col.title)] + [len(r[i]) for r in self.rows])
+                        for i, col in enumerate(self.columns[:-1])]
+        self.virtual_size = Size(0, len(self.rows) + 1)
+        self.cursor = 0
+        self.move_to(cursor)
+        self.refresh()
+
+    def move_to(self, row: int):
+        self.cursor = max(0, min(row, len(self.rows) - 1))
+        self._show_cursor()
+        self.refresh()
+        if self.is_mounted:
+            self.post_message(self.Moved())
+
+    @property
+    def page(self) -> int:
+        """How many rows fit below the header."""
+        return max(1, self.size.height - 1)
+
+    def _show_cursor(self):
+        top = self.scroll_offset.y
+        if self.cursor < top:
+            top = self.cursor
+        elif self.cursor >= top + self.page:
+            top = self.cursor - self.page + 1
+        self.scroll_to(y=top, animate=False, force=True)
+
+    def on_resize(self):
+        self._show_cursor()
+
+    def render_line(self, y: int) -> Strip:
+        width = self.scrollable_content_region.width  # without the scrollbar
+        index = self.scroll_offset.y + y - 1
+        if y == 0:
+            cells, name = [c.title for c in self.columns], "table--header"
+        elif index < len(self.rows):
+            cells = self.rows[index]
+            name = "table--cursor" if index == self.cursor else "table--row"
+        else:
+            return Strip.blank(width, self.rich_style)
+        parts = [c.rjust(w) if col.right else c.ljust(w)
+                 for c, w, col in zip(cells, self._widths, self.columns)]
+        left = "".join(" " + p + " " for p in parts) + " "
+        keep = "start" if y == 0 else self.columns[-1].keep
+        text = left + fit(cells[-1], width - len(left), keep)
+        return Strip([Segment(fit(text, width), self.get_component_rich_style(name))], width)
+
+    def on_click(self, event):
+        row = self.scroll_offset.y + event.y - 1
+        if event.y >= 1 and row < len(self.rows):
+            if row == self.cursor:
+                self.post_message(self.Opened())
+            else:
+                self.move_to(row)
+
+    def action_cursor_down(self): self.move_to(self.cursor + 1)
+    def action_cursor_up(self): self.move_to(self.cursor - 1)
+    def action_page_down(self): self.move_to(self.cursor + self.page)
+    def action_page_up(self): self.move_to(self.cursor - self.page)
+    def action_first(self): self.move_to(0)
+    def action_last(self): self.move_to(len(self.rows) - 1)
+
+
+class Hints(Widget):
+    """The bottom line: as many whole hints as fit, the most important first."""
+
+    DEFAULT_CSS = "Hints { height: 1; background: $panel; }"
+
+    def __init__(self, place: str, **kwargs):
+        super().__init__(**kwargs)
+        self.place = place
+
+    def show(self, place: str):
+        self.place = place
+        self.refresh()
+
+    def render_line(self, y: int) -> Strip:
+        width, used, segments = self.size.width, 0, []
+        style = self.rich_style
+        for key, label in hints(self.place):
+            size = len(key) + len(label) + 3
+            if used + size > width:
+                break
+            segments += [Segment(" " + key, style + _BOLD), Segment(" %s " % label, style)]
+            used += size
+        return Strip(segments, used).adjust_cell_length(width, style)
+
+

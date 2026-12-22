@@ -1,0 +1,24 @@
+ Gaps: regress.cdb
+330 of 1018 bins uncovered, 67.58% covered
+ Hits  Goal  Kind   Uncovered bin
+    0     1  cross  …_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.port.if0
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.port.if1
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.dir.read
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.dir.write
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.point.only_word
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.point.first
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.point.middle
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.point.last
+    0     1  point  wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.desc.desc_fetch
+    0     1  point  …_env_pkg::wb_dma_coverage::cg_bus_err.desc.desc_write_back
+    0     1  point  …dma_env_pkg::wb_dma_coverage::cg_bus_err.rty.in_write_back
+    0     1  cross  …env_pkg::wb_dma_coverage::cg_bus_err.port_x_dir.<if0,read>
+    0     1  cross  …nv_pkg::wb_dma_coverage::cg_bus_err.port_x_dir.<if0,write>
+    0     1  cross  …env_pkg::wb_dma_coverage::cg_bus_err.port_x_dir.<if1,read>
+    0     1  cross  …nv_pkg::wb_dma_coverage::cg_bus_err.port_x_dir.<if1,write>
+────────────────────────────────────────────────────────────────────────────────
+/work/bench/bench/env/wb_dma_coverage.svh:334
+wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>
+$ covsight show gaps regress.cdb
+ q Quit  ? Help  / Filter  Enter Source

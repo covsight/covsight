@@ -1,0 +1,321 @@
+"""The application: one main screen that holds the views, plus source and help."""
+from typing import Any, Dict, List, Optional, Sequence
+
+from rich.text import Text
+from textual.app import App, ComposeResult
+from textual.containers import Vertical, VerticalScroll
+from textual.screen import Screen
+from textual.widgets import ContentSwitcher, Input, Static
+
+from covsight.tui.database import Database, Place
+from covsight.tui.keys import help_sections
+from covsight.tui.text import clean, clean_lines
+from covsight.tui.widgets import Column, Hints, RowTable, bindings
+
+
+class FilterInput(Input):
+    BINDINGS = bindings("filter")
+
+    def action_accept(self):
+        self.screen.query_one(ContentSwitcher).visible_content.end_filter()
+
+    def action_cancel(self):
+        self.value = ""
+        self.action_accept()
+
+
+class ListView(Vertical):
+    """A view that lists the rows of one query, with a filter.
+
+    Subclasses say which query and how a row looks; ``items`` are the query's own
+    rows, so the numbers are those of the CLI.
+    """
+
+    BINDINGS = [b for b in bindings("list") if not hasattr(RowTable, "action_" + b.action)]
+    DEFAULT_CSS = """
+    ListView > .summary { height: 1; }
+    ListView > FilterInput { height: 1; border: none; padding: 0 1; display: none; }
+    ListView > FilterInput:focus { border: none; }
+    ListView > .detail { height: auto; max-height: 4; overflow: hidden; border-top: solid $primary; }
+    ListView > .command { height: auto; max-height: 3; overflow: hidden; color: $text-muted; }
+    """
+
+    title = ""
+    query_name = ""    # as in `covsight show <query_name>`
+    list_name = ""     # the list in the query's result
+    empty = "Nothing to show"
+    columns: Sequence[Column] = ()
+
+    def __init__(self, data: Database, **kwargs):
+        super().__init__(**kwargs)
+        self.data = data
+        self.match: Optional[str] = None
+        self.items: List[Dict[str, Any]] = []
+
+    def cells(self, item) -> Sequence[str]:
+        raise NotImplementedError
+
+    def summary(self, result) -> str:
+        raise NotImplementedError
+
+    def detail(self, item) -> str:
+        raise NotImplementedError
+
+    def compose(self) -> ComposeResult:
+        yield Static(classes="summary", markup=False)
+        # Keys typed quickly must not be selected and overwritten on focus
+        yield FilterInput(placeholder="part of a name, or a pattern with * and ?",
+                          select_on_focus=False)
+        yield RowTable(self.columns)
+        yield Static(classes="detail", markup=False)
+        yield Static(classes="command", markup=False)
+
+    def on_mount(self):
+        self.query_one(FilterInput).cursor_blink = False
+        self.load()
+
+    @property
+    def table(self) -> RowTable:
+        return self.query_one(RowTable)
+
+    @property
+    def selected(self) -> Optional[Dict[str, Any]]:
+        return self.items[self.table.cursor] if self.items else None
+
+    def load(self):
+        """Run the query with the current filter and show its rows."""
+        result = self.data.query(self.query_name, self.match)
+        self.items = result[self.list_name]
+        self.query_one(".summary", Static).update(clean(self.summary(result)))
+        self.query_one(".command", Static).update(
+            "$ " + clean(self.data.command(self.query_name, self.match)))
+        self.table.set_rows([self.cells(i) for i in self.items])
+        self._show_detail()
+
+    def _show_detail(self):
+        if self.selected is not None:
+            text = self.detail(self.selected)
+        else:
+            text = self.empty if self.match is None else "No name matches the filter"
+        self.query_one(".detail", Static).update(clean_lines(text))
+
+    def on_row_table_moved(self):
+        self._show_detail()
+
+    def on_row_table_opened(self):
+        self.action_open()
+
+    def on_input_changed(self, event):
+        self.match = event.value or None
+        self.load()
+
+    def action_filter(self):
+        box = self.query_one(FilterInput)
+        box.display = True
+        box.focus()
+        self.screen.query_one(Hints).show("filter")
+
+    def end_filter(self):
+        self.query_one(FilterInput).display = self.match is not None
+        self.table.focus()
+        self.screen.query_one(Hints).show("list")
+
+    def action_clear_filter(self):
+        box = self.query_one(FilterInput)
+        box.value = ""
+        box.display = False
+
+    def action_open(self):
+        pass
+
+
+class GapsView(ListView):
+    title = "Gaps"
+    query_name = "gaps"
+    list_name = "uncovered_bins"
+    empty = "No gaps: there is no covergroup bin below its goal"
+    columns = (Column("Hits", right=True), Column("Goal", right=True), Column("Kind"),
+               Column("Uncovered bin", keep="end"))
+
+    def cells(self, b):
+        return (str(b["count"]), str(b["at_least"]),
+                "cross" if b.get("cross") else "point", self.name_of(b))
+
+    @staticmethod
+    def name_of(b) -> str:
+        return "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
+
+    def summary(self, result) -> str:
+        s = result["summary"]
+        if not s["total_bins"]:
+            return "This database has no covergroup bins"
+        text = "%d of %d bins uncovered, %.2f%% covered" % (
+            s["uncovered_bins"], s["total_bins"], s["overall_coverage"])
+        if "list_counts" in result:
+            text += "; filter shows %d" % result["list_counts"][self.list_name]["matched"]
+        return text
+
+    def detail(self, b) -> str:
+        places = self.data.places(b["covergroup"], b["coverpoint"])
+        where = "%s:%d" % places[0] if places else "no source position recorded"
+        if len(places) > 1:
+            where += " and %d more" % (len(places) - 1)
+        return "%s\n%s" % (where, self.name_of(b))
+
+    def action_open(self):
+        if self.selected is not None:
+            b = self.selected
+            self.app.push_screen(SourceScreen(
+                self.data, self.name_of(b), self.data.places(b["covergroup"], b["coverpoint"])))
+
+
+#: In key order. The number keys are in the key table.
+VIEWS = {"gaps": GapsView}
+
+
+class MainScreen(Screen):
+    CSS = """
+    MainScreen > .title { height: 1; background: $panel; text-style: bold; }
+    MainScreen > ContentSwitcher { height: 1fr; }
+    """
+
+    def __init__(self, data: Database):
+        super().__init__()
+        self.data = data
+
+    def compose(self) -> ComposeResult:
+        yield Static(classes="title", markup=False)
+        with ContentSwitcher(initial="gaps"):
+            for name, cls in VIEWS.items():
+                yield cls(self.data, id=name)
+        yield Hints("list")
+
+    def on_mount(self):
+        self.show_view("gaps")
+
+    @property
+    def view(self) -> ListView:
+        return self.query_one(ContentSwitcher).visible_content
+
+    def show_view(self, name: str):
+        self.query_one(ContentSwitcher).current = name
+        self.query_one(".title", Static).update(
+            Text(" %s: %s" % (self.view.title, clean(self.data.name)),
+                 no_wrap=True, overflow="ellipsis"))
+        self.view.end_filter()
+
+
+class SourceScreen(Screen):
+    """The file a bin is declared in, at that line."""
+
+    BINDINGS = [b for b in bindings("source") if not hasattr(RowTable, "action_" + b.action)]
+    CSS = """
+    SourceScreen > .title { height: auto; max-height: 3; overflow: hidden; background: $panel; text-style: bold; }
+    SourceScreen > .where { height: auto; max-height: 4; overflow: hidden; }
+    """
+
+    def __init__(self, data: Database, name: str, places: List[Place]):
+        super().__init__()
+        self.data = data
+        self.bin = name
+        self.places = places
+        self.index = 0
+
+    def compose(self) -> ComposeResult:
+        yield Static(clean(self.bin), classes="title", markup=False)
+        yield Static(classes="where", markup=False)
+        yield RowTable([Column("Line", right=True), Column("Source")], place="source")
+        yield Hints("source")
+
+    def on_mount(self):
+        self.query_one(RowTable).focus()
+        self.show_place()
+
+    def show_place(self):
+        table, where = self.query_one(RowTable), self.query_one(".where", Static)
+        if not self.places:
+            where.update("The database does not record where this bin is declared.")
+            return
+        place = self.places[self.index]
+        text = "%s:%d" % place
+        if len(self.places) > 1:
+            text += " (place %d of %d)" % (self.index + 1, len(self.places))
+        lines = self.data.source_lines(place)
+        if lines is None:
+            text += "\nThis file is not here. Give its folder with --source-root."
+        elif place.line > len(lines):
+            text += "\nThis file has only %d lines; it may have changed." % len(lines)
+        where.update(clean_lines(text))
+        table.set_rows([(str(n), line.expandtabs(4)) for n, line in enumerate(lines or (), 1)],
+                       cursor=place.line - 1)
+
+    def action_next_place(self):
+        if self.places:
+            self.index = (self.index + 1) % len(self.places)
+            self.show_place()
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class HelpScreen(Screen):
+    BINDINGS = bindings("help")
+    CSS = "HelpScreen > .title { height: 1; background: $panel; text-style: bold; }"
+
+    def compose(self) -> ComposeResult:
+        yield Static(" Keys", classes="title")
+        with VerticalScroll(can_focus=False):
+            yield Static(self.text(), markup=False)
+        yield Hints("help")
+
+    @staticmethod
+    def text() -> Text:
+        text = Text()
+        for title, keys in help_sections():
+            text.append(title + "\n", "bold")
+            for names, what in keys:
+                text.append("  %-10s %s\n" % (names, what))
+        return text
+
+    def action_scroll_down(self):
+        self.query_one(VerticalScroll).scroll_down(animate=False)
+
+    def action_scroll_up(self):
+        self.query_one(VerticalScroll).scroll_up(animate=False)
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class ViewApp(App):
+    ENABLE_COMMAND_PALETTE = False
+    BINDINGS = ([b for b in bindings("everywhere") if b.key != "ctrl+c"]
+                + [b for b in bindings("everywhere", priority=True) if b.key == "ctrl+c"])
+
+    def __init__(self, data: Database):
+        super().__init__()
+        self.data = data
+        self.animation_level = "none"  # smoother over SSH, and tests need not wait
+
+    def on_mount(self):
+        self.main = MainScreen(self.data)
+        self.push_screen(self.main)
+
+    def action_force_quit(self):
+        self.exit()
+
+    def action_view(self, name: str):
+        while self.screen is not self.main:
+            self.pop_screen()
+        self.main.show_view(name)
+
+    def action_help(self):
+        if not isinstance(self.screen, HelpScreen):
+            self.push_screen(HelpScreen())
+
+
+def screen_text(app: App) -> str:
+    """What is on the screen, one line per terminal line."""
+    # Textual has no public way to get plain text; the tests would notice a change.
+    strips = app.screen._compositor.render_strips()
+    return "".join(s.text.rstrip() + "\n" for s in strips)

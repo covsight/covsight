@@ -1,0 +1,24 @@
+ Gaps: regress.cdb
+330 of 1018 bins uncovered, 67.58% covered; filter shows 0
+ nothing
+ Hits  Goal  Kind  Uncovered bin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+No name matches the filter
+$ covsight show gaps regress.cdb --match nothing
+ q Quit  ? Help  / Filter  Enter Source

@@ -1,0 +1,95 @@
+"""The key table: every key of ``covsight view``, in one place.
+
+The key bindings, the hint line, the help screen, the manual's key list and the
+key tests all come from ``KEYS``. Does not import Textual, so the docs can use it.
+"""
+from typing import Dict, List, NamedTuple, Tuple
+
+
+class Key(NamedTuple):
+    #: Where the key works; one of ``PLACES``.
+    place: str
+    #: Textual's names for the keys that do this, the main one first.
+    keys: Tuple[str, ...]
+    #: The Textual action it runs.
+    action: str
+    #: What it does, for the help screen and the manual.
+    help: str
+    #: One word for the hint line; empty: not shown there.
+    hint: str = ""
+
+
+#: Place -> heading in the help screen and the manual.
+PLACES: Dict[str, str] = {
+    "everywhere": "Everywhere",
+    "list": "In a list",
+    "filter": "While typing a filter",
+    "source": "In the source window",
+    "help": "In this help",
+}
+
+KEYS: List[Key] = [
+    Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
+    Key("everywhere", ("question_mark",), "help", "Show this help", "Help"),
+    Key("everywhere", ("ctrl+c",), "force_quit", "Quit, also while typing a filter"),
+    Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough"),
+
+    Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
+    Key("list", ("enter",), "open", "Show where the selected bin is declared", "Source"),
+    Key("list", ("escape",), "clear_filter", "Remove the filter"),
+    Key("list", ("down", "j"), "cursor_down", "Next row"),
+    Key("list", ("up", "k"), "cursor_up", "Previous row"),
+    Key("list", ("pagedown",), "page_down", "One page down"),
+    Key("list", ("pageup",), "page_up", "One page up"),
+    Key("list", ("home", "g"), "first", "First row"),
+    Key("list", ("end", "G"), "last", "Last row"),
+
+    Key("filter", ("enter",), "accept", "Keep the filter and go back to the list", "Keep"),
+    Key("filter", ("escape",), "cancel", "Remove the filter and go back to the list", "Remove"),
+
+    Key("source", ("escape",), "close", "Back to the list", "Back"),
+    Key("source", ("n",), "next_place", "Next place, when a bin is declared in several"),
+    Key("source", ("down", "j"), "cursor_down", "Next line"),
+    Key("source", ("up", "k"), "cursor_up", "Previous line"),
+    Key("source", ("pagedown",), "page_down", "One page down"),
+    Key("source", ("pageup",), "page_up", "One page up"),
+    Key("source", ("home", "g"), "first", "First line"),
+    Key("source", ("end", "G"), "last", "Last line"),
+
+    Key("help", ("escape",), "close", "Back", "Back"),
+    Key("help", ("down", "j"), "scroll_down", "Scroll down"),
+    Key("help", ("up", "k"), "scroll_up", "Scroll up"),
+]
+
+_NAMES = {
+    "question_mark": "?", "slash": "/", "enter": "Enter", "escape": "Escape",
+    "down": "↓", "up": "↑", "left": "←", "right": "→",
+    "pagedown": "PgDn", "pageup": "PgUp", "home": "Home", "end": "End",
+    "ctrl+c": "Ctrl+C", "space": "Space", "tab": "Tab",
+}
+
+
+def key_name(key: str) -> str:
+    """``key`` as printed on a keyboard."""
+    return _NAMES.get(key, key)
+
+
+def keys_in(place: str) -> List[Key]:
+    return [k for k in KEYS if k.place == place]
+
+
+def help_sections() -> List[Tuple[str, List[Tuple[str, str]]]]:
+    """[(heading, [(keys, what they do)])], for the help screen and the manual."""
+    return [(title, [(" ".join(key_name(n) for n in k.keys), k.help)
+                     for k in keys_in(place)])
+            for place, title in PLACES.items()]
+
+
+def hints(place: str) -> List[Tuple[str, str]]:
+    """The hint line, most important first: Quit is the last one to be dropped."""
+    ret = [(key_name(k.keys[0]), k.hint)
+           for p in ("everywhere", place) for k in keys_in(p) if k.hint]
+    if place == "filter":  # these two type their letter here
+        ret = [h for h in ret if h[1] not in ("Quit", "Help")]
+        ret.insert(0, (key_name("ctrl+c"), "Quit"))
+    return ret

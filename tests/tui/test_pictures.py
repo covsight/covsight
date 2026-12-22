@@ -1,0 +1,92 @@
+"""Stored pictures of the screen. A change fails until a person accepts it.
+
+    COVSIGHT_UPDATE_PICTURES=1 python -m pytest tests/tui/test_pictures.py
+
+rewrites them; open the changed .svg files in a browser, then commit. The .txt
+beside each .svg is the same screen without colours, to read in a diff. On a
+failure the new picture is left in ``tests/tui/pictures/new/``, which git ignores.
+"""
+import difflib
+import os
+from importlib.metadata import version
+from pathlib import Path
+
+import pytest
+
+from covsight.tui.app import screen_text
+from tests.tui.support import SIZES, drive
+
+PICTURES = Path(__file__).parent / "pictures"
+UPDATE = "COVSIGHT_UPDATE_PICTURES"
+
+#: picture -> (database, keys)
+SCENES = {
+    "gaps": ("regress", []),
+    "gaps-filter": ("regress", ["slash", *"cg_stop"]),
+    "gaps-no-match": ("regress", ["slash", *"nothing", "enter"]),
+    "gaps-uvm": ("uvm", ["down"]),
+    "gaps-long-names": ("long_names", []),
+    "gaps-empty": ("empty", []),
+    "gaps-covered": ("fully_covered", []),
+    "gaps-code-only": ("code_only", []),
+    "source": ("regress", ["enter"]),
+    "help": ("regress", ["question_mark"]),
+}
+
+
+@pytest.mark.parametrize("size", SIZES, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("scene", SCENES)
+def test_picture(scene, size, tmp_path):
+    name, keys = SCENES[scene]
+    if scene == "source":
+        (tmp_path / "wb_dma_coverage.svh").write_text(
+            "".join("  // line %d of a stand-in file\n" % n for n in range(1, 501)))
+
+    async def script(app, pilot):
+        await pilot.press(*keys)
+        check("%s-%dx%d" % (scene, *size),
+              app.export_screenshot(title="covsight view"), screen_text(app))
+    drive(name, script, size=size, source_root=str(tmp_path))
+
+
+def check(name, svg, text):
+    # Rich leaves spaces at line ends, which git complains about
+    new = {".svg": "\n".join(l.rstrip() for l in svg.split("\n")).rstrip() + "\n",
+           ".txt": text}
+    if os.environ.get(UPDATE):
+        for ext, content in new.items():
+            (PICTURES / (name + ext)).write_text(content, encoding="utf-8")
+        return
+    old = {ext: _read(PICTURES / (name + ext)) for ext in new}
+    if old == new:
+        return
+    out = PICTURES / "new"
+    out.mkdir(exist_ok=True)
+    (out / (name + ".svg")).write_text(new[".svg"], encoding="utf-8")
+    diff = "\n".join(difflib.unified_diff(
+        old[".txt"].splitlines(), text.splitlines(), "accepted", "new", lineterm=""))
+    pytest.fail("The screen changed: compare %s with %s\n%s\nIf it is right, accept it "
+                "with %s=1 (textual %s, rich %s)" % (
+                    out / (name + ".svg"), PICTURES / (name + ".svg"),
+                    diff or "(only colours or styles)", UPDATE,
+                    version("textual"), version("rich")), pytrace=False)
+
+
+def _read(path):
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def test_no_picture_is_left_over():
+    want = {"%s-%dx%d" % (s, *size) for s in SCENES for size in SIZES}
+    assert {p.stem for p in PICTURES.glob("*.*")} == want
+
+
+def test_a_changed_letter_and_a_changed_colour_fail(monkeypatch):
+    monkeypatch.delenv(UPDATE, raising=False)
+    svg, text = (_read(PICTURES / ("gaps-80x24" + e)) for e in (".svg", ".txt"))
+    check("gaps-80x24", svg, text)
+    for bad in [(svg.replace("Gaps", "Gasp"), text.replace("Gaps", "Gasp")),
+                (svg.replace("fill: #", "fill: #0", 1), text)]:
+        with pytest.raises(pytest.fail.Exception, match="The screen changed"):
+            check("gaps-80x24", *bad)
+    (PICTURES / "new" / "gaps-80x24.svg").unlink()

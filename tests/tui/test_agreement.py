@@ -1,0 +1,54 @@
+"""Every view shows exactly the rows of the CLI command it names."""
+import asyncio
+import json
+import shlex
+import subprocess
+import sys
+
+import pytest
+
+from tests.tui.support import DATABASES, database, drive
+from covsight.tui.app import VIEWS
+
+FILTERS = {"regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
+
+
+def cli_json(command, name):
+    """Run the command as the view shows it, on the database's real path."""
+    words = shlex.split(command)
+    assert words[0] == "covsight"
+    words = [DATABASES[name] if w == name + ".cdb" else w for w in words[1:]]
+    out = subprocess.run([sys.executable, "-m", "covsight.cli", *words, "--output-format", "json"],
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def cells_of(view, item):
+    """The cells a row must have, worked out here from the CLI's JSON."""
+    if view == "gaps":
+        return [str(item["count"]), str(item["at_least"]),
+                "cross" if item.get("cross") else "point",
+                "%s.%s.%s" % (item["covergroup"], item["coverpoint"], item["bin"])]
+    raise NotImplementedError("say how a row of %s looks" % view)
+
+
+@pytest.mark.parametrize("name", DATABASES)
+@pytest.mark.parametrize("view_name", VIEWS)
+def test_rows_equal_the_json_of_the_command_shown(view_name, name):
+    async def script(app, pilot):
+        app.action_view(view_name)
+        for match in (None, FILTERS.get(name, "a")):
+            view = app.main.view
+            if match:
+                await pilot.press("slash", *match, "enter")
+            expect = cli_json(view.data.command(view.query_name, view.match), name)
+            assert view.items == expect[view.list_name]
+            assert view.table.rows == [cells_of(view_name, i) for i in view.items]
+    drive(name, script)
+
+
+@pytest.mark.parametrize("match", ["it's", "a b", "-x", "ch[3]", "*"])
+def test_command_quotes_the_filter_for_the_shell(match):
+    with database("pss1") as data:
+        shown = cli_json(data.command("gaps", match), "pss1")["uncovered_bins"]
+        assert shown == data.query("gaps", match)["uncovered_bins"]
