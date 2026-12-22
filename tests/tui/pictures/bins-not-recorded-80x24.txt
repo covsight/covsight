@@ -1,4 +1,4 @@
- Bins: regress.cdb                     1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Bins: regress.cdb            1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 1018 bins, 60 runs (all without recorded hits)
    Hits  Goal  Runs  Bin
     587     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]

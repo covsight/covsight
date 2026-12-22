@@ -1,0 +1,24 @@
+ Growth: runs.cdb             1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+60 runs, 688 of 1018 bins covered
+ Added  Covered  Growth               Run
+   529      529  █████████░░░░░░░░░░  stress_s1
+    39      568  ██████████░░░░░░░░░  stress_s2
+    21      589  ██████████░░░░░░░░░  stress_s3
+    23      612  ███████████░░░░░░░░  stress_s4                                ▂
+    12      624  ███████████░░░░░░░░  stress_s5
+     2      626  ███████████░░░░░░░░  stress_s6
+     1      627  ███████████░░░░░░░░  stress_s7
+     1      628  ███████████░░░░░░░░  stress_s8
+    14      642  ███████████░░░░░░░░  stress_s9
+     2      644  ████████████░░░░░░░  stress_s10
+     1      645  ████████████░░░░░░░  stress_s11
+     4      649  ████████████░░░░░░░  stress_s12
+     7      656  ████████████░░░░░░░  stress_s13
+     0      656  ████████████░░░░░░░  stress_s14
+     2      658  ████████████░░░░░░░  stress_s15
+     1      659  ████████████░░░░░░░  stress_s16
+────────────────────────────────────────────────────────────────────────────────
+Hit 511 bins (seed 2), added 39: 568 of 1018 covered so far (55.80%)
+stress_s2
+$ covsight show runs runs.cdb
+ q Quit  ? Help  / Filter

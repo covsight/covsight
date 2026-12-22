@@ -1,0 +1,40 @@
+ Growth: uvm_and_pss.cdb                                                        1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+4 runs, 9 of 14 bins covered, 4 by the runs listed
+ Added  Covered  Growth                          Run
+     4        4  ████████░░░░░░░░░░░░░░░░░░░░░░  pss_xfer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Hit 4 bins (seed 7), added 4: 4 of 14 covered so far (28.57%)
+3 of 4 runs have no recorded hits, so what they covered is unknown. To record it, import their coverage files again with covsight
+0.4.0 or later, and merge.
+pss_xfer
+$ covsight show runs uvm_and_pss.cdb
+ q Quit  ? Help  / Filter

@@ -1,0 +1,24 @@
+ Growth: runs.cdb             1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+60 runs, 688 of 1018 bins covered; filter shows 11
+ s1
+ Added  Covered  Growth                Run
+   529      529  ██████████░░░░░░░░░░  stress_s1
+     2      644  ████████████░░░░░░░░  stress_s10
+     1      645  ████████████░░░░░░░░  stress_s11
+     4      649  ████████████░░░░░░░░  stress_s12
+     7      656  ████████████░░░░░░░░  stress_s13
+     0      656  ████████████░░░░░░░░  stress_s14
+     2      658  ████████████░░░░░░░░  stress_s15
+     1      659  ████████████░░░░░░░░  stress_s16
+     1      660  ████████████░░░░░░░░  stress_s17
+     0      660  ████████████░░░░░░░░  stress_s18
+     0      660  ████████████░░░░░░░░  stress_s19
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+Hit 473 bins (seed 19), added 0: 660 of 1018 covered so far (64.83%)
+stress_s19
+$ covsight show runs runs.cdb --match s1
+ q Quit  ? Help  / Filter

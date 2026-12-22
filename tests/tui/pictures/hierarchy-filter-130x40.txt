@@ -1,4 +1,4 @@
- Hierarchy: regress.cdb                                                                  1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Hierarchy: regress.cdb                                                         1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 202 scopes; filter shows 7
  cg_stop
  Coverage  Covered  Total  Scope

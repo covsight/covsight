@@ -183,6 +183,51 @@ def test_the_runs_of_a_bin(item, runs, expect):
                        **item})[2] == runs
 
 
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("name", ["runs", "pss1", "uvm_and_pss"])
+def test_the_growth_is_never_squeezed(name, size):
+    async def script(app, pilot):
+        view, screen = app.main.view, lines(app)
+        head = next(i for i, l in enumerate(screen)
+                    if l.split() == ["Added", "Covered", "Growth", "Run"])
+        shown = screen[head + 1:head + 1 + min(view.table.page, len(view.items))]
+        assert shown
+        full = 0
+        for item, line in zip(view.items, shown):
+            added, covered, bar, run = line.split()[:4]
+            assert (added, covered) == (str(item["bins_added"]), str(item["covered_bins"]))
+            assert set(bar) == set("█░") and len(bar) >= 6
+            assert bar.count("█") >= full  # coverage never shrinks
+            full = bar.count("█")
+            assert run[-4:] == item["name"][-4:]
+        assert "%d of %d" % (view.items[0]["covered_bins"], view.total) in "".join(screen)
+    drive(name, script, size=size, view="growth")
+
+
+@pytest.mark.parametrize("total,note,run,expect", [
+    (8, "", {"bins_hit": 1, "bins_added": 0, "covered_bins": 4, "passed": True},
+     "Hit 1 bin, added 0: 4 of 8 covered so far (50.00%)"),
+    (8, "import again", {"bins_hit": 3, "bins_added": 2, "covered_bins": 8, "passed": False,
+                         "seed": "7"},
+     "Hit 3 bins (seed 7), added 2: 8 of 8 covered so far (100.00%); the run failed\nimport again"),
+    (0, "", {"bins_hit": 0, "bins_added": 0, "covered_bins": 0, "passed": True},
+     "Hit 0 bins, added 0: 0 of 0 covered so far (0.00%)"),
+])
+def test_what_a_run_added(total, note, run, expect):
+    view = VIEWS["growth"](None)
+    view.total, view.note = total, note
+    assert view.detail(run) == expect
+
+
+@pytest.mark.parametrize("name,text", [
+    ("regress", "60 of 60 runs have no recorded hits"), ("empty", "No run is recorded")])
+def test_growth_without_rows_says_why(name, text):
+    async def script(app, pilot):
+        assert app.main.view.selected is None
+        assert text in "\n".join(lines(app))
+    drive(name, script, view="growth")
+
+
 @pytest.mark.parametrize("name,text", [
     ("empty", "no covergroup bins"), ("code_only", "no covergroup bins"),
     ("fully_covered", "No gaps")])

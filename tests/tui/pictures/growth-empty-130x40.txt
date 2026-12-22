@@ -1,0 +1,40 @@
+ Growth: empty.cdb                                                              1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+This database has no covergroup bins
+ Added  Covered  Growth                          Run
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+No run is recorded in this database
+$ covsight show runs empty.cdb
+ q Quit  ? Help  / Filter

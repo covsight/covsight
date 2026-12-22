@@ -1,4 +1,4 @@
- Hierarchy: regress.cdb                                                                  1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Hierarchy: regress.cdb                                                         1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 202 scopes
  Coverage  Covered  Total  Scope
    67.58%      688   1018  ▾ $unit

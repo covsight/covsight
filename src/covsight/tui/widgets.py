@@ -27,17 +27,19 @@ class Column(NamedTuple):
     title: str
     right: bool = False  # align right
     keep: str = "start"  # which part of a long text stays; last column only
-    bar: bool = False    # the cell is a percentage, drawn as a bar; last column only
+    bar: bool = False    # the cell is a percentage, drawn as a bar
     tree: bool = False   # the cell is a row of a tree, see fit_branch; last column only
 
 
 class RowTable(ScrollView, can_focus=True, inherit_bindings=False):
     """Rows with a cursor. Draws only the rows on screen, so 100,000 are no slower.
 
-    All columns but the last are as wide as their longest cell, always. The last
-    one, a name or a line of source, gets the rest and is cut to fit.
+    All columns but the last are as wide as their longest cell, always; a bar
+    takes a quarter of the width, at most ``MAX_BAR``. The last one, a name or a line
+    of source, gets the rest and is cut to fit.
     """
 
+    MAX_BAR = 30  # cells, when it is not the last column
     COMPONENT_CLASSES = {"table--header", "table--cursor", "table--row"}
     DEFAULT_CSS = """
     RowTable { height: 1fr; overflow-x: hidden; overflow-y: auto; scrollbar-size-vertical: 1; }
@@ -115,8 +117,12 @@ class RowTable(ScrollView, can_focus=True, inherit_bindings=False):
             name = "table--cursor" if index == self.cursor else "table--row"
         else:
             return Strip.blank(width, self.rich_style)
-        parts = [c.rjust(w) if col.right else c.ljust(w)
-                 for c, w, col in zip(cells, self._widths, self.columns)]
+        parts = []
+        for c, w, col in zip(cells, self._widths, self.columns[:-1]):
+            if col.bar:
+                w = max(len(col.title), min(width // 4, self.MAX_BAR))
+                c = bar(float(c), w) if y > 0 else c
+            parts.append(c.rjust(w) if col.right else c.ljust(w))
         left = "".join(" " + p + " " for p in parts) + " "
         last, space = self.columns[-1], width - len(left)
         if last.bar and y > 0:

@@ -471,9 +471,52 @@ class TestsView(ListView):
         return ", ".join(facts).rstrip() + "\n" + str(t["physical_name"] or "no file recorded")
 
 
+class GrowthView(ListView):
+    """The runs in database order, with the coverage reached after each."""
+
+    # Room for the note on runs without hits, below what the run added
+    DEFAULT_CSS = "GrowthView > .detail { max-height: 35%; }"
+
+    title = "Growth"
+    query_name = "runs"
+    list_name = "runs"
+    detail_keep = "start"
+    columns = (Column("Added", right=True), Column("Covered", right=True),
+               Column("Growth", bar=True), Column("Run", keep="end"))
+
+    def _percent(self, r) -> float:
+        return 100.0 * r["covered_bins"] / self.total if self.total else 0.0
+
+    def cells(self, r):
+        return str(r["bins_added"]), str(r["covered_bins"]), str(self._percent(r)), self.name_of(r)
+
+    def name_of(self, r) -> str:
+        return str(r["name"])
+
+    def summary(self, result) -> str:
+        s = result["summary"]
+        self.total, self.note = s["total_bins"], result.get("note", "")
+        self.empty = self.note or "No run is recorded in this database"
+        if not self.total:
+            return self.filtered("This database has no covergroup bins", result)
+        text = "%s, %d of %d bins covered" % (
+            _count(s["total_runs"], "run"), s["covered_bins"], self.total)
+        if s["runs_with_hits"] and s["covered_by_runs"] != s["covered_bins"]:
+            text += ", %d by the runs listed" % s["covered_by_runs"]
+        return self.filtered(text, result)
+
+    def detail(self, r) -> str:
+        text = "Hit %s%s, added %d: %d of %d covered so far (%.2f%%)" % (
+            _count(r["bins_hit"], "bin"), " (seed %s)" % r["seed"] if "seed" in r else "",
+            r["bins_added"], r["covered_bins"], self.total, self._percent(r))
+        if not r["passed"]:
+            text += "; the run failed"
+        return text + ("\n" + self.note if self.note else "")
+
+
 #: In key order. The number keys are in the key table.
 VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView,
-         "bins": BinsView}
+         "bins": BinsView, "growth": GrowthView}
 FIRST_VIEW = "dashboard"
 
 

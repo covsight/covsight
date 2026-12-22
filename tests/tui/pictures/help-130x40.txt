@@ -8,6 +8,7 @@ Everywhere
   3          Gaps: the bins that were not hit often enough
   4          Tests: the runs in the database
   5          Bins: every bin, and the runs that hit it
+  6          Growth: how coverage grew from run to run
 In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
@@ -32,9 +33,8 @@ In the source window
   ↓ j        Next line
   ↑ k        Previous line
   PgDn       One page down
-  PgUp       One page up
+  PgUp       One page up                                                                                                        ▄▄
   Home g     First line
-  End G      Last line                                                                                                          ▆▆
+  End G      Last line
 In the help
-  Escape     Back
  q Quit  ? Help  Escape Back

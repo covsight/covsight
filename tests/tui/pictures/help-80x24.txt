@@ -8,9 +8,10 @@ Everywhere
   3          Gaps: the bins that were not hit often enough
   4          Tests: the runs in the database
   5          Bins: every bin, and the runs that hit it
+  6          Growth: how coverage grew from run to run
 In a list
-  /          Filter by name, as --match does
-  Escape     Remove the filter                                                ▁▁
+  /          Filter by name, as --match does                                  ▃▃
+  Escape     Remove the filter
   ↓ j        Next row
   ↑ k        Previous row
   PgDn       One page down
@@ -20,5 +21,4 @@ In a list
 In the hierarchy
   →          Open the scope; when it is open, go to the first one in it
   ←          Close the scope; when it is closed, go to the one it is in
-  Enter      Open or close the scope
  q Quit  ? Help  Escape Back

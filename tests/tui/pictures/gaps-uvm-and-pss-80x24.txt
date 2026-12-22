@@ -1,4 +1,4 @@
- Gaps: uvm_and_pss.cdb                 1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Gaps: uvm_and_pss.cdb        1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 5 of 14 bins uncovered, 64.29% covered
  Hits  Goal  Kind   Uncovered bin
     1     2  point  dma_cg.size.large

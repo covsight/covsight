@@ -1,4 +1,4 @@
- Dashboard: code_only.cdb              1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Dashboard: code_only.cdb     1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 Overall 62.50%, from code coverage; 1 test
  Coverage  Covered  Total  Kind
    62.50%        5      8  Code      ██████████████████████████░░░░░░░░░░░░░░░░░

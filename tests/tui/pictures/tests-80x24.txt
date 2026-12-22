@@ -1,4 +1,4 @@
- Tests: regress.cdb                    1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Tests: regress.cdb           1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 60 tests: 60 passed, 0 failed
  Status  Seed  Date        Test
  OK         1  2026-12-22  stress_s1

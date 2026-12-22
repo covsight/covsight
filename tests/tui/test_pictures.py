@@ -49,6 +49,11 @@ SCENES = {
     "bins-not-recorded": ("regress", []),
     "bins-some-recorded": ("uvm_and_pss", []),
     "bins-empty": ("empty", []),
+    "growth": ("runs", ["down"]),
+    "growth-filter": ("runs", ["slash", *"s1", "enter", "end"]),
+    "growth-not-recorded": ("regress", []),
+    "growth-some-recorded": ("uvm_and_pss", []),
+    "growth-empty": ("empty", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }

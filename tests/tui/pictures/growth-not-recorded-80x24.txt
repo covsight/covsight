@@ -1,0 +1,24 @@
+ Growth: regress.cdb          1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+60 runs, 688 of 1018 bins covered
+ Added  Covered  Growth                Run
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+60 of 60 runs have no recorded hits, so what they covered is unknown. To record
+it, import their coverage files again with covsight 0.4.0 or later, and merge.
+$ covsight show runs regress.cdb
+ q Quit  ? Help  / Filter

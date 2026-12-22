@@ -1,4 +1,4 @@
- Gaps: fully_covered.cdb                                                                 1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Gaps: fully_covered.cdb                                                        1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 0 of 8 bins uncovered, 100.00% covered
  Hits  Goal  Kind  Uncovered bin
 

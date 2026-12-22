@@ -45,6 +45,8 @@ KEYS: List[Key] = [
         "Gaps"),
     Key("everywhere", ("4",), "view('tests')", "Tests: the runs in the database", "Tests"),
     Key("everywhere", ("5",), "view('bins')", "Bins: every bin, and the runs that hit it", "Bins"),
+    Key("everywhere", ("6",), "view('growth')", "Growth: how coverage grew from run to run",
+        "Growth"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),

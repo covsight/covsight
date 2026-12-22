@@ -17,7 +17,8 @@ LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView) and n != "hi
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
            "runs": "cg_arb"}
 #: Filters for the names of tests
-TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing"}
+TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing",
+                "runs": "s1"}
 
 
 def cli_json(command, name):
@@ -30,7 +31,7 @@ def cli_json(command, name):
     return json.loads(out)
 
 
-def cells_of(view, item):
+def cells_of(view, item, total_bins=None):
     """The cells a row must have, worked out here from the CLI's JSON."""
     if view == "gaps":
         return [str(item["count"]), str(item["at_least"]),
@@ -47,6 +48,9 @@ def cells_of(view, item):
         day = (time.strftime("%Y-%m-%d", time.gmtime(date)) if isinstance(date, int)
                else "-".join((date[:4], date[4:6], date[6:8])))
         return [status, item["seed"], day, item["name"]]
+    if view == "growth":
+        return [str(item["bins_added"]), str(item["covered_bins"]),
+                str(100.0 * item["covered_bins"] / total_bins), item["name"]]
     raise NotImplementedError("say how a row of %s looks" % view)
 
 
@@ -55,14 +59,16 @@ def cells_of(view, item):
 def test_rows_equal_the_json_of_the_command_shown(view_name, name):
     async def script(app, pilot):
         app.action_view(view_name)
-        filters = TEST_FILTERS if view_name == "tests" else FILTERS
+        filters = TEST_FILTERS if view_name in ("tests", "growth") else FILTERS
         for match in (None, filters.get(name, "a")):
             view = app.main.view
             if match:
                 await pilot.press("slash", *match, "enter")
             expect = cli_json(view.data.command(view.query_name, view.match, view.flags), name)
             assert view.items == expect[view.list_name]
-            assert view.table.rows == [cells_of(view_name, i) for i in view.items]
+            assert view.table.rows == [
+                cells_of(view_name, i, expect.get("summary", {}).get("total_bins"))
+                for i in view.items]
     drive(name, script)
 
 

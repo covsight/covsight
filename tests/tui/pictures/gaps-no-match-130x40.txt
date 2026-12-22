@@ -1,4 +1,4 @@
- Gaps: regress.cdb                                                                       1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+ Gaps: regress.cdb                                                              1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
 330 of 1018 bins uncovered, 67.58% covered; filter shows 0
  nothing
  Hits  Goal  Kind  Uncovered bin
