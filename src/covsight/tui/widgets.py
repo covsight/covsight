@@ -11,7 +11,7 @@ from textual.strip import Strip
 from textual.widget import Widget
 
 from covsight.tui.keys import hints, keys_in
-from covsight.tui.text import bar, clean, clean_lines, fit, fold
+from covsight.tui.text import bar, clean, clean_lines, fit, fit_branch, fold
 
 
 _BOLD = Style(bold=True)
@@ -28,6 +28,7 @@ class Column(NamedTuple):
     right: bool = False  # align right
     keep: str = "start"  # which part of a long text stays; last column only
     bar: bool = False    # the cell is a percentage, drawn as a bar; last column only
+    tree: bool = False   # the cell is a row of a tree, see fit_branch; last column only
 
 
 class RowTable(ScrollView, can_focus=True, inherit_bindings=False):
@@ -120,6 +121,8 @@ class RowTable(ScrollView, can_focus=True, inherit_bindings=False):
         last, space = self.columns[-1], width - len(left)
         if last.bar and y > 0:
             text = left + bar(float(cells[-1]), min(space, 50))
+        elif last.tree and y > 0:
+            text = left + fit_branch(cells[-1], space)
         else:
             text = left + fit(cells[-1], space, "start" if y == 0 else last.keep)
         return Strip([Segment(fit(text, width), self.get_component_rich_style(name))], width)

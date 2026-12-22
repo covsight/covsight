@@ -23,6 +23,7 @@ class Key(NamedTuple):
 PLACES: Dict[str, str] = {
     "everywhere": "Everywhere",
     "list": "In a list",
+    "tree": "In the hierarchy",
     "bins": "In a list of bins",
     "filter": "While typing a filter",
     "source": "In the source window",
@@ -30,7 +31,7 @@ PLACES: Dict[str, str] = {
 }
 
 #: Place -> the place whose keys work there too.
-WITHIN = {"bins": "list"}
+WITHIN = {"bins": "list", "tree": "list"}
 
 KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
@@ -38,6 +39,8 @@ KEYS: List[Key] = [
     Key("everywhere", ("ctrl+c",), "force_quit", "Quit, also while typing a filter"),
     Key("everywhere", ("1",), "view('dashboard')", "Dashboard: overall coverage at a glance",
         "Dashboard"),
+    Key("everywhere", ("2",), "view('hierarchy')", "Hierarchy: the coverage of each scope, as a tree",
+        "Tree"),
     Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough",
         "Gaps"),
     Key("everywhere", ("4",), "view('tests')", "Tests: the runs in the database", "Tests"),
@@ -50,6 +53,11 @@ KEYS: List[Key] = [
     Key("list", ("pageup",), "page_up", "One page up"),
     Key("list", ("home", "g"), "first", "First row"),
     Key("list", ("end", "G"), "last", "Last row"),
+
+    Key("tree", ("right",), "expand", "Open the scope; when it is open, go to the first one in it",
+        "Open"),
+    Key("tree", ("left",), "collapse", "Close the scope; when it is closed, go to the one it is in"),
+    Key("tree", ("enter",), "toggle", "Open or close the scope"),
 
     Key("bins", ("enter",), "open", "Show where the selected bin is declared", "Source"),
 

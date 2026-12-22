@@ -37,4 +37,4 @@
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 No name matches the filter
 $ covsight show gaps regress.cdb --match nothing
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests

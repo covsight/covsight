@@ -1,0 +1,40 @@
+ Hierarchy: empty.cdb
+0 scopes
+ Coverage  Covered  Total  Scope
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+No scope is recorded in this database
+$ covsight show hierarchy empty.cdb
+ q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests

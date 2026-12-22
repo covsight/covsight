@@ -3,7 +3,8 @@ import pytest
 
 from covsight.tui.app import VIEWS
 from covsight.tui.database import Database, Place
-from covsight.tui.text import bar, date_text, fold
+from covsight.tui.keys import keys_in
+from covsight.tui.text import bar, date_text, fit_branch, fold
 from tests.tui.support import DATABASES, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
@@ -63,6 +64,40 @@ def test_a_tests_status_and_seed_are_never_squeezed(name, size):
     drive(name, script, size=size, view="tests")
 
 
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("name", ["regress", "long_names", "pss1", "deep"])
+def test_the_trees_numbers_are_never_squeezed(name, size, monkeypatch):
+    if name == "deep":  # deeper than any test database, and a scope without bins
+        node = {"name": "empty_leaf_scope", "type": "instance", "depth": 30}
+        for n in reversed(range(30)):
+            node = {"name": "u_level_%d" % n, "type": "instance", "depth": n, "covered": 1,
+                    "total": 123456, "coverage": 0.0, "children": [node], "child_count": 1}
+        query = Database.query
+        monkeypatch.setattr(Database, "query", lambda self, q, match=None: {
+            "hierarchy": [node], "summary": {"total_scopes": 31}}
+            if q == "hierarchy" else query(self, q, match))
+
+    async def script(app, pilot):
+        view = app.main.view
+        await pilot.press(*["right"] * (61 if name == "deep" else 5))
+        assert view.selected.path == (0,) * {"deep": 31, "pss1": 2}.get(name, 3)
+        screen, top = lines(app), view.table.scroll_offset.y
+        head = next(i for i, l in enumerate(screen) if l.split()[:1] == ["Coverage"])
+        shown = view.table.rows[top:top + view.table.page]
+        assert shown
+        for row, line in zip(shown, screen[head + 1:]):
+            assert line.split()[:4] == [*row[:3], row[3].split()[0]]  # with the mark
+            assert row[3][-5:] in line
+    drive("regress" if name == "deep" else name, script, size=size, view="hierarchy")
+
+
+@pytest.mark.parametrize("text,width,expect", [
+    ("  ▸ abc", 9, "  ▸ abc  "), ("  ▸ abcdef", 8, "  ▸ …def"), ("        · abc", 7, "  · abc"), ("        · abcd", 7, "  · …cd"),
+    ("▾ abc", 2, "▾ "), ("▾ abc", 3, "▾ …"), ("▾ abc", 1, "…"), ("    · abc", 0, ""), ("· a", -3, "")])
+def test_fit_branch(text, width, expect):
+    assert fit_branch(text, width) == expect
+
+
 @pytest.mark.parametrize("test,expect", [
     ({"status": 2, "passed": False, "date": 0, "simtime": 1234567.5, "timeunit": "ns"},
      "WARNING (counted as failed), 1970-01-01 00:00:00 UTC, simulated 1234567.5 ns\na.cdb"),
@@ -94,7 +129,8 @@ def test_the_hint_line_names_every_view_at_80x24():
         for view in VIEWS:
             app.action_view(view)
             await pilot.pause()
-            assert all(cls.title in lines(app)[-1] for cls in VIEWS.values())
+            assert all("%s %s" % (k.keys[0], k.hint) in lines(app)[-1]
+                       for k in keys_in("everywhere") if k.action.startswith("view("))
     drive("regress", script)
 
 

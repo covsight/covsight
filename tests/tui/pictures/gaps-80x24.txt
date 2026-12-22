@@ -21,4 +21,4 @@
 /work/bench/bench/env/wb_dma_coverage.svh:334
 wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>
 $ covsight show gaps regress.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests

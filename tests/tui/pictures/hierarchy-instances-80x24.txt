@@ -1,0 +1,24 @@
+ Hierarchy: pss1.cdb
+287 scopes
+ Coverage  Covered  Total  Scope
+    0.00%        0      2  ▾ addr_reg_pkg
+    0.00%        0      1    · …kg::transparent_addr_space_c_empty_addr_trait_s
+    0.00%        0      1    · …r_reg_pkg::transparent_addr_space_c_mem_trait_s
+   48.89%       22     45  ▾ pss_top
+    0.00%        0     12    · pss_top
+  100.00%        1      1    · pss_top::dma_addr
+  100.00%        9      9    ▸ pss_top::notify_irq
+    0.00%        0     11    · pss_top::start_copy                             ▁
+  100.00%       12     12    · pss_top::start_on
+  100.00%        1      1  ▾ route
+  100.00%        1      1    · route
+    0.00%        0     22  ▾ wb_dma_regs_pkg::wb_dma_ch_regs_c
+    0.00%        0     19    ▸ …s_pkg::wb_dma_ch_regs_c::get_offset_of_instance
+    0.00%        0      3    ▸ …:wb_dma_ch_regs_c::get_offset_of_instance_array
+    0.00%        0     18  ▾ wb_dma_regs_pkg::wb_dma_regs_c
+    0.00%        0     13    ▸ …regs_pkg::wb_dma_regs_c::get_offset_of_instance
+────────────────────────────────────────────────────────────────────────────────
+block
+addr_reg_pkg.addr_reg_pkg::transparent_addr_space_c_empty_addr_trait_s
+$ covsight show hierarchy pss1.cdb
+ q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests

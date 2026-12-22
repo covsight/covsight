@@ -1,0 +1,40 @@
+ Hierarchy: pss1.cdb
+287 scopes
+ Coverage  Covered  Total  Scope
+    0.00%        0      2  ▾ addr_reg_pkg
+    0.00%        0      1    · addr_reg_pkg::transparent_addr_space_c_empty_addr_trait_s
+    0.00%        0      1    · addr_reg_pkg::transparent_addr_space_c_mem_trait_s
+   48.89%       22     45  ▾ pss_top
+    0.00%        0     12    · pss_top
+  100.00%        1      1    · pss_top::dma_addr
+  100.00%        9      9    ▸ pss_top::notify_irq
+    0.00%        0     11    · pss_top::start_copy
+  100.00%       12     12    · pss_top::start_on
+  100.00%        1      1  ▾ route
+  100.00%        1      1    · route
+    0.00%        0     22  ▾ wb_dma_regs_pkg::wb_dma_ch_regs_c
+    0.00%        0     19    ▸ wb_dma_regs_pkg::wb_dma_ch_regs_c::get_offset_of_instance
+    0.00%        0      3    ▸ wb_dma_regs_pkg::wb_dma_ch_regs_c::get_offset_of_instance_array
+    0.00%        0     18  ▾ wb_dma_regs_pkg::wb_dma_regs_c
+    0.00%        0     13    ▸ wb_dma_regs_pkg::wb_dma_regs_c::get_offset_of_instance
+    0.00%        0      5    ▸ wb_dma_regs_pkg::wb_dma_regs_c::get_offset_of_instance_array
+    0.00%        0      6  ▾ wb_dma_regs_pkg_top
+    0.00%        0      6    · wb_dma_regs_pkg_top::wb_dma_regs_wrapper_c
+   88.57%       31     35  ▾ xfer
+   90.00%       18     20    ▸ xfer
+   86.67%       13     15    ▸ xfer_cg
+   23.94%      733   3062  ▾ wb_dma_regs_pkg_top::wb_dma_regs_wrapper_c
+   42.48%      260    612    ▸ wb_dma_regs_pkg::wb_dma_addr_c
+    0.00%        0    612    ▸ wb_dma_regs_pkg::wb_dma_amask_c
+   49.33%      222    450    ▸ wb_dma_regs_pkg::wb_dma_csr_c
+    0.00%        0    340    ▸ wb_dma_regs_pkg::wb_dma_descptr_c
+    0.00%        0    350    ▸ wb_dma_regs_pkg::wb_dma_swptr_c
+   40.34%      117    290    ▸ wb_dma_regs_pkg::wb_dma_sz_c
+    0.00%        0     12    ▸ wb_dma_regs_pkg::wb_dma_gcsr_c
+   32.32%       64    198    ▸ wb_dma_regs_pkg::wb_dma_intmsk_c
+   35.35%       70    198    ▸ wb_dma_regs_pkg::wb_dma_intsrc_c
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+block
+addr_reg_pkg.addr_reg_pkg::transparent_addr_space_c_empty_addr_trait_s
+$ covsight show hierarchy pss1.cdb
+ q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests

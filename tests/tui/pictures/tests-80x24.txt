@@ -21,4 +21,4 @@ OK, 2026-12-22 15:41:33 UTC, simulator
 /work/bench/rundir/bench.regress-runs.s1_0/coverage.dat
 stress_s1
 $ covsight show tests regress.cdb
- q Quit  ? Help  / Filter  1 Dashboard  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  1 Dashboard  2 Tree  3 Gaps  4 Tests

@@ -104,6 +104,83 @@ async def _(app, pilot, key):
     assert len(app.main.view.items) == total and app.main.view.match is None
 
 
+async def _in_tree(app, pilot):
+    """The hierarchy with its root open and the cursor on it."""
+    app.action_view("hierarchy")
+    await pilot.pause()
+    view = app.main.view
+    assert view.table.cursor == 0 and view.table.rows[0][-1].startswith("▾ ")
+    return view, len(view.items)
+
+
+@checks("tree", "expand")
+async def _(app, pilot, key):
+    view, before = await _in_tree(app, pilot)
+    await pilot.press(key)  # it is open: to its first child
+    assert view.table.cursor == 1 and len(view.items) == before
+    group = view.selected
+    await pilot.press(key)
+    assert view.selected.path == group.path and view.table.cursor == 1
+    assert len(view.items) == before + len(group.node["children"])
+    assert [i.node for i in view.items[2:2 + len(group.node["children"])]] == group.node["children"]
+    await pilot.press(key)
+    assert view.selected.node is group.node["children"][0]
+    # Nothing is in a coverpoint; pyucis failed here
+    rows = list(view.table.rows)
+    await pilot.press(key, key)
+    assert view.table.cursor == 2 and view.table.rows == rows and not app._exit
+
+
+@checks("tree", "collapse")
+async def _(app, pilot, key):
+    view, before = await _in_tree(app, pilot)
+    await pilot.press("down", "down", "right", "right", "down")
+    assert view.selected.path == (0, 1, 1)
+    await pilot.press(key)
+    assert view.selected.path == (0, 1) and len(view.items) > before
+    await pilot.press(key)
+    assert view.selected.path == (0, 1) and len(view.items) == before
+    await pilot.press(key)
+    assert view.selected.path == (0,) and len(view.items) == before
+    await pilot.press(key)
+    assert len(view.items) == 1 and view.table.rows[0][-1].startswith("▸ ")
+    await pilot.press(key)
+    assert len(view.items) == 1
+
+
+@checks("tree", "toggle")
+async def _(app, pilot, key):
+    view, before = await _in_tree(app, pilot)
+    await pilot.press(key)
+    assert len(view.items) == 1
+    await pilot.press(key)
+    assert len(view.items) == before
+
+
+def test_the_tree_keeps_what_was_open_over_a_filter():
+    async def script(app, pilot):
+        view = app.main.view
+        await pilot.press("down", "right")
+        before = list(view.table.rows)
+        await pilot.press("slash", *"winner_pri", "enter")
+        assert [i.node["name"] for i in view.items][-1] == "winner_pri"
+        await pilot.press("left")  # closes the root
+        assert len(view.items) == 1
+        await pilot.press("escape")
+        assert view.table.rows == before
+    drive("regress", script, view="hierarchy")
+
+
+def test_a_second_click_opens_a_scope():
+    async def script(app, pilot):
+        before = len(app.main.view.items)
+        await pilot.click("#hierarchy RowTable", offset=(10, 3))
+        assert app.main.view.table.cursor == 2 and len(app.main.view.items) == before
+        await pilot.click("#hierarchy RowTable", offset=(10, 3))
+        assert app.main.view.table.cursor == 2 and len(app.main.view.items) > before
+    drive("regress", script, view="hierarchy")
+
+
 @checks("bins", "open")
 async def _(app, pilot, key):
     b = app.main.view.selected

@@ -11,7 +11,8 @@ import pytest
 from tests.tui.support import DATABASES, database, drive, lines, path_of
 from covsight.tui.app import VIEWS, ListView
 
-LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)]
+#: The hierarchy is a tree, with a test of its own
+LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView) and n != "hierarchy"]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
 #: Filters for the names of tests
@@ -57,6 +58,37 @@ def test_rows_equal_the_json_of_the_command_shown(view_name, name):
             assert view.items == expect[view.list_name]
             assert view.table.rows == [cells_of(view_name, i) for i in view.items]
     drive(name, script)
+
+
+def tree_rows(nodes, depth=0):
+    """The rows of the tree with every scope open, worked out here from the CLI's JSON."""
+    for n in nodes:
+        numbers = (["%.2f%%" % n["coverage"], str(n["covered"]), str(n["total"])]
+                   if "coverage" in n else ["-"] * 3)
+        yield numbers + ["  " * depth + ("▾ " if n.get("children") else "· ") + n["name"]]
+        yield from tree_rows(n.get("children", []), depth + 1)
+
+
+@pytest.mark.parametrize("name", DATABASES)
+def test_the_open_tree_equals_the_json_of_the_command_shown(name):
+    async def script(app, pilot):
+        view = app.main.view
+        everything = cli_json(view.data.command("hierarchy"), name)
+        for _ in range(400):  # open all, from the top
+            closed = [i for i, r in enumerate(view.table.rows) if r[-1].lstrip()[0] == "▸"]
+            if not closed:
+                break
+            view.table.move_to(closed[0])
+            view.action_expand()
+        assert view.table.rows == list(tree_rows(everything["hierarchy"]))
+        assert len(view.table.rows) == everything["summary"]["total_scopes"]
+
+        await pilot.press("slash", *FILTERS.get(name, "a"), "enter")
+        found = cli_json(view.data.command("hierarchy", view.match), name)
+        assert view.table.rows == list(tree_rows(found["hierarchy"]))
+        assert lines(app)[1].endswith(
+            "filter shows %d" % found["list_counts"]["hierarchy"]["matched"])
+    drive(name, script, view="hierarchy")
 
 
 @pytest.mark.parametrize("name", DATABASES)

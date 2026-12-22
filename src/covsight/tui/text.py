@@ -57,6 +57,15 @@ def fit(text: str, width: int, keep: str = "start") -> str:
     return "…" + "".join(reversed(tail)) + " " * (width - 1 - used)
 
 
+def fit_branch(text: str, width: int) -> str:
+    """``fit`` for a row of a tree: an indent, a mark, a space and a name. The
+    indent gets at most a third of the width, so that deep names can still be read; the
+    mark and the end of the name stay."""
+    name = text.lstrip(" ")
+    lead = min(len(text) - len(name), max(0, width // 3))
+    return fit(" " * lead + name[:2] + fit(name[2:], width - lead - 2, "end"), width)
+
+
 def bar(percent: float, width: int) -> str:
     """``percent`` as a bar of ``width`` cells: full only at 100, empty only at 0."""
     if width <= 0:

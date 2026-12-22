@@ -37,4 +37,4 @@ no source position recorded
 …bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 bbbb_2
 $ covsight show gaps long_names.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests

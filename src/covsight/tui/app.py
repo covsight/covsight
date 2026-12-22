@@ -1,5 +1,5 @@
 """The application: one main screen that holds the views, plus source and help."""
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from rich.text import Text
 from textual.app import App, ComposeResult
@@ -235,6 +235,113 @@ class DashboardView(View):
         return k["meaning"]
 
 
+class Branch(NamedTuple):
+    """A row of the hierarchy."""
+    node: Dict[str, Any]     # as in the query's result
+    path: Tuple[int, ...]    # its place among its siblings, at each level: names can repeat
+    name: str                # the full name, as --match sees it
+
+
+class HierarchyView(ListView):
+    """The scopes as a tree. ``items`` are the rows on show: those in open scopes."""
+
+    BINDINGS = bindings("tree")
+    hints = "tree"
+    title = "Hierarchy"
+    query_name = "hierarchy"
+    list_name = "hierarchy"
+    empty = "No scope is recorded in this database"
+    columns = (Column("Coverage", right=True), Column("Covered", right=True),
+               Column("Total", right=True), Column("Scope", tree=True))
+
+    def __init__(self, data: Database, **kwargs):
+        super().__init__(data, **kwargs)
+        self._roots: List[Dict[str, Any]] = []
+        self._open: Optional[Set[Tuple[int, ...]]] = None    # paths
+        self._open_unfiltered: Optional[Set[Tuple[int, ...]]] = None
+
+    def items_of(self, result):
+        self._roots = result[self.list_name]
+        if self.match is not None:
+            # All that is left leads to a match. A path means another scope here.
+            self._open = None
+            self._open = {b.path for b in self._branches()}
+        else:
+            if self._open_unfiltered is None:
+                self._open_unfiltered = {(i,) for i in range(len(self._roots))}
+            self._open = self._open_unfiltered
+        return self._branches()
+
+    def _branches(self) -> List[Branch]:
+        """The rows in open scopes; all rows when ``_open`` is None."""
+        rows: List[Branch] = []
+
+        def walk(nodes, path, prefix):
+            for i, node in enumerate(nodes):
+                b = Branch(node, path + (i,), prefix + str(node["name"]))
+                rows.append(b)
+                if self._open is None or b.path in self._open:
+                    walk(node.get("children", ()), b.path, b.name + ".")
+        walk(self._roots, (), "")
+        return rows
+
+    def cells(self, b):
+        n = b.node
+        if "children" not in n:
+            mark = "·"
+        else:
+            mark = "▾" if b.path in self._open else "▸"
+        numbers = (("%.2f%%" % n["coverage"], str(n["covered"]), str(n["total"]))
+                   if "total" in n else ("-", "-", "-"))
+        return (*numbers, "%s%s %s" % ("  " * (len(b.path) - 1), mark, n["name"]))
+
+    def name_of(self, b) -> str:
+        return b.name
+
+    def summary(self, result) -> str:
+        return self.filtered(_count(result["summary"]["total_scopes"], "scope"), result)
+
+    def detail(self, b) -> str:
+        facts = [b.node["type"]]
+        if "total" not in b.node:
+            facts.append("no bins")
+        if "children" in b.node:
+            facts.append("%s in it" % _count(b.node["child_count"], "scope"))
+        return ", ".join(facts)
+
+    def _set_open(self, b: Branch, is_open: bool):
+        """Open or close the selected scope ``b``; the cursor stays on it."""
+        (self._open.add if is_open else self._open.discard)(b.path)
+        self.items = self._branches()
+        self.table.set_rows([self.cells(i) for i in self.items], self.table.cursor)
+
+    def action_expand(self):
+        b = self.selected
+        if b is None or "children" not in b.node:
+            return
+        if b.path in self._open:
+            self.table.move_to(self.table.cursor + 1)
+        else:
+            self._set_open(b, True)
+
+    def action_collapse(self):
+        b = self.selected
+        if b is None:
+            return
+        if "children" in b.node and b.path in self._open:
+            self._set_open(b, False)
+        elif len(b.path) > 1:
+            self.table.move_to(next(i for i, p in enumerate(self.items) if p.path == b.path[:-1]))
+
+    def action_toggle(self):
+        b = self.selected
+        if b is not None and "children" in b.node:
+            self._set_open(b, b.path not in self._open)
+
+    def on_row_table_opened(self):
+        self.action_toggle()
+
+
 class GapsView(ListView):
     BINDINGS = bindings("bins")
     hints = "bins"
@@ -310,7 +417,7 @@ class TestsView(ListView):
 
 
 #: In key order. The number keys are in the key table.
-VIEWS = {"dashboard": DashboardView, "gaps": GapsView, "tests": TestsView}
+VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView}
 FIRST_VIEW = "dashboard"
 
 

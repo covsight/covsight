@@ -1,0 +1,24 @@
+ Hierarchy: regress.cdb
+202 scopes
+ Coverage  Covered  Total  Scope
+   67.58%      688   1018  ▾ $unit
+   97.56%       40     41    ▾ wb_dma_env_pkg::wb_dma_coverage::cg_arb
+  100.00%        8      8      · winner_pri
+  100.00%        4      4      · contenders
+  100.00%        4      4      · rr
+  100.00%        4      4      · won_by
+  100.00%        2      2      · winner                                        ▄
+  100.00%        3      3      · takeover
+  100.00%        2      2      · prev_chk
+  100.00%        8      8      · winner_x_won_by
+   83.33%        5      6      · takeover_x_chk
+  100.00%       11     11    ▸ wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes
+   23.33%        7     30    ▸ wb_dma_env_pkg::wb_dma_coverage::cg_bus_err
+   85.71%        6      7    ▸ wb_dma_env_pkg::wb_dma_coverage::cg_busy
+   18.18%        8     44    ▸ wb_dma_env_pkg::wb_dma_coverage::cg_busy_write
+   93.55%       29     31    ▸ wb_dma_env_pkg::wb_dma_coverage::cg_cb
+────────────────────────────────────────────────────────────────────────────────
+covergroup, 9 scopes in it
+$unit.wb_dma_env_pkg::wb_dma_coverage::cg_arb
+$ covsight show hierarchy regress.cdb
+ q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests

@@ -1,0 +1,40 @@
+ Hierarchy: regress.cdb
+202 scopes; filter shows 7
+ cg_stop
+ Coverage  Covered  Total  Scope
+   67.58%      688   1018  ▾ $unit
+   65.85%       27     41    ▾ wb_dma_env_pkg::wb_dma_coverage::cg_stop
+   71.43%        5      7      · point
+  100.00%        2      2      · mode
+  100.00%        2      2      · ars_cp
+   50.00%        1      2      · target
+   57.14%        8     14      · point_x_mode
+   64.29%        9     14      · point_x_ars
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+covergroup, 6 scopes in it
+$unit.wb_dma_env_pkg::wb_dma_coverage::cg_stop
+$ covsight show hierarchy regress.cdb --match cg_stop
+ q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests

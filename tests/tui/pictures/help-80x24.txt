@@ -4,21 +4,21 @@ Everywhere
   ?          Show the help
   Ctrl+C     Quit, also while typing a filter
   1          Dashboard: overall coverage at a glance
+  2          Hierarchy: the coverage of each scope, as a tree
   3          Gaps: the bins that were not hit often enough
   4          Tests: the runs in the database
 In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
   ↓ j        Next row
-  ↑ k        Previous row
+  ↑ k        Previous row                                                     ▇▇
   PgDn       One page down
-  PgUp       One page up                                                      ▁▁
+  PgUp       One page up
   Home g     First row
   End G      Last row
+In the hierarchy
+  →          Open the scope; when it is open, go to the first one in it
+  ←          Close the scope; when it is closed, go to the one it is in
+  Enter      Open or close the scope
 In a list of bins
-  Enter      Show where the selected bin is declared
-While typing a filter
-  Enter      Keep the filter and go back to the list
-  Escape     Remove the filter and go back to the list
-In the source window
- q Quit  ? Help  Escape Back  1 Dashboard  3 Gaps  4 Tests
+ q Quit  ? Help  Escape Back  1 Dashboard  2 Tree  3 Gaps  4 Tests
