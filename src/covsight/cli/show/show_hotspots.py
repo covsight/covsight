@@ -2,7 +2,7 @@
 from typing import Any, Dict, TextIO
 
 from covsight.analysis import queries
-from covsight.cli.show.text_table import item_kind, name_last, percent
+from covsight.cli.show.text_table import covergroup_name, item_kind, name_last, percent
 from covsight.cli.show_base import ShowBase
 
 
@@ -25,10 +25,10 @@ class ShowHotspots(ShowBase):
                 name_last(fp, header, rows)
 
         def item(entry):
-            return "%s.%s" % (entry["covergroup"], entry["coverpoint"])
+            return "%s.%s" % (covergroup_name(entry), entry["coverpoint"])
 
         section("Covergroups with low coverage", ("Coverage", "Weight", "Impact", "Covergroup"), [
-            (percent(r["coverage"]), r["weight"], "%.2f" % r["impact_score"], r["covergroup"])
+            (percent(r["coverage"]), r["weight"], "%.2f" % r["impact_score"], covergroup_name(r))
             for r in h["low_coverage_covergroups"]])
         section("Incomplete coverpoints and crosses",
                 ("Coverage", "Uncovered", "Total", "Effort", "Kind", "Name"), [

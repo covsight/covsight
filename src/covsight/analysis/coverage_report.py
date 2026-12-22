@@ -5,7 +5,7 @@ Created on Mar 27, 2020
 
 @author: ballance
 '''
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 
 class CoverageReport(object):
@@ -51,8 +51,14 @@ class CoverageReport(object):
         def __init__(self, name, instname):
             super().__init__(name)
             
-            #: Covergroup instance name
+            #: Covergroup instance name. For a type covergroup: its name,
+            #: after the instance path when `instance` is set
             self.instname = instname
+
+            #: Dotted path of the instance that holds a type covergroup. Set
+            #: only when the name alone does not say which one it is: below a
+            #: top-level instance, or when two of those use the same name
+            self.instance : Optional[str] = None
 
             #: List of coverpoints in the covergroup           
             self.coverpoints : List[CoverageReport.Coverpoint] = []

@@ -7,8 +7,17 @@ from covsight.core.api import ScopeTypeT
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.core.api import Coverpoint
 from covsight.core.api import CoverTypeT
+from collections import Counter
 from math import ceil
 from covsight.core.api import Cross
+
+
+#: Scopes that can hold instances and covergroups, at any depth
+_CONTAINERS = (
+    ScopeTypeT.INSTANCE | ScopeTypeT.PROCESS | ScopeTypeT.BLOCK |
+    ScopeTypeT.FUNCTION | ScopeTypeT.FORKJOIN | ScopeTypeT.GENERATE |
+    ScopeTypeT.GENERIC | ScopeTypeT.CLASS | ScopeTypeT.PROGRAM |
+    ScopeTypeT.PACKAGE | ScopeTypeT.TASK | ScopeTypeT.INTERFACE)
 
 
 class CoverageReportBuilder(object):
@@ -19,6 +28,7 @@ class CoverageReportBuilder(object):
     def __init__(self, db):
         self.db = db
         self.report = CoverageReport()
+        self._found = []  # (covergroup, instance path, depth)
     
     @staticmethod
     def build(db : 'UCIS') ->'CoverageReport':
@@ -38,6 +48,7 @@ class CoverageReportBuilder(object):
             cov, div = self.build_covergroups(iscope)
             all_coverage += cov
             all_div += div
+        self._name_covergroups()
 
         if all_div > 0:
             self.report.coverage = all_coverage / all_div
@@ -46,10 +57,26 @@ class CoverageReportBuilder(object):
 
         return self.report
 
-    def build_covergroups(self, iscope):
+    def _name_covergroups(self):
+        """Tell covergroups of the same name in different instances apart.
+
+        A covergroup in a top-level instance goes by its own name, unless
+        another top-level instance has one of that name. Every other one has
+        its ``instance`` set, and an ``instname`` that starts with it.
+        """
+        top = Counter(cg.name for cg, _, depth in self._found if depth == 0)
+        for cg, path, depth in self._found:
+            if depth > 0 or top[cg.name] > 1:
+                cg.instance = path
+                cg.instname = path + "." + cg.name
+            self.report.covergroup_m[cg.instname] = cg
+
+    def build_covergroups(self, iscope, path=None, depth=0):
+        """Add the covergroups of ``iscope`` and of every scope below it."""
 
         coverage = 0.0
         div = 0
+        path = path or iscope.getScopeName()
 
         for cg_t in iscope.scopes(ScopeTypeT.COVERGROUP):
             cg = self.build_covergroup(cg_t)
@@ -57,7 +84,13 @@ class CoverageReportBuilder(object):
                 coverage += cg.coverage * cg.weight
             div += cg.weight
             self.report.covergroups.append(cg)
-            self.report.covergroup_m[cg.instname] = cg
+            self._found.append((cg, path, depth))
+
+        for sub in iscope.scopes(_CONTAINERS):
+            cov, d = self.build_covergroups(
+                sub, path + "." + sub.getScopeName(), depth + 1)
+            coverage += cov
+            div += d
 
         return coverage, div
 

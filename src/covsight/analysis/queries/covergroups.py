@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id
 
 
 def covergroups(db, include_bins: bool = False) -> Dict[str, Any]:
@@ -34,7 +35,7 @@ def _get_covergroups(report, include_bins) -> List[Dict[str, Any]]:
 
     for cg in report.covergroups:
         cg_data = {
-            "name": cg.name,
+            **covergroup_id(cg, "name"),
             "coverage": cg.coverage,
             "weight": getattr(cg, 'weight', 1),
             "coverpoints": _get_items(cg.coverpoints, include_bins),

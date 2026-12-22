@@ -113,6 +113,14 @@ Crosses are listed with the coverpoints: ``show covergroups`` has a
 and ``show metrics`` counts complete, partial and empty crosses beside the
 coverpoints.
 
+Covergroups count wherever they are in the design. One below a top-level
+instance has an ``instance`` field with the path of the instance that holds it,
+such as ``"instance": "top.u_dma"``, and text output puts that path before the
+name: ``top.u_dma.cg_len``. So does a covergroup of a top-level instance, when
+another top-level instance has one of the same name. ``--covergroup`` takes the
+name with or without the path; without it, every covergroup of that name is
+listed.
+
 .. rubric:: Tests
 
 .. code-block:: bash
@@ -168,7 +176,8 @@ Every ``show`` command that prints a list takes the same two options:
     covsight show tests coverage.ncdb --match smoke
 
 The name is the whole path of the entry, such as ``covergroup.coverpoint.bin``
-for a bin, or the instance path for a signal. Case is ignored.
+for a bin, or the instance path for a signal. When a covergroup has an
+``instance``, its path comes first. Case is ignored.
 
 * Plain text matches anywhere in the name.
 * With ``*`` (any text) or ``?`` (one character), the pattern must match whole

@@ -21,6 +21,9 @@ The output is JSON; add ``-of text`` for tables. It shows:
 * The bins that are newly covered, those no longer covered, and those that are
   new in ``current``
 
+A covergroup below a top-level instance is compared with the one in the same
+instance; its ``instance`` field and its bins' names give the path.
+
 JSON Output
 ===========
 

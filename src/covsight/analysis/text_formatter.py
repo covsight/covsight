@@ -28,7 +28,7 @@ class TextCoverageReportFormatter(object):
         fmt = "%s %s : %." + str(self.round) + "f%%"
         self.writeln(fmt,
                 "INST" if is_inst else "TYPE",
-                cg.name, round(cg.coverage, self.round))
+                cg.instname, round(cg.coverage, self.round))
         
         with self.indent():
             for cp in cg.coverpoints:

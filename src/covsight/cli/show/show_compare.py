@@ -3,7 +3,7 @@ from typing import Any, Dict, TextIO
 
 from covsight.analysis import queries
 from covsight.cli.format_detection import read_db
-from covsight.cli.show.text_table import name_last, percent
+from covsight.cli.show.text_table import covergroup_name, name_last, percent
 from covsight.cli.show_base import ShowBase
 
 
@@ -32,7 +32,7 @@ class ShowCompare(ShowBase):
             fp.write("\n")
         name_last(fp, ("Status", "Before", "After", "Change", "Covergroup"), [
             (c["status"], percent(c["baseline_coverage"]), percent(c["comparison_coverage"]),
-             "-" if c["delta"] is None else "%+.2f" % c["delta"], c["covergroup"])
+             "-" if c["delta"] is None else "%+.2f" % c["delta"], covergroup_name(c))
             for c in data["covergroup_changes"]])
         for title, names in (("Newly covered bins", b["newly_covered_bins"]),
                              ("Bins no longer covered", b["lost_coverage_bins"]),

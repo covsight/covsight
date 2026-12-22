@@ -3,6 +3,7 @@ from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id
 from covsight.analysis.queries._method import BINS
 
 
@@ -97,7 +98,7 @@ def _get_uncovered_bins(report, threshold) -> List[Dict[str, Any]]:
                         for bin in cp.bins:
                             if not bin.covered:
                                 entry = {
-                                    "covergroup": cg.name,
+                                    **covergroup_id(cg),
                                     "coverpoint": cp.name,
                                     "bin": bin.name,
                                     "at_least": getattr(bin, 'at_least', 1),

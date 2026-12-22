@@ -3,6 +3,7 @@ from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id, is_covergroup
 
 
 def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
@@ -48,7 +49,7 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List
 
     for cg in report.covergroups:
         # Filter by covergroup
-        if cg_filter and cg.name != cg_filter:
+        if cg_filter and not is_covergroup(cg, cg_filter):
             continue
 
         if cg.items:
@@ -66,7 +67,7 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List
                             continue
 
                         entry = {
-                            "covergroup": cg.name,
+                            **covergroup_id(cg),
                             "coverpoint": cp.name,
                             "bin": bin.name,
                             "count": bin.count,

@@ -91,7 +91,13 @@ def name_matcher(pattern: Optional[str]) -> Callable[[str], bool]:
 
 
 def _name(row, fields: Tuple[str, ...]) -> str:
-    return ".".join(str(row[f]) for f in fields) if fields else row
+    if not fields:
+        return row
+    name = ".".join(str(row[f]) for f in fields)
+    # Covergroup rows have an instance only when their name needs one
+    if fields[0] in ("covergroup", "name") and row.get("instance"):
+        name = "%s.%s" % (row["instance"], name)
+    return name
 
 
 def _counts(shown: int, matched: int, total: int) -> Dict[str, int]:
