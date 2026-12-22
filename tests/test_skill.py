@@ -54,12 +54,16 @@ def test_skill_covers_every_show_view():
 def test_command_runs(command, tmp_path, monkeypatch, capsys):
     """Each command works as written, but for the names of the databases."""
     show = DATA / "show"
+    plan = tmp_path / "plan.yaml"
+    plan.write_text("{format_version: 1, name: p, testpoints: "
+                    "[{name: t, stage: V1, tests: [no_such_test]}]}")
     files = {
         "cov.cdb": show / "regress.cdb",
         "old.cdb": show / "pss1.cdb",
         "new.cdb": show / "pss2.cdb",
         "t1.cdb": show / "pss1.cdb",
         "t2.cdb": show / "pss2.cdb",
+        "plan.yaml": plan,
         "coverage.dat": DATA / "vltcov" / "labs_opts.dat",
     }
     args = shlex.split(command)[1:]
@@ -79,5 +83,8 @@ def test_command_runs(command, tmp_path, monkeypatch, capsys):
     except SystemExit as e:
         code = e.code
     captured = capsys.readouterr()
-    assert not code, captured.err
+    if "--stage" in args:  # nothing ran, so the gate fails, and says so
+        assert code == 1 and "gate FAILED" in captured.err
+    else:
+        assert not code, captured.err
     assert out.is_file() if out else captured.out.strip()

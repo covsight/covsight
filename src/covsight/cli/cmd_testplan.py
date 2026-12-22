@@ -47,6 +47,23 @@ def _open_ncdb(path: str):
     return NcdbUCIS(path)
 
 
+def _open_existing_ncdb(path: str):
+    """Like _open_ncdb, which takes a missing file for a new, empty database."""
+    open(path, "rb").close()  # raises an OSError that names the file
+    return _open_ncdb(path)
+
+
+def _closure_plan(args, db):
+    """The plan to compute closure for: --testplan, else the one in *db*."""
+    from covsight.core.ncdb.testplan import get_testplan
+
+    plan = _load_plan(args) if getattr(args, "testplan", None) else get_testplan(db)
+    if plan is None:
+        print("Error: no testplan found. Embed one with 'covsight testplan import' or supply --testplan.", file=sys.stderr)
+        sys.exit(1)
+    return plan
+
+
 def _parse_subs(args) -> dict:
     """Parse --subs KEY=VAL items from args into a substitution dict."""
     subs: dict = {}
@@ -631,12 +648,18 @@ def cmd_testplan_convert(args) -> None:
 # ── import (existing, extended) ───────────────────────────────────────────────
 
 def cmd_testplan_import(args) -> None:
+    from covsight.core.ncdb.constants import MEMBER_TEST_REGISTRY
     from covsight.core.ncdb.ncdb_writer import NcdbWriter
     import os
 
     plan = _load_plan(args)
     db = _open_ncdb(args.db)
     db.setTestplan(plan)
+    # The writer keeps only the parts that were read, so read what it would drop
+    db.getWaivers()
+    db.getIssues()
+    if MEMBER_TEST_REGISTRY in db._zf_cache:  # else this would add an empty history
+        db._ensure_v2_history()
     tmp = args.db + ".tmp"
     NcdbWriter().write(db, tmp)
     os.replace(tmp, args.db)
@@ -651,7 +674,7 @@ def cmd_testplan_export(args) -> None:
     """Extract a testplan embedded in a .cdb file to YAML or JSON."""
     from covsight.core.ncdb.testplan import get_testplan
 
-    db = _open_ncdb(args.db)
+    db = _open_existing_ncdb(args.db)
     plan = get_testplan(db)
     if plan is None:
         print(
@@ -674,8 +697,19 @@ def cmd_testplan_export(args) -> None:
 
 # ── closure (existing, extended) ─────────────────────────────────────────────
 
+def _check_stage(plan, stage: str) -> None:
+    """Exit when *plan* has nothing at or below *stage*: such a gate always passes."""
+    # The order used by covsight.core.ncdb.testplan_closure.stage_gate_status
+    order = {"V1": 0, "V2": 1, "V2S": 2, "V3": 3}
+    stages = plan.stages()
+    if not any(order.get(s, 99) <= order.get(stage, 99) for s in stages):
+        have = ", ".join(s or "(none)" for s in stages) or "(no testpoints)"
+        print(f"Error: no testpoint is at or below stage {stage}, so its gate checks "
+              f"nothing. Stages in the testplan: {have}", file=sys.stderr)
+        sys.exit(1)
+
+
 def cmd_testplan_closure(args) -> None:
-    from covsight.core.ncdb.testplan import get_testplan, Testplan
     from covsight.core.ncdb.testplan_closure import compute_closure, TPStatus
     from covsight.core.ncdb.reports import (
         report_testpoint_closure, format_testpoint_closure,
@@ -683,11 +717,8 @@ def cmd_testplan_closure(args) -> None:
     )
     from covsight.core.ncdb.waivers import WaiverSet
 
-    db = _open_ncdb(args.db)
-    plan = Testplan.load(args.testplan) if getattr(args, "testplan", None) else get_testplan(db)
-    if plan is None:
-        print("Error: no testplan found. Embed one with 'covsight testplan import' or supply --testplan.", file=sys.stderr)
-        sys.exit(1)
+    db = _open_existing_ncdb(args.db)
+    plan = _closure_plan(args, db)
 
     waivers = None
     if getattr(args, "waivers", None):
@@ -695,7 +726,13 @@ def cmd_testplan_closure(args) -> None:
     elif hasattr(db, "getWaivers"):
         waivers = db.getWaivers()
 
-    results = compute_closure(plan, db, waivers=waivers)
+    results = all_results = compute_closure(plan, db, waivers=waivers)
+
+    # The gate looks at every testpoint, also those --filter-status hides
+    gate = None
+    if getattr(args, "stage", None):
+        _check_stage(plan, args.stage)
+        gate = report_stage_gate(all_results, args.stage, plan)
 
     # Apply --filter-status
     filter_statuses = set(s.upper() for s in (getattr(args, "filter_status", None) or []))
@@ -708,38 +745,46 @@ def cmd_testplan_closure(args) -> None:
             sys.exit(1)
         results = [r for r in results if r.status.value.upper() in filter_statuses]
 
-    out_path = getattr(args, "out", None)
-    out = open(out_path, "w") if out_path else sys.stdout
+    out, should_close = _open_output(args)
     try:
         summary = report_testpoint_closure(results)
         output_format = getattr(args, "output_format", "text") or "text"
 
         if output_format == "json":
-            out.write(summary.to_json() + "\n")
+            data = json.loads(summary.to_json())
+            if gate:
+                data["stage_gate"] = json.loads(gate.to_json())
+            out.write(json.dumps(data, indent=2) + "\n")
         else:
             show_goals = getattr(args, "show_goals", False)
             show_coverage = getattr(args, "show_coverage", False)
 
             if show_goals:
-                _render_closure_goals(plan, results, show_coverage, out)
+                _render_closure_goals(plan, results, all_results, show_coverage, out)
             else:
                 out.write(format_testpoint_closure(summary) + "\n")
 
-            if getattr(args, "stage", None):
-                gate = report_stage_gate(results, args.stage, plan)
+            if gate:
                 out.write("\n" + format_stage_gate(gate) + "\n")
     finally:
-        if out is not sys.stdout:
+        if should_close:
             out.close()
 
+    if gate and not gate.passed:
+        print(f"Error: {gate.message}", file=sys.stderr)
+        sys.exit(1)
 
-def _render_closure_goals(plan, results, show_coverage: bool, out) -> None:
-    """Render closure results as an indented goal tree."""
+
+def _render_closure_goals(plan, results, all_results, show_coverage: bool, out) -> None:
+    """Render closure results as an indented goal tree.
+
+    Lists the testpoints in *results*; the totals of a goal count *all_results*.
+    """
     from covsight.core.ncdb.testplan_closure import TPStatus
-    from covsight.core.ncdb.testplan import iter_testpoints
 
     # Build testpoint-name → result lookup
     by_name = {r.testpoint.name: r for r in results}
+    status = {r.testpoint.name: r.status for r in all_results}
 
     _STATUS_SYM = {
         TPStatus.CLOSED:        "✓",
@@ -768,8 +813,7 @@ def _render_closure_goals(plan, results, show_coverage: bool, out) -> None:
         tps = []
         _collect_tps(goal, tps)
         closed = sum(1 for tp in tps
-                     if by_name.get(tp.name) and
-                     by_name[tp.name].status in (TPStatus.CLOSED, TPStatus.NA))
+                     if status.get(tp.name) in (TPStatus.CLOSED, TPStatus.NA))
         return closed, len(tps)
 
     def _collect_tps(goal, acc):
@@ -803,15 +847,11 @@ def _render_closure_goals(plan, results, show_coverage: bool, out) -> None:
 # ── export-junit (existing) ───────────────────────────────────────────────────
 
 def cmd_testplan_export_junit(args) -> None:
-    from covsight.core.ncdb.testplan import get_testplan, Testplan
     from covsight.core.ncdb.testplan_closure import compute_closure
     from covsight.core.ncdb.testplan_export import export_junit_xml
 
-    db = _open_ncdb(args.db)
-    plan = Testplan.load(args.testplan) if getattr(args, "testplan", None) else get_testplan(db)
-    if plan is None:
-        print("Error: no testplan found. Embed one with 'covsight testplan import' or supply --testplan.", file=sys.stderr)
-        sys.exit(1)
+    db = _open_existing_ncdb(args.db)
+    plan = _closure_plan(args, db)
 
     results = compute_closure(plan, db)
     output_path = getattr(args, "out", None) or "closure_results.xml"
@@ -925,11 +965,11 @@ def register(subparsers):
     )
     closure.add_argument("db", help="Path to the NCDB .cdb file")
     closure.add_argument("--testplan", default=None, metavar="PATH",
-                         help="External testplan file")
+                         help="External testplan file: YAML, JSON or Hjson")
     closure.add_argument("--waivers", default=None, metavar="PATH",
                          help="External waivers JSON file")
     closure.add_argument("--stage", default=None, metavar="STAGE",
-                         help="Evaluate a stage gate")
+                         help="Evaluate the gate of this stage; exit 1 when it fails")
     closure.add_argument("--out", "-o", default=None, help="Output file")
     closure.add_argument("--output-format", "-of", dest="output_format",
                          default="text", choices=["text", "json"],
@@ -949,7 +989,7 @@ def register(subparsers):
     )
     junit.add_argument("db", help="Path to the NCDB .cdb file")
     junit.add_argument("--testplan", default=None, metavar="PATH",
-                       help="External testplan JSON file")
+                       help="External testplan file: YAML, JSON or Hjson")
     junit.add_argument("--out", "-o", default=None, help="Output XML file")
     junit.add_argument("--suite-name", default=None, metavar="NAME",
                        help="JUnit testsuite name attribute")

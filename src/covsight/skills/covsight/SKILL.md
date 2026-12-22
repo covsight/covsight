@@ -1,6 +1,6 @@
 ---
 name: covsight
-description: Answer questions about hardware verification coverage with the covsight command line - overall percentage, top gaps and uncovered bins, covergroups, coverpoints and crosses, tests in a regression, line/branch/toggle/assertion coverage, uncovered source lines, and what changed between two runs. Also imports Verilator coverage.dat and merges runs. Use when there is a coverage database (.cdb, .ncdb, or Verilator coverage.dat), or when asked what is not covered, where to work next, or whether coverage went up or down.
+description: Answer questions about hardware verification coverage with the covsight command line - overall percentage, top gaps and uncovered bins, covergroups, coverpoints and crosses, tests in a regression, line/branch/toggle/assertion coverage, uncovered source lines, what changed between two runs, and whether the testpoints of a testplan are closed. Also imports Verilator coverage.dat and merges runs. Use when there is a coverage database (.cdb, .ncdb, or Verilator coverage.dat), or when asked what is not covered, where to work next, or whether coverage went up or down.
 ---
 
 # covsight
@@ -29,6 +29,8 @@ Add `-of text` to read the result, or leave it off to get JSON.
 | Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered -l 20 -of text` |
 | Were the assertions and cover properties hit? | `covsight show assertions cov.cdb -l 20 -of text` |
 | What is in each design instance? | `covsight show hierarchy cov.cdb -d 2 -of text` |
+| Did the tests of each testpoint in the plan pass? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
+| Is stage V1 of the plan done? | `covsight testplan closure cov.cdb --testplan plan.yaml --stage V1` |
 
 ## Listing the top gaps
 
@@ -71,6 +73,18 @@ Totals above a list always describe the whole database, not the rows shown.
 - "No toggle coverage in this database" means none was collected. It does not
   mean 0%.
 
+## Testplan closure
+
+- `testplan closure` prints text by default; `-of json` gives `testpoints[]`:
+  `name`, `stage`, `status`, `pass_count`, `fail_count`. Without `--testplan`
+  it uses the plan stored in the database.
+- CLOSED means every recorded run of the testpoint's tests passed. A listed test
+  that never ran is not counted: compare `matched_tests` with the plan. CLOSED
+  says nothing about the coverage the testpoint names.
+- `--stage V2` checks V1 and V2, and exits 1 when a testpoint blocks the gate
+  (`stage_gate` in JSON). That exit is a verdict, not a broken command. A
+  testpoint with no tests (UNIMPLEMENTED) does not block it, so report those too.
+
 ## JSON
 
 JSON is the default, except for `source`, which needs `-of json`. The main lists:
@@ -91,6 +105,6 @@ JSON is the default, except for `source`, which needs `-of json`. The main lists
 
 ## When a command fails
 
-A failure prints one line, `Error: ...`, and exits 1. A wrong option exits 2 and
+A failure prints one line, `Error: ...`, and exits 1. So does a failed stage gate. A wrong option exits 2 and
 prints the usage. `--debug` adds the Python traceback. For options not listed
 here: `covsight show VIEW --help`.

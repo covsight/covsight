@@ -7,9 +7,11 @@ writes a realistic testplan to a tmp directory.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import textwrap
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -407,6 +409,156 @@ class TestConvert:
             all_tests.extend(tp.get("tests", []))
         assert "test_a" in all_tests
         assert "test_b" in all_tests
+
+
+# ── closure and export-junit tests ────────────────────────────────────────────
+
+CLOSURE_PLAN = {
+    "format_version": 1,
+    "name": "gate",
+    "testpoints": [{"name": "top", "stage": "V1", "tests": ["t_pass"]}],
+    "goals": [{
+        "id": "g", "title": "Goal",
+        "testpoints": [
+            {"name": "good", "stage": "V1", "tests": ["t_pass"]},
+            {"name": "bad", "stage": "V2", "tests": ["t_fail"]},
+        ],
+    }],
+}
+
+
+@pytest.fixture
+def closure_db(tmp_path: Path) -> Path:
+    """One passing and one failing test, and no testplan."""
+    from covsight.core.ncdb.constants import HIST_STATUS_FAIL, HIST_STATUS_OK
+    from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
+    from covsight.core.ncdb.ncdb_writer import NcdbWriter
+
+    path = tmp_path / "cov.cdb"
+    db = NcdbUCIS(str(path))
+    db.add_test_run("t_pass", status=HIST_STATUS_OK)
+    db.add_test_run("t_fail", status=HIST_STATUS_FAIL)
+    NcdbWriter().write(db, str(path))
+    return path
+
+
+@pytest.fixture(params=["yaml", "json"])
+def closure_plan(request, tmp_path: Path) -> Path:
+    path = tmp_path / f"plan.{request.param}"
+    dump = yaml.safe_dump if request.param == "yaml" else json.dumps
+    path.write_text(dump(CLOSURE_PLAN))
+    return path
+
+
+class TestClosure:
+    def closure(self, db, plan, *args):
+        return run("closure", str(db), "--testplan", str(plan), *args)
+
+    def test_plan_formats(self, closure_db, closure_plan):
+        r = self.closure(closure_db, closure_plan, "-of", "json")
+        assert r.returncode == 0, r.stderr
+        data = json.loads(r.stdout)
+        assert {t["name"]: t["status"] for t in data["testpoints"]} == {
+            "top": "CLOSED", "good": "CLOSED", "bad": "FAILING"}
+        assert "stage_gate" not in data
+
+    def test_embedded_plan(self, closure_db, closure_plan):
+        assert run("import", str(closure_db), str(closure_plan)).returncode == 0
+        r = run("closure", str(closure_db), "--stage", "V1")
+        assert r.returncode == 0, r.stderr
+        assert "PASS" in r.stdout
+
+    def test_import_keeps_the_rest_of_the_database(self, closure_db, closure_plan):
+        from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
+        from covsight.core.ncdb.ncdb_writer import NcdbWriter
+        from covsight.core.ncdb.waivers import Waiver, WaiverSet
+
+        db = NcdbUCIS(str(closure_db))
+        db._ensure_v2_history()
+        db.setWaivers(WaiverSet([Waiver(id="W1", scope_pattern="a", bin_pattern="b")]))
+        NcdbWriter().write(db, str(closure_db))
+        with zipfile.ZipFile(closure_db) as z:
+            before = set(z.namelist())
+        assert run("import", str(closure_db), str(closure_plan)).returncode == 0
+        with zipfile.ZipFile(closure_db) as z:
+            assert set(z.namelist()) == before | {"testplan.json"}
+
+    def test_import_adds_only_the_plan(self, closure_plan, tmp_path):
+        """To a database that has history nodes but no run history."""
+        db = tmp_path / "r.cdb"
+        shutil.copyfile(Path(__file__).parent / "data" / "show" / "regress.cdb", db)
+        with zipfile.ZipFile(db) as z:
+            before = set(z.namelist())
+        assert run("import", str(db), str(closure_plan)).returncode == 0
+        with zipfile.ZipFile(db) as z:
+            assert set(z.namelist()) == before | {"testplan.json"}
+
+    def test_failed_gate_exits_1(self, closure_db, closure_plan):
+        r = self.closure(closure_db, closure_plan, "--stage", "V2")
+        assert r.returncode == 1
+        assert "Blocking testpoints (1)" in r.stdout
+        assert r.stderr.startswith("Error: Stage V2 gate FAILED")
+        assert r.stderr.count("\n") == 1
+
+    def test_gate_in_json(self, closure_db, closure_plan):
+        passed = self.closure(closure_db, closure_plan, "--stage", "V1", "-of", "json")
+        failed = self.closure(closure_db, closure_plan, "--stage", "V2", "-of", "json")
+        assert (passed.returncode, failed.returncode) == (0, 1)
+        assert json.loads(passed.stdout)["stage_gate"]["passed"] is True
+        gate = json.loads(failed.stdout)["stage_gate"]
+        assert gate["passed"] is False
+        assert gate["blocking"] == [{"name": "bad", "stage": "V2", "status": "FAILING"}]
+
+    def test_failed_gate_still_writes_the_file(self, closure_db, closure_plan, tmp_path):
+        out = tmp_path / "closure.json"
+        r = self.closure(closure_db, closure_plan, "--stage", "V2", "-of", "json", "-o", str(out))
+        assert r.returncode == 1
+        assert json.loads(out.read_text())["stage_gate"]["passed"] is False
+
+    def test_filter_does_not_hide_failures_from_the_gate(self, closure_db, closure_plan):
+        r = self.closure(closure_db, closure_plan, "--stage", "V2",
+                         "--filter-status", "CLOSED", "-of", "json")
+        assert r.returncode == 1
+        data = json.loads(r.stdout)
+        assert [t["name"] for t in data["testpoints"]] == ["top", "good"]
+        assert [t["name"] for t in data["stage_gate"]["blocking"]] == ["bad"]
+
+    def test_filter_does_not_change_goal_totals(self, closure_db, closure_plan):
+        r = self.closure(closure_db, closure_plan, "--show-goals", "--filter-status", "FAILING")
+        assert r.returncode == 0, r.stderr
+        assert "(1/2 closed)" in r.stdout
+        assert "good" not in r.stdout
+
+    def test_gate_that_checks_nothing_is_an_error(self, closure_db, tmp_path):
+        plan = tmp_path / "late.yaml"
+        plan.write_text(yaml.safe_dump({"format_version": 1, "name": "late", "testpoints": [
+            {"name": "x", "stage": "V3", "tests": ["t_fail"]}]}))
+        r = self.closure(closure_db, plan, "--stage", "V1")
+        assert r.returncode == 1
+        assert "no testpoint is at or below stage V1" in r.stderr
+        assert "V3" in r.stderr
+
+
+@pytest.mark.parametrize("command", ["closure", "export-junit", "export"])
+def test_missing_database_is_named(command, tmp_path):
+    r = run(command, str(tmp_path / "nope.cdb"))
+    assert r.returncode == 1
+    assert "nope.cdb: No such file" in r.stderr
+
+
+@pytest.mark.parametrize("command", ["closure", "export-junit"])
+def test_missing_plan_is_named(command, closure_db, tmp_path):
+    r = run(command, str(closure_db), "--testplan", str(tmp_path / "nope.yaml"))
+    assert r.returncode == 1
+    assert "nope.yaml" in r.stderr
+
+
+def test_export_junit_plan_formats(closure_db, closure_plan, tmp_path):
+    out = tmp_path / "r.xml"
+    r = run("export-junit", str(closure_db), "--testplan", str(closure_plan), "-o", str(out))
+    assert r.returncode == 0, r.stderr
+    text = out.read_text()
+    assert all(name in text for name in ("top", "good", "bad"))
 
 
 # ── smoke extension ───────────────────────────────────────────────────────────

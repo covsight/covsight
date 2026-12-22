@@ -195,7 +195,9 @@ def test_commands_run(page, tmp_path):
     for block in blocks(page):
         for script in scripts(block):
             r, ran = run(script)
-            bad = [f"exit {rc}: {c}" for rc, c in ran if rc not in OK]
+            closed = "gate FAILED" in r.stderr  # a testplan stage gate: a verdict
+            bad = [f"exit {rc}: {c}" for rc, c in ran
+                   if rc not in OK and not (rc == 1 and closed and "--stage" in c)]
             if not ran:
                 bad.append("no covsight command ran")
             # A coverage gate may close, but on a number

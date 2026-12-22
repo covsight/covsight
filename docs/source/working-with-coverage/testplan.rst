@@ -215,11 +215,12 @@ testpoint against the test history stored in the database:
    * - Status
      - Meaning
    * - ``CLOSED``
-     - All mapped tests have at least one passing run
+     - Every recorded run of the mapped tests passed. A mapped test that has no run
+       is not counted, so check the matched tests when a list names several
    * - ``PARTIAL``
-     - Some passing, some failing
+     - Some runs passed, some failed
    * - ``FAILING``
-     - All mapped tests failed
+     - Every recorded run failed
    * - ``NOT_RUN``
      - None of the mapped tests appear in the database
    * - ``N/A``
@@ -233,6 +234,10 @@ CLI closure output with goal tree and coverage::
 
     covsight testplan closure coverage.cdb --show-goals --show-coverage
 
+Use a plan from a file (YAML, JSON or Hjson) instead of the embedded one::
+
+    covsight testplan closure coverage.cdb --testplan uart.yaml
+
 Filter by closure status::
 
     covsight testplan closure coverage.cdb --filter-status NOT_RUN --filter-status FAILING
@@ -244,7 +249,18 @@ Stage gate evaluation
 **********************
 
 :func:`~covsight.core.ncdb.testplan_closure.stage_gate_status` determines whether
-a regression is ready to advance to the next stage::
+a regression is ready to advance to the next stage. On the command line, name
+the stage with ``--stage``::
+
+    covsight testplan closure coverage.cdb --stage V2 || echo "not ready for V2"
+
+The command exits with status 1 when the gate fails, after writing its report, so
+it can stop a CI job. Without ``--stage`` the exit status does not depend on the
+verdicts. With ``-of json`` the result is in the ``stage_gate`` field:
+``passed``, ``message`` and the ``blocking`` testpoints. ``--filter-status``
+shortens the list of testpoints but does not change the gate.
+
+The same check in Python::
 
     gate = stage_gate_status(results, "V2", plan)
     if gate["passed"]:
@@ -254,7 +270,10 @@ a regression is ready to advance to the next stage::
             print(f"  BLOCKING: {r.testpoint.name}")
 
 The gate passes when all testpoints at the target stage **and all stages
-below it** (V1 < V2 < V2S < V3) are CLOSED or N/A.
+below it** (V1 < V2 < V2S < V3) are CLOSED or N/A. A testpoint that lists no
+tests (UNIMPLEMENTED) does not block the gate; find those with
+``--filter-status UNIMPLEMENTED``. When the plan has no testpoint at or below the
+stage, the command reports an error instead of a pass.
 
 -----------
 
