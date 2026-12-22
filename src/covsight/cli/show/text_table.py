@@ -69,8 +69,14 @@ def item_kind(entry: Dict[str, Any]) -> str:
     return "cross" if entry.get("cross") else "coverpoint"
 
 
+def covergroup_name(entry: Dict[str, Any], key: str = "covergroup") -> str:
+    """The covergroup's name, after its instance if the row gives one."""
+    inst = entry.get("instance")
+    return "%s.%s" % (inst, entry[key]) if inst else entry[key]
+
+
 def bin_name(entry: Dict[str, Any]) -> str:
-    return "%s.%s.%s" % (entry["covergroup"], entry["coverpoint"], entry["bin"])
+    return "%s.%s.%s" % (covergroup_name(entry), entry["coverpoint"], entry["bin"])
 
 
 def test_status(status) -> str:

@@ -1,0 +1,327 @@
+{
+ "database": "regress.cdb",
+ "bins": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "winner_pri",
+   "bin": "p[0]",
+   "count": 587,
+   "at_least": 1,
+   "goal_met": true,
+   "tests": [],
+   "hits_without_run": 587
+  }
+ ],
+ "total_bins": 1018,
+ "total_runs": 60,
+ "runs_without_hits": [
+  {
+   "name": "stress_s1",
+   "seed": "1",
+   "passed": true
+  },
+  {
+   "name": "stress_s2",
+   "seed": "2",
+   "passed": true
+  },
+  {
+   "name": "stress_s3",
+   "seed": "3",
+   "passed": true
+  },
+  {
+   "name": "stress_s4",
+   "seed": "4",
+   "passed": true
+  },
+  {
+   "name": "stress_s5",
+   "seed": "5",
+   "passed": true
+  },
+  {
+   "name": "stress_s6",
+   "seed": "6",
+   "passed": true
+  },
+  {
+   "name": "stress_s7",
+   "seed": "7",
+   "passed": true
+  },
+  {
+   "name": "stress_s8",
+   "seed": "8",
+   "passed": true
+  },
+  {
+   "name": "stress_s9",
+   "seed": "9",
+   "passed": true
+  },
+  {
+   "name": "stress_s10",
+   "seed": "10",
+   "passed": true
+  },
+  {
+   "name": "stress_s11",
+   "seed": "11",
+   "passed": true
+  },
+  {
+   "name": "stress_s12",
+   "seed": "12",
+   "passed": true
+  },
+  {
+   "name": "stress_s13",
+   "seed": "13",
+   "passed": true
+  },
+  {
+   "name": "stress_s14",
+   "seed": "14",
+   "passed": true
+  },
+  {
+   "name": "stress_s15",
+   "seed": "15",
+   "passed": true
+  },
+  {
+   "name": "stress_s16",
+   "seed": "16",
+   "passed": true
+  },
+  {
+   "name": "stress_s17",
+   "seed": "17",
+   "passed": true
+  },
+  {
+   "name": "stress_s18",
+   "seed": "18",
+   "passed": true
+  },
+  {
+   "name": "stress_s19",
+   "seed": "19",
+   "passed": true
+  },
+  {
+   "name": "stress_s20",
+   "seed": "20",
+   "passed": true
+  },
+  {
+   "name": "stress_s21",
+   "seed": "21",
+   "passed": true
+  },
+  {
+   "name": "stress_s22",
+   "seed": "22",
+   "passed": true
+  },
+  {
+   "name": "stress_s23",
+   "seed": "23",
+   "passed": true
+  },
+  {
+   "name": "stress_s24",
+   "seed": "24",
+   "passed": true
+  },
+  {
+   "name": "stress_s25",
+   "seed": "25",
+   "passed": true
+  },
+  {
+   "name": "stress_s26",
+   "seed": "26",
+   "passed": true
+  },
+  {
+   "name": "stress_s27",
+   "seed": "27",
+   "passed": true
+  },
+  {
+   "name": "stress_s28",
+   "seed": "28",
+   "passed": true
+  },
+  {
+   "name": "stress_s29",
+   "seed": "29",
+   "passed": true
+  },
+  {
+   "name": "stress_s30",
+   "seed": "30",
+   "passed": true
+  },
+  {
+   "name": "stress_s31",
+   "seed": "31",
+   "passed": true
+  },
+  {
+   "name": "stress_s32",
+   "seed": "32",
+   "passed": true
+  },
+  {
+   "name": "stress_s33",
+   "seed": "33",
+   "passed": true
+  },
+  {
+   "name": "stress_s34",
+   "seed": "34",
+   "passed": true
+  },
+  {
+   "name": "stress_s35",
+   "seed": "35",
+   "passed": true
+  },
+  {
+   "name": "stress_s36",
+   "seed": "36",
+   "passed": true
+  },
+  {
+   "name": "stress_s37",
+   "seed": "37",
+   "passed": true
+  },
+  {
+   "name": "stress_s38",
+   "seed": "38",
+   "passed": true
+  },
+  {
+   "name": "stress_s39",
+   "seed": "39",
+   "passed": true
+  },
+  {
+   "name": "stress_s40",
+   "seed": "40",
+   "passed": true
+  },
+  {
+   "name": "stress_s41",
+   "seed": "41",
+   "passed": true
+  },
+  {
+   "name": "stress_s42",
+   "seed": "42",
+   "passed": true
+  },
+  {
+   "name": "stress_s43",
+   "seed": "43",
+   "passed": true
+  },
+  {
+   "name": "stress_s44",
+   "seed": "44",
+   "passed": true
+  },
+  {
+   "name": "stress_s45",
+   "seed": "45",
+   "passed": true
+  },
+  {
+   "name": "stress_s46",
+   "seed": "46",
+   "passed": true
+  },
+  {
+   "name": "stress_s47",
+   "seed": "47",
+   "passed": true
+  },
+  {
+   "name": "stress_s48",
+   "seed": "48",
+   "passed": true
+  },
+  {
+   "name": "stress_s49",
+   "seed": "49",
+   "passed": true
+  },
+  {
+   "name": "stress_s50",
+   "seed": "50",
+   "passed": true
+  },
+  {
+   "name": "stress_s51",
+   "seed": "51",
+   "passed": true
+  },
+  {
+   "name": "stress_s52",
+   "seed": "52",
+   "passed": true
+  },
+  {
+   "name": "stress_s53",
+   "seed": "53",
+   "passed": true
+  },
+  {
+   "name": "stress_s54",
+   "seed": "54",
+   "passed": true
+  },
+  {
+   "name": "stress_s55",
+   "seed": "55",
+   "passed": true
+  },
+  {
+   "name": "stress_s56",
+   "seed": "56",
+   "passed": true
+  },
+  {
+   "name": "stress_s57",
+   "seed": "57",
+   "passed": true
+  },
+  {
+   "name": "stress_s58",
+   "seed": "58",
+   "passed": true
+  },
+  {
+   "name": "stress_s59",
+   "seed": "59",
+   "passed": true
+  },
+  {
+   "name": "stress_s60",
+   "seed": "60",
+   "passed": true
+  }
+ ],
+ "note": "60 of 60 runs have no recorded hits, so what they covered is unknown. To record it, import their coverage files again with covsight 0.4.0 or later, and merge.",
+ "list_counts": {
+  "bins": {
+   "shown": 1,
+   "matched": 1018,
+   "total": 1018
+  }
+ }
+}

@@ -2,6 +2,7 @@
 from typing import Any, Dict, List
 
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id
 
 
 def compare(baseline, comparison) -> Dict[str, Any]:
@@ -36,8 +37,8 @@ def _compare_covergroups(report1, report2) -> List[Dict[str, Any]]:
     changes = []
 
     # Create maps of covergroups by name
-    cg1_map = {cg.name: cg for cg in report1.covergroups} if report1.covergroups else {}
-    cg2_map = {cg.name: cg for cg in report2.covergroups} if report2.covergroups else {}
+    cg1_map = {cg.instname: cg for cg in report1.covergroups} if report1.covergroups else {}
+    cg2_map = {cg.instname: cg for cg in report2.covergroups} if report2.covergroups else {}
 
     # Find all covergroup names
     all_names = set(cg1_map.keys()) | set(cg2_map.keys())
@@ -50,7 +51,7 @@ def _compare_covergroups(report1, report2) -> List[Dict[str, Any]]:
             # Both present - compare
             delta = cg2.coverage - cg1.coverage
             changes.append({
-                "covergroup": name,
+                **covergroup_id(cg1 or cg2),
                 "status": "modified" if delta != 0 else "unchanged",
                 "baseline_coverage": cg1.coverage,
                 "comparison_coverage": cg2.coverage,
@@ -59,7 +60,7 @@ def _compare_covergroups(report1, report2) -> List[Dict[str, Any]]:
         elif cg1 and not cg2:
             # Removed
             changes.append({
-                "covergroup": name,
+                **covergroup_id(cg1 or cg2),
                 "status": "removed",
                 "baseline_coverage": cg1.coverage,
                 "comparison_coverage": None,
@@ -68,7 +69,7 @@ def _compare_covergroups(report1, report2) -> List[Dict[str, Any]]:
         else:
             # Added
             changes.append({
-                "covergroup": name,
+                **covergroup_id(cg1 or cg2),
                 "status": "added",
                 "baseline_coverage": None,
                 "comparison_coverage": cg2.coverage,
@@ -119,7 +120,7 @@ def _collect_bins(report) -> Dict[str, int]:
             for cp in cg.items:
                 if hasattr(cp, 'bins') and cp.bins:
                     for bin in cp.bins:
-                        key = f"{cg.name}.{cp.name}.{bin.name}"
+                        key = f"{cg.instname}.{cp.name}.{bin.name}"
                         bins[key] = bin.count
 
     return bins

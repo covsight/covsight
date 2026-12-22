@@ -3,21 +3,30 @@ from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id, is_covergroup
+from covsight.analysis.queries._run_hits import RunHits, missing_hits_note, run_hits
 
 
 def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
          min_hits: Optional[int] = None, max_hits: Optional[int] = None,
-         sort: Optional[str] = None) -> Dict[str, Any]:
+         sort: Optional[str] = None, tests: bool = False) -> Dict[str, Any]:
     """Bins of coverpoints and crosses, filtered by exact name and hit count.
 
     ``sort`` is "count" (highest first), "name" or None (database order).
+
+    ``tests`` adds to each bin the runs that hit it, under "tests", most hits
+    first. Hits that no run is recorded for are counted in "hits_without_run",
+    there only when it is not 0. Runs whose hits the database did not record
+    are under "runs_without_hits", and "note" says what to do about them.
     """
     # Build coverage report
-    report = CoverageReportBuilder.build(db)
+    data = run_hits(db) if tests else None
+    report = data.report if data else CoverageReportBuilder.build(db)
+    by_bin = _tests_by_bin(data) if data else None
 
     # Collect bin data
     result = {
-        "bins": _get_bins(report, covergroup, coverpoint, min_hits, max_hits, sort),
+        "bins": _get_bins(report, covergroup, coverpoint, min_hits, max_hits, sort, by_bin),
     }
 
     # Add filter metadata
@@ -36,10 +45,31 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
 
     result["total_bins"] = len(result["bins"])
 
+    if data:
+        missing = [r.info for r in data.runs if r.hits is None]
+        result["total_runs"] = len(data.runs)
+        result["runs_without_hits"] = missing
+        note = missing_hits_note(len(missing), len(data.runs))
+        if note:
+            result["note"] = note
+
     return result
 
 
-def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List[Dict[str, Any]]:
+def _tests_by_bin(data: RunHits) -> Dict[int, List[Dict[str, Any]]]:
+    """id of a report's bin -> the runs that hit it, most hits first."""
+    by_position = [[] for _ in data.bins]
+    for run in data.runs:
+        who = {k: run.info[k] for k in ("name", "seed") if k in run.info}
+        for i, n in (run.hits or {}).items():
+            by_position[i].append({**who, "hits": n})
+    for hit_by in by_position:
+        hit_by.sort(key=lambda t: t["hits"], reverse=True)
+    return {id(b): hit_by for b, hit_by in zip(data.bins, by_position)}
+
+
+def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by,
+              by_bin=None) -> List[Dict[str, Any]]:
     """Get all bins with filtering."""
     bins = []
 
@@ -48,7 +78,7 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List
 
     for cg in report.covergroups:
         # Filter by covergroup
-        if cg_filter and cg.name != cg_filter:
+        if cg_filter and not is_covergroup(cg, cg_filter):
             continue
 
         if cg.items:
@@ -66,7 +96,7 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List
                             continue
 
                         entry = {
-                            "covergroup": cg.name,
+                            **covergroup_id(cg),
                             "coverpoint": cp.name,
                             "bin": bin.name,
                             "count": bin.count,
@@ -75,6 +105,11 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by) -> List
                         }
                         if isinstance(cp, CoverageReport.Cross):
                             entry["cross"] = True
+                        if by_bin is not None:
+                            entry["tests"] = by_bin[id(bin)]
+                            rest = bin.count - sum(t["hits"] for t in entry["tests"])
+                            if rest > 0:
+                                entry["hits_without_run"] = rest
                         bins.append(entry)
 
     # Sort if requested

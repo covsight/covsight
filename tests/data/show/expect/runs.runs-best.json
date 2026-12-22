@@ -1,0 +1,186 @@
+{
+ "database": "runs.cdb",
+ "order": "best",
+ "runs": [
+  {
+   "name": "stress_s33",
+   "seed": "33",
+   "passed": true,
+   "bins_hit": 543,
+   "bins_added": 543,
+   "covered_bins": 543
+  },
+  {
+   "name": "stress_s9",
+   "seed": "9",
+   "passed": true,
+   "bins_hit": 528,
+   "bins_added": 58,
+   "covered_bins": 601
+  },
+  {
+   "name": "stress_s25",
+   "seed": "25",
+   "passed": true,
+   "bins_hit": 522,
+   "bins_added": 23,
+   "covered_bins": 624
+  },
+  {
+   "name": "stress_s57",
+   "seed": "57",
+   "passed": true,
+   "bins_hit": 473,
+   "bins_added": 14,
+   "covered_bins": 638
+  },
+  {
+   "name": "stress_s55",
+   "seed": "55",
+   "passed": true,
+   "bins_hit": 487,
+   "bins_added": 11,
+   "covered_bins": 649
+  },
+  {
+   "name": "stress_s12",
+   "seed": "12",
+   "passed": true,
+   "bins_hit": 487,
+   "bins_added": 8,
+   "covered_bins": 657
+  },
+  {
+   "name": "stress_s32",
+   "seed": "32",
+   "passed": true,
+   "bins_hit": 468,
+   "bins_added": 6,
+   "covered_bins": 663
+  },
+  {
+   "name": "stress_s4",
+   "seed": "4",
+   "passed": true,
+   "bins_hit": 520,
+   "bins_added": 5,
+   "covered_bins": 668
+  },
+  {
+   "name": "stress_s13",
+   "seed": "13",
+   "passed": true,
+   "bins_hit": 530,
+   "bins_added": 5,
+   "covered_bins": 673
+  },
+  {
+   "name": "stress_s38",
+   "seed": "38",
+   "passed": true,
+   "bins_hit": 507,
+   "bins_added": 4,
+   "covered_bins": 677
+  },
+  {
+   "name": "stress_s26",
+   "seed": "26",
+   "passed": true,
+   "bins_hit": 501,
+   "bins_added": 2,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s28",
+   "seed": "28",
+   "passed": true,
+   "bins_hit": 458,
+   "bins_added": 2,
+   "covered_bins": 681
+  },
+  {
+   "name": "stress_s44",
+   "seed": "44",
+   "passed": true,
+   "bins_hit": 481,
+   "bins_added": 2,
+   "covered_bins": 683
+  },
+  {
+   "name": "stress_s51",
+   "seed": "51",
+   "passed": true,
+   "bins_hit": 527,
+   "bins_added": 2,
+   "covered_bins": 685
+  },
+  {
+   "name": "stress_s6",
+   "seed": "6",
+   "passed": true,
+   "bins_hit": 527,
+   "bins_added": 1,
+   "covered_bins": 686
+  },
+  {
+   "name": "stress_s20",
+   "seed": "20",
+   "passed": true,
+   "bins_hit": 448,
+   "bins_added": 1,
+   "covered_bins": 687
+  },
+  {
+   "name": "stress_s48",
+   "seed": "48",
+   "passed": true,
+   "bins_hit": 513,
+   "bins_added": 1,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s1",
+   "seed": "1",
+   "passed": true,
+   "bins_hit": 529,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s2",
+   "seed": "2",
+   "passed": true,
+   "bins_hit": 511,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s3",
+   "seed": "3",
+   "passed": true,
+   "bins_hit": 505,
+   "bins_added": 0,
+   "covered_bins": 688
+  }
+ ],
+ "runs_without_hits": [],
+ "summary": {
+  "total_runs": 60,
+  "runs_with_hits": 60,
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "covered_by_runs": 688
+ },
+ "list_counts": {
+  "runs": {
+   "shown": 20,
+   "matched": 60,
+   "total": 60
+  },
+  "runs_without_hits": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  }
+ }
+}

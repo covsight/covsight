@@ -77,6 +77,10 @@ array:
      ]
    }
 
+``instname`` is the name, with the path of the instance before it when the
+covergroup is below a top-level instance (``top.u_dma.cg_len``), or when two
+top-level instances have a covergroup of that name.
+
 ``goal`` is the number of hits the bin needs (``at_least``). These arrays are
 present only when they have entries:
 

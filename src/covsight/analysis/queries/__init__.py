@@ -14,6 +14,7 @@ from covsight.analysis.queries.gaps import gaps
 from covsight.analysis.queries.hierarchy import hierarchy
 from covsight.analysis.queries.hotspots import hotspots
 from covsight.analysis.queries.metrics import metrics
+from covsight.analysis.queries.runs import runs
 from covsight.analysis.queries.select import select
 from covsight.analysis.queries.source import source
 from covsight.analysis.queries.summary import summary
@@ -30,6 +31,7 @@ __all__ = [
     "hierarchy",
     "hotspots",
     "metrics",
+    "runs",
     "select",
     "source",
     "summary",

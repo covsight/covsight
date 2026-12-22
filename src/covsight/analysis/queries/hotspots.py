@@ -3,6 +3,7 @@ from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._covergroup import covergroup_id
 
 
 def hotspots(db, threshold: float = 80.0, limit: Optional[int] = 10) -> Dict[str, Any]:
@@ -40,7 +41,7 @@ def _find_low_coverage_groups(report, threshold, limit) -> List[Dict[str, Any]]:
             impact = (100 - cg.coverage) * weight
 
             low_groups.append({
-                "covergroup": cg.name,
+                **covergroup_id(cg),
                 "coverage": cg.coverage,
                 "weight": weight,
                 "impact_score": impact,
@@ -75,7 +76,7 @@ def _find_incomplete_coverpoints(report, limit) -> List[Dict[str, Any]]:
                                 uncovered_bins += 1
 
                     entry = {
-                        "covergroup": cg.name,
+                        **covergroup_id(cg),
                         "coverpoint": cp.name,
                         "coverage": cp.coverage,
                         "total_bins": total_bins,
@@ -116,7 +117,7 @@ def _find_high_value_targets(report, limit) -> List[Dict[str, Any]]:
                         value_score = cp.coverage / remaining_bins
 
                         entry = {
-                            "covergroup": cg.name,
+                            **covergroup_id(cg),
                             "coverpoint": cp.name,
                             "current_coverage": cp.coverage,
                             "remaining_bins": remaining_bins,

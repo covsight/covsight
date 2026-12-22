@@ -277,7 +277,7 @@ class CoverageMetrics:
         result = []
 
         def _walk_cg(cg, path_prefix: str):
-            cg_path = f'{path_prefix}/{cg.name}' if path_prefix else cg.name
+            cg_path = f'{path_prefix}/{cg.name}' if path_prefix else cg.instname
             if cg.coverpoints or cg.crosses:
                 # Type-level coverpoints/crosses present — use them
                 for cp in cg.coverpoints:
@@ -320,7 +320,7 @@ class CoverageMetrics:
         result = []
 
         def _walk_cg(cg, path_prefix: str):
-            cg_path = f'{path_prefix}/{cg.name}' if path_prefix else cg.name
+            cg_path = f'{path_prefix}/{cg.name}' if path_prefix else cg.instname
             for cr in cg.crosses:
                 total = len(cr.bins)
                 covered = sum(1 for b in cr.bins if b.hit)

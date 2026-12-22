@@ -2,7 +2,7 @@
 from typing import Any, Dict, TextIO
 
 from covsight.analysis import queries
-from covsight.cli.show.text_table import name_last, percent
+from covsight.cli.show.text_table import covergroup_name, name_last, percent
 from covsight.cli.show_base import ShowBase
 
 
@@ -20,11 +20,12 @@ class ShowCovergroups(ShowBase):
         rows = []
         for cg in data["covergroups"]:
             st = cg["statistics"]
+            cg_name = covergroup_name(cg, "name")
             rows.append((percent(cg["coverage"]), st["covered_bins"], st["total_bins"],
-                         cg["weight"], "covergroup", cg["name"]))
+                         cg["weight"], "covergroup", cg_name))
             for kind, items in (("coverpoint", cg["coverpoints"]), ("cross", cg["crosses"])):
                 for it in items:
-                    name = "%s.%s" % (cg["name"], it["name"])
+                    name = "%s.%s" % (cg_name, it["name"])
                     bins = it.get("bins", [])
                     covered = sum(b["count"] >= b["at_least"] for b in bins)
                     rows.append((percent(it["coverage"]),

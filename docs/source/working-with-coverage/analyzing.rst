@@ -106,12 +106,28 @@ Step 4 — Drill Down
 
     covsight show bins coverage.ncdb --covergroup addr_cg
     covsight show bins coverage.ncdb --max-hits 0      # only bins never hit
+    covsight show bins merged.cdb --tests --match "cg_arb.cp_pri.*" -of text
 
 Crosses are listed with the coverpoints: ``show covergroups`` has a
 ``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
 ``coverpoint`` and mark its bins ``"cross": true``. ``show hotspots`` marks crosses the same way,
 and ``show metrics`` counts complete, partial and empty crosses beside the
 coverpoints.
+
+``--tests`` adds the runs that hit each bin, most hits first: ``name``, ``seed``
+and ``hits`` under ``tests``. Text output lists the first 5 runs of each bin, and
+all of them when only one bin is listed. Hits that come from no known run are
+counted in ``hits_without_run``. The database must say which run hit each bin,
+as for `What each run added`_ below; ``runs_without_hits`` and ``note`` are the
+same.
+
+Covergroups count wherever they are in the design. One below a top-level
+instance has an ``instance`` field with the path of the instance that holds it,
+such as ``"instance": "top.u_dma"``, and text output puts that path before the
+name: ``top.u_dma.cg_len``. So does a covergroup of a top-level instance, when
+another top-level instance has one of the same name. ``--covergroup`` takes the
+name with or without the path; without it, every covergroup of that name is
+listed.
 
 .. rubric:: Tests
 
@@ -121,6 +137,41 @@ coverpoints.
 
 Shows whether each test passed, its date, and the random seed of each test that
 recorded one (``covsight convert --seed``).
+
+.. _What each run added:
+
+.. rubric:: What each run added
+
+.. code-block:: bash
+
+    covsight show runs merged.cdb --order seed -of text
+    covsight show runs merged.cdb --order best --limit 10 -of text
+    covsight show runs merged.cdb --keep -of text
+
+Lists the runs of a merged database with three numbers each: the covergroup
+bins the run hit (``bins_hit``), the bins it added (``bins_added``), and the
+bins covered so far (``covered_bins``). A run adds a bin when its hits, together
+with those of the runs listed before it, reach the bin's goal. A bin with a goal
+of 10 can so be covered by several runs together, and the last of them adds it.
+
+``--order`` says how the runs are added up:
+
+* ``seed`` — by seed number. When the last runs add nothing, more seeds of the
+  same test are unlikely to help.
+* ``best`` — next comes the run that brings the bins closest to their goals. The
+  top of the list is where most of the coverage comes from.
+* without it, the order in the database.
+
+``--keep`` lists only a small set of runs that together cover the same bins as
+all of them, best first; ``kept_runs`` in the summary counts them. None of these
+runs can be left out without losing a bin, but another, smaller set may exist.
+The set looks at covergroup bins only: a run that is not in it may still find a
+bug or cover other code.
+
+The database must say which run hit each bin. Runs for which it does not are
+listed under ``runs_without_hits``, never as adding 0, and ``note`` says how to
+get them: import their coverage files again with covsight 0.4.0 or later, and
+merge.
 
 .. rubric:: Hierarchy
 
@@ -168,7 +219,8 @@ Every ``show`` command that prints a list takes the same two options:
     covsight show tests coverage.ncdb --match smoke
 
 The name is the whole path of the entry, such as ``covergroup.coverpoint.bin``
-for a bin, or the instance path for a signal. Case is ignored.
+for a bin, or the instance path for a signal. When a covergroup has an
+``instance``, its path comes first. Case is ignored.
 
 * Plain text matches anywhere in the name.
 * With ``*`` (any text) or ``?`` (one character), the pattern must match whole
