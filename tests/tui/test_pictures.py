@@ -13,14 +13,18 @@ from pathlib import Path
 
 import pytest
 
-from covsight.tui.app import screen_text
+from covsight.tui.app import VIEWS, screen_text
 from tests.tui.support import SIZES, drive
 
 PICTURES = Path(__file__).parent / "pictures"
 UPDATE = "COVSIGHT_UPDATE_PICTURES"
 
-#: picture -> (database, keys)
+#: picture -> (database, keys); they start in the view the name starts with, else gaps
 SCENES = {
+    "dashboard": ("regress", []),
+    "dashboard-uvm-and-pss": ("uvm_and_pss", ["down"]),
+    "dashboard-code-only": ("code_only", []),
+    "dashboard-empty": ("empty", []),
     "gaps": ("regress", []),
     "gaps-filter": ("regress", ["slash", *"cg_stop"]),
     "gaps-no-match": ("regress", ["slash", *"nothing", "enter"]),
@@ -48,7 +52,9 @@ def test_picture(scene, size, tmp_path):
         await pilot.press(*keys)
         check("%s-%dx%d" % (scene, *size),
               app.export_screenshot(title="covsight view"), screen_text(app))
-    drive(name, script, size=size, source_root=str(tmp_path))
+    view = scene.split("-")[0]
+    drive(name, script, size=size, source_root=str(tmp_path),
+          view=view if view in VIEWS else "gaps")
 
 
 def check(name, svg, text):

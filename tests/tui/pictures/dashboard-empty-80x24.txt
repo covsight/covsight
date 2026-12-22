@@ -1,0 +1,24 @@
+ Dashboard: empty.cdb
+No covergroups and no code coverage; 0 tests
+ Coverage  Covered  Total  Kind
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+Nothing here has been measured
+$ covsight show summary empty.cdb
+ q Quit  ? Help  1 Dashboard  3 Gaps

@@ -42,6 +42,17 @@ def fit(text: str, width: int, keep: str = "start") -> str:
     return "…" + "".join(reversed(tail)) + " " * (width - 1 - used)
 
 
+def bar(percent: float, width: int) -> str:
+    """``percent`` as a bar of ``width`` cells: full only at 100, empty only at 0."""
+    if width <= 0:
+        return ""
+    full = int(percent * width / 100)
+    if 0 < percent < 100 and width > 1:
+        full = max(1, min(full, width - 1))
+    full = max(0, min(full, width))
+    return "█" * full + "░" * (width - full)
+
+
 def fold(text: str, width: int, height: int, keep: str = "start") -> List[str]:
     """``text`` in lines of at most ``width`` cells, broken anywhere, so nothing
     is lost at a line's end. If it needs more than ``height`` lines, only the

@@ -1,0 +1,24 @@
+ Dashboard: regress.cdb
+Overall 67.87%, the mean of the covergroups; 60 tests
+ Coverage  Covered  Total  Kind
+   67.87%                  Covergroups      ████████████████████████░░░░░░░░░░░░
+   67.58%      688   1018  Covergroup bins  ████████████████████████░░░░░░░░░░░░
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+The mean of 28 covergroups, whatever their number of bins
+$ covsight show summary regress.cdb
+ q Quit  ? Help  1 Dashboard  3 Gaps

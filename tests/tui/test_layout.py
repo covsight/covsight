@@ -1,8 +1,9 @@
 """What must be readable on every screen, whatever the pictures show."""
 import pytest
 
+from covsight.tui.app import VIEWS
 from covsight.tui.database import Database, Place
-from covsight.tui.text import fold
+from covsight.tui.text import bar, fold
 from tests.tui.support import DATABASES, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
@@ -36,11 +37,33 @@ def test_quit_hint_is_on_the_bottom_line(name, keys, size):
     drive(name, script, size=size)
 
 
-@pytest.mark.parametrize("name", DATABASES)
-def test_command_is_shown_whole_at_80x24(name):
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+def test_dashboard_numbers_are_never_squeezed(size):
     async def script(app, pilot):
-        assert "$ covsight show gaps %s.cdb" % name in "\n".join(lines(app))
-    drive(name, script)
+        for i, row in enumerate(app.main.view.table.rows):
+            line = next(l for l in lines(app) if row[3][:10] in l and row[0] in l)
+            numbers = [c for c in row[:3] if c]  # a mean has no counts
+            assert line.split()[:len(numbers)] == numbers
+            assert size[0] < 60 or "░" in line
+            await pilot.press("down")
+    drive("pss1", script, size=size, view="dashboard")
+
+
+@pytest.mark.parametrize("view", VIEWS)
+@pytest.mark.parametrize("name", DATABASES)
+def test_command_is_shown_whole_at_80x24(name, view):
+    async def script(app, pilot):
+        assert "$ covsight show %s %s.cdb" % (VIEWS[view].query_name, name) in "\n".join(lines(app))
+    drive(name, script, view=view)
+
+
+def test_the_hint_line_names_every_view_at_80x24():
+    async def script(app, pilot):
+        for view in VIEWS:
+            app.action_view(view)
+            await pilot.pause()
+            assert all(cls.title in lines(app)[-1] for cls in VIEWS.values())
+    drive("regress", script)
 
 
 @pytest.mark.parametrize("name,text", [
@@ -101,6 +124,13 @@ def test_source_shows_lines_around_the_declaration(line, monkeypatch, tmp_path):
             assert shown[0] == 1 or line - shown[0] >= 5
             assert shown[-1] == 500 or shown[-1] - line >= 10
     drive("regress", script)
+
+
+@pytest.mark.parametrize("percent,width,expect", [
+    (0, 4, "░░░░"), (0.01, 4, "█░░░"), (50, 4, "██░░"), (99.99, 4, "███░"), (100, 4, "████"),
+    (50, 0, ""), (50, -3, ""), (50, 1, "░"), (100, 1, "█")])
+def test_bar_is_full_only_at_100_and_empty_only_at_0(percent, width, expect):
+    assert bar(percent, width) == expect
 
 
 @pytest.mark.parametrize("text,width,height,keep,expect", [

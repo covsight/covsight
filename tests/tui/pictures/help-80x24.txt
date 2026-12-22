@@ -3,6 +3,7 @@ Everywhere
   q          Quit (while typing a filter, press Escape first)
   ?          Show the help
   Ctrl+C     Quit, also while typing a filter
+  1          Dashboard: overall coverage at a glance
   3          Gaps: the bins that were not hit often enough
 In a list
   /          Filter by name, as --match does
@@ -12,13 +13,12 @@ In a list
   ↑ k        Previous row
   PgDn       One page down
   PgUp       One page up
-  Home g     First row
+  Home g     First row                                                        ▂▂
   End G      Last row
-While typing a filter                                                         ▇▇
+While typing a filter
   Enter      Keep the filter and go back to the list
   Escape     Remove the filter and go back to the list
 In the source window
   Escape     Back to the list
   n          Next place, when a bin is declared in several
-  ↓ j        Next line
- q Quit  ? Help  Escape Back
+ q Quit  ? Help  Escape Back  1 Dashboard  3 Gaps

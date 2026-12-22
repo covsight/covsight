@@ -1,0 +1,24 @@
+ Dashboard: uvm_and_pss.cdb
+Overall 60.00%, the mean of the covergroups; 4 tests
+ Coverage  Covered  Total  Kind
+   60.00%                  Covergroups      █████████████████████░░░░░░░░░░░░░░░
+   64.29%        9     14  Covergroup bins  ███████████████████████░░░░░░░░░░░░░
+   50.00%        1      2  Code             ██████████████████░░░░░░░░░░░░░░░░░░
+   50.00%        1      2    line           ██████████████████░░░░░░░░░░░░░░░░░░
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+9 of 14 bins covered, in 3 coverpoints and 1 cross
+$ covsight show summary uvm_and_pss.cdb
+ q Quit  ? Help  1 Dashboard  3 Gaps

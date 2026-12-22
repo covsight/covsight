@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from covsight.tui.app import HelpScreen, SourceScreen
+from covsight.tui.app import VIEWS, HelpScreen, SourceScreen
 from covsight.tui.keys import KEYS, PLACES, help_sections, key_name
 from covsight.tui.script import parse_keys
 from tests.tui.support import drive, lines
@@ -65,10 +65,27 @@ async def _(app, pilot, key):
     assert isinstance(app.screen, HelpScreen)
 
 
-@checks("everywhere", "view('gaps')")
-async def _(app, pilot, key):
-    await pilot.press("question_mark", key)
-    assert app.screen is app.main and app.main.view.id == "gaps"
+def shows(view):
+    async def check(app, pilot, key):
+        app.action_view("gaps" if view == "dashboard" else "dashboard")
+        await pilot.press("question_mark", key)
+        assert app.screen is app.main and app.main.view.id == view
+        assert app.focused is app.main.view.table
+    checks("everywhere", "view('%s')" % view)(check)
+
+
+for name in VIEWS:
+    shows(name)
+
+
+def test_the_dashboard_comes_first_and_a_view_keeps_its_place():
+    async def script(app, pilot):
+        assert app.main.view.id == "dashboard"
+        await pilot.press("slash", "enter", "f1")  # keys of other views do nothing here
+        assert app.screen is app.main and app.focused is app.main.view.table
+        await pilot.press("3", "slash", *"cg_stop", "enter", "down", "1", "3")
+        assert app.main.view.match == "cg_stop" and app.main.view.table.cursor == 1
+    drive("regress", script, view=None)
 
 
 @checks("list", "filter")
@@ -132,7 +149,7 @@ async def _(app, pilot, key):
 
 def moves(action, start, expect):
     async def check(app, pilot, key):
-        table = app.screen.query_one("RowTable")
+        table = app.main.view.table if app.screen is app.main else app.screen.query_one("RowTable")
         assert len(table.rows) > 50 and table.page > 2
         table.move_to(start(table))
         await pilot.press(key)
@@ -207,9 +224,9 @@ def test_missing_source_file_names_the_option():
 
 def test_click_selects_and_a_second_click_opens():
     async def script(app, pilot):
-        await pilot.click("RowTable", offset=(10, 4))
+        await pilot.click("#gaps RowTable", offset=(10, 4))
         assert app.main.view.table.cursor == 3
-        await pilot.click("RowTable", offset=(10, 4))
+        await pilot.click("#gaps RowTable", offset=(10, 4))
         assert isinstance(app.screen, SourceScreen)
     drive("regress", script)
 

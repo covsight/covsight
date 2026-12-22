@@ -7,8 +7,10 @@ import sys
 
 import pytest
 
-from tests.tui.support import DATABASES, database, drive, path_of
-from covsight.tui.app import VIEWS
+from tests.tui.support import DATABASES, database, drive, lines, path_of
+from covsight.tui.app import VIEWS, ListView
+
+LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
 
@@ -33,7 +35,7 @@ def cells_of(view, item):
 
 
 @pytest.mark.parametrize("name", DATABASES)
-@pytest.mark.parametrize("view_name", VIEWS)
+@pytest.mark.parametrize("view_name", LISTS)
 def test_rows_equal_the_json_of_the_command_shown(view_name, name):
     async def script(app, pilot):
         app.action_view(view_name)
@@ -45,6 +47,37 @@ def test_rows_equal_the_json_of_the_command_shown(view_name, name):
             assert view.items == expect[view.list_name]
             assert view.table.rows == [cells_of(view_name, i) for i in view.items]
     drive(name, script)
+
+
+def dashboard_of(s):
+    """The dashboard's rows, as {kind: cells}, worked out here from the CLI's JSON."""
+    by_type, stats, ret = s["coverage_by_type"], s["statistics"], {}
+    if by_type["functional"]["covergroups"]:
+        ret["Covergroups"] = ["%.2f%%" % by_type["functional"]["coverage"], "", ""]
+        ret["Covergroup bins"] = ["%.2f%%" % stats["bin_coverage"],
+                                  str(stats["covered_bins"]), str(stats["total_bins"])]
+    counted = {"Code": by_type.get("code"), "Cover directives": by_type.get("cover_directives"),
+               **{"  " + k: v for k, v in by_type.get("code", {}).get("by_kind", {}).items()}}
+    ret.update({k: ["%.2f%%" % v["coverage"], str(v["covered"]), str(v["total"])]
+                for k, v in counted.items() if v})
+    return ret
+
+
+@pytest.mark.parametrize("name", DATABASES)
+def test_dashboard_equals_the_json_of_the_command_shown(name):
+    async def script(app, pilot):
+        view = app.main.view
+        s = cli_json(view.data.command(view.query_name), name)
+        assert {r[3]: r[:3] for r in view.table.rows} == dashboard_of(s)
+        assert len(view.table.rows) == len(dashboard_of(s))
+        head = lines(app)[1]
+        assert "; %d test" % s["tests"]["total_tests"] in head
+        if view.items:
+            assert "Overall %.2f%%, " % s["overall_coverage"] in head
+            assert ("code" in head) == (s["overall_basis"] == "code")
+        else:
+            assert "%" not in head  # nothing measured is not 0%
+    drive(name, script, view="dashboard")
 
 
 @pytest.mark.parametrize("match", ["it's", "a b", "-x", "ch[3]", "*"])

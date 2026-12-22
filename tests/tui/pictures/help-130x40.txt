@@ -3,6 +3,7 @@ Everywhere
   q          Quit (while typing a filter, press Escape first)
   ?          Show the help
   Ctrl+C     Quit, also while typing a filter
+  1          Dashboard: overall coverage at a glance
   3          Gaps: the bins that were not hit often enough
 In a list
   /          Filter by name, as --match does
@@ -36,5 +37,4 @@ In the help
 
 
 
-
- q Quit  ? Help  Escape Back
+ q Quit  ? Help  Escape Back  1 Dashboard  3 Gaps

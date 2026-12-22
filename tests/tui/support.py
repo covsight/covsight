@@ -58,8 +58,9 @@ def database(name, source_root=None):
         db.close()
 
 
-def drive(name, script, size=(80, 24), source_root=None):
-    """Run ``await script(app, pilot)`` against the viewer on a real database.
+def drive(name, script, size=(80, 24), source_root=None, view="gaps"):
+    """Run ``await script(app, pilot)`` against the viewer on a real database,
+    starting in ``view`` (None: the one the viewer starts in).
 
     ``pilot.pause()`` and ``pilot.press()`` return when all messages are handled.
     """
@@ -70,6 +71,9 @@ def drive(name, script, size=(80, 24), source_root=None):
             app = ViewApp(data)
             async with app.run_test(size=size) as pilot:
                 await pilot.pause()
+                if view:
+                    app.action_view(view)
+                    await pilot.pause()
                 await script(app, pilot)
     asyncio.run(go())
 

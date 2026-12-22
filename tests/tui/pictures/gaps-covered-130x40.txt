@@ -37,4 +37,4 @@
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
 $ covsight show gaps fully_covered.cdb
- q Quit  ? Help  / Filter  Enter Source
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps

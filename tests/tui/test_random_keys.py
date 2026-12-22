@@ -61,7 +61,7 @@ def test_random_keys(seed):
         assert app._exit, "q did not quit"
 
     try:
-        drive(name, script)
+        drive(name, script, view=None)
     except BaseException as e:
         pytest.fail("seed %d on %s failed after: %s\n%s: %s" % (
             seed, name, " ".join(done), type(e).__name__, e))

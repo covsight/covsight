@@ -32,7 +32,10 @@ KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
     Key("everywhere", ("question_mark",), "help", "Show the help", "Help"),
     Key("everywhere", ("ctrl+c",), "force_quit", "Quit, also while typing a filter"),
-    Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough"),
+    Key("everywhere", ("1",), "view('dashboard')", "Dashboard: overall coverage at a glance",
+        "Dashboard"),
+    Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough",
+        "Gaps"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("enter",), "open", "Show where the selected bin is declared", "Source"),
@@ -86,10 +89,12 @@ def help_sections() -> List[Tuple[str, List[Tuple[str, str]]]]:
 
 
 def hints(place: str) -> List[Tuple[str, str]]:
-    """The hint line, most important first: Quit is the last one to be dropped."""
-    ret = [(key_name(k.keys[0]), k.hint)
-           for p in ("everywhere", place) for k in keys_in(p) if k.hint]
-    if place == "filter":  # these two type their letter here
-        ret = [h for h in ret if h[1] not in ("Quit", "Help")]
-        ret.insert(0, (key_name("ctrl+c"), "Quit"))
-    return ret
+    """The hint line, most important first: Quit is the last one to be dropped,
+    the other views are the first."""
+    here = [(key_name(k.keys[0]), k.hint) for k in keys_in(place) if k.hint]
+    if place == "filter":  # the keys that work everywhere type their letter here
+        return [(key_name("ctrl+c"), "Quit")] + here
+    always = [k for k in keys_in("everywhere") if k.hint]
+    views = [k for k in always if k.action.startswith("view(")]
+    return ([(key_name(k.keys[0]), k.hint) for k in always if k not in views] + here
+            + [(key_name(k.keys[0]), k.hint) for k in views])

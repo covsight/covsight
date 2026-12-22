@@ -17,33 +17,28 @@ class FilterInput(Input):
     BINDINGS = bindings("filter")
 
     def action_accept(self):
-        self.screen.query_one(ContentSwitcher).visible_content.end_filter()
+        self.screen.query_one(ContentSwitcher).visible_content.activate()
 
     def action_cancel(self):
         self.value = ""
         self.action_accept()
 
 
-class ListView(Vertical):
-    """A view that lists the rows of one query, with a filter.
+class View(Vertical):
+    """A view of one query: a summary line, rows, and more about the selected row.
 
-    Subclasses say which query and how a row looks; ``items`` are the query's own
-    rows, so the numbers are those of the CLI.
+    Its numbers are the query's own, so they are those of the CLI command it shows.
     """
 
-    BINDINGS = [b for b in bindings("list") if not hasattr(RowTable, "action_" + b.action)]
     DEFAULT_CSS = """
-    ListView > .summary { height: 1; }
-    ListView > FilterInput { height: 1; border: none; padding: 0 1; display: none; }
-    ListView > FilterInput:focus { border: none; }
-    ListView > .detail { max-height: 3; border-top: solid $primary; }
-    ListView > .name { max-height: 2; }
-    ListView > .command { max-height: 3; color: $text-muted; }
+    View > .summary { height: 1; }
+    View > .detail { max-height: 3; border-top: solid $primary; }
+    View > .command { max-height: 3; color: $text-muted; }
     """
 
     title = ""
     query_name = ""    # as in `covsight show <query_name>`
-    list_name = ""     # the list in the query's result
+    hints = ""         # the place in the key table with this view's own keys
     empty = "Nothing to show"
     columns: Sequence[Column] = ()
 
@@ -52,6 +47,10 @@ class ListView(Vertical):
         self.data = data
         self.match: Optional[str] = None
         self.items: List[Dict[str, Any]] = []
+        self.loaded = False
+
+    def items_of(self, result) -> List[Dict[str, Any]]:
+        raise NotImplementedError
 
     def cells(self, item) -> Sequence[str]:
         raise NotImplementedError
@@ -60,8 +59,64 @@ class ListView(Vertical):
         raise NotImplementedError
 
     def detail(self, item) -> str:
-        """What the pane below the list says about the selected item."""
+        """What the pane below the rows says about the selected item."""
         raise NotImplementedError
+
+    def compose(self) -> ComposeResult:
+        yield Static(classes="summary", markup=False)
+        yield RowTable(self.columns)
+        yield Folded(classes="detail")
+        yield Folded(classes="command")
+
+    def activate(self):
+        """The view comes to the front. Its query runs the first time only."""
+        if not self.loaded:
+            self.load()
+        self.table.focus()
+        self.screen.query_one(Hints).show(self.hints)
+
+    @property
+    def table(self) -> RowTable:
+        return self.query_one(RowTable)
+
+    @property
+    def selected(self) -> Optional[Dict[str, Any]]:
+        return self.items[self.table.cursor] if self.items else None
+
+    def load(self):
+        """Run the query and show its rows."""
+        self.loaded = True
+        result = self.data.query(self.query_name, self.match)
+        self.items = self.items_of(result)
+        self.query_one(".summary", Static).update(clean(self.summary(result)))
+        self.query_one(".command", Folded).update(
+            "$ " + clean(self.data.command(self.query_name, self.match)))
+        self.table.set_rows([self.cells(i) for i in self.items])
+        self._show_detail()
+
+    def _show_detail(self):
+        self.query_one(".detail", Folded).update(
+            self.empty if self.selected is None else self.detail(self.selected))
+
+    def on_row_table_moved(self):
+        self._show_detail()
+
+
+class ListView(View):
+    """A view of one list in a query's result, with a filter."""
+
+    BINDINGS = [b for b in bindings("list") if not hasattr(RowTable, "action_" + b.action)]
+    DEFAULT_CSS = """
+    ListView > FilterInput { height: 1; border: none; padding: 0 1; display: none; }
+    ListView > FilterInput:focus { border: none; }
+    ListView > .name { max-height: 2; }
+    """
+
+    hints = "list"
+    list_name = ""     # the list in the query's result
+
+    def items_of(self, result):
+        return result[self.list_name]
 
     def name_of(self, item) -> str:
         """The item's full name, which the list may have to cut."""
@@ -80,25 +135,6 @@ class ListView(Vertical):
 
     def on_mount(self):
         self.query_one(FilterInput).cursor_blink = False
-        self.load()
-
-    @property
-    def table(self) -> RowTable:
-        return self.query_one(RowTable)
-
-    @property
-    def selected(self) -> Optional[Dict[str, Any]]:
-        return self.items[self.table.cursor] if self.items else None
-
-    def load(self):
-        """Run the query with the current filter and show its rows."""
-        result = self.data.query(self.query_name, self.match)
-        self.items = result[self.list_name]
-        self.query_one(".summary", Static).update(clean(self.summary(result)))
-        self.query_one(".command", Folded).update(
-            "$ " + clean(self.data.command(self.query_name, self.match)))
-        self.table.set_rows([self.cells(i) for i in self.items])
-        self._show_detail()
 
     def _show_detail(self):
         name = ""
@@ -109,9 +145,6 @@ class ListView(Vertical):
         self.query_one(".detail", Folded).update(text)
         self.query_one(".name", Folded).update(clean(name))
         self.query_one(".name").display = bool(name)
-
-    def on_row_table_moved(self):
-        self._show_detail()
 
     def on_row_table_opened(self):
         self.action_open()
@@ -126,10 +159,9 @@ class ListView(Vertical):
         box.focus()
         self.screen.query_one(Hints).show("filter")
 
-    def end_filter(self):
+    def activate(self):
         self.query_one(FilterInput).display = self.match is not None
-        self.table.focus()
-        self.screen.query_one(Hints).show("list")
+        super().activate()
 
     def action_clear_filter(self):
         box = self.query_one(FilterInput)
@@ -138,6 +170,68 @@ class ListView(Vertical):
 
     def action_open(self):
         pass
+
+
+def _count(n: int, one: str) -> str:
+    return "%d %s%s" % (n, one, "" if n == 1 else "s")
+
+
+class DashboardView(View):
+    title = "Dashboard"
+    query_name = "summary"
+    empty = "Nothing here has been measured"
+    columns = (Column("Coverage", right=True), Column("Covered", right=True),
+               Column("Total", right=True), Column("Kind"), Column("", bar=True))
+
+    def items_of(self, result):
+        """A row for each kind of coverage the database has: name, coverage,
+        covered and total (None for a mean), and what it means."""
+        kinds, stats = result["coverage_by_type"], result["statistics"]
+        rows = []
+
+        def add(name, coverage, covered, total, meaning):
+            rows.append(dict(name=name, coverage=coverage, covered=covered, total=total,
+                             meaning=meaning))
+
+        def add_counted(name, s, what):
+            add(name, s["coverage"], s["covered"], s["total"],
+                "%d of %s covered" % (s["covered"], _count(s["total"], what)))
+
+        if kinds["functional"]["covergroups"]:
+            add("Covergroups", kinds["functional"]["coverage"], None, None,
+                "The mean of %s, whatever their number of bins" % _count(kinds["functional"]["covergroups"], "covergroup"))
+            add("Covergroup bins", stats["bin_coverage"], stats["covered_bins"],
+                stats["total_bins"], "%d of %s covered, in %s and %s" % (
+                    stats["covered_bins"], _count(stats["total_bins"], "bin"),
+                    _count(stats["total_coverpoints"], "coverpoint"),
+                    "1 cross" if stats["total_crosses"] == 1
+                    else "%d crosses" % stats["total_crosses"]))
+        if "code" in kinds:
+            add_counted("Code", kinds["code"], "code item")
+            for kind, s in kinds["code"]["by_kind"].items():
+                add_counted("  " + kind, s, kind + " item")
+        if "cover_directives" in kinds:
+            add_counted("Cover directives", kinds["cover_directives"], "cover directive")
+        return rows
+
+    def cells(self, k):
+        return ("%.2f%%" % k["coverage"],
+                *("" if n is None else str(n) for n in (k["covered"], k["total"])),
+                k["name"], str(k["coverage"]))
+
+    def summary(self, result) -> str:
+        kinds = result["coverage_by_type"]
+        tests = _count(result["tests"]["total_tests"], "test")
+        if kinds["functional"]["covergroups"]:
+            basis = "the mean of the covergroups"
+        elif "code" in kinds:
+            basis = "from code coverage"
+        else:
+            return "No covergroups and no code coverage; " + tests
+        return "Overall %.2f%%, %s; %s" % (result["overall_coverage"], basis, tests)
+
+    def detail(self, k) -> str:
+        return k["meaning"]
 
 
 class GapsView(ListView):
@@ -180,7 +274,8 @@ class GapsView(ListView):
 
 
 #: In key order. The number keys are in the key table.
-VIEWS = {"gaps": GapsView}
+VIEWS = {"dashboard": DashboardView, "gaps": GapsView}
+FIRST_VIEW = "dashboard"
 
 
 class MainScreen(Screen):
@@ -195,16 +290,16 @@ class MainScreen(Screen):
 
     def compose(self) -> ComposeResult:
         yield Static(classes="title", markup=False)
-        with ContentSwitcher(initial="gaps"):
+        with ContentSwitcher(initial=FIRST_VIEW):
             for name, cls in VIEWS.items():
                 yield cls(self.data, id=name)
-        yield Hints("list")
+        yield Hints("")
 
     def on_mount(self):
-        self.show_view("gaps")
+        self.show_view(FIRST_VIEW)
 
     @property
-    def view(self) -> ListView:
+    def view(self) -> View:
         return self.query_one(ContentSwitcher).visible_content
 
     def show_view(self, name: str):
@@ -212,7 +307,7 @@ class MainScreen(Screen):
         self.query_one(".title", Static).update(
             Text(" %s: %s" % (self.view.title, clean(self.data.name)),
                  no_wrap=True, overflow="ellipsis"))
-        self.view.end_filter()
+        self.view.activate()
 
 
 class SourceScreen(Screen):

@@ -165,6 +165,11 @@ class Terminal:
         """Wait until the pane under the list shows ``name`` as the selected bin."""
         self.wait_for(lambda lines: name in [line.strip() for line in lines])
 
+    def open_gaps(self):
+        self.wait_for(lambda lines: "Dashboard: " in lines[0])
+        self.send("3")
+        self.wait_selected(FIRST)
+
     def is_raw(self):
         return not termios.tcgetattr(self.master)[3] & termios.ICANON
 
@@ -206,7 +211,7 @@ def terminal(installed, tmp_path):
 
 def test_start_move_resize_quit(terminal):
     with terminal(REGRESS) as term:
-        term.wait_selected(FIRST)
+        term.open_gaps()
         assert "Gaps: regress.cdb" in term.screen.display[0]
         assert term.is_raw()
 
@@ -226,7 +231,7 @@ def test_start_move_resize_quit(terminal):
 
 def test_ctrl_c_quits(terminal):
     with terminal(REGRESS) as term:
-        term.wait_selected(FIRST)
+        term.open_gaps()
         term.send("/")
         term.send("\x03")
         assert term.finish() == 0
@@ -234,7 +239,7 @@ def test_ctrl_c_quits(terminal):
 
 
 def test_keys_are_pressed_first(terminal):
-    with terminal(REGRESS, "--keys", "down") as term:
+    with terminal(REGRESS, "--keys", "3 down") as term:
         term.wait_selected(SECOND)
         term.send("q")
         assert term.finish() == 0
@@ -256,7 +261,7 @@ def test_a_crash_restores_the_terminal(installed, tmp_path, method, key):
     command = [installed / "python", "-c", wrapper, "view", REGRESS]
     with Terminal(command, tmp_path) as term:
         if key:
-            term.wait_selected(FIRST)
+            term.open_gaps()
             term.send(key)
         assert term.finish() == 1
         term.assert_restored()
@@ -279,7 +284,7 @@ def test_the_wheel_is_what_runs(installed):
 
 
 def test_screen_prints_text(installed):
-    done = _view(installed, REGRESS, "--screen", "--keys", "down", "--size", "100x30")
+    done = _view(installed, REGRESS, "--screen", "--keys", "3 down", "--size", "100x30")
     assert (done.returncode, done.stderr) == (0, "")
     lines = done.stdout.splitlines()
     assert len(lines) == 30

@@ -21,4 +21,4 @@
 no source position recorded
 dma_cg.size.large
 $ covsight show gaps uvm.cdb
- q Quit  ? Help  / Filter  Enter Source
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps
