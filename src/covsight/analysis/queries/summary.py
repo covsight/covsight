@@ -5,6 +5,7 @@ from covsight.analysis.code_coverage import (
     DIRECTIVE_KINDS, CodeCoverage, kinds_dict, stats_dict,
 )
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._method import CODE_ITEMS, COVERGROUP_MEAN
 from covsight.core.api import HistoryNodeKind
 
 
@@ -13,6 +14,8 @@ def summary(db) -> Dict[str, Any]:
 
     Overall coverage is functional when the database has covergroups
     (``overall_basis``: functional), else code coverage.
+    ``overall_method`` says how it is worked out; ``bin_coverage`` in the
+    statistics is covered bins of all bins, the overall figure of ``gaps``.
     """
     # Build coverage report
     report = CoverageReportBuilder.build(db)
@@ -20,13 +23,16 @@ def summary(db) -> Dict[str, Any]:
 
     if report.covergroups or not code.items:
         overall, basis = report.coverage, "functional"
+        method = COVERGROUP_MEAN
     else:
         overall, basis = round(code.overall().coverage_pct, 2), "code"
+        method = CODE_ITEMS
 
     # Collect overall statistics
     summary = {
         "overall_coverage": overall,
         "overall_basis": basis,
+        "overall_method": method,
         "coverage_by_type": _get_coverage_by_type(report, code),
         "statistics": _get_statistics(report),
         "tests": _get_test_info(db),
@@ -94,6 +100,7 @@ def _get_statistics(report) -> Dict[str, Any]:
     stats['total_crosses'] = total_crosses
     stats['total_bins'] = total_bins
     stats['covered_bins'] = covered_bins
+    stats['bin_coverage'] = covered_bins / total_bins * 100 if total_bins else 0.0
 
     return stats
 

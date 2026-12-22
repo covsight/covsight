@@ -2,6 +2,7 @@
  "database": "cov_top.cdb",
  "summary": {
   "overall_coverage": 75.0,
+  "overall_method": "bins",
   "total_bins": 4,
   "covered_bins": 3,
   "uncovered_bins": 1,

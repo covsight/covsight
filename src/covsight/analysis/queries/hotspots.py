@@ -1,13 +1,15 @@
 """Coverage hotspots: where more coverage is needed or cheap to get."""
 from typing import Any, Dict, List
 
+from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 
 
 def hotspots(db, threshold: float = 80.0, limit: int = 10) -> Dict[str, Any]:
     """Covergroups below ``threshold``, items close to done, and advice.
 
-    ``limit`` applies to each list.
+    ``limit`` applies to each list. A cross is named under "coverpoint" and
+    has "cross": True.
     """
     # Build coverage report
     report = CoverageReportBuilder.build(db)
@@ -72,14 +74,17 @@ def _find_incomplete_coverpoints(report, limit) -> List[Dict[str, Any]]:
                             if not bin.covered:
                                 uncovered_bins += 1
 
-                    incomplete.append({
+                    entry = {
                         "covergroup": cg.name,
                         "coverpoint": cp.name,
                         "coverage": cp.coverage,
                         "total_bins": total_bins,
                         "uncovered_bins": uncovered_bins,
                         "effort_estimate": uncovered_bins,
-                    })
+                    }
+                    if isinstance(cp, CoverageReport.Cross):
+                        entry["cross"] = True
+                    incomplete.append(entry)
 
     # Sort by effort (fewer uncovered bins = easier to complete)
     incomplete.sort(key=lambda x: x['effort_estimate'])
@@ -110,14 +115,17 @@ def _find_high_value_targets(report, limit) -> List[Dict[str, Any]]:
                         # High value if close to completion
                         value_score = cp.coverage / remaining_bins
 
-                        targets.append({
+                        entry = {
                             "covergroup": cg.name,
                             "coverpoint": cp.name,
                             "current_coverage": cp.coverage,
                             "remaining_bins": remaining_bins,
                             "value_score": value_score,
                             "reason": f"Only {remaining_bins} bins left to reach 100%",
-                        })
+                        }
+                        if isinstance(cp, CoverageReport.Cross):
+                            entry["cross"] = True
+                        targets.append(entry)
 
     # Sort by value score
     targets.sort(key=lambda x: x['value_score'], reverse=True)
@@ -160,7 +168,7 @@ def _generate_recommendations(report) -> List[str]:
     if uncovered_bins > 0:
         recommendations.append(
             f"{uncovered_bins} of {total_bins} bins uncovered. "
-            f"Use 'ucis show gaps --threshold 100' to see details."
+            f"Use 'covsight show gaps --threshold 100' to see details."
         )
 
     return recommendations

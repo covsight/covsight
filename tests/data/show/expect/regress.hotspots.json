@@ -80,7 +80,8 @@
     "coverage": 83.33333333333333,
     "total_bins": 6,
     "uncovered_bins": 1,
-    "effort_estimate": 1
+    "effort_estimate": 1,
+    "cross": true
    },
    {
     "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
@@ -120,7 +121,8 @@
     "coverage": 88.88888888888889,
     "total_bins": 9,
     "uncovered_bins": 1,
-    "effort_estimate": 1
+    "effort_estimate": 1,
+    "cross": true
    },
    {
     "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
@@ -162,7 +164,8 @@
     "current_coverage": 88.88888888888889,
     "remaining_bins": 1,
     "value_score": 88.88888888888889,
-    "reason": "Only 1 bins left to reach 100%"
+    "reason": "Only 1 bins left to reach 100%",
+    "cross": true
    },
    {
     "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
@@ -170,7 +173,8 @@
     "current_coverage": 83.33333333333333,
     "remaining_bins": 1,
     "value_score": 83.33333333333333,
-    "reason": "Only 1 bins left to reach 100%"
+    "reason": "Only 1 bins left to reach 100%",
+    "cross": true
    },
    {
     "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
@@ -240,6 +244,6 @@
  },
  "recommendations": [
   "Overall coverage is 67.9%. Focus on low-coverage covergroups first.",
-  "330 of 1018 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+  "330 of 1018 bins uncovered. Use 'covsight show gaps --threshold 100' to see details."
  ]
 }

@@ -2,6 +2,7 @@
  "database": "cov_top.cdb",
  "overall_coverage": 75.0,
  "overall_basis": "functional",
+ "overall_method": "covergroup_mean",
  "coverage_by_type": {
   "functional": {
    "coverage": 75.0,
@@ -50,7 +51,8 @@
   "total_coverpoints": 2,
   "total_crosses": 0,
   "total_bins": 4,
-  "covered_bins": 3
+  "covered_bins": 3,
+  "bin_coverage": 75.0
  },
  "tests": {
   "total_tests": 1,

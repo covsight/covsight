@@ -6,6 +6,7 @@
    "total_bins": 1018,
    "covered_bins": 688,
    "uncovered_bins": 330,
+   "overall_method": "covergroup_mean",
    "coverage_percentage": 67.58349705304518,
    "total_hits": 4254384,
    "average_hits_per_bin": 6183.697674418605
@@ -17,7 +18,11 @@
    "fully_covered_coverpoints": 72,
    "partially_covered_coverpoints": 33,
    "empty_coverpoints": 24,
-   "coverpoint_completion_rate": 55.81395348837209
+   "coverpoint_completion_rate": 55.81395348837209,
+   "fully_covered_crosses": 12,
+   "partially_covered_crosses": 28,
+   "empty_crosses": 4,
+   "cross_completion_rate": 27.27272727272727
   },
   "bin_distribution": {
    "min_hits": 0,

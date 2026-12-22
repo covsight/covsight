@@ -44,6 +44,27 @@ below a specific percentage, and ``--limit`` to cap the output:
 
     covsight show gaps coverage.ncdb --threshold 80 --limit 20
 
+.. _overall-percentages:
+
+.. rubric:: Why ``summary`` and ``gaps`` give different percentages
+
+Both have an ``overall_coverage``, worked out in two ways, and
+``overall_method`` says which:
+
+* ``covergroup_mean`` (``show summary``, ``show metrics``): the weighted mean
+  over covergroups, where each covergroup is the weighted mean of its
+  coverpoints and crosses. ``show compare`` uses it too.
+* ``bins`` (``show gaps``): covered bins divided by all bins. ``show summary``
+  gives the same number as ``statistics.bin_coverage``, and ``show metrics``
+  as ``coverage_percentage``.
+
+A covergroup with 2 bins counts as much as one with 200 in the first, and a
+hundredth as much in the second, so the two agree only by chance or at 0% and
+100%. Use the first for coverage goals and CI gates, and the second to see how
+many bins are left. When a database has no covergroups, ``show summary``
+reports code coverage: ``overall_basis`` is ``code`` and ``overall_method`` is
+``code_items``, covered items divided by all items.
+
 Step 3 — Hotspots
 =================
 
@@ -77,7 +98,9 @@ Step 4 — Drill Down
 
 Crosses are listed with the coverpoints: ``show covergroups`` has a
 ``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
-``coverpoint`` and mark its bins ``"cross": true``.
+``coverpoint`` and mark its bins ``"cross": true``. ``show hotspots`` marks crosses the same way,
+and ``show metrics`` counts complete, partial and empty crosses beside the
+coverpoints.
 
 .. rubric:: Tests
 

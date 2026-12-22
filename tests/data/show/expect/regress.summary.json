@@ -2,6 +2,7 @@
  "database": "regress.cdb",
  "overall_coverage": 67.87360638699924,
  "overall_basis": "functional",
+ "overall_method": "covergroup_mean",
  "coverage_by_type": {
   "functional": {
    "coverage": 67.87360638699924,
@@ -13,7 +14,8 @@
   "total_coverpoints": 129,
   "total_crosses": 44,
   "total_bins": 1018,
-  "covered_bins": 688
+  "covered_bins": 688,
+  "bin_coverage": 67.58349705304518
  },
  "tests": {
   "total_tests": 60,

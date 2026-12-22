@@ -3,6 +3,7 @@ from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._method import BINS
 
 
 def gaps(db, threshold: Optional[float] = None) -> Dict[str, Any]:
@@ -69,6 +70,7 @@ def _get_gap_summary(report) -> Dict[str, Any]:
 
     return {
         "overall_coverage": coverage_pct,
+        "overall_method": BINS,
         "total_bins": total_bins,
         "covered_bins": total_bins - uncovered_bins,
         "uncovered_bins": uncovered_bins,

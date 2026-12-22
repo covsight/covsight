@@ -3,10 +3,11 @@ from typing import Any, Dict
 
 from covsight.analysis.code_coverage import CodeCoverage, stats_dict
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
+from covsight.analysis.queries._method import COVERGROUP_MEAN
 
 
 def metrics(db) -> Dict[str, Any]:
-    """Bin totals, coverpoint completion, hit distribution and code coverage."""
+    """Bin totals, coverpoint and cross completion, hit distribution and code coverage."""
     # Build coverage report
     report = CoverageReportBuilder.build(db)
 
@@ -40,7 +41,11 @@ def _get_code_metrics(db) -> Dict[str, Any]:
 
 
 def _get_overall_metrics(report) -> Dict[str, Any]:
-    """Calculate overall coverage metrics."""
+    """Overall coverage and bin totals.
+
+    ``overall_coverage`` is the weighted mean over covergroups;
+    ``coverage_percentage`` is covered bins of all bins.
+    """
     total_bins = 0
     covered_bins = 0
     total_hits = 0
@@ -61,6 +66,7 @@ def _get_overall_metrics(report) -> Dict[str, Any]:
         "total_bins": total_bins,
         "covered_bins": covered_bins,
         "uncovered_bins": total_bins - covered_bins,
+        "overall_method": COVERGROUP_MEAN,
         "coverage_percentage": (covered_bins / total_bins * 100) if total_bins > 0 else 0,
         "total_hits": total_hits,
         "average_hits_per_bin": (total_hits / covered_bins) if covered_bins > 0 else 0,
@@ -70,31 +76,28 @@ def _get_overall_metrics(report) -> Dict[str, Any]:
 def _get_functional_metrics(report) -> Dict[str, Any]:
     """Calculate functional coverage metrics."""
     total_covergroups = len(report.covergroups) if report.covergroups else 0
-    total_coverpoints = 0
-    fully_covered_coverpoints = 0
-    partial_coverpoints = 0
-    empty_coverpoints = 0
-
-    if report.covergroups:
-        for cg in report.covergroups:
-            if hasattr(cg, 'coverpoints') and cg.coverpoints:
-                for cp in cg.coverpoints:
-                    total_coverpoints += 1
-                    if cp.coverage == 100.0:
-                        fully_covered_coverpoints += 1
-                    elif cp.coverage > 0:
-                        partial_coverpoints += 1
-                    else:
-                        empty_coverpoints += 1
+    covergroups = report.covergroups or []
+    coverpoints = [cp for cg in covergroups for cp in cg.coverpoints]
+    crosses = [cr for cg in covergroups for cr in cg.crosses]
 
     return {
         "total_covergroups": total_covergroups,
-        "total_crosses": sum(len(cg.crosses) for cg in report.covergroups or []),
-        "total_coverpoints": total_coverpoints,
-        "fully_covered_coverpoints": fully_covered_coverpoints,
-        "partially_covered_coverpoints": partial_coverpoints,
-        "empty_coverpoints": empty_coverpoints,
-        "coverpoint_completion_rate": (fully_covered_coverpoints / total_coverpoints * 100) if total_coverpoints > 0 else 0,
+        "total_crosses": len(crosses),
+        "total_coverpoints": len(coverpoints),
+        **_completion(coverpoints, "coverpoint", "coverpoints"),
+        **_completion(crosses, "cross", "crosses"),
+    }
+
+
+def _completion(items, one, many) -> Dict[str, Any]:
+    """How many of the coverpoints or crosses are full, partial and empty."""
+    full = sum(1 for it in items if it.coverage == 100.0)
+    partial = sum(1 for it in items if 0 < it.coverage < 100.0)
+    return {
+        f"fully_covered_{many}": full,
+        f"partially_covered_{many}": partial,
+        f"empty_{many}": len(items) - full - partial,
+        f"{one}_completion_rate": (full / len(items) * 100) if items else 0,
     }
 
 

@@ -81,7 +81,8 @@
     "coverage": 75.0,
     "total_bins": 4,
     "uncovered_bins": 1,
-    "effort_estimate": 1
+    "effort_estimate": 1,
+    "cross": true
    },
    {
     "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
@@ -163,7 +164,8 @@
     "current_coverage": 75.0,
     "remaining_bins": 1,
     "value_score": 75.0,
-    "reason": "Only 1 bins left to reach 100%"
+    "reason": "Only 1 bins left to reach 100%",
+    "cross": true
    },
    {
     "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
@@ -233,6 +235,6 @@
  },
  "recommendations": [
   "Overall coverage is 36.9%. Focus on low-coverage covergroups first.",
-  "359 of 575 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+  "359 of 575 bins uncovered. Use 'covsight show gaps --threshold 100' to see details."
  ]
 }

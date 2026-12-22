@@ -45,3 +45,40 @@ def test_compare_takes_two_open_databases():
     with open(os.path.join(DATA, "expect", "pss1-pss2.compare.json")) as fp:
         expect = json.load(fp)
     assert data == {k: expect[k] for k in data}
+
+
+def test_every_overall_percentage_names_its_method():
+    db = open_db("regress")
+    try:
+        summary = queries.summary(db)
+        gaps = queries.gaps(db)["summary"]
+        overall = queries.metrics(db)["metrics"]["overall"]
+    finally:
+        db.close()
+    assert summary["overall_method"] == overall["overall_method"] == "covergroup_mean"
+    assert summary["overall_coverage"] == overall["overall_coverage"]
+    assert gaps["overall_method"] == "bins"
+    assert gaps["overall_coverage"] == pytest.approx(688 / 1018 * 100)
+    assert summary["statistics"]["bin_coverage"] == pytest.approx(gaps["overall_coverage"])
+    assert overall["coverage_percentage"] == pytest.approx(gaps["overall_coverage"])
+
+
+def test_metrics_and_hotspots_tell_crosses_from_coverpoints():
+    db = open_db("regress")
+    try:
+        functional = queries.metrics(db)["metrics"]["functional"]
+        hotspots = queries.hotspots(db, limit=1000)
+        crosses = {(cg["name"], cr["name"]) for cg in queries.covergroups(db)["covergroups"]
+                   for cr in cg["crosses"]}
+    finally:
+        db.close()
+    assert functional["total_crosses"] == len(crosses) > 0
+    for kind in ("coverpoints", "crosses"):
+        assert functional["total_" + kind] == sum(
+            functional[p + kind] for p in ("fully_covered_", "partially_covered_", "empty_"))
+    for key in ("incomplete_coverpoints", "high_value_targets"):
+        items = hotspots["hotspots"][key]
+        assert any("cross" in it for it in items)
+        for it in items:
+            assert it.get("cross", False) == ((it["covergroup"], it["coverpoint"]) in crosses)
+    assert "'covsight show gaps" in hotspots["recommendations"][-1]
