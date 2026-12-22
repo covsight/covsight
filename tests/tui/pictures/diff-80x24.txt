@@ -1,0 +1,24 @@
+ Diff: pss2.cdb             1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+36.87% -> 36.61% (-0.26); bins: 3 gained, 4 lost, 0 new
+ Before   After  Change  Covergroup
+ 59.09%  58.33%   -0.76  wb_dma_regs_pkg::wb_dma_addr_c
+  0.00%   0.00%    same  wb_dma_regs_pkg::wb_dma_amask_c
+ 65.91%  65.91%    same  wb_dma_regs_pkg::wb_dma_csr_c
+  0.00%   0.00%    same  wb_dma_regs_pkg::wb_dma_descptr_c
+  0.00%   0.00%    same  wb_dma_regs_pkg::wb_dma_gcsr_c
+ 49.22%  49.22%    same  wb_dma_regs_pkg::wb_dma_intmsk_c
+ 51.56%  52.34%   +0.78  wb_dma_regs_pkg::wb_dma_intsrc_c
+  0.00%   0.00%    same  wb_dma_regs_pkg::wb_dma_swptr_c
+ 52.88%  51.92%   -0.96  wb_dma_regs_pkg::wb_dma_sz_c
+ 90.00%  88.33%   -1.67  xfer_cg
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+No longer covered (2): cp_words.mid, x_ports.<auto[0],auto[1]>
+Newly covered (2): cp_ch.ch[3], x_ports.<auto[0],auto[0]>
+xfer_cg
+$ covsight show compare pss1.cdb pss2.cdb
+ q Quit  ? Help  / Filter

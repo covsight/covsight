@@ -29,6 +29,7 @@ def _merge(out):
 DATABASES = {
     "regress": DATA / "regress.cdb",
     "pss1": DATA / "pss1.cdb",
+    "pss2": DATA / "pss2.cdb",  # another regression of the design in pss1
     "runs": DATA / "runs.cdb",  # 60 runs, with the hits of each
     **{n: testdata.path(n) for n in (
         "empty", "fully_covered", "long_names", "code_only", "uvm", "pss",
@@ -50,16 +51,21 @@ def path_of(name) -> str:
 
 
 @contextlib.contextmanager
-def database(name, source_root=None):
-    path = path_of(name)
-    db = read_db(path, detect_format(path))
+def database(name, source_root=None, baseline=None):
+    """The database ``name``; ``baseline`` names the older one, if any."""
+    paths = [path_of(n) for n in (name, baseline) if n]
+    dbs = [read_db(path, detect_format(path)) for path in paths]
     try:
-        yield Database(db, os.path.basename(path), source_root=source_root)
+        yield Database(dbs[0], os.path.basename(paths[0]), source_root=source_root,
+                       **({"baseline": dbs[1], "baseline_path": os.path.basename(paths[1])}
+                          if baseline else {}))
     finally:
-        db.close()
+        for db in dbs:
+            db.close()
 
 
-def drive(name, script, size=(80, 24), source_root=None, view="gaps"):
+def drive(name, script, size=(80, 24), source_root=None, view="gaps",
+          baseline=None):
     """Run ``await script(app, pilot)`` against the viewer on a real database,
     starting in ``view`` (None: the one the viewer starts in).
 
@@ -68,7 +74,7 @@ def drive(name, script, size=(80, 24), source_root=None, view="gaps"):
     import asyncio
 
     async def go():
-        with database(name, source_root) as data:
+        with database(name, source_root, baseline) as data:
             app = ViewApp(data)
             async with app.run_test(size=size) as pilot:
                 await pilot.pause()

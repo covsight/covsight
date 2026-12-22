@@ -9,8 +9,9 @@ Everywhere
   4          Tests: the runs in the database
   5          Bins: every bin, and the runs that hit it
   6          Growth: how coverage grew from run to run
-In a list
-  /          Filter by name, as --match does                                  ▃▃
+  7          Diff: what changed since the --baseline database
+In a list                                                                     ▅▅
+  /          Filter by name, as --match does
   Escape     Remove the filter
   ↓ j        Next row
   ↑ k        Previous row
@@ -20,5 +21,4 @@ In a list
   End G      Last row
 In the hierarchy
   →          Open the scope; when it is open, go to the first one in it
-  ←          Close the scope; when it is closed, go to the one it is in
  q Quit  ? Help  Escape Back

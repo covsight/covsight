@@ -54,6 +54,10 @@ SCENES = {
     "growth-not-recorded": ("regress", []),
     "growth-some-recorded": ("uvm_and_pss", []),
     "growth-empty": ("empty", []),
+    "diff": ("pss2", ["end"]),
+    "diff-filter": ("pss2", ["slash", *"sz_c", "enter"]),
+    "diff-other-design": ("uvm", []),
+    "diff-no-baseline": ("pss2", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }
@@ -73,7 +77,8 @@ def test_picture(scene, size, tmp_path):
               app.export_screenshot(title="covsight view"), screen_text(app))
     view = scene.split("-")[0]
     drive(name, script, size=size, source_root=str(tmp_path),
-          view=view if view in VIEWS else "gaps")
+          view=view if view in VIEWS else "gaps",
+          baseline="pss1" if view == "diff" and scene != "diff-no-baseline" else None)
 
 
 def check(name, svg, text):

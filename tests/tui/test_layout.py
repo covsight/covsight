@@ -1,7 +1,7 @@
 """What must be readable on every screen, whatever the pictures show."""
 import pytest
 
-from covsight.tui.app import VIEWS
+from covsight.tui.app import VIEWS, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, date_text, fit_branch, fold
@@ -120,8 +120,10 @@ def test_date_text(date, expect):
 @pytest.mark.parametrize("name", DATABASES)
 def test_command_is_shown_whole_at_80x24(name, view):
     async def script(app, pilot):
-        assert "$ covsight show %s %s.cdb" % (VIEWS[view].query_name, name) in "\n".join(lines(app))
-    drive(name, script, view=view)
+        old = "pss1.cdb " if view == "diff" else ""
+        assert "$ covsight show %s %s%s.cdb" % (
+            VIEWS[view].query_name, old, name) in "\n".join(lines(app))
+    drive(name, script, view=view, baseline="pss1")
 
 
 def test_the_title_line_names_the_database_and_every_view_at_80x24():
@@ -217,6 +219,48 @@ def test_what_a_run_added(total, note, run, expect):
     view = VIEWS["growth"](None)
     view.total, view.note = total, note
     assert view.detail(run) == expect
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("old,new", [("pss1", "pss2"), ("long_names", "uvm")])
+def test_the_changes_are_never_squeezed(old, new, size):
+    async def script(app, pilot):
+        table, screen = app.main.view.table, lines(app)
+        head = next(i for i, l in enumerate(screen)
+                    if l.split() == ["Before", "After", "Change", "Covergroup"])
+        shown = screen[head + 1:head + 1 + min(table.page, len(table.rows))]
+        assert shown
+        for row, line in zip(table.rows, shown):
+            assert line.split()[:3] == list(row[:3])
+            assert row[3][-4:] in line
+    drive(new, script, size=size, view="diff", baseline=old)
+
+
+@pytest.mark.parametrize("status,bins,expect", [
+    ("unchanged", {}, "No bin was gained or lost"),
+    ("removed", {}, "Only in the baseline"),
+    ("added", {"New bins": ["p.a", "p.b"]}, "Not in the baseline\nNew bins (2): p.a, p.b"),
+    ("modified", {"No longer covered": ["p.%d" % i for i in range(22)], "Newly covered": ["q.a"]},
+     "No longer covered (22): " + ", ".join("p.%d" % i for i in range(20)) + ", and 2 more\n"
+     "Newly covered (1): q.a"),
+])
+def test_the_bins_that_changed(status, bins, expect):
+    view = VIEWS["diff"](None)
+    view.bins = {title: {"i.cg": names, "cg": ["other"]} for title, names in bins.items()}
+    assert view.detail({"instance": "i", "covergroup": "cg", "status": status}) == expect
+
+
+def test_a_changed_bin_goes_to_the_longest_covergroup_name():
+    assert _by_covergroup(["a.p.x", "a.b.p.x", "a.b.p.1.5"], {"a", "a.b"}) == {
+        "a": ["p.x"], "a.b": ["p.x", "p.1.5"]}
+
+
+def test_the_diff_without_a_baseline_says_how_to_give_one():
+    async def script(app, pilot):
+        for keys in ([], ["slash", "x", "enter"], ["down", "escape"]):
+            await pilot.press(*keys)
+            assert "start the viewer with --baseline" in "\n".join(lines(app))
+    drive("pss2", script, view="diff")
 
 
 @pytest.mark.parametrize("name,text", [

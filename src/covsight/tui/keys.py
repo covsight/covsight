@@ -38,7 +38,7 @@ KEYS: List[Key] = [
     Key("everywhere", ("question_mark",), "help", "Show the help", "Help"),
     Key("everywhere", ("ctrl+c",), "force_quit", "Quit, also while typing a filter"),
     Key("everywhere", ("1",), "view('dashboard')", "Dashboard: overall coverage at a glance",
-        "Dashboard"),
+        "Home"),
     Key("everywhere", ("2",), "view('hierarchy')", "Hierarchy: the coverage of each scope, as a tree",
         "Tree"),
     Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough",
@@ -47,6 +47,8 @@ KEYS: List[Key] = [
     Key("everywhere", ("5",), "view('bins')", "Bins: every bin, and the runs that hit it", "Bins"),
     Key("everywhere", ("6",), "view('growth')", "Growth: how coverage grew from run to run",
         "Growth"),
+    Key("everywhere", ("7",), "view('diff')", "Diff: what changed since the --baseline database",
+        "Diff"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),

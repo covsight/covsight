@@ -293,6 +293,14 @@ def test_screen_prints_text(installed):
     assert "\x1b" not in done.stdout
 
 
+def test_baseline_shows_what_changed(installed):
+    old, new = path_of("pss1"), path_of("pss2")
+    done = _view(installed, new, "--baseline", old, "--screen", "--keys", "7", "--size", "200x30")
+    assert (done.returncode, done.stderr) == (0, "")
+    assert "36.87% -> 36.61% (-0.26); bins: 3 gained, 4 lost, 0 new" in done.stdout
+    assert "$ covsight show compare %s %s" % (old, new) in done.stdout.replace("\n", "")
+
+
 @pytest.mark.parametrize("size, message", [
     ("80", "must be WIDTHxHEIGHT, such as 80x24"),
     ("80xhigh", "must be WIDTHxHEIGHT, such as 80x24"),
@@ -307,6 +315,7 @@ def test_wrong_size(installed, size, message):
 
 @pytest.mark.parametrize("args, message", [
     (["--screen", "--keys", "ctrl+nokey"], "--keys: unknown key 'ctrl+nokey'"),
+    (["--screen", "--baseline", "no.cdb"], "no.cdb"),
     ([], "covsight view needs a terminal; --screen prints the screen as text"),
 ])
 def test_errors_are_one_line(installed, args, message):

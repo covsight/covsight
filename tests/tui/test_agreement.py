@@ -11,8 +11,9 @@ import pytest
 from tests.tui.support import DATABASES, database, drive, lines, path_of
 from covsight.tui.app import VIEWS, ListView
 
-#: The hierarchy is a tree, with a test of its own
-LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView) and n != "hierarchy"]
+#: The hierarchy is a tree and the diff needs two databases; they have tests of their own
+LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)
+         and n not in ("hierarchy", "diff")]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
            "runs": "cg_arb"}
@@ -21,11 +22,12 @@ TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing",
                 "runs": "s1"}
 
 
-def cli_json(command, name):
-    """Run the command as the view shows it, on the database's real path."""
+def cli_json(command, *names):
+    """Run the command as the view shows it, on the databases' real paths."""
     words = shlex.split(command)
     assert words[0] == "covsight"
-    words = [path_of(name) if w == name + ".cdb" else w for w in words[1:]]
+    paths = {name + ".cdb": path_of(name) for name in names}
+    words = [paths.get(w, w) for w in words[1:]]
     out = subprocess.run([sys.executable, "-m", "covsight.cli", *words, "--output-format", "json"],
                          capture_output=True, text=True, check=True).stdout
     return json.loads(out)
@@ -70,6 +72,39 @@ def test_rows_equal_the_json_of_the_command_shown(view_name, name):
                 cells_of(view_name, i, expect.get("summary", {}).get("total_bins"))
                 for i in view.items]
     drive(name, script)
+
+
+@pytest.mark.parametrize("old,new,match", [
+    ("pss1", "pss2", "intsrc"), ("pss2", "pss1", "*sz_c"), ("runs", "runs", "cg_arb"),
+    ("uvm", "uvm_and_pss", "a"), ("pss", "uvm", "a"), ("empty", "code_only", "a")])
+def test_the_diff_equals_the_json_of_the_command_shown(old, new, match):
+    def row(c):
+        before, after = c["baseline_coverage"], c["comparison_coverage"]
+        change = ("added" if before is None else "removed" if after is None
+                  else "same" if after == before else "%+.2f" % (after - before))
+        name = c["instance"] + "." + c["covergroup"] if "instance" in c else c["covergroup"]
+        return ["-" if before is None else "%.2f%%" % before,
+                "-" if after is None else "%.2f%%" % after, change, name]
+
+    async def script(app, pilot):
+        view = app.main.view
+        for text in (None, match):
+            if text:
+                await pilot.press("slash", *text, "enter")
+            expect = cli_json(view.data.command("compare", view.match), old, new)
+            assert view.items == expect["covergroup_changes"]
+            assert [list(r) for r in view.table.rows] == [row(c) for c in view.items]
+            if text:
+                continue
+            # Every bin is under one of the covergroups, and none is lost on the way
+            changes = expect["bin_changes"]
+            for title, key in view.BINS.items():
+                assert set(view.bins[title]) <= {r[3] for r in view.table.rows}
+                assert sorted("%s.%s" % (cg, b) for cg, bins in view.bins[title].items()
+                              for b in bins) == sorted(changes[key])
+            assert "%d gained, %d lost, %d new" % tuple(changes[k + "_count"] for k in (
+                "newly_covered", "lost_coverage", "new_bins")) in lines(app)[1]
+    drive(new, script, view="diff", baseline=old)
 
 
 def tree_rows(nodes, depth=0):

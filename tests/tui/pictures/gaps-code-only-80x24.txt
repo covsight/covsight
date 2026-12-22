@@ -1,4 +1,4 @@
- Gaps: code_only.cdb          1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+ Gaps: code_only.cdb        1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
 This database has no covergroup bins
  Hits  Goal  Kind  Uncovered bin
 

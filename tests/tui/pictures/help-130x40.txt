@@ -9,6 +9,7 @@ Everywhere
   4          Tests: the runs in the database
   5          Bins: every bin, and the runs that hit it
   6          Growth: how coverage grew from run to run
+  7          Diff: what changed since the --baseline database
 In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
@@ -31,10 +32,9 @@ In the source window
   Escape     Back to the list
   n          Next place, when a bin is declared in several
   ↓ j        Next line
-  ↑ k        Previous line
+  ↑ k        Previous line                                                                                                      ▃▃
   PgDn       One page down
-  PgUp       One page up                                                                                                        ▄▄
+  PgUp       One page up
   Home g     First line
   End G      Last line
-In the help
  q Quit  ? Help  Escape Back

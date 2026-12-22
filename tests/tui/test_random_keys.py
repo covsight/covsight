@@ -43,6 +43,7 @@ def check(app):
 def test_random_keys(seed):
     rng = random.Random(seed)
     name = sorted(DATABASES)[seed % len(DATABASES)]
+    baseline = rng.choice([None, "pss1", name])
     done = []
 
     async def script(app, pilot):
@@ -61,7 +62,7 @@ def test_random_keys(seed):
         assert app._exit, "q did not quit"
 
     try:
-        drive(name, script, view=None)
+        drive(name, script, view=None, baseline=baseline)
     except BaseException as e:
-        pytest.fail("seed %d on %s failed after: %s\n%s: %s" % (
-            seed, name, " ".join(done), type(e).__name__, e))
+        pytest.fail("seed %d on %s, baseline %s, failed after: %s\n%s: %s" % (
+            seed, name, baseline, " ".join(done), type(e).__name__, e))

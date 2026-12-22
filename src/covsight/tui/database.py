@@ -18,8 +18,10 @@ class Database:
     """``db`` with the path the user gave, so views can show the CLI command."""
 
     def __init__(self, db, path: str, input_format: Optional[str] = None,
-                 source_root: Optional[str] = None):
+                 source_root: Optional[str] = None, baseline=None, baseline_path: str = ""):
         self.db = db
+        self.baseline = baseline  # an older database that ``compare`` starts from, or None
+        self.baseline_path = baseline_path
         self.path = path
         self.input_format = input_format  # None: detected
         self.source_root = source_root
@@ -36,13 +38,17 @@ class Database:
         key = (name, *flags)
         if key not in self._results:
             query = getattr(queries, name.replace("-", "_"))
-            self._results[key] = query(self.db, **{f: True for f in flags})
+            dbs = (self.baseline, self.db) if name == "compare" else (self.db,)
+            self._results[key] = query(*dbs, **{f: True for f in flags})
         return queries.select(name, self._results[key], match=match)
 
     def command(self, name: str, match: Optional[str] = None,
                 flags: Sequence[str] = ()) -> str:
         """The command that prints the data of ``query(name, match, flags)``."""
-        words = ["covsight", "show", name, self.path] + ["--" + f for f in flags]
+        paths = [self.path]
+        if name == "compare":
+            paths.insert(0, self.baseline_path or "BASELINE")
+        words = ["covsight", "show", name, *paths] + ["--" + f for f in flags]
         if self.input_format:
             words += ["--input-format", self.input_format]
         if match is not None:

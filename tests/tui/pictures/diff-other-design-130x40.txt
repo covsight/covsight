@@ -1,0 +1,40 @@
+ Diff: uvm.cdb                                                                1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+36.87% -> 58.89% (+22.02); bins: 0 gained, 216 lost, 10 new
+ Before   After   Change  Covergroup
+      -  58.89%    added  dma_cg
+ 59.09%       -  removed  wb_dma_regs_pkg::wb_dma_addr_c
+  0.00%       -  removed  wb_dma_regs_pkg::wb_dma_amask_c
+ 65.91%       -  removed  wb_dma_regs_pkg::wb_dma_csr_c
+  0.00%       -  removed  wb_dma_regs_pkg::wb_dma_descptr_c
+  0.00%       -  removed  wb_dma_regs_pkg::wb_dma_gcsr_c
+ 49.22%       -  removed  wb_dma_regs_pkg::wb_dma_intmsk_c
+ 51.56%       -  removed  wb_dma_regs_pkg::wb_dma_intsrc_c
+  0.00%       -  removed  wb_dma_regs_pkg::wb_dma_swptr_c
+ 52.88%       -  removed  wb_dma_regs_pkg::wb_dma_sz_c
+ 90.00%       -  removed  xfer_cg
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Not in the baseline
+New bins (10): mode.single, mode.burst, mode.ring, size.small, size.large, mode_x_size.single,small, mode_x_size.single,large, mod
+e_x_size.burst,small, mode_x_size.burst,large, mode_x_size.ring,small
+dma_cg
+$ covsight show compare pss1.cdb uvm.cdb
+ q Quit  ? Help  / Filter

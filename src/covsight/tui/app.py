@@ -7,7 +7,7 @@ from textual.containers import Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
-from covsight.cli.show.text_table import test_status
+from covsight.cli.show.text_table import covergroup_name, percent, test_status
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
 from covsight.tui.text import clean, date_text
@@ -514,9 +514,81 @@ class GrowthView(ListView):
         return text + ("\n" + self.note if self.note else "")
 
 
+class DiffView(ListView):
+    """What changed in each covergroup since an older database, the baseline."""
+
+    # Room for the bins that changed, below the rows
+    DEFAULT_CSS = "DiffView > .detail { max-height: 35%; }"
+
+    title = "Diff"
+    query_name = "compare"
+    list_name = "covergroup_changes"
+    detail_keep = "start"
+    columns = (Column("Before", right=True), Column("After", right=True),
+               Column("Change", right=True), Column("Covergroup", keep="end"))
+    #: Title in the pane -> list of bins in the result. What got worse comes first.
+    BINS = {"No longer covered": "lost_coverage_bins", "Newly covered": "newly_covered_bins",
+            "New bins": "new_bins"}
+    MAX_BINS = 20  # named in the pane, of each list
+
+    def load(self):
+        if self.data.baseline is not None:
+            super().load()
+            return
+        self.loaded = True
+        self.empty = "To see what changed, start the viewer with --baseline and an older database"
+        self.query_one(".summary", Static).update("No baseline to compare with")
+        self.query_one(".command", Folded).update(
+            "$ " + clean(self.data.command(self.query_name, self.match)))
+        self.query_one(".detail", Folded).update(self.empty)
+
+    def cells(self, c):
+        change = {"unchanged": "same", "modified": "%+.2f" % (c["delta"] or 0)}
+        return (percent(c["baseline_coverage"]), percent(c["comparison_coverage"]),
+                change.get(c["status"], c["status"]), self.name_of(c))
+
+    def name_of(self, c) -> str:
+        return covergroup_name(c)
+
+    def summary(self, result) -> str:
+        s, b = result["summary"], result["bin_changes"]
+        # The filter is for covergroups: the pane names all the bins of one
+        everything = self.data.query(self.query_name)
+        names = {self.name_of(c) for c in everything[self.list_name]}
+        self.bins = {title: _by_covergroup(everything["bin_changes"][key], names)
+                     for title, key in self.BINS.items()}
+        self.empty = "Neither database has covergroups"
+        return self.filtered("%s -> %s (%+.2f); bins: %d gained, %d lost, %d new" % (
+            percent(s["baseline_coverage"]), percent(s["comparison_coverage"]), s["delta"],
+            b["newly_covered_count"], b["lost_coverage_count"], b["new_bins_count"]), result)
+
+    def detail(self, c) -> str:
+        text = {"added": ["Not in the baseline"], "removed": ["Only in the baseline"]}.get(
+            c["status"], [])
+        for title, by_covergroup in self.bins.items():
+            bins = by_covergroup.get(self.name_of(c))
+            if bins:
+                more = len(bins) - self.MAX_BINS
+                text.append("%s (%d): %s%s" % (title, len(bins), ", ".join(bins[:self.MAX_BINS]),
+                                               ", and %d more" % more if more > 0 else ""))
+        return "\n".join(text or ["No bin was gained or lost"])
+
+
+def _by_covergroup(bins: List[str], covergroups: Set[str]) -> Dict[str, List[str]]:
+    """Full names of bins, as ``coverpoint.bin`` under their covergroup's name."""
+    ret: Dict[str, List[str]] = {}
+    for name in bins:
+        # The longest name that fits: one covergroup's name may start another's
+        end = name.rfind(".")
+        while end > 0 and name[:end] not in covergroups:
+            end = name.rfind(".", 0, end)
+        ret.setdefault(name[:max(end, 0)], []).append(name[end + 1:])
+    return ret
+
+
 #: In key order. The number keys are in the key table.
 VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView,
-         "bins": BinsView, "growth": GrowthView}
+         "bins": BinsView, "growth": GrowthView, "diff": DiffView}
 FIRST_VIEW = "dashboard"
 
 

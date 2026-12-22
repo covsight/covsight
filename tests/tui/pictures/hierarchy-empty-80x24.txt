@@ -1,4 +1,4 @@
- Hierarchy: empty.cdb         1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth
+ Hierarchy: empty.cdb       1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
 0 scopes
  Coverage  Covered  Total  Scope
 
