@@ -8,6 +8,7 @@ coverage) for CI tools; ``--source-root`` makes their paths repo-relative.
 """
 from typing import Any, Dict, TextIO
 
+from covsight.analysis import queries
 from covsight.cli.show_base import ShowBase
 
 
@@ -15,31 +16,16 @@ class ShowCodeCoverage(ShowBase):
 
     def _coverage(self):
         from covsight.analysis.code_coverage import CodeCoverage
-        if getattr(self, "_cc", None) is None:
-            self._cc = CodeCoverage(self.db)
-            if getattr(self.args, "source_root", None):
-                self._cc.relocate(self.args.source_root)
-        return self._cc
+        cc = CodeCoverage(self.db)
+        if self.args.source_root:
+            cc.relocate(self.args.source_root)
+        return cc
 
     def get_data(self) -> Dict[str, Any]:
-        from covsight.analysis.code_coverage import kinds_dict, stats_dict
-
-        cc = self._coverage()
-        kinds = cc.kinds_present()
-        data = {
-            "database": self.args.db,
-            "overall": stats_dict(cc.overall(kinds)),
-            "by_kind": kinds_dict(cc.by_kind(kinds)),
-            "instances": [
-                {"instance": inst or "(root)", "by_kind": kinds_dict(stats)}
-                for inst, stats in cc.by_instance(kinds).items()],
-            "files": [
-                {"file": fname or "(unknown)", "by_kind": kinds_dict(stats)}
-                for fname, stats in cc.by_file(kinds).items()],
-        }
-        if not kinds:
-            data["note"] = "No code coverage in this database."
-        return data
+        if self.args.output_format in ("lcov", "cobertura"):
+            return {}  # _export works from the coverage items
+        return self.with_database(queries.code_coverage(
+            self.db, source_root=self.args.source_root))
 
     def _write_output(self, data: Dict[str, Any]):
         fmt = getattr(self.args, "output_format", "json")

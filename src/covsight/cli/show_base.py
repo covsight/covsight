@@ -30,6 +30,10 @@ class ShowBase(ABC):
     def get_data(self) -> Dict[str, Any]:
         raise NotImplementedError()
 
+    def with_database(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """``data`` with the database's path as its first field."""
+        return {"database": self.args.db, **data}
+
     def _write_output(self, data: Dict[str, Any]):
         output_format = getattr(self.args, "output_format", "json")
         out = getattr(self.args, "out", None)

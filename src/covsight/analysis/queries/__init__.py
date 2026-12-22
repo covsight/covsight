@@ -1,0 +1,35 @@
+"""Coverage queries: the data behind ``covsight show``.
+
+Each function takes an open database (``compare`` takes two), plus plain
+keyword options, and returns dicts and lists that can be written as JSON.
+Nothing here prints, reads command-line arguments or closes the database.
+"""
+from covsight.analysis.queries.assertions import assertions
+from covsight.analysis.queries.bins import bins
+from covsight.analysis.queries.code_coverage import code_coverage
+from covsight.analysis.queries.compare import compare
+from covsight.analysis.queries.covergroups import covergroups
+from covsight.analysis.queries.gaps import gaps
+from covsight.analysis.queries.hierarchy import hierarchy
+from covsight.analysis.queries.hotspots import hotspots
+from covsight.analysis.queries.metrics import metrics
+from covsight.analysis.queries.source import source
+from covsight.analysis.queries.summary import summary
+from covsight.analysis.queries.tests import tests
+from covsight.analysis.queries.toggle import toggle
+
+__all__ = [
+    "assertions",
+    "bins",
+    "code_coverage",
+    "compare",
+    "covergroups",
+    "gaps",
+    "hierarchy",
+    "hotspots",
+    "metrics",
+    "source",
+    "summary",
+    "tests",
+    "toggle",
+]

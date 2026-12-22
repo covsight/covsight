@@ -10,6 +10,7 @@ listed by its measured lines alone.
 """
 from typing import Any, Dict, TextIO
 
+from covsight.analysis import queries
 from covsight.cli.show_base import ShowBase
 
 LEGEND = ("# never hit   ~ ran, but an arm or row below was not hit")
@@ -20,25 +21,9 @@ _MARK = {"missed": "#", "partial": "~"}
 class ShowSource(ShowBase):
 
     def get_data(self) -> Dict[str, Any]:
-        from covsight.analysis.code_coverage import CodeCoverage
-        from covsight.analysis.source_view import annotate, to_dict
-
-        cc = CodeCoverage(self.db)
-        root = getattr(self.args, "source_root", None)
-        if root:
-            cc.relocate(root)
-        files = [to_dict(sf) for sf in
-                 annotate(cc, root, getattr(self.args, "file", None) or ())]
-        if getattr(self.args, "uncovered", False):
-            for f in files:
-                f["lines"] = [ln for ln in f["lines"]
-                              if ln["status"] in ("missed", "partial")]
-                f["uncovered_only"] = True
-        data = {"database": self.args.db, "files": files}
-        if not files:
-            data["note"] = "No line, branch or expression coverage%s." % (
-                " in the selected files" if getattr(self.args, "file", None) else "")
-        return data
+        return self.with_database(queries.source(
+            self.db, source_root=self.args.source_root,
+            files=self.args.file or (), uncovered=self.args.uncovered))
 
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         fp.write("Source coverage: %s\n" % data["database"])
