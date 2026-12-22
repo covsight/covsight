@@ -1,0 +1,1642 @@
+{
+ "database": "regress.cdb",
+ "covergroups": [
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverage": 98.14814814814815,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "winner_pri",
+     "coverage": 100.0,
+     "bin_count": 8,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "contenders",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "rr",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "won_by",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "winner",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "takeover",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "prev_chk",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [
+    {
+     "name": "winner_x_won_by",
+     "coverage": 100.0,
+     "crossed": [
+      "winner",
+      "won_by"
+     ],
+     "bin_count": 8,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "takeover_x_chk",
+     "coverage": 83.33333333333333,
+     "crossed": [
+      "takeover",
+      "prev_chk"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 5
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 2,
+    "total_bins": 41,
+    "covered_bins": 40
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "winner",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "others",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "winner_x_others",
+     "coverage": 100.0,
+     "crossed": [
+      "winner",
+      "others"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 6
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 11
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverage": 22.916666666666664,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "port",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "dir",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "desc",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "rty",
+     "coverage": 83.33333333333333,
+     "bin_count": 6,
+     "covered_bin_count": 5
+    },
+    {
+     "name": "rty_times",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [
+    {
+     "name": "port_x_dir",
+     "coverage": 0.0,
+     "crossed": [
+      "port",
+      "dir"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "dir_x_point",
+     "coverage": 0.0,
+     "crossed": [
+      "dir",
+      "point"
+     ],
+     "bin_count": 8,
+     "covered_bin_count": 0
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 2,
+    "total_bins": 30,
+    "covered_bins": 7
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+   "coverage": 90.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 80.0,
+     "bin_count": 5,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "busy",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 7,
+    "covered_bins": 6
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverage": 36.458333333333336,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 25.0,
+     "bin_count": 8,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "point",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_point",
+     "coverage": 9.375,
+     "crossed": [
+      "register",
+      "point"
+     ],
+     "bin_count": 32,
+     "covered_bin_count": 3
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 44,
+    "covered_bins": 8
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+   "coverage": 92.36111111111111,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "side",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "mask",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "size",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "start_offset",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "wraps",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "other_side",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "side_x_size",
+     "coverage": 100.0,
+     "crossed": [
+      "side",
+      "size"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 6
+    },
+    {
+     "name": "size_x_wraps",
+     "coverage": 88.88888888888889,
+     "crossed": [
+      "size",
+      "wraps"
+     ],
+     "bin_count": 9,
+     "covered_bin_count": 8
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 2,
+    "total_bins": 31,
+    "covered_bins": 29
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverage": 91.66666666666667,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "prev",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "reuse",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "use_ed",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "crosses": [
+    {
+     "name": "ch_x_prev",
+     "coverage": 75.0,
+     "crossed": [
+      "ch",
+      "prev"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 12
+    },
+    {
+     "name": "reuse_x_use_ed",
+     "coverage": 100.0,
+     "crossed": [
+      "reuse",
+      "use_ed"
+     ],
+     "bin_count": 12,
+     "covered_bin_count": 12
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 43,
+    "covered_bins": 38
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "updates",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "stall",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "sel",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [
+    {
+     "name": "stall_x_sel",
+     "coverage": 0.0,
+     "crossed": [
+      "stall",
+      "sel"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 0
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 3,
+    "total_crosses": 1,
+    "total_bins": 12,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverage": 82.14285714285714,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "req_delay",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "req_style",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "withdraw",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "stray",
+     "coverage": 33.333333333333336,
+     "bin_count": 3,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "reactive",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "crosses": [
+    {
+     "name": "style_x_chk",
+     "coverage": 66.66666666666667,
+     "crossed": [
+      "req_style",
+      "chk_sz"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 4
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 1,
+    "total_bins": 26,
+    "covered_bins": 21
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs_xfer",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "chunks",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "last_partial",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 8,
+    "covered_bins": 8
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverage": 87.22222222222223,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "src",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "ine",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "route",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "pending_count",
+     "coverage": 60.0,
+     "bin_count": 5,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "src_x_ine",
+     "coverage": 100.0,
+     "crossed": [
+      "src",
+      "ine"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 6
+    },
+    {
+     "name": "src_x_route",
+     "coverage": 75.0,
+     "crossed": [
+      "src",
+      "route"
+     ],
+     "bin_count": 12,
+     "covered_bin_count": 9
+    },
+    {
+     "name": "ch_x_route",
+     "coverage": 75.0,
+     "crossed": [
+      "ch",
+      "route"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 12
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 54,
+    "covered_bins": 44
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_clear",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "returned",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "err",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "done",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "race",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "returned_x_mode",
+     "coverage": 100.0,
+     "crossed": [
+      "returned",
+      "mode"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 6
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 5,
+    "total_crosses": 1,
+    "total_bins": 18,
+    "covered_bins": 18
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+   "coverage": 83.33333333333333,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "line",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "change",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "line_x_change",
+     "coverage": 75.0,
+     "crossed": [
+      "line",
+      "change"
+     ],
+     "bin_count": 8,
+     "covered_bin_count": 6
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 14,
+    "covered_bins": 11
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverage": 78.66666666666666,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "len",
+     "coverage": 80.0,
+     "bin_count": 5,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "outcome",
+     "coverage": 60.0,
+     "bin_count": 5,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "ars",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "desc_mix",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "desc_tot_sz0",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [
+    {
+     "name": "len_x_mode",
+     "coverage": 80.0,
+     "crossed": [
+      "len",
+      "mode"
+     ],
+     "bin_count": 10,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "mode_x_chk",
+     "coverage": 66.66666666666667,
+     "crossed": [
+      "mode",
+      "chk_sz"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "mode_x_outcome",
+     "coverage": 50.0,
+     "crossed": [
+      "mode",
+      "outcome"
+     ],
+     "bin_count": 10,
+     "covered_bin_count": 5
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 3,
+    "total_bins": 49,
+    "covered_bins": 36
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverage": 86.66666666666667,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "tot_sz",
+     "coverage": 60.0,
+     "bin_count": 5,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "sel",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "inc",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "place",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "crosses": [
+    {
+     "name": "sel_x_inc",
+     "coverage": 100.0,
+     "crossed": [
+      "sel",
+      "inc"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 16
+    },
+    {
+     "name": "tot_x_place",
+     "coverage": 60.0,
+     "crossed": [
+      "tot_sz",
+      "place"
+     ],
+     "bin_count": 20,
+     "covered_bin_count": 12
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 53,
+    "covered_bins": 43
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "others",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "modes",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "lists",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 3,
+    "total_crosses": 0,
+    "total_bins": 10,
+    "covered_bins": 10
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc_pair",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "pairs",
+     "coverage": 100.0,
+     "bin_count": 6,
+     "covered_bin_count": 6
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 1,
+    "total_crosses": 0,
+    "total_bins": 6,
+    "covered_bins": 6
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverage": 67.59259259259258,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "style",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "eol",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "sz_wb",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "outside",
+     "coverage": 25.0,
+     "bin_count": 4,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "left",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "wback",
+     "coverage": 33.333333333333336,
+     "bin_count": 3,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [
+    {
+     "name": "style_x_eol",
+     "coverage": 100.0,
+     "crossed": [
+      "style",
+      "eol"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "eol_x_sz_wb",
+     "coverage": 50.0,
+     "crossed": [
+      "eol",
+      "sz_wb"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "style_x_sz_wb",
+     "coverage": 50.0,
+     "crossed": [
+      "style",
+      "sz_wb"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 2
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 27,
+    "covered_bins": 17
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bin_count": 7,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "read_running",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "read_paused",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "wait_sw",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "wait_hs",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 5,
+    "total_crosses": 0,
+    "total_bins": 19,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverage": 61.111111111111114,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "dir",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "resp",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "resp_err",
+     "coverage": 0.0,
+     "bin_count": 1,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "dma_busy",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "same_port",
+     "coverage": 0.0,
+     "bin_count": 1,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "sel",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [
+    {
+     "name": "dir_x_we_x_resp",
+     "coverage": 50.0,
+     "crossed": [
+      "dir",
+      "we",
+      "resp"
+     ],
+     "bin_count": 8,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "we_x_dma_busy",
+     "coverage": 100.0,
+     "crossed": [
+      "we",
+      "dma_busy"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 2,
+    "total_bins": 24,
+    "covered_bins": 16
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverage": 70.53571428571428,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 85.71428571428571,
+     "bin_count": 14,
+     "covered_bin_count": 12
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "absent",
+     "coverage": 0.0,
+     "bin_count": 1,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "alias_",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "ch_reg",
+     "coverage": 100.0,
+     "bin_count": 8,
+     "covered_bin_count": 8
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_we",
+     "coverage": 67.85714285714286,
+     "crossed": [
+      "register",
+      "we"
+     ],
+     "bin_count": 28,
+     "covered_bin_count": 19
+    },
+    {
+     "name": "ch_x_reg_x_we",
+     "coverage": 81.25,
+     "crossed": [
+      "ch",
+      "ch_reg",
+      "we"
+     ],
+     "bin_count": 64,
+     "covered_bin_count": 52
+    },
+    {
+     "name": "alias_x_we",
+     "coverage": 50.0,
+     "crossed": [
+      "alias_",
+      "we"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 2
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 127,
+    "covered_bins": 100
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 0.0,
+     "bin_count": 3,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "we",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_we",
+     "coverage": 0.0,
+     "crossed": [
+      "register",
+      "we"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 0
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bin_count": 7,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "channels",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "list",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "req_up",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "irq_up",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "paused",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "late",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 0,
+    "total_bins": 23,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverage": 47.916666666666664,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "after_chunks",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "src",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "rest_en",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "left",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [
+    {
+     "name": "after_x_src",
+     "coverage": 37.5,
+     "crossed": [
+      "after_chunks",
+      "src"
+     ],
+     "bin_count": 8,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "src_x_rest_en",
+     "coverage": 25.0,
+     "crossed": [
+      "src",
+      "rest_en"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 1
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 22,
+    "covered_bins": 10
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverage": 73.80952380952381,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 71.42857142857143,
+     "bin_count": 7,
+     "covered_bin_count": 5
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ars_cp",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "target",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [
+    {
+     "name": "point_x_mode",
+     "coverage": 57.142857142857146,
+     "crossed": [
+      "point",
+      "mode"
+     ],
+     "bin_count": 14,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "point_x_ars",
+     "coverage": 64.28571428571429,
+     "crossed": [
+      "point",
+      "ars_cp"
+     ],
+     "bin_count": 14,
+     "covered_bin_count": 9
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 41,
+    "covered_bins": 27
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverage": 55.555555555555564,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "sel",
+     "coverage": 33.333333333333336,
+     "bin_count": 3,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [
+    {
+     "name": "sel_x_we",
+     "coverage": 33.333333333333336,
+     "crossed": [
+      "sel",
+      "we"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 2
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 5
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverage": 87.5,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "port",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "dir",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "waits",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "load",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [
+    {
+     "name": "port_x_dir_x_waits",
+     "coverage": 75.0,
+     "crossed": [
+      "port",
+      "dir",
+      "waits"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 12
+    },
+    {
+     "name": "port_x_load_x_waits",
+     "coverage": 75.0,
+     "crossed": [
+      "port",
+      "load",
+      "waits"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 12
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 42,
+    "covered_bins": 33
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverage": 86.85714285714286,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "sel",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "inc",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "inc_src",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "tot_sz",
+     "coverage": 57.142857142857146,
+     "bin_count": 7,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bin_count": 5,
+     "covered_bin_count": 5
+    },
+    {
+     "name": "tot_rel",
+     "coverage": 100.0,
+     "bin_count": 5,
+     "covered_bin_count": 5
+    },
+    {
+     "name": "ars",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "use_ed",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "prio",
+     "coverage": 100.0,
+     "bin_count": 8,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "sz_inf",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "overlap",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "loops",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    }
+   ],
+   "crosses": [
+    {
+     "name": "ch_x_tot_x_inc",
+     "coverage": 50.0,
+     "crossed": [
+      "ch",
+      "tot_sz",
+      "inc"
+     ],
+     "bin_count": 112,
+     "covered_bin_count": 56
+    },
+    {
+     "name": "inc_src_x_tot",
+     "coverage": 50.0,
+     "crossed": [
+      "inc_src",
+      "tot_sz"
+     ],
+     "bin_count": 14,
+     "covered_bin_count": 7
+    },
+    {
+     "name": "mode_x_chk",
+     "coverage": 80.0,
+     "crossed": [
+      "mode",
+      "chk_sz"
+     ],
+     "bin_count": 10,
+     "covered_bin_count": 8
+    },
+    {
+     "name": "sel_x_inc",
+     "coverage": 100.0,
+     "crossed": [
+      "sel",
+      "inc"
+     ],
+     "bin_count": 16,
+     "covered_bin_count": 16
+    },
+    {
+     "name": "ars_x_loops",
+     "coverage": 100.0,
+     "crossed": [
+      "ars",
+      "loops"
+     ],
+     "bin_count": 6,
+     "covered_bin_count": 6
+    },
+    {
+     "name": "mode_x_ars",
+     "coverage": 100.0,
+     "crossed": [
+      "mode",
+      "ars"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 14,
+    "total_crosses": 6,
+    "total_bins": 214,
+    "covered_bins": 144
+   }
+  }
+ ],
+ "summary": {
+  "total_covergroups": 28,
+  "overall_coverage": 67.87360638699924
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "database": "cov_top.cdb",
+ "files": [
+  {
+   "file": "cov_top.sv",
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0
+    }
+   },
+   "lines": [
+    {
+     "line": 6,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 7,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 8,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 11,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 13,
+     "count": 20,
+     "status": "covered",
+     "annotations": [
+      {
+       "kind": "expression",
+       "scope": "cov_top.sv:13:19",
+       "col": 19,
+       "rows": [
+        {
+         "name": "(clk==0) => 1",
+         "count": 10,
+         "covered": true
+        },
+        {
+         "name": "(clk==1) => 0",
+         "count": 10,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 15,
+     "count": 10,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 16,
+     "count": 10,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 17,
+     "count": 10,
+     "status": "covered",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "cov_top.sv:17",
+       "col": 5,
+       "rows": [
+        {
+         "name": "if",
+         "count": 2,
+         "covered": true
+        },
+        {
+         "name": "else",
+         "count": 8,
+         "covered": true
+        }
+       ]
+      },
+      {
+       "kind": "expression",
+       "scope": "cov_top.sv:17:18",
+       "col": 18,
+       "rows": [
+        {
+         "name": "(count[0]==0) => 0",
+         "count": 5,
+         "covered": true
+        },
+        {
+         "name": "(count[0]==1 && count[1]==1) => 1",
+         "count": 2,
+         "covered": true
+        },
+        {
+         "name": "(count[1]==0) => 0",
+         "count": 6,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 18,
+     "count": 2,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 20,
+     "count": 8,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 23,
+     "count": 10,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 24,
+     "count": 10,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 25,
+     "count": 6,
+     "status": "covered",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "cov_top.sv:25",
+       "col": 13,
+       "rows": [
+        {
+         "name": "if",
+         "count": 1,
+         "covered": true
+        },
+        {
+         "name": "else",
+         "count": 5,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 26,
+     "count": 4,
+     "status": "covered",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "cov_top.sv:26",
+       "col": 13,
+       "rows": [
+        {
+         "name": "if",
+         "count": 1,
+         "covered": true
+        },
+        {
+         "name": "else",
+         "count": 3,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 44,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 45,
+     "count": 1,
+     "status": "partial",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "cov_top.sv:45",
+       "col": 5,
+       "rows": [
+        {
+         "name": "if",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "else",
+         "count": 1,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 47,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 49,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 50,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 51,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    }
+   ]
+  }
+ ]
+}

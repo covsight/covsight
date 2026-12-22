@@ -1,0 +1,2537 @@
+{
+ "database": "regress.cdb",
+ "summary": {
+  "overall_coverage": 67.58349705304518,
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "uncovered_bins": 330,
+  "total_coverpoints": 129,
+  "partial_coverpoints": 33,
+  "total_crosses": 44,
+  "partial_crosses": 28
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "takeover_x_chk",
+   "bin": "<between_chunks,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "only_word",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "first",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "middle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "last",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "desc",
+   "bin": "desc_fetch",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "desc",
+   "bin": "desc_write_back",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "rty",
+   "bin": "in_write_back",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if0,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if1,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,last>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,only_word>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,last>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,only_word>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+   "coverpoint": "point",
+   "bin": "paused",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "sz",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "a0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "a1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "am0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "am1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "desc",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "point",
+   "bin": "before_first",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr_off,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr_off,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+   "coverpoint": "mask",
+   "bin": "with_holes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+   "coverpoint": "size_x_wraps",
+   "bin": "<b512_up,many>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverpoint": "prev",
+   "bin": "err",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverpoint": "ch_x_prev",
+   "bin": "<c[0],err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverpoint": "ch_x_prev",
+   "bin": "<c[1],err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverpoint": "ch_x_prev",
+   "bin": "<c[2],err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverpoint": "ch_x_prev",
+   "bin": "<c[3],err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "running",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "at_stall",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "off",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "sel",
+   "bin": "a0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "sel",
+   "bin": "a1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<no,a0>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<no,a1>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<yes,a0>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<yes,a1>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "withdraw",
+   "bin": "before_start",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "stray",
+   "bin": "ignored",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "stray",
+   "bin": "taken",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "style_x_chk",
+   "bin": "<no_ack,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "style_x_chk",
+   "bin": "<until_ack,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "route",
+   "bin": "both",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "pending_count",
+   "bin": "n[3]",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "pending_count",
+   "bin": "n[4]",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "src_x_route",
+   "bin": "<chk,both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "src_x_route",
+   "bin": "<done,both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "src_x_route",
+   "bin": "<err,both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "ch_x_route",
+   "bin": "<c[0],both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "ch_x_route",
+   "bin": "<c[1],both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "ch_x_route",
+   "bin": "<c[2],both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverpoint": "ch_x_route",
+   "bin": "<c[3],both>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+   "coverpoint": "change",
+   "bin": "drops",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+   "coverpoint": "line_x_change",
+   "bin": "<a,drops>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+   "coverpoint": "line_x_change",
+   "bin": "<b,drops>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "len",
+   "bin": "more",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "outcome",
+   "bin": "err",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "outcome",
+   "bin": "cancel",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "desc_tot_sz0",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "len_x_mode",
+   "bin": "<more,hs>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "len_x_mode",
+   "bin": "<more,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,one>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_outcome",
+   "bin": "<hs,cancel>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_outcome",
+   "bin": "<hs,err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_outcome",
+   "bin": "<sw,cancel>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_outcome",
+   "bin": "<sw,err>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverpoint": "mode_x_outcome",
+   "bin": "<sw,nd>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_sz",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_sz",
+   "bin": "w65_up",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<w65_up,eol>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<w65_up,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<w65_up,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<w65_up,only>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<zero,eol>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<zero,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<zero,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverpoint": "tot_x_place",
+   "bin": "<zero,only>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "sz_wb",
+   "bin": "on",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "hs_plain",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "wback",
+   "bin": "quiet",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "wback",
+   "bin": "req_in_wb",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "eol_x_sz_wb",
+   "bin": "<no,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "eol_x_sz_wb",
+   "bin": "<yes,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "style_x_sz_wb",
+   "bin": "<alone,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "style_x_sz_wb",
+   "bin": "<with_req,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "fetch_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "fetch_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "data_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "data_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "wb_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "wb_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_running",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_running",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_paused",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_paused",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "held",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "arrived",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "resume_selected_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "held",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "arrived",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "resume_selected_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "dir",
+   "bin": "if1_to_if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "resp_err",
+   "bin": "di7_err",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "same_port",
+   "bin": "di7_same_port",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "sel",
+   "bin": "near_rf",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "dir_x_we_x_resp",
+   "bin": "<if1_to_if0,read,ack>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "dir_x_we_x_resp",
+   "bin": "<if1_to_if0,read,rty>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "dir_x_we_x_resp",
+   "bin": "<if1_to_if0,write,ack>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "dir_x_we_x_resp",
+   "bin": "<if1_to_if0,write,rty>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register",
+   "bin": "csr",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register",
+   "bin": "undecoded",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "absent",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "alias_",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_am0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_am1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_swptr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<csr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<csr,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<int_src_a,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<int_src_b,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<undecoded,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "register_x_we",
+   "bin": "<undecoded,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[0],am0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[0],am1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[0],swptr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[1],am0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[1],am1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[1],swptr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[2],am0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[2],am1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[2],swptr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[3],am0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[3],am1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "ch_x_reg_x_we",
+   "bin": "<c[3],swptr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "alias_x_we",
+   "bin": "<yes,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "alias_x_we",
+   "bin": "<yes,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "global_",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "ch_csr",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "ch_other",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "we",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "we",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_csr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_csr,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_other,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_other,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<global_,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<global_,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "fetch_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "fetch_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "data_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "data_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "wb_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "wb_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "all",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "one",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "several",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "list",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "list",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "req_up",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "req_up",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "irq_up",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "irq_up",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "paused",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "paused",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_if1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_back",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_chunks",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src",
+   "bin": "sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "rest_en",
+   "bin": "off",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "left",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<c2_3,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<c4_up,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<none,desc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<none,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<one,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<desc,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<sw,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<sw,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point",
+   "bin": "between",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point",
+   "bin": "before_first",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "target",
+   "bin": "target_other_running",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<before_first,hs>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<before_first,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<between,hs>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<between,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<first_word,hs>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<last_word,hs>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<before_first,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<before_first,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<between,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<between,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<first_word,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel",
+   "bin": "partial",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<partial,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<partial,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<zero,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<zero,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "waits",
+   "bin": "w4_up",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_dir_x_waits",
+   "bin": "<if0,read,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_dir_x_waits",
+   "bin": "<if0,write,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_dir_x_waits",
+   "bin": "<if1,read,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_dir_x_waits",
+   "bin": "<if1,write,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_load_x_waits",
+   "bin": "<if0,one_channel,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_load_x_waits",
+   "bin": "<if0,several,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_load_x_waits",
+   "bin": "<if1,one_channel,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverpoint": "port_x_load_x_waits",
+   "bin": "<if1,several,w4_up>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "w256_4094",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "sz_inf",
+   "bin": "on",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "overlap",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],max,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],max,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],max,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],max,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w256_4094,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w256_4094,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w256_4094,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w256_4094,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w65_255,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],w65_255,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],zero,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],zero,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],zero,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[0],zero,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],max,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],max,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],max,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],max,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w256_4094,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w256_4094,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w256_4094,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w256_4094,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w65_255,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],w65_255,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],zero,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],zero,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],zero,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[1],zero,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],max,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],max,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],max,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],max,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w256_4094,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w256_4094,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w256_4094,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w256_4094,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w65_255,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],w65_255,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],zero,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],zero,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],zero,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[2],zero,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],max,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],max,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],max,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],max,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w256_4094,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w256_4094,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w256_4094,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w256_4094,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w65_255,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],w65_255,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],zero,fix_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],zero,fix_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],zero,inc_fix>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "ch_x_tot_x_inc",
+   "bin": "<c[3],zero,inc_inc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,max>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,w256_4094>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,w65_255>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,max>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,w256_4094>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,max>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,one>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  }
+ ]
+}

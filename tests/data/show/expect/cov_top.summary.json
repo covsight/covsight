@@ -1,0 +1,65 @@
+{
+ "database": "cov_top.cdb",
+ "overall_coverage": 75.0,
+ "overall_basis": "functional",
+ "coverage_by_type": {
+  "functional": {
+   "coverage": 75.0,
+   "covergroups": 1
+  },
+  "code": {
+   "covered": 38,
+   "total": 40,
+   "coverage": 95.0,
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0
+    },
+    "toggle": {
+     "covered": 13,
+     "total": 14,
+     "coverage": 92.86
+    },
+    "fsm_state": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   }
+  },
+  "cover_directives": {
+   "covered": 1,
+   "total": 1,
+   "coverage": 100.0
+  }
+ },
+ "statistics": {
+  "total_covergroups": 1,
+  "total_coverpoints": 2,
+  "total_crosses": 0,
+  "total_bins": 4,
+  "covered_bins": 3
+ },
+ "tests": {
+  "total_tests": 1,
+  "tests": [
+   {
+    "name": "verilator",
+    "status": 1,
+    "date": null
+   }
+  ]
+ }
+}

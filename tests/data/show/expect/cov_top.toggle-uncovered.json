@@ -1,0 +1,53 @@
+{
+ "database": "cov_top.cdb",
+ "summary": {
+  "total_signals": 4,
+  "fully_toggled": 3,
+  "partially_toggled": 1,
+  "not_toggled": 0,
+  "bins": {
+   "covered": 13,
+   "total": 14,
+   "coverage": 92.86
+  },
+  "coverage_percentage": 92.86
+ },
+ "signals": [
+  {
+   "signal": "cov_top.count",
+   "status": "partial",
+   "width": 4,
+   "file": "cov_top.sv",
+   "line": 7,
+   "untoggled": [
+    "[3] 1->0"
+   ],
+   "bits": [
+    {
+     "bit": "0",
+     "rise": 5,
+     "fall": 5,
+     "toggled": true
+    },
+    {
+     "bit": "1",
+     "rise": 3,
+     "fall": 2,
+     "toggled": true
+    },
+    {
+     "bit": "2",
+     "rise": 1,
+     "fall": 1,
+     "toggled": true
+    },
+    {
+     "bit": "3",
+     "rise": 1,
+     "fall": 0,
+     "toggled": false
+    }
+   ]
+  }
+ ]
+}

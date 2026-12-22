@@ -1,0 +1,101 @@
+{
+ "baseline": "pss1.cdb",
+ "comparison": "pss2.cdb",
+ "summary": {
+  "baseline_coverage": 36.86658653846153,
+  "comparison_coverage": 36.60613344988345,
+  "delta": -0.2604530885780818,
+  "delta_percent": -0.2604530885780818,
+  "improved": false,
+  "regression": true
+ },
+ "covergroup_changes": [
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "status": "modified",
+   "baseline_coverage": 59.09090909090909,
+   "comparison_coverage": 58.333333333333336,
+   "delta": -0.7575757575757578
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "status": "unchanged",
+   "baseline_coverage": 0.0,
+   "comparison_coverage": 0.0,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "status": "unchanged",
+   "baseline_coverage": 65.9090909090909,
+   "comparison_coverage": 65.9090909090909,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "status": "unchanged",
+   "baseline_coverage": 0.0,
+   "comparison_coverage": 0.0,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "status": "unchanged",
+   "baseline_coverage": 0.0,
+   "comparison_coverage": 0.0,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "status": "unchanged",
+   "baseline_coverage": 49.21875,
+   "comparison_coverage": 49.21875,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "status": "modified",
+   "baseline_coverage": 51.5625,
+   "comparison_coverage": 52.34375,
+   "delta": 0.78125
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "status": "unchanged",
+   "baseline_coverage": 0.0,
+   "comparison_coverage": 0.0,
+   "delta": 0.0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "status": "modified",
+   "baseline_coverage": 52.88461538461539,
+   "comparison_coverage": 51.92307692307692,
+   "delta": -0.961538461538467
+  },
+  {
+   "covergroup": "xfer_cg",
+   "status": "modified",
+   "baseline_coverage": 90.0,
+   "comparison_coverage": 88.33333333333334,
+   "delta": -1.6666666666666572
+  }
+ ],
+ "bin_changes": {
+  "newly_covered_bins": [
+   "xfer_cg.cp_ch.ch[3]",
+   "xfer_cg.x_ports.<auto[0],auto[0]>",
+   "wb_dma_regs_pkg::wb_dma_intsrc_c.ch.bit3=1"
+  ],
+  "newly_covered_count": 3,
+  "lost_coverage_bins": [
+   "xfer_cg.cp_words.mid",
+   "xfer_cg.x_ports.<auto[0],auto[1]>",
+   "wb_dma_regs_pkg::wb_dma_addr_c.addr.bit10=0",
+   "wb_dma_regs_pkg::wb_dma_sz_c.tot_sz.bit2=0"
+  ],
+  "lost_coverage_count": 4,
+  "new_bins": [],
+  "new_bins_count": 0
+ }
+}

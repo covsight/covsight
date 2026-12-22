@@ -1,0 +1,1711 @@
+{
+ "database": "regress.cdb",
+ "hierarchy": [
+  {
+   "name": "$unit",
+   "type": "instance",
+   "depth": 0,
+   "covered": 688,
+   "total": 1018,
+   "coverage": 67.58,
+   "children": [
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 40,
+     "total": 41,
+     "coverage": 97.56,
+     "children": [
+      {
+       "name": "winner_pri",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 8,
+       "total": 8,
+       "coverage": 100.0
+      },
+      {
+       "name": "contenders",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "rr",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "won_by",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "winner",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "takeover",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "prev_chk",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "winner_x_won_by",
+       "type": "cross",
+       "depth": 2,
+       "covered": 8,
+       "total": 8,
+       "coverage": 100.0
+      },
+      {
+       "name": "takeover_x_chk",
+       "type": "cross",
+       "depth": 2,
+       "covered": 5,
+       "total": 6,
+       "coverage": 83.33
+      }
+     ],
+     "child_count": 9
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "winner",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "others",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "winner_x_others",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 7,
+     "total": 30,
+     "coverage": 23.33,
+     "children": [
+      {
+       "name": "port",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "dir",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      },
+      {
+       "name": "desc",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "rty",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 5,
+       "total": 6,
+       "coverage": 83.33
+      },
+      {
+       "name": "rty_times",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "port_x_dir",
+       "type": "cross",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      },
+      {
+       "name": "dir_x_point",
+       "type": "cross",
+       "depth": 2,
+       "covered": 0,
+       "total": 8,
+       "coverage": 0.0
+      }
+     ],
+     "child_count": 8
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 6,
+     "total": 7,
+     "coverage": 85.71,
+     "children": [
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 5,
+       "coverage": 80.0
+      },
+      {
+       "name": "busy",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 2
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 8,
+     "total": 44,
+     "coverage": 18.18,
+     "children": [
+      {
+       "name": "register",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 8,
+       "coverage": 25.0
+      },
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "register_x_point",
+       "type": "cross",
+       "depth": 2,
+       "covered": 3,
+       "total": 32,
+       "coverage": 9.38
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 29,
+     "total": 31,
+     "coverage": 93.55,
+     "children": [
+      {
+       "name": "side",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "mask",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "size",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "start_offset",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "wraps",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "other_side",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "side_x_size",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      },
+      {
+       "name": "size_x_wraps",
+       "type": "cross",
+       "depth": 2,
+       "covered": 8,
+       "total": 9,
+       "coverage": 88.89
+      }
+     ],
+     "child_count": 8
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 38,
+     "total": 43,
+     "coverage": 88.37,
+     "children": [
+      {
+       "name": "ch",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "prev",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "reuse",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "use_ed",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "ch_x_prev",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 16,
+       "coverage": 75.0
+      },
+      {
+       "name": "reuse_x_use_ed",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 12,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 0,
+     "total": 12,
+     "coverage": 0.0,
+     "children": [
+      {
+       "name": "updates",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      },
+      {
+       "name": "stall",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "sel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "stall_x_sel",
+       "type": "cross",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      }
+     ],
+     "child_count": 4
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 21,
+     "total": 26,
+     "coverage": 80.77,
+     "children": [
+      {
+       "name": "req_delay",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "req_style",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "withdraw",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "stray",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 3,
+       "coverage": 33.33
+      },
+      {
+       "name": "chk_sz",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "reactive",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "style_x_chk",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 6,
+       "coverage": 66.67
+      }
+     ],
+     "child_count": 7
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs_xfer",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 8,
+     "total": 8,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "chunks",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "last_partial",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 2
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 44,
+     "total": 54,
+     "coverage": 81.48,
+     "children": [
+      {
+       "name": "ch",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "src",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "ine",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "route",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "mode",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "pending_count",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 5,
+       "coverage": 60.0
+      },
+      {
+       "name": "src_x_ine",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      },
+      {
+       "name": "src_x_route",
+       "type": "cross",
+       "depth": 2,
+       "covered": 9,
+       "total": 12,
+       "coverage": 75.0
+      },
+      {
+       "name": "ch_x_route",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 16,
+       "coverage": 75.0
+      }
+     ],
+     "child_count": 9
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_clear",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 18,
+     "total": 18,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "returned",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "err",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "done",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "mode",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "race",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "returned_x_mode",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 11,
+     "total": 14,
+     "coverage": 78.57,
+     "children": [
+      {
+       "name": "line",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "change",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "line_x_change",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 8,
+       "coverage": 75.0
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 36,
+     "total": 49,
+     "coverage": 73.47,
+     "children": [
+      {
+       "name": "len",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 5,
+       "coverage": 80.0
+      },
+      {
+       "name": "outcome",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 5,
+       "coverage": 60.0
+      },
+      {
+       "name": "mode",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "chk_sz",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "ars",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "desc_mix",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "desc_tot_sz0",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "len_x_mode",
+       "type": "cross",
+       "depth": 2,
+       "covered": 8,
+       "total": 10,
+       "coverage": 80.0
+      },
+      {
+       "name": "mode_x_chk",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 6,
+       "coverage": 66.67
+      },
+      {
+       "name": "mode_x_outcome",
+       "type": "cross",
+       "depth": 2,
+       "covered": 5,
+       "total": 10,
+       "coverage": 50.0
+      }
+     ],
+     "child_count": 10
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 43,
+     "total": 53,
+     "coverage": 81.13,
+     "children": [
+      {
+       "name": "tot_sz",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 5,
+       "coverage": 60.0
+      },
+      {
+       "name": "sel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "inc",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "place",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "sel_x_inc",
+       "type": "cross",
+       "depth": 2,
+       "covered": 16,
+       "total": 16,
+       "coverage": 100.0
+      },
+      {
+       "name": "tot_x_place",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 20,
+       "coverage": 60.0
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 10,
+     "total": 10,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "others",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "modes",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "lists",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc_pair",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 6,
+     "total": 6,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "pairs",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 1
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 17,
+     "total": 27,
+     "coverage": 62.96,
+     "children": [
+      {
+       "name": "style",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "eol",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "sz_wb",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "outside",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 4,
+       "coverage": 25.0
+      },
+      {
+       "name": "left",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "wback",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 3,
+       "coverage": 33.33
+      },
+      {
+       "name": "style_x_eol",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "eol_x_sz_wb",
+       "type": "cross",
+       "depth": 2,
+       "covered": 2,
+       "total": 4,
+       "coverage": 50.0
+      },
+      {
+       "name": "style_x_sz_wb",
+       "type": "cross",
+       "depth": 2,
+       "covered": 2,
+       "total": 4,
+       "coverage": 50.0
+      }
+     ],
+     "child_count": 9
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 0,
+     "total": 19,
+     "coverage": 0.0,
+     "children": [
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 7,
+       "coverage": 0.0
+      },
+      {
+       "name": "read_running",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "read_paused",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "wait_sw",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      },
+      {
+       "name": "wait_hs",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      }
+     ],
+     "child_count": 5
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 16,
+     "total": 24,
+     "coverage": 66.67,
+     "children": [
+      {
+       "name": "dir",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "we",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "resp",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "resp_err",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 1,
+       "coverage": 0.0
+      },
+      {
+       "name": "dma_busy",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "same_port",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 1,
+       "coverage": 0.0
+      },
+      {
+       "name": "sel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "dir_x_we_x_resp",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 8,
+       "coverage": 50.0
+      },
+      {
+       "name": "we_x_dma_busy",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 9
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 100,
+     "total": 127,
+     "coverage": 78.74,
+     "children": [
+      {
+       "name": "register",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 12,
+       "total": 14,
+       "coverage": 85.71
+      },
+      {
+       "name": "we",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "ch",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "absent",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 1,
+       "coverage": 0.0
+      },
+      {
+       "name": "alias_",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "ch_reg",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 8,
+       "total": 8,
+       "coverage": 100.0
+      },
+      {
+       "name": "register_x_we",
+       "type": "cross",
+       "depth": 2,
+       "covered": 19,
+       "total": 28,
+       "coverage": 67.86
+      },
+      {
+       "name": "ch_x_reg_x_we",
+       "type": "cross",
+       "depth": 2,
+       "covered": 52,
+       "total": 64,
+       "coverage": 81.25
+      },
+      {
+       "name": "alias_x_we",
+       "type": "cross",
+       "depth": 2,
+       "covered": 2,
+       "total": 4,
+       "coverage": 50.0
+      }
+     ],
+     "child_count": 9
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 0,
+     "total": 11,
+     "coverage": 0.0,
+     "children": [
+      {
+       "name": "register",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 3,
+       "coverage": 0.0
+      },
+      {
+       "name": "we",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "register_x_we",
+       "type": "cross",
+       "depth": 2,
+       "covered": 0,
+       "total": 6,
+       "coverage": 0.0
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 0,
+     "total": 23,
+     "coverage": 0.0,
+     "children": [
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 7,
+       "coverage": 0.0
+      },
+      {
+       "name": "channels",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      },
+      {
+       "name": "list",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "req_up",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "irq_up",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "paused",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 2,
+       "coverage": 0.0
+      },
+      {
+       "name": "late",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 0,
+       "total": 4,
+       "coverage": 0.0
+      }
+     ],
+     "child_count": 7
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 10,
+     "total": 22,
+     "coverage": 45.45,
+     "children": [
+      {
+       "name": "after_chunks",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "src",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "rest_en",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "left",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "after_x_src",
+       "type": "cross",
+       "depth": 2,
+       "covered": 3,
+       "total": 8,
+       "coverage": 37.5
+      },
+      {
+       "name": "src_x_rest_en",
+       "type": "cross",
+       "depth": 2,
+       "covered": 1,
+       "total": 4,
+       "coverage": 25.0
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 27,
+     "total": 41,
+     "coverage": 65.85,
+     "children": [
+      {
+       "name": "point",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 5,
+       "total": 7,
+       "coverage": 71.43
+      },
+      {
+       "name": "mode",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "ars_cp",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "target",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "point_x_mode",
+       "type": "cross",
+       "depth": 2,
+       "covered": 8,
+       "total": 14,
+       "coverage": 57.14
+      },
+      {
+       "name": "point_x_ars",
+       "type": "cross",
+       "depth": 2,
+       "covered": 9,
+       "total": 14,
+       "coverage": 64.29
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 5,
+     "total": 11,
+     "coverage": 45.45,
+     "children": [
+      {
+       "name": "sel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 3,
+       "coverage": 33.33
+      },
+      {
+       "name": "we",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "sel_x_we",
+       "type": "cross",
+       "depth": 2,
+       "covered": 2,
+       "total": 6,
+       "coverage": 33.33
+      }
+     ],
+     "child_count": 3
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 33,
+     "total": 42,
+     "coverage": 78.57,
+     "children": [
+      {
+       "name": "port",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "dir",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "waits",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 4,
+       "coverage": 75.0
+      },
+      {
+       "name": "load",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "port_x_dir_x_waits",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 16,
+       "coverage": 75.0
+      },
+      {
+       "name": "port_x_load_x_waits",
+       "type": "cross",
+       "depth": 2,
+       "covered": 12,
+       "total": 16,
+       "coverage": 75.0
+      }
+     ],
+     "child_count": 6
+    },
+    {
+     "name": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 144,
+     "total": 214,
+     "coverage": 67.29,
+     "children": [
+      {
+       "name": "ch",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "mode",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "sel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "inc",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      },
+      {
+       "name": "inc_src",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "tot_sz",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 4,
+       "total": 7,
+       "coverage": 57.14
+      },
+      {
+       "name": "chk_sz",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 5,
+       "total": 5,
+       "coverage": 100.0
+      },
+      {
+       "name": "tot_rel",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 5,
+       "total": 5,
+       "coverage": 100.0
+      },
+      {
+       "name": "ars",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "use_ed",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "prio",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 8,
+       "total": 8,
+       "coverage": 100.0
+      },
+      {
+       "name": "sz_inf",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "overlap",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      },
+      {
+       "name": "loops",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 3,
+       "total": 3,
+       "coverage": 100.0
+      },
+      {
+       "name": "ch_x_tot_x_inc",
+       "type": "cross",
+       "depth": 2,
+       "covered": 56,
+       "total": 112,
+       "coverage": 50.0
+      },
+      {
+       "name": "inc_src_x_tot",
+       "type": "cross",
+       "depth": 2,
+       "covered": 7,
+       "total": 14,
+       "coverage": 50.0
+      },
+      {
+       "name": "mode_x_chk",
+       "type": "cross",
+       "depth": 2,
+       "covered": 8,
+       "total": 10,
+       "coverage": 80.0
+      },
+      {
+       "name": "sel_x_inc",
+       "type": "cross",
+       "depth": 2,
+       "covered": 16,
+       "total": 16,
+       "coverage": 100.0
+      },
+      {
+       "name": "ars_x_loops",
+       "type": "cross",
+       "depth": 2,
+       "covered": 6,
+       "total": 6,
+       "coverage": 100.0
+      },
+      {
+       "name": "mode_x_ars",
+       "type": "cross",
+       "depth": 2,
+       "covered": 4,
+       "total": 4,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 20
+    }
+   ],
+   "child_count": 28
+  }
+ ],
+ "summary": {
+  "total_scopes": 202
+ }
+}

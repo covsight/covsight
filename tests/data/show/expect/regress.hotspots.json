@@ -1,0 +1,245 @@
+{
+ "database": "regress.cdb",
+ "hotspots": {
+  "low_coverage_covergroups": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+    "coverage": 22.916666666666664,
+    "weight": 1,
+    "impact_score": 77.08333333333334,
+    "gap": 77.08333333333334
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+    "coverage": 36.458333333333336,
+    "weight": 1,
+    "impact_score": 63.541666666666664,
+    "gap": 63.541666666666664
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+    "coverage": 47.916666666666664,
+    "weight": 1,
+    "impact_score": 52.083333333333336,
+    "gap": 52.083333333333336
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+    "coverage": 55.555555555555564,
+    "weight": 1,
+    "impact_score": 44.444444444444436,
+    "gap": 44.444444444444436
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+    "coverage": 61.111111111111114,
+    "weight": 1,
+    "impact_score": 38.888888888888886,
+    "gap": 38.888888888888886
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+    "coverage": 67.59259259259258,
+    "weight": 1,
+    "impact_score": 32.40740740740742,
+    "gap": 32.40740740740742
+   }
+  ],
+  "incomplete_coverpoints": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "coverage": 83.33333333333333,
+    "total_bins": 6,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+    "coverpoint": "rty",
+    "coverage": 83.33333333333333,
+    "total_bins": 6,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+    "coverpoint": "point",
+    "coverage": 80.0,
+    "total_bins": 5,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+    "coverpoint": "point",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+    "coverpoint": "mask",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+    "coverpoint": "size_x_wraps",
+    "coverage": 88.88888888888889,
+    "total_bins": 9,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+    "coverpoint": "prev",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+    "coverpoint": "withdraw",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+    "coverpoint": "route",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+    "coverpoint": "change",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   }
+  ],
+  "high_value_targets": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+    "coverpoint": "size_x_wraps",
+    "current_coverage": 88.88888888888889,
+    "remaining_bins": 1,
+    "value_score": 88.88888888888889,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "current_coverage": 83.33333333333333,
+    "remaining_bins": 1,
+    "value_score": 83.33333333333333,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+    "coverpoint": "rty",
+    "current_coverage": 83.33333333333333,
+    "remaining_bins": 1,
+    "value_score": 83.33333333333333,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+    "coverpoint": "point",
+    "current_coverage": 80.0,
+    "remaining_bins": 1,
+    "value_score": 80.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+    "coverpoint": "len",
+    "current_coverage": 80.0,
+    "remaining_bins": 1,
+    "value_score": 80.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+    "coverpoint": "point",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+    "coverpoint": "prev",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+    "coverpoint": "withdraw",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+    "coverpoint": "route",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+    "coverpoint": "change",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   }
+  ]
+ },
+ "recommendations": [
+  "Overall coverage is 67.9%. Focus on low-coverage covergroups first.",
+  "330 of 1018 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "database": "cov_top.cdb",
+ "bins": [
+  {
+   "covergroup": "cg",
+   "coverpoint": "cp_flag",
+   "bin": "hit_low",
+   "count": 8,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "cg",
+   "coverpoint": "cp_flag",
+   "bin": "hit_high",
+   "count": 2,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "cg",
+   "coverpoint": "cp_count",
+   "bin": "lo",
+   "count": 8,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "cg",
+   "coverpoint": "cp_count",
+   "bin": "never",
+   "count": 0,
+   "at_least": 1,
+   "goal_met": false
+  }
+ ],
+ "total_bins": 4
+}

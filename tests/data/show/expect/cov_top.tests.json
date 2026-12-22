@@ -1,0 +1,19 @@
+{
+ "database": "cov_top.cdb",
+ "tests": [
+  {
+   "name": "verilator",
+   "physical_name": null,
+   "status": 1,
+   "passed": true,
+   "date": null,
+   "tool": "simulator",
+   "simtime": -1.0
+  }
+ ],
+ "summary": {
+  "total_tests": 1,
+  "passed": 1,
+  "failed": 0
+ }
+}

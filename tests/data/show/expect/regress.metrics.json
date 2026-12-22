@@ -1,0 +1,31 @@
+{
+ "database": "regress.cdb",
+ "metrics": {
+  "overall": {
+   "overall_coverage": 67.87360638699924,
+   "total_bins": 1018,
+   "covered_bins": 688,
+   "uncovered_bins": 330,
+   "coverage_percentage": 67.58349705304518,
+   "total_hits": 4254384,
+   "average_hits_per_bin": 6183.697674418605
+  },
+  "functional": {
+   "total_covergroups": 28,
+   "total_crosses": 44,
+   "total_coverpoints": 129,
+   "fully_covered_coverpoints": 72,
+   "partially_covered_coverpoints": 33,
+   "empty_coverpoints": 24,
+   "coverpoint_completion_rate": 55.81395348837209
+  },
+  "bin_distribution": {
+   "min_hits": 0,
+   "max_hits": 212115,
+   "median_hits": 58,
+   "bins_with_zero_hits": 330,
+   "bins_with_single_hit": 21,
+   "bins_with_multiple_hits": 667
+  }
+ }
+}

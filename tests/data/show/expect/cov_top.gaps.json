@@ -1,0 +1,22 @@
+{
+ "database": "cov_top.cdb",
+ "summary": {
+  "overall_coverage": 75.0,
+  "total_bins": 4,
+  "covered_bins": 3,
+  "uncovered_bins": 1,
+  "total_coverpoints": 2,
+  "partial_coverpoints": 1,
+  "total_crosses": 0,
+  "partial_crosses": 0
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "cg",
+   "coverpoint": "cp_count",
+   "bin": "never",
+   "at_least": 1,
+   "count": 0
+  }
+ ]
+}

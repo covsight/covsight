@@ -1,0 +1,1104 @@
+{
+ "database": "regress.cdb",
+ "summary": {
+  "overall_coverage": 67.58349705304518,
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "uncovered_bins": 330,
+  "total_coverpoints": 129,
+  "partial_coverpoints": 33,
+  "total_crosses": 44,
+  "partial_crosses": 28
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "only_word",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "first",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "middle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "point",
+   "bin": "last",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "desc",
+   "bin": "desc_fetch",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "desc",
+   "bin": "desc_write_back",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if0,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if0,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if1,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port_x_dir",
+   "bin": "<if1,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,last>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<read,only_word>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,last>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,middle>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "dir_x_point",
+   "bin": "<write,only_word>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "sz",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "a0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "a1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "am0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "am1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register",
+   "bin": "desc",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a0,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<a1,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am0,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<am1,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr_off,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<csr_off,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<desc,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,before_first>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,between>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,in_chunk>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverpoint": "register_x_point",
+   "bin": "<sz,stopped>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "running",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "at_stall",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "updates",
+   "bin": "off",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "sel",
+   "bin": "a0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "sel",
+   "bin": "a1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<no,a0>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<no,a1>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<yes,a0>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverpoint": "stall_x_sel",
+   "bin": "<yes,a1>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "stray",
+   "bin": "ignored",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverpoint": "stray",
+   "bin": "taken",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "hs_plain",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "outside",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "wback",
+   "bin": "quiet",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverpoint": "wback",
+   "bin": "req_in_wb",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "fetch_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "fetch_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "data_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "data_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "wb_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "point",
+   "bin": "wb_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_running",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_running",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_paused",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "read_paused",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "held",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "arrived",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_sw",
+   "bin": "resume_selected_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "held",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "arrived",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverpoint": "wait_hs",
+   "bin": "resume_selected_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "resp_err",
+   "bin": "di7_err",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverpoint": "same_port",
+   "bin": "di7_same_port",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverpoint": "absent",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "global_",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "ch_csr",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register",
+   "bin": "ch_other",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "we",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "we",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_csr,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_csr,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_other,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<ch_other,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<global_,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverpoint": "register_x_we",
+   "bin": "<global_,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "idle",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "fetch_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "fetch_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "data_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "data_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "wb_sw",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "point",
+   "bin": "wb_hs",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "all",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "one",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "channels",
+   "bin": "several",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "list",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "list",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "req_up",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "req_up",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "irq_up",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "irq_up",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "paused",
+   "bin": "no",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "paused",
+   "bin": "yes",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "none",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_if1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverpoint": "late",
+   "bin": "late_write_back",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<c2_3,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<c4_up,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<none,desc>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<none,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "after_x_src",
+   "bin": "<one,sw>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<desc,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<sw,off>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverpoint": "src_x_rest_en",
+   "bin": "<sw,on>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel",
+   "bin": "partial",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<partial,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<partial,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<zero,read>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverpoint": "sel_x_we",
+   "bin": "<zero,write>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  }
+ ],
+ "filter": {
+  "threshold": 50.0,
+  "description": "Showing coverpoints with coverage < 50.0%"
+ }
+}

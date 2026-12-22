@@ -1,0 +1,430 @@
+{
+ "database": "pss1.cdb",
+ "covergroups": [
+  {
+   "name": "xfer_cg",
+   "coverage": 90.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "cp_words",
+     "coverage": 100.0,
+     "bin_count": 3,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "cp_ch",
+     "coverage": 75.0,
+     "bin_count": 4,
+     "covered_bin_count": 3
+    },
+    {
+     "name": "cp_src",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "cp_dst",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    }
+   ],
+   "crosses": [
+    {
+     "name": "x_ports",
+     "coverage": 75.0,
+     "crossed": [
+      "cp_src",
+      "cp_dst"
+     ],
+     "bin_count": 4,
+     "covered_bin_count": 3
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 1,
+    "total_bins": 15,
+    "covered_bins": 13
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverage": 59.09090909090909,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "addr",
+     "coverage": 68.18181818181819,
+     "bin_count": 66,
+     "covered_bin_count": 45
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 68,
+    "covered_bins": 46
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "mask",
+     "coverage": 0.0,
+     "bin_count": 66,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 68,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverage": 65.9090909090909,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ch_en",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "dst_sel",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "src_sel",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "inc_dst",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "inc_src",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "mode",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ars",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "use_ed",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "sz_wb",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "stop",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "busy",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "done",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "err",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "prio",
+     "coverage": 50.0,
+     "bin_count": 8,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "rest_en",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ine_err",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ine_done",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "ine_chk_done",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "int_err",
+     "coverage": 50.0,
+     "bin_count": 4,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "int_done",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    },
+    {
+     "name": "int_chk_done",
+     "coverage": 100.0,
+     "bin_count": 4,
+     "covered_bin_count": 4
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 22,
+    "total_crosses": 0,
+    "total_bins": 90,
+    "covered_bins": 58
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "ptr",
+     "coverage": 0.0,
+     "bin_count": 66,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 68,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "ptr",
+     "coverage": 0.0,
+     "bin_count": 64,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "en",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 3,
+    "total_crosses": 0,
+    "total_bins": 70,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverage": 52.88461538461539,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "tot_sz",
+     "coverage": 61.53846153846154,
+     "bin_count": 26,
+     "covered_bin_count": 16
+    },
+    {
+     "name": "rsvd_12",
+     "coverage": 50.0,
+     "bin_count": 10,
+     "covered_bin_count": 5
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 50.0,
+     "bin_count": 20,
+     "covered_bin_count": 10
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 0,
+    "total_bins": 58,
+    "covered_bins": 32
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 0.0,
+     "bin_count": 2,
+     "covered_bin_count": 0
+    },
+    {
+     "name": "pause",
+     "coverage": 0.0,
+     "bin_count": 4,
+     "covered_bin_count": 0
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 6,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverage": 49.21875,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "ch",
+     "coverage": 48.4375,
+     "bin_count": 64,
+     "covered_bin_count": 31
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 66,
+    "covered_bins": 32
+   }
+  },
+  {
+   "name": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverage": 51.5625,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "access",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    },
+    {
+     "name": "ch",
+     "coverage": 53.125,
+     "bin_count": 64,
+     "covered_bin_count": 34
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 66,
+    "covered_bins": 35
+   }
+  }
+ ],
+ "summary": {
+  "total_covergroups": 10,
+  "overall_coverage": 36.86658653846153
+ }
+}

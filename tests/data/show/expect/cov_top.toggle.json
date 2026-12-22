@@ -1,0 +1,101 @@
+{
+ "database": "cov_top.cdb",
+ "summary": {
+  "total_signals": 4,
+  "fully_toggled": 3,
+  "partially_toggled": 1,
+  "not_toggled": 0,
+  "bins": {
+   "covered": 13,
+   "total": 14,
+   "coverage": 92.86
+  },
+  "coverage_percentage": 92.86
+ },
+ "signals": [
+  {
+   "signal": "cov_top.state",
+   "status": "full",
+   "width": 1,
+   "file": "cov_top.sv",
+   "line": 11,
+   "untoggled": [],
+   "bits": [
+    {
+     "bit": null,
+     "rise": 1,
+     "fall": 1,
+     "toggled": true
+    }
+   ]
+  },
+  {
+   "signal": "cov_top.clk",
+   "status": "full",
+   "width": 1,
+   "file": "cov_top.sv",
+   "line": 6,
+   "untoggled": [],
+   "bits": [
+    {
+     "bit": null,
+     "rise": 10,
+     "fall": 10,
+     "toggled": true
+    }
+   ]
+  },
+  {
+   "signal": "cov_top.count",
+   "status": "partial",
+   "width": 4,
+   "file": "cov_top.sv",
+   "line": 7,
+   "untoggled": [
+    "[3] 1->0"
+   ],
+   "bits": [
+    {
+     "bit": "0",
+     "rise": 5,
+     "fall": 5,
+     "toggled": true
+    },
+    {
+     "bit": "1",
+     "rise": 3,
+     "fall": 2,
+     "toggled": true
+    },
+    {
+     "bit": "2",
+     "rise": 1,
+     "fall": 1,
+     "toggled": true
+    },
+    {
+     "bit": "3",
+     "rise": 1,
+     "fall": 0,
+     "toggled": false
+    }
+   ]
+  },
+  {
+   "signal": "cov_top.flag",
+   "status": "full",
+   "width": 1,
+   "file": "cov_top.sv",
+   "line": 8,
+   "untoggled": [],
+   "bits": [
+    {
+     "bit": null,
+     "rise": 2,
+     "fall": 2,
+     "toggled": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "database": "regress.cdb",
+ "overall": {
+  "covered": 0,
+  "total": 0,
+  "coverage": 0.0
+ },
+ "by_kind": {},
+ "instances": [],
+ "files": [],
+ "note": "No code coverage in this database."
+}

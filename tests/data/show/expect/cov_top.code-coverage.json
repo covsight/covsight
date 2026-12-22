@@ -1,0 +1,99 @@
+{
+ "database": "cov_top.cdb",
+ "overall": {
+  "covered": 38,
+  "total": 40,
+  "coverage": 95.0
+ },
+ "by_kind": {
+  "line": {
+   "covered": 11,
+   "total": 11,
+   "coverage": 100.0
+  },
+  "branch": {
+   "covered": 7,
+   "total": 8,
+   "coverage": 87.5
+  },
+  "expression": {
+   "covered": 5,
+   "total": 5,
+   "coverage": 100.0
+  },
+  "toggle": {
+   "covered": 13,
+   "total": 14,
+   "coverage": 92.86
+  },
+  "fsm_state": {
+   "covered": 2,
+   "total": 2,
+   "coverage": 100.0
+  }
+ },
+ "instances": [
+  {
+   "instance": "cov_top",
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0
+    },
+    "toggle": {
+     "covered": 13,
+     "total": 14,
+     "coverage": 92.86
+    },
+    "fsm_state": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   }
+  }
+ ],
+ "files": [
+  {
+   "file": "cov_top.sv",
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0
+    },
+    "toggle": {
+     "covered": 13,
+     "total": 14,
+     "coverage": 92.86
+    },
+    "fsm_state": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "database": "pss1.cdb",
+ "summary": {
+  "cover": {
+   "total": 0,
+   "covered": 0,
+   "coverage": 0.0
+  },
+  "assert": {
+   "total": 0,
+   "passed": 0,
+   "failed": 0,
+   "not_exercised": 0
+  }
+ },
+ "assertions": []
+}

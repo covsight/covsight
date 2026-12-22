@@ -1,0 +1,84 @@
+{
+ "database": "regress.cdb",
+ "hotspots": {
+  "low_coverage_covergroups": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   }
+  ],
+  "incomplete_coverpoints": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "coverage": 83.33333333333333,
+    "total_bins": 6,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+    "coverpoint": "rty",
+    "coverage": 83.33333333333333,
+    "total_bins": 6,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+    "coverpoint": "point",
+    "coverage": 80.0,
+    "total_bins": 5,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   }
+  ],
+  "high_value_targets": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+    "coverpoint": "size_x_wraps",
+    "current_coverage": 88.88888888888889,
+    "remaining_bins": 1,
+    "value_score": 88.88888888888889,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "current_coverage": 83.33333333333333,
+    "remaining_bins": 1,
+    "value_score": 83.33333333333333,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+    "coverpoint": "rty",
+    "current_coverage": 83.33333333333333,
+    "remaining_bins": 1,
+    "value_score": 83.33333333333333,
+    "reason": "Only 1 bins left to reach 100%"
+   }
+  ]
+ },
+ "recommendations": [
+  "Overall coverage is 67.9%. Focus on low-coverage covergroups first.",
+  "330 of 1018 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "database": "cov_top.cdb",
+ "hotspots": {
+  "low_coverage_covergroups": [
+   {
+    "covergroup": "cg",
+    "coverage": 75.0,
+    "weight": 1,
+    "impact_score": 25.0,
+    "gap": 25.0
+   }
+  ],
+  "incomplete_coverpoints": [
+   {
+    "covergroup": "cg",
+    "coverpoint": "cp_count",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   }
+  ],
+  "high_value_targets": [
+   {
+    "covergroup": "cg",
+    "coverpoint": "cp_count",
+    "current_coverage": 50.0,
+    "remaining_bins": 1,
+    "value_score": 50.0,
+    "reason": "Only 1 bins left to reach 100%"
+   }
+  ]
+ },
+ "recommendations": [
+  "Overall coverage is 75.0%. Focus on low-coverage covergroups first.",
+  "1 of 4 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+ ]
+}

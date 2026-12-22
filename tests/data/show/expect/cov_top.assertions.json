@@ -1,0 +1,28 @@
+{
+ "database": "cov_top.cdb",
+ "summary": {
+  "cover": {
+   "total": 1,
+   "covered": 1,
+   "coverage": 100.0
+  },
+  "assert": {
+   "total": 0,
+   "passed": 0,
+   "failed": 0,
+   "not_exercised": 0
+  }
+ },
+ "assertions": [
+  {
+   "name": "cov_top.cover@cov_top.sv:42",
+   "kind": "cover",
+   "status": "covered",
+   "counts": {
+    "cover": 1
+   },
+   "file": "cov_top.sv",
+   "line": 42
+  }
+ ]
+}

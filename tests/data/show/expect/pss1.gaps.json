@@ -1,0 +1,2529 @@
+{
+ "database": "pss1.cdb",
+ "summary": {
+  "overall_coverage": 37.565217391304344,
+  "total_bins": 575,
+  "covered_bins": 216,
+  "uncovered_bins": 359,
+  "total_coverpoints": 45,
+  "partial_coverpoints": 26,
+  "total_crosses": 1,
+  "partial_crosses": 1
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "xfer_cg",
+   "coverpoint": "cp_ch",
+   "bin": "ch[3]",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "xfer_cg",
+   "coverpoint": "x_ports",
+   "bin": "<auto[0],auto[0]>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "bit31=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+   "coverpoint": "addr",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "access",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit1=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit2=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit3=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit4=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit5=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit6=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit7=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit8=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit9=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit10=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit11=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit12=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit12=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit13=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit13=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit14=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit14=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit15=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit16=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit17=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit18=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit19=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit20=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit21=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit22=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit23=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit24=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit25=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit26=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit27=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit28=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit29=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit30=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit31=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "bit31=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+   "coverpoint": "mask",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "inc_dst",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "inc_dst",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "inc_src",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "inc_src",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "mode",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "mode",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ars",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ars",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "use_ed",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "use_ed",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "sz_wb",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "sz_wb",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "stop",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "stop",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "busy",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "busy",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "err",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "err",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "prio",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "prio",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "prio",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "prio",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "rest_en",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "rest_en",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_err",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_err",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_done",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_done",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_chk_done",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "ine_chk_done",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "int_err",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+   "coverpoint": "int_err",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "access",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit1=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit2=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit3=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit4=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit5=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit6=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit7=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit8=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit9=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit10=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit11=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit12=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit12=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit13=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit13=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit14=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit14=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit15=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit16=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit17=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit18=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit19=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit20=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit21=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit22=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit23=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit24=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit25=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit26=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit27=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit28=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit29=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit30=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit31=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit31=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+   "coverpoint": "ptr",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "access",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit1=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit2=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit3=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit4=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit5=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit6=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit7=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit8=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit9=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit10=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit11=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit12=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit12=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit13=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit13=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit14=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit14=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit15=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit16=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit17=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit18=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit19=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit20=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit21=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit22=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit23=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit24=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit25=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit26=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit27=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit28=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit29=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit30=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "ptr",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "en",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "en",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "en",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+   "coverpoint": "en",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "tot_sz",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "rsvd_12",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "rsvd_12",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "rsvd_12",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "rsvd_12",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "rsvd_12",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit1=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit2=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+   "coverpoint": "chk_sz",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "access",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "pause",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "pause",
+   "bin": "bit0=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "pause",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+   "coverpoint": "pause",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "access",
+   "bin": "read",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit0=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit1=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit2=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit3=0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit12=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit13=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit14=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+   "coverpoint": "ch",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "access",
+   "bin": "write",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit3=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit4=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit5=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit6=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit7=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit8=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit9=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit10=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit11=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit12=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit13=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit14=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit15=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit16=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit17=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit18=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit19=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit20=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit21=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit22=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit23=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit24=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit25=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit26=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit27=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit28=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit29=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "bit30=1",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+   "coverpoint": "ch",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0
+  }
+ ]
+}

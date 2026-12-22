@@ -1,0 +1,16 @@
+{
+ "database": "cov_top.cdb",
+ "hierarchy": [
+  {
+   "name": "cov_top",
+   "type": "instance",
+   "depth": 0,
+   "covered": 42,
+   "total": 45,
+   "coverage": 93.33
+  }
+ ],
+ "summary": {
+  "total_scopes": 1
+ }
+}

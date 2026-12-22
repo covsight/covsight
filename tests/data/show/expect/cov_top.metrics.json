@@ -1,0 +1,80 @@
+{
+ "database": "cov_top.cdb",
+ "metrics": {
+  "overall": {
+   "overall_coverage": 75.0,
+   "total_bins": 4,
+   "covered_bins": 3,
+   "uncovered_bins": 1,
+   "coverage_percentage": 75.0,
+   "total_hits": 18,
+   "average_hits_per_bin": 6.0
+  },
+  "functional": {
+   "total_covergroups": 1,
+   "total_crosses": 0,
+   "total_coverpoints": 2,
+   "fully_covered_coverpoints": 1,
+   "partially_covered_coverpoints": 1,
+   "empty_coverpoints": 0,
+   "coverpoint_completion_rate": 50.0
+  },
+  "bin_distribution": {
+   "min_hits": 0,
+   "max_hits": 8,
+   "median_hits": 8,
+   "bins_with_zero_hits": 1,
+   "bins_with_single_hit": 0,
+   "bins_with_multiple_hits": 3
+  },
+  "code": {
+   "overall": {
+    "covered": 38,
+    "total": 40,
+    "coverage": 95.0
+   },
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0,
+     "min_hits": 1,
+     "max_hits": 20,
+     "median_hits": 1
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5,
+     "min_hits": 0,
+     "max_hits": 8,
+     "median_hits": 2
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0,
+     "min_hits": 2,
+     "max_hits": 10,
+     "median_hits": 6
+    },
+    "toggle": {
+     "covered": 13,
+     "total": 14,
+     "coverage": 92.86,
+     "min_hits": 0,
+     "max_hits": 10,
+     "median_hits": 2
+    },
+    "fsm_state": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0,
+     "min_hits": 1,
+     "max_hits": 1,
+     "median_hits": 1
+    }
+   }
+  }
+ }
+}

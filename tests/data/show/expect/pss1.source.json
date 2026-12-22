@@ -1,0 +1,667 @@
+{
+ "database": "pss1.cdb",
+ "files": [
+  {
+   "file": "/work/registers/labs/12-coverage/../08-resources/pss/pss_top/actions/dma.pss",
+   "by_kind": {
+    "line": {
+     "covered": 7,
+     "total": 18,
+     "coverage": 38.89
+    },
+    "branch": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   },
+   "lines": [
+    {
+     "line": 47,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 48,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 49,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 50,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 51,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 52,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 53,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 54,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 55,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 56,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 57,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 61,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 62,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 63,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 64,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 65,
+     "count": 16,
+     "status": "covered",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "3/0",
+       "col": 0,
+       "rows": [
+        {
+         "name": "else",
+         "count": 12,
+         "covered": true
+        },
+        {
+         "name": "then",
+         "count": 4,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 66,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 67,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    }
+   ]
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/../10-memory/pss/pss_top/actions/mem.pss",
+   "by_kind": {
+    "line": {
+     "covered": 14,
+     "total": 26,
+     "coverage": 53.85
+    }
+   },
+   "lines": [
+    {
+     "line": 38,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 39,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 40,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 41,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 42,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 43,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 49,
+     "count": 8,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 54,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 55,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 56,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 57,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 58,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 59,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 60,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 61,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 62,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 63,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 64,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 65,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 70,
+     "count": 1,
+     "status": "covered",
+     "annotations": []
+    }
+   ]
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/../10-memory/pss/pss_top/actions/xfer.pss",
+   "by_kind": {
+    "line": {
+     "covered": 17,
+     "total": 18,
+     "coverage": 94.44
+    },
+    "branch": {
+     "covered": 1,
+     "total": 2,
+     "coverage": 50.0
+    }
+   },
+   "lines": [
+    {
+     "line": 38,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 39,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 40,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 41,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 42,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 43,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 44,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 45,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 46,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 49,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 50,
+     "count": 39,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 52,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 54,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 55,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 56,
+     "count": 39,
+     "status": "covered",
+     "annotations": []
+    },
+    {
+     "line": 57,
+     "count": 39,
+     "status": "partial",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "body/12/1",
+       "col": 0,
+       "rows": [
+        {
+         "name": "else",
+         "count": 39,
+         "covered": true
+        },
+        {
+         "name": "then",
+         "count": 0,
+         "covered": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 59,
+     "count": 4,
+     "status": "covered",
+     "annotations": []
+    }
+   ]
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/rundir/platform.pss-regs/wb_dma_regs_pkg.pss",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 22,
+     "coverage": 0.0
+    },
+    "branch": {
+     "covered": 0,
+     "total": 18,
+     "coverage": 0.0
+    }
+   },
+   "lines": [
+    {
+     "line": 104,
+     "count": 0,
+     "status": "missed",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "0",
+       "col": 0,
+       "rows": [
+        {
+         "name": "0",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "1",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "2",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "3",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "4",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "5",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "6",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "7",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "default",
+         "count": 0,
+         "covered": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 105,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 106,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 107,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 108,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 109,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 110,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 111,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 112,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 113,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 118,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 119,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 134,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 135,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 136,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 137,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 138,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 139,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 140,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 145,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 146,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 147,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    }
+   ]
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/rundir/platform.pss-regs/wb_dma_regs_pkg_top.pss",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 6,
+     "coverage": 0.0
+    }
+   },
+   "lines": [
+    {
+     "line": 19,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 20,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 21,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 22,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 23,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 24,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    }
+   ]
+  }
+ ]
+}

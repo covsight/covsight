@@ -1,0 +1,35 @@
+{
+ "database": "cov_top.cdb",
+ "covergroups": [
+  {
+   "name": "cg",
+   "coverage": 75.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "cp_flag",
+     "coverage": 100.0,
+     "bin_count": 2,
+     "covered_bin_count": 2
+    },
+    {
+     "name": "cp_count",
+     "coverage": 50.0,
+     "bin_count": 2,
+     "covered_bin_count": 1
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 4,
+    "covered_bins": 3
+   }
+  }
+ ],
+ "summary": {
+  "total_covergroups": 1,
+  "overall_coverage": 75.0
+ }
+}

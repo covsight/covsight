@@ -1,0 +1,189 @@
+{
+ "database": "pss1.cdb",
+ "overall": {
+  "covered": 41,
+  "total": 114,
+  "coverage": 35.96
+ },
+ "by_kind": {
+  "line": {
+   "covered": 38,
+   "total": 92,
+   "coverage": 41.3
+  },
+  "branch": {
+   "covered": 3,
+   "total": 22,
+   "coverage": 13.64
+  }
+ },
+ "instances": [
+  {
+   "instance": "addr_reg_pkg",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 2,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "instance": "pss_top",
+   "by_kind": {
+    "line": {
+     "covered": 20,
+     "total": 43,
+     "coverage": 46.51
+    },
+    "branch": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   }
+  },
+  {
+   "instance": "route",
+   "by_kind": {
+    "line": {
+     "covered": 1,
+     "total": 1,
+     "coverage": 100.0
+    }
+   }
+  },
+  {
+   "instance": "wb_dma_regs_pkg::wb_dma_ch_regs_c",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 12,
+     "coverage": 0.0
+    },
+    "branch": {
+     "covered": 0,
+     "total": 10,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "instance": "wb_dma_regs_pkg::wb_dma_regs_c",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 10,
+     "coverage": 0.0
+    },
+    "branch": {
+     "covered": 0,
+     "total": 8,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "instance": "wb_dma_regs_pkg_top",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 6,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "instance": "xfer",
+   "by_kind": {
+    "line": {
+     "covered": 17,
+     "total": 18,
+     "coverage": 94.44
+    },
+    "branch": {
+     "covered": 1,
+     "total": 2,
+     "coverage": 50.0
+    }
+   }
+  }
+ ],
+ "files": [
+  {
+   "file": "(unknown)",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 2,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/../08-resources/pss/pss_top/actions/dma.pss",
+   "by_kind": {
+    "line": {
+     "covered": 7,
+     "total": 18,
+     "coverage": 38.89
+    },
+    "branch": {
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    }
+   }
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/../10-memory/pss/pss_top/actions/mem.pss",
+   "by_kind": {
+    "line": {
+     "covered": 14,
+     "total": 26,
+     "coverage": 53.85
+    }
+   }
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/../10-memory/pss/pss_top/actions/xfer.pss",
+   "by_kind": {
+    "line": {
+     "covered": 17,
+     "total": 18,
+     "coverage": 94.44
+    },
+    "branch": {
+     "covered": 1,
+     "total": 2,
+     "coverage": 50.0
+    }
+   }
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/rundir/platform.pss-regs/wb_dma_regs_pkg.pss",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 22,
+     "coverage": 0.0
+    },
+    "branch": {
+     "covered": 0,
+     "total": 18,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "file": "/work/registers/labs/12-coverage/rundir/platform.pss-regs/wb_dma_regs_pkg_top.pss",
+   "by_kind": {
+    "line": {
+     "covered": 0,
+     "total": 6,
+     "coverage": 0.0
+    }
+   }
+  }
+ ]
+}

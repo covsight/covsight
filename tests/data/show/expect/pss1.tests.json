@@ -1,0 +1,21 @@
+{
+ "database": "pss1.cdb",
+ "tests": [
+  {
+   "name": "pss_top::cov.1",
+   "physical_name": "pssc cov from-trace",
+   "status": 5,
+   "passed": false,
+   "date": "20261208153305",
+   "seed": "1",
+   "tool": "pssc",
+   "timeunit": "ns",
+   "comment": "pssc cov from-trace"
+  }
+ ],
+ "summary": {
+  "total_tests": 1,
+  "passed": 0,
+  "failed": 1
+ }
+}

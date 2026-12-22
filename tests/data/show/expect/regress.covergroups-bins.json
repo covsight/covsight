@@ -1,0 +1,6732 @@
+{
+ "database": "regress.cdb",
+ "covergroups": [
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverage": 98.14814814814815,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "winner_pri",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "p[0]",
+       "count": 587,
+       "at_least": 1
+      },
+      {
+       "name": "p[1]",
+       "count": 800,
+       "at_least": 1
+      },
+      {
+       "name": "p[2]",
+       "count": 775,
+       "at_least": 1
+      },
+      {
+       "name": "p[3]",
+       "count": 582,
+       "at_least": 1
+      },
+      {
+       "name": "p[4]",
+       "count": 740,
+       "at_least": 1
+      },
+      {
+       "name": "p[5]",
+       "count": 685,
+       "at_least": 1
+      },
+      {
+       "name": "p[6]",
+       "count": 594,
+       "at_least": 1
+      },
+      {
+       "name": "p[7]",
+       "count": 777,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "contenders",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "n[0]",
+       "count": 4051,
+       "at_least": 1
+      },
+      {
+       "name": "n[1]",
+       "count": 975,
+       "at_least": 1
+      },
+      {
+       "name": "n[2]",
+       "count": 344,
+       "at_least": 1
+      },
+      {
+       "name": "n[3]",
+       "count": 170,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "rr",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "d[0]",
+       "count": 70,
+       "at_least": 1
+      },
+      {
+       "name": "d[1]",
+       "count": 38,
+       "at_least": 1
+      },
+      {
+       "name": "d[2]",
+       "count": 39,
+       "at_least": 1
+      },
+      {
+       "name": "d[3]",
+       "count": 23,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "won_by",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "alone",
+       "count": 4051,
+       "at_least": 1
+      },
+      {
+       "name": "priority_",
+       "count": 1302,
+       "at_least": 1
+      },
+      {
+       "name": "rr",
+       "count": 113,
+       "at_least": 1
+      },
+      {
+       "name": "both",
+       "count": 74,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "winner",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 1770,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 3770,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "takeover",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 4637,
+       "at_least": 1
+      },
+      {
+       "name": "between_chunks",
+       "count": 155,
+       "at_least": 1
+      },
+      {
+       "name": "at_end",
+       "count": 748,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "prev_chk",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 66,
+       "at_least": 1
+      },
+      {
+       "name": "some",
+       "count": 5474,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "winner_x_won_by",
+     "coverage": 100.0,
+     "crossed": [
+      "winner",
+      "won_by"
+     ],
+     "bins": [
+      {
+       "name": "<hs,alone>",
+       "count": 3070,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,both>",
+       "count": 48,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,priority_>",
+       "count": 583,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,rr>",
+       "count": 69,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,alone>",
+       "count": 981,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,both>",
+       "count": 26,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,priority_>",
+       "count": 719,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,rr>",
+       "count": 44,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "takeover_x_chk",
+     "coverage": 83.33333333333333,
+     "crossed": [
+      "takeover",
+      "prev_chk"
+     ],
+     "bins": [
+      {
+       "name": "<at_end,some>",
+       "count": 747,
+       "at_least": 1
+      },
+      {
+       "name": "<at_end,zero>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<between_chunks,some>",
+       "count": 155,
+       "at_least": 1
+      },
+      {
+       "name": "<between_chunks,zero>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<no,some>",
+       "count": 4572,
+       "at_least": 1
+      },
+      {
+       "name": "<no,zero>",
+       "count": 65,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 2,
+    "total_bins": 41,
+    "covered_bins": 40
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "winner",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 789,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 700,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "others",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 564,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 597,
+       "at_least": 1
+      },
+      {
+       "name": "mixed",
+       "count": 328,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "winner_x_others",
+     "coverage": 100.0,
+     "crossed": [
+      "winner",
+      "others"
+     ],
+     "bins": [
+      {
+       "name": "<hs,hs>",
+       "count": 278,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,mixed>",
+       "count": 121,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,sw>",
+       "count": 301,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,hs>",
+       "count": 319,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,mixed>",
+       "count": 207,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,sw>",
+       "count": 263,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 11
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverage": 22.916666666666664,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "port",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "if0",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "if1",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "dir",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "only_word",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "first",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "middle",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "last",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "desc",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "desc_fetch",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "desc_write_back",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "rty",
+     "coverage": 83.33333333333333,
+     "bins": [
+      {
+       "name": "write_if1",
+       "count": 5507,
+       "at_least": 1
+      },
+      {
+       "name": "read_if0",
+       "count": 10305,
+       "at_least": 1
+      },
+      {
+       "name": "read_if1",
+       "count": 5622,
+       "at_least": 1
+      },
+      {
+       "name": "write_if0",
+       "count": 10155,
+       "at_least": 1
+      },
+      {
+       "name": "in_fetch",
+       "count": 1181,
+       "at_least": 1
+      },
+      {
+       "name": "in_write_back",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "rty_times",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "once",
+       "count": 18834,
+       "at_least": 1
+      },
+      {
+       "name": "more",
+       "count": 13936,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "port_x_dir",
+     "coverage": 0.0,
+     "crossed": [
+      "port",
+      "dir"
+     ],
+     "bins": [
+      {
+       "name": "<if0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,write>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "dir_x_point",
+     "coverage": 0.0,
+     "crossed": [
+      "dir",
+      "point"
+     ],
+     "bins": [
+      {
+       "name": "<read,first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<read,last>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<read,middle>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<read,only_word>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<write,first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<write,last>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<write,middle>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<write,only_word>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 2,
+    "total_bins": 30,
+    "covered_bins": 7
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy",
+   "coverage": 90.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 80.0,
+     "bins": [
+      {
+       "name": "idle",
+       "count": 2632,
+       "at_least": 1
+      },
+      {
+       "name": "armed_idle",
+       "count": 33197,
+       "at_least": 1
+      },
+      {
+       "name": "at_edge",
+       "count": 4270,
+       "at_least": 1
+      },
+      {
+       "name": "in_service",
+       "count": 37204,
+       "at_least": 1
+      },
+      {
+       "name": "paused",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "busy",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 38097,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 39206,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 7,
+    "covered_bins": 6
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
+   "coverage": 36.458333333333336,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 25.0,
+     "bins": [
+      {
+       "name": "csr",
+       "count": 133,
+       "at_least": 1
+      },
+      {
+       "name": "csr_off",
+       "count": 42,
+       "at_least": 1
+      },
+      {
+       "name": "sz",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "a0",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "a1",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "am0",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "am1",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "desc",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "point",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "before_first",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "in_chunk",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "between",
+       "count": 133,
+       "at_least": 1
+      },
+      {
+       "name": "stopped",
+       "count": 40,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_point",
+     "coverage": 9.375,
+     "crossed": [
+      "register",
+      "point"
+     ],
+     "bins": [
+      {
+       "name": "<a0,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a0,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a0,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a0,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a1,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a1,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a1,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a1,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am0,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am0,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am0,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am0,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am1,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am1,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am1,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<am1,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,between>",
+       "count": 133,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr_off,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr_off,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr_off,in_chunk>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<csr_off,stopped>",
+       "count": 40,
+       "at_least": 1
+      },
+      {
+       "name": "<desc,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<desc,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<desc,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<desc,stopped>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sz,before_first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sz,between>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sz,in_chunk>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sz,stopped>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 44,
+    "covered_bins": 8
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
+   "coverage": 92.36111111111111,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "side",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "src",
+       "count": 440,
+       "at_least": 1
+      },
+      {
+       "name": "dst",
+       "count": 388,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mask",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "contiguous",
+       "count": 828,
+       "at_least": 1
+      },
+      {
+       "name": "with_holes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "size",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "b16",
+       "count": 223,
+       "at_least": 1
+      },
+      {
+       "name": "b32_256",
+       "count": 514,
+       "at_least": 1
+      },
+      {
+       "name": "b512_up",
+       "count": 91,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "start_offset",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "base",
+       "count": 77,
+       "at_least": 1
+      },
+      {
+       "name": "inside_",
+       "count": 672,
+       "at_least": 1
+      },
+      {
+       "name": "last_word",
+       "count": 79,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "wraps",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 355,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 211,
+       "at_least": 1
+      },
+      {
+       "name": "many",
+       "count": 262,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "other_side",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "other_mask",
+       "count": 156,
+       "at_least": 1
+      },
+      {
+       "name": "no_ring",
+       "count": 596,
+       "at_least": 1
+      },
+      {
+       "name": "same_mask",
+       "count": 76,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "side_x_size",
+     "coverage": 100.0,
+     "crossed": [
+      "side",
+      "size"
+     ],
+     "bins": [
+      {
+       "name": "<dst,b16>",
+       "count": 99,
+       "at_least": 1
+      },
+      {
+       "name": "<dst,b32_256>",
+       "count": 245,
+       "at_least": 1
+      },
+      {
+       "name": "<dst,b512_up>",
+       "count": 44,
+       "at_least": 1
+      },
+      {
+       "name": "<src,b16>",
+       "count": 124,
+       "at_least": 1
+      },
+      {
+       "name": "<src,b32_256>",
+       "count": 269,
+       "at_least": 1
+      },
+      {
+       "name": "<src,b512_up>",
+       "count": 47,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "size_x_wraps",
+     "coverage": 88.88888888888889,
+     "crossed": [
+      "size",
+      "wraps"
+     ],
+     "bins": [
+      {
+       "name": "<b16,many>",
+       "count": 167,
+       "at_least": 1
+      },
+      {
+       "name": "<b16,none>",
+       "count": 37,
+       "at_least": 1
+      },
+      {
+       "name": "<b16,one>",
+       "count": 19,
+       "at_least": 1
+      },
+      {
+       "name": "<b32_256,many>",
+       "count": 95,
+       "at_least": 1
+      },
+      {
+       "name": "<b32_256,none>",
+       "count": 255,
+       "at_least": 1
+      },
+      {
+       "name": "<b32_256,one>",
+       "count": 164,
+       "at_least": 1
+      },
+      {
+       "name": "<b512_up,many>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<b512_up,none>",
+       "count": 63,
+       "at_least": 1
+      },
+      {
+       "name": "<b512_up,one>",
+       "count": 28,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 2,
+    "total_bins": 31,
+    "covered_bins": 29
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
+   "coverage": 91.66666666666667,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "c[0]",
+       "count": 304,
+       "at_least": 1
+      },
+      {
+       "name": "c[1]",
+       "count": 323,
+       "at_least": 1
+      },
+      {
+       "name": "c[2]",
+       "count": 304,
+       "at_least": 1
+      },
+      {
+       "name": "c[3]",
+       "count": 291,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "prev",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "done",
+       "count": 1182,
+       "at_least": 1
+      },
+      {
+       "name": "stop",
+       "count": 14,
+       "at_least": 1
+      },
+      {
+       "name": "err",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "cancel",
+       "count": 26,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "reuse",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "at_once",
+       "count": 216,
+       "at_least": 1
+      },
+      {
+       "name": "soon",
+       "count": 494,
+       "at_least": 1
+      },
+      {
+       "name": "later",
+       "count": 512,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "use_ed",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "plain_plain",
+       "count": 524,
+       "at_least": 1
+      },
+      {
+       "name": "plain_list",
+       "count": 274,
+       "at_least": 1
+      },
+      {
+       "name": "list_plain",
+       "count": 279,
+       "at_least": 1
+      },
+      {
+       "name": "list_list",
+       "count": 145,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "ch_x_prev",
+     "coverage": 75.0,
+     "crossed": [
+      "ch",
+      "prev"
+     ],
+     "bins": [
+      {
+       "name": "<c[0],cancel>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],done>",
+       "count": 298,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],stop>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],cancel>",
+       "count": 10,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],done>",
+       "count": 308,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],stop>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],cancel>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],done>",
+       "count": 298,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],stop>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],cancel>",
+       "count": 9,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],done>",
+       "count": 278,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],stop>",
+       "count": 4,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "reuse_x_use_ed",
+     "coverage": 100.0,
+     "crossed": [
+      "reuse",
+      "use_ed"
+     ],
+     "bins": [
+      {
+       "name": "<at_once,list_list>",
+       "count": 36,
+       "at_least": 1
+      },
+      {
+       "name": "<at_once,list_plain>",
+       "count": 34,
+       "at_least": 1
+      },
+      {
+       "name": "<at_once,plain_list>",
+       "count": 69,
+       "at_least": 1
+      },
+      {
+       "name": "<at_once,plain_plain>",
+       "count": 77,
+       "at_least": 1
+      },
+      {
+       "name": "<later,list_list>",
+       "count": 57,
+       "at_least": 1
+      },
+      {
+       "name": "<later,list_plain>",
+       "count": 101,
+       "at_least": 1
+      },
+      {
+       "name": "<later,plain_list>",
+       "count": 111,
+       "at_least": 1
+      },
+      {
+       "name": "<later,plain_plain>",
+       "count": 243,
+       "at_least": 1
+      },
+      {
+       "name": "<soon,list_list>",
+       "count": 52,
+       "at_least": 1
+      },
+      {
+       "name": "<soon,list_plain>",
+       "count": 144,
+       "at_least": 1
+      },
+      {
+       "name": "<soon,plain_list>",
+       "count": 94,
+       "at_least": 1
+      },
+      {
+       "name": "<soon,plain_plain>",
+       "count": 204,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 43,
+    "covered_bins": 38
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "updates",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "idle",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "running",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "at_stall",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "off",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "stall",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sel",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "a0",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "a1",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "stall_x_sel",
+     "coverage": 0.0,
+     "crossed": [
+      "stall",
+      "sel"
+     ],
+     "bins": [
+      {
+       "name": "<no,a0>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<no,a1>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,a0>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,a1>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 3,
+    "total_crosses": 1,
+    "total_bins": 12,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
+   "coverage": 82.14285714285714,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "req_delay",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "c0_3",
+       "count": 294,
+       "at_least": 1
+      },
+      {
+       "name": "c4_15",
+       "count": 2323,
+       "at_least": 1
+      },
+      {
+       "name": "c16_63",
+       "count": 598,
+       "at_least": 1
+      },
+      {
+       "name": "c64_up",
+       "count": 3,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "req_style",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no_ack",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "until_ack",
+       "count": 2989,
+       "at_least": 1
+      },
+      {
+       "name": "held",
+       "count": 225,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "withdraw",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "cut",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "no",
+       "count": 3213,
+       "at_least": 1
+      },
+      {
+       "name": "before_start",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "during_chunk",
+       "count": 1,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "stray",
+     "coverage": 33.333333333333336,
+     "bins": [
+      {
+       "name": "no",
+       "count": 3218,
+       "at_least": 1
+      },
+      {
+       "name": "ignored",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "taken",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "some",
+       "count": 3217,
+       "at_least": 1
+      },
+      {
+       "name": "zero",
+       "count": 1,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "reactive",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 856,
+       "at_least": 1
+      },
+      {
+       "name": "src",
+       "count": 730,
+       "at_least": 1
+      },
+      {
+       "name": "dst",
+       "count": 891,
+       "at_least": 1
+      },
+      {
+       "name": "both",
+       "count": 741,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "style_x_chk",
+     "coverage": 66.66666666666667,
+     "crossed": [
+      "req_style",
+      "chk_sz"
+     ],
+     "bins": [
+      {
+       "name": "<held,some>",
+       "count": 224,
+       "at_least": 1
+      },
+      {
+       "name": "<held,zero>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<no_ack,some>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<no_ack,zero>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<until_ack,some>",
+       "count": 2989,
+       "at_least": 1
+      },
+      {
+       "name": "<until_ack,zero>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 1,
+    "total_bins": 26,
+    "covered_bins": 21
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_hs_xfer",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "chunks",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "one",
+       "count": 1593,
+       "at_least": 1
+      },
+      {
+       "name": "c2_3",
+       "count": 159,
+       "at_least": 1
+      },
+      {
+       "name": "c4_15",
+       "count": 147,
+       "at_least": 1
+      },
+      {
+       "name": "c16_up",
+       "count": 22,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "last_partial",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "chk_zero",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "full",
+       "count": 104,
+       "at_least": 1
+      },
+      {
+       "name": "partial",
+       "count": 242,
+       "at_least": 1
+      },
+      {
+       "name": "only_partial",
+       "count": 1570,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 0,
+    "total_bins": 8,
+    "covered_bins": 8
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
+   "coverage": 87.22222222222223,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "c[0]",
+       "count": 1740,
+       "at_least": 1
+      },
+      {
+       "name": "c[1]",
+       "count": 1879,
+       "at_least": 1
+      },
+      {
+       "name": "c[2]",
+       "count": 1739,
+       "at_least": 1
+      },
+      {
+       "name": "c[3]",
+       "count": 1662,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "src",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "err",
+       "count": 44,
+       "at_least": 1
+      },
+      {
+       "name": "done",
+       "count": 1447,
+       "at_least": 1
+      },
+      {
+       "name": "chk",
+       "count": 5529,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ine",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 3007,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 4013,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "route",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 2449,
+       "at_least": 1
+      },
+      {
+       "name": "a",
+       "count": 759,
+       "at_least": 1
+      },
+      {
+       "name": "b",
+       "count": 805,
+       "at_least": 1
+      },
+      {
+       "name": "both",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "poll",
+       "count": 374,
+       "at_least": 1
+      },
+      {
+       "name": "irq",
+       "count": 6646,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "pending_count",
+     "coverage": 60.0,
+     "bins": [
+      {
+       "name": "n[0]",
+       "count": 5157,
+       "at_least": 1
+      },
+      {
+       "name": "n[1]",
+       "count": 1852,
+       "at_least": 1
+      },
+      {
+       "name": "n[2]",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "n[3]",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "n[4]",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "src_x_ine",
+     "coverage": 100.0,
+     "crossed": [
+      "src",
+      "ine"
+     ],
+     "bins": [
+      {
+       "name": "<chk,off>",
+       "count": 2586,
+       "at_least": 1
+      },
+      {
+       "name": "<chk,on>",
+       "count": 2943,
+       "at_least": 1
+      },
+      {
+       "name": "<done,off>",
+       "count": 408,
+       "at_least": 1
+      },
+      {
+       "name": "<done,on>",
+       "count": 1039,
+       "at_least": 1
+      },
+      {
+       "name": "<err,off>",
+       "count": 13,
+       "at_least": 1
+      },
+      {
+       "name": "<err,on>",
+       "count": 31,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "src_x_route",
+     "coverage": 75.0,
+     "crossed": [
+      "src",
+      "route"
+     ],
+     "bins": [
+      {
+       "name": "<chk,a>",
+       "count": 503,
+       "at_least": 1
+      },
+      {
+       "name": "<chk,b>",
+       "count": 526,
+       "at_least": 1
+      },
+      {
+       "name": "<chk,both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<chk,none>",
+       "count": 1914,
+       "at_least": 1
+      },
+      {
+       "name": "<done,a>",
+       "count": 251,
+       "at_least": 1
+      },
+      {
+       "name": "<done,b>",
+       "count": 272,
+       "at_least": 1
+      },
+      {
+       "name": "<done,both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<done,none>",
+       "count": 516,
+       "at_least": 1
+      },
+      {
+       "name": "<err,a>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<err,b>",
+       "count": 7,
+       "at_least": 1
+      },
+      {
+       "name": "<err,both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<err,none>",
+       "count": 19,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ch_x_route",
+     "coverage": 75.0,
+     "crossed": [
+      "ch",
+      "route"
+     ],
+     "bins": [
+      {
+       "name": "<c[0],a>",
+       "count": 296,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],b>",
+       "count": 150,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],none>",
+       "count": 636,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],a>",
+       "count": 195,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],b>",
+       "count": 219,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],none>",
+       "count": 754,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],a>",
+       "count": 128,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],b>",
+       "count": 258,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],none>",
+       "count": 554,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],a>",
+       "count": 140,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],b>",
+       "count": 178,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],both>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],none>",
+       "count": 505,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 54,
+    "covered_bins": 44
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_clear",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "returned",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 72433,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 3414,
+       "at_least": 1
+      },
+      {
+       "name": "several",
+       "count": 1456,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "err",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 77259,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 44,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "done",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 74333,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 2970,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "poll",
+       "count": 8548,
+       "at_least": 1
+      },
+      {
+       "name": "irq",
+       "count": 68755,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "race",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 76732,
+       "at_least": 1
+      },
+      {
+       "name": "same_clock",
+       "count": 301,
+       "at_least": 1
+      },
+      {
+       "name": "just_after",
+       "count": 270,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "returned_x_mode",
+     "coverage": 100.0,
+     "crossed": [
+      "returned",
+      "mode"
+     ],
+     "bins": [
+      {
+       "name": "<none,irq>",
+       "count": 64149,
+       "at_least": 1
+      },
+      {
+       "name": "<none,poll>",
+       "count": 8284,
+       "at_least": 1
+      },
+      {
+       "name": "<one,irq>",
+       "count": 3257,
+       "at_least": 1
+      },
+      {
+       "name": "<one,poll>",
+       "count": 157,
+       "at_least": 1
+      },
+      {
+       "name": "<several,irq>",
+       "count": 1349,
+       "at_least": 1
+      },
+      {
+       "name": "<several,poll>",
+       "count": 107,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 5,
+    "total_crosses": 1,
+    "total_bins": 18,
+    "covered_bins": 18
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
+   "coverage": 83.33333333333333,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "line",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "a",
+       "count": 54,
+       "at_least": 1
+      },
+      {
+       "name": "b",
+       "count": 58,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "change",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "drops",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "raises",
+       "count": 24,
+       "at_least": 1
+      },
+      {
+       "name": "stays_high",
+       "count": 19,
+       "at_least": 1
+      },
+      {
+       "name": "stays_low",
+       "count": 69,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "line_x_change",
+     "coverage": 75.0,
+     "crossed": [
+      "line",
+      "change"
+     ],
+     "bins": [
+      {
+       "name": "<a,drops>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<a,raises>",
+       "count": 13,
+       "at_least": 1
+      },
+      {
+       "name": "<a,stays_high>",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "<a,stays_low>",
+       "count": 30,
+       "at_least": 1
+      },
+      {
+       "name": "<b,drops>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<b,raises>",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "<b,stays_high>",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "<b,stays_low>",
+       "count": 39,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 14,
+    "covered_bins": 11
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
+   "coverage": 78.66666666666666,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "len",
+     "coverage": 80.0,
+     "bins": [
+      {
+       "name": "one",
+       "count": 150,
+       "at_least": 1
+      },
+      {
+       "name": "d2_3",
+       "count": 141,
+       "at_least": 1
+      },
+      {
+       "name": "d4_15",
+       "count": 207,
+       "at_least": 1
+      },
+      {
+       "name": "d16",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "more",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "outcome",
+     "coverage": 60.0,
+     "bins": [
+      {
+       "name": "nd",
+       "count": 23,
+       "at_least": 1
+      },
+      {
+       "name": "at_eol",
+       "count": 473,
+       "at_least": 1
+      },
+      {
+       "name": "stop",
+       "count": 10,
+       "at_least": 1
+      },
+      {
+       "name": "err",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "cancel",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 241,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 265,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "more",
+       "count": 497,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ars",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 255,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 251,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "desc_mix",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "same",
+       "count": 175,
+       "at_least": 1
+      },
+      {
+       "name": "sel",
+       "count": 13,
+       "at_least": 1
+      },
+      {
+       "name": "inc",
+       "count": 114,
+       "at_least": 1
+      },
+      {
+       "name": "both",
+       "count": 204,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "desc_tot_sz0",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 506,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "len_x_mode",
+     "coverage": 80.0,
+     "crossed": [
+      "len",
+      "mode"
+     ],
+     "bins": [
+      {
+       "name": "<d16,hs>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<d16,sw>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<d2_3,hs>",
+       "count": 72,
+       "at_least": 1
+      },
+      {
+       "name": "<d2_3,sw>",
+       "count": 69,
+       "at_least": 1
+      },
+      {
+       "name": "<d4_15,hs>",
+       "count": 114,
+       "at_least": 1
+      },
+      {
+       "name": "<d4_15,sw>",
+       "count": 93,
+       "at_least": 1
+      },
+      {
+       "name": "<more,hs>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<more,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<one,hs>",
+       "count": 75,
+       "at_least": 1
+      },
+      {
+       "name": "<one,sw>",
+       "count": 75,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode_x_chk",
+     "coverage": 66.66666666666667,
+     "crossed": [
+      "mode",
+      "chk_sz"
+     ],
+     "bins": [
+      {
+       "name": "<hs,more>",
+       "count": 256,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,one>",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,zero>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,more>",
+       "count": 241,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,one>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,zero>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode_x_outcome",
+     "coverage": 50.0,
+     "crossed": [
+      "mode",
+      "outcome"
+     ],
+     "bins": [
+      {
+       "name": "<hs,at_eol>",
+       "count": 237,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,cancel>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,nd>",
+       "count": 23,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,stop>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,at_eol>",
+       "count": 236,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,cancel>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,err>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,nd>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,stop>",
+       "count": 5,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 3,
+    "total_bins": 49,
+    "covered_bins": 36
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
+   "coverage": 86.66666666666667,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "tot_sz",
+     "coverage": 60.0,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 293,
+       "at_least": 1
+      },
+      {
+       "name": "w2_15",
+       "count": 1129,
+       "at_least": 1
+      },
+      {
+       "name": "w16_64",
+       "count": 869,
+       "at_least": 1
+      },
+      {
+       "name": "w65_up",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sel",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "if0_if0",
+       "count": 1087,
+       "at_least": 1
+      },
+      {
+       "name": "if0_if1",
+       "count": 406,
+       "at_least": 1
+      },
+      {
+       "name": "if1_if0",
+       "count": 395,
+       "at_least": 1
+      },
+      {
+       "name": "if1_if1",
+       "count": 403,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "inc",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "fix_fix",
+       "count": 578,
+       "at_least": 1
+      },
+      {
+       "name": "fix_inc",
+       "count": 578,
+       "at_least": 1
+      },
+      {
+       "name": "inc_fix",
+       "count": 572,
+       "at_least": 1
+      },
+      {
+       "name": "inc_inc",
+       "count": 563,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "place",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "middle",
+       "count": 1438,
+       "at_least": 1
+      },
+      {
+       "name": "eol",
+       "count": 347,
+       "at_least": 1
+      },
+      {
+       "name": "first",
+       "count": 357,
+       "at_least": 1
+      },
+      {
+       "name": "only",
+       "count": 149,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "sel_x_inc",
+     "coverage": 100.0,
+     "crossed": [
+      "sel",
+      "inc"
+     ],
+     "bins": [
+      {
+       "name": "<if0_if0,fix_fix>",
+       "count": 257,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,fix_inc>",
+       "count": 281,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,inc_fix>",
+       "count": 281,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,inc_inc>",
+       "count": 268,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,fix_fix>",
+       "count": 110,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,fix_inc>",
+       "count": 91,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,inc_fix>",
+       "count": 98,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,inc_inc>",
+       "count": 107,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,fix_fix>",
+       "count": 105,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,fix_inc>",
+       "count": 106,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,inc_fix>",
+       "count": 92,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,inc_inc>",
+       "count": 92,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,fix_fix>",
+       "count": 106,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,fix_inc>",
+       "count": 100,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,inc_fix>",
+       "count": 101,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,inc_inc>",
+       "count": 96,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "tot_x_place",
+     "coverage": 60.0,
+     "crossed": [
+      "tot_sz",
+      "place"
+     ],
+     "bins": [
+      {
+       "name": "<one,eol>",
+       "count": 47,
+       "at_least": 1
+      },
+      {
+       "name": "<one,first>",
+       "count": 37,
+       "at_least": 1
+      },
+      {
+       "name": "<one,middle>",
+       "count": 193,
+       "at_least": 1
+      },
+      {
+       "name": "<one,only>",
+       "count": 16,
+       "at_least": 1
+      },
+      {
+       "name": "<w16_64,eol>",
+       "count": 123,
+       "at_least": 1
+      },
+      {
+       "name": "<w16_64,first>",
+       "count": 132,
+       "at_least": 1
+      },
+      {
+       "name": "<w16_64,middle>",
+       "count": 548,
+       "at_least": 1
+      },
+      {
+       "name": "<w16_64,only>",
+       "count": 66,
+       "at_least": 1
+      },
+      {
+       "name": "<w2_15,eol>",
+       "count": 177,
+       "at_least": 1
+      },
+      {
+       "name": "<w2_15,first>",
+       "count": 188,
+       "at_least": 1
+      },
+      {
+       "name": "<w2_15,middle>",
+       "count": 697,
+       "at_least": 1
+      },
+      {
+       "name": "<w2_15,only>",
+       "count": 67,
+       "at_least": 1
+      },
+      {
+       "name": "<w65_up,eol>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<w65_up,first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<w65_up,middle>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<w65_up,only>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,eol>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,first>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,middle>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,only>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 53,
+    "covered_bins": 43
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "others",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "n[0]",
+       "count": 438,
+       "at_least": 1
+      },
+      {
+       "name": "n[1]",
+       "count": 481,
+       "at_least": 1
+      },
+      {
+       "name": "n[2]",
+       "count": 374,
+       "at_least": 1
+      },
+      {
+       "name": "n[3]",
+       "count": 169,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "modes",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 306,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 495,
+       "at_least": 1
+      },
+      {
+       "name": "mixed",
+       "count": 661,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "lists",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 651,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 564,
+       "at_least": 1
+      },
+      {
+       "name": "several",
+       "count": 247,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 3,
+    "total_crosses": 0,
+    "total_bins": 10,
+    "covered_bins": 10
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_mc_pair",
+   "coverage": 100.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "pairs",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "p[0]",
+       "count": 289,
+       "at_least": 1
+      },
+      {
+       "name": "p[1]",
+       "count": 287,
+       "at_least": 1
+      },
+      {
+       "name": "p[2]",
+       "count": 308,
+       "at_least": 1
+      },
+      {
+       "name": "p[3]",
+       "count": 287,
+       "at_least": 1
+      },
+      {
+       "name": "p[4]",
+       "count": 287,
+       "at_least": 1
+      },
+      {
+       "name": "p[5]",
+       "count": 278,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 1,
+    "total_crosses": 0,
+    "total_bins": 6,
+    "covered_bins": 6
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
+   "coverage": 67.59259259259258,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "style",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "alone",
+       "count": 80,
+       "at_least": 1
+      },
+      {
+       "name": "with_req",
+       "count": 109,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "eol",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 157,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 32,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sz_wb",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 189,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "outside",
+     "coverage": 25.0,
+     "bins": [
+      {
+       "name": "hs_ed",
+       "count": 189,
+       "at_least": 1
+      },
+      {
+       "name": "hs_plain",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "idle",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "left",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 59,
+       "at_least": 1
+      },
+      {
+       "name": "some",
+       "count": 130,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "wback",
+     "coverage": 33.333333333333336,
+     "bins": [
+      {
+       "name": "none",
+       "count": 189,
+       "at_least": 1
+      },
+      {
+       "name": "quiet",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "req_in_wb",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "style_x_eol",
+     "coverage": 100.0,
+     "crossed": [
+      "style",
+      "eol"
+     ],
+     "bins": [
+      {
+       "name": "<alone,no>",
+       "count": 72,
+       "at_least": 1
+      },
+      {
+       "name": "<alone,yes>",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "<with_req,no>",
+       "count": 85,
+       "at_least": 1
+      },
+      {
+       "name": "<with_req,yes>",
+       "count": 24,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "eol_x_sz_wb",
+     "coverage": 50.0,
+     "crossed": [
+      "eol",
+      "sz_wb"
+     ],
+     "bins": [
+      {
+       "name": "<no,off>",
+       "count": 157,
+       "at_least": 1
+      },
+      {
+       "name": "<no,on>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,off>",
+       "count": 32,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,on>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "style_x_sz_wb",
+     "coverage": 50.0,
+     "crossed": [
+      "style",
+      "sz_wb"
+     ],
+     "bins": [
+      {
+       "name": "<alone,off>",
+       "count": 80,
+       "at_least": 1
+      },
+      {
+       "name": "<alone,on>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<with_req,off>",
+       "count": 109,
+       "at_least": 1
+      },
+      {
+       "name": "<with_req,on>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 27,
+    "covered_bins": 17
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "idle",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "fetch_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "fetch_hs",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "data_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "data_hs",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "wb_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "wb_hs",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "read_running",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "read_paused",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "wait_sw",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "held",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "arrived",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "resume_selected_sw",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "wait_hs",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "held",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "arrived",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "resume_selected_hs",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 5,
+    "total_crosses": 0,
+    "total_bins": 19,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
+   "coverage": 61.111111111111114,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "dir",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "if0_to_if1",
+       "count": 24911,
+       "at_least": 1
+      },
+      {
+       "name": "if1_to_if0",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 12440,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 12471,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "resp",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "ack",
+       "count": 20855,
+       "at_least": 1
+      },
+      {
+       "name": "rty",
+       "count": 4056,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "resp_err",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "di7_err",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "dma_busy",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "idle",
+       "count": 2698,
+       "at_least": 1
+      },
+      {
+       "name": "other_port",
+       "count": 22213,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "same_port",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "di7_same_port",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sel",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "low",
+       "count": 24911,
+       "at_least": 1
+      },
+      {
+       "name": "near_rf",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "dir_x_we_x_resp",
+     "coverage": 50.0,
+     "crossed": [
+      "dir",
+      "we",
+      "resp"
+     ],
+     "bins": [
+      {
+       "name": "<if0_to_if1,read,ack>",
+       "count": 10402,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_to_if1,read,rty>",
+       "count": 2038,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_to_if1,write,ack>",
+       "count": 10453,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_to_if1,write,rty>",
+       "count": 2018,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_to_if0,read,ack>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_to_if0,read,rty>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_to_if0,write,ack>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_to_if0,write,rty>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "we_x_dma_busy",
+     "coverage": 100.0,
+     "crossed": [
+      "we",
+      "dma_busy"
+     ],
+     "bins": [
+      {
+       "name": "<read,idle>",
+       "count": 1324,
+       "at_least": 1
+      },
+      {
+       "name": "<read,other_port>",
+       "count": 11116,
+       "at_least": 1
+      },
+      {
+       "name": "<write,idle>",
+       "count": 1374,
+       "at_least": 1
+      },
+      {
+       "name": "<write,other_port>",
+       "count": 11097,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 2,
+    "total_bins": 24,
+    "covered_bins": 16
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
+   "coverage": 70.53571428571428,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 85.71428571428571,
+     "bins": [
+      {
+       "name": "csr",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "int_msk_a",
+       "count": 2124,
+       "at_least": 1
+      },
+      {
+       "name": "int_msk_b",
+       "count": 2124,
+       "at_least": 1
+      },
+      {
+       "name": "int_src_a",
+       "count": 664,
+       "at_least": 1
+      },
+      {
+       "name": "int_src_b",
+       "count": 669,
+       "at_least": 1
+      },
+      {
+       "name": "undecoded",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "ch_csr",
+       "count": 78985,
+       "at_least": 1
+      },
+      {
+       "name": "ch_sz",
+       "count": 7142,
+       "at_least": 1
+      },
+      {
+       "name": "ch_a0",
+       "count": 6754,
+       "at_least": 1
+      },
+      {
+       "name": "ch_am0",
+       "count": 493,
+       "at_least": 1
+      },
+      {
+       "name": "ch_a1",
+       "count": 6700,
+       "at_least": 1
+      },
+      {
+       "name": "ch_am1",
+       "count": 454,
+       "at_least": 1
+      },
+      {
+       "name": "ch_desc",
+       "count": 6935,
+       "at_least": 1
+      },
+      {
+       "name": "ch_swptr",
+       "count": 248,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 104433,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 8859,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "c[0]",
+       "count": 25246,
+       "at_least": 1
+      },
+      {
+       "name": "c[1]",
+       "count": 31106,
+       "at_least": 1
+      },
+      {
+       "name": "c[2]",
+       "count": 24737,
+       "at_least": 1
+      },
+      {
+       "name": "c[3]",
+       "count": 26622,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "absent",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "alias_",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 113292,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ch_reg",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "csr",
+       "count": 78985,
+       "at_least": 1
+      },
+      {
+       "name": "sz",
+       "count": 7142,
+       "at_least": 1
+      },
+      {
+       "name": "a0",
+       "count": 6754,
+       "at_least": 1
+      },
+      {
+       "name": "am0",
+       "count": 493,
+       "at_least": 1
+      },
+      {
+       "name": "a1",
+       "count": 6700,
+       "at_least": 1
+      },
+      {
+       "name": "am1",
+       "count": 454,
+       "at_least": 1
+      },
+      {
+       "name": "desc",
+       "count": 6935,
+       "at_least": 1
+      },
+      {
+       "name": "swptr",
+       "count": 248,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_we",
+     "coverage": 67.85714285714286,
+     "crossed": [
+      "register",
+      "we"
+     ],
+     "bins": [
+      {
+       "name": "<ch_a0,read>",
+       "count": 5798,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_a0,write>",
+       "count": 956,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_a1,read>",
+       "count": 5744,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_a1,write>",
+       "count": 956,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_am0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_am0,write>",
+       "count": 493,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_am1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_am1,write>",
+       "count": 454,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_csr,read>",
+       "count": 77303,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_csr,write>",
+       "count": 1682,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_desc,read>",
+       "count": 6440,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_desc,write>",
+       "count": 495,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_swptr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_swptr,write>",
+       "count": 248,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_sz,read>",
+       "count": 5691,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_sz,write>",
+       "count": 1451,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<csr,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<int_msk_a,read>",
+       "count": 1062,
+       "at_least": 1
+      },
+      {
+       "name": "<int_msk_a,write>",
+       "count": 1062,
+       "at_least": 1
+      },
+      {
+       "name": "<int_msk_b,read>",
+       "count": 1062,
+       "at_least": 1
+      },
+      {
+       "name": "<int_msk_b,write>",
+       "count": 1062,
+       "at_least": 1
+      },
+      {
+       "name": "<int_src_a,read>",
+       "count": 664,
+       "at_least": 1
+      },
+      {
+       "name": "<int_src_a,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<int_src_b,read>",
+       "count": 669,
+       "at_least": 1
+      },
+      {
+       "name": "<int_src_b,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<undecoded,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<undecoded,write>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ch_x_reg_x_we",
+     "coverage": 81.25,
+     "crossed": [
+      "ch",
+      "ch_reg",
+      "we"
+     ],
+     "bins": [
+      {
+       "name": "<c[0],a0,read>",
+       "count": 1168,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],a0,write>",
+       "count": 247,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],a1,read>",
+       "count": 1202,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],a1,write>",
+       "count": 247,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],am0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],am0,write>",
+       "count": 133,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],am1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],am1,write>",
+       "count": 128,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],csr,read>",
+       "count": 18593,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],csr,write>",
+       "count": 412,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],desc,read>",
+       "count": 1379,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],desc,write>",
+       "count": 117,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],swptr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],swptr,write>",
+       "count": 61,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],sz,read>",
+       "count": 1195,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],sz,write>",
+       "count": 364,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],a0,read>",
+       "count": 1792,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],a0,write>",
+       "count": 248,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],a1,read>",
+       "count": 1798,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],a1,write>",
+       "count": 248,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],am0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],am0,write>",
+       "count": 130,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],am1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],am1,write>",
+       "count": 122,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],csr,read>",
+       "count": 21930,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],csr,write>",
+       "count": 445,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],desc,read>",
+       "count": 2042,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],desc,write>",
+       "count": 130,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],swptr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],swptr,write>",
+       "count": 58,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],sz,read>",
+       "count": 1785,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],sz,write>",
+       "count": 378,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],a0,read>",
+       "count": 1345,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],a0,write>",
+       "count": 240,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],a1,read>",
+       "count": 1255,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],a1,write>",
+       "count": 240,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],am0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],am0,write>",
+       "count": 113,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],am1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],am1,write>",
+       "count": 99,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],csr,read>",
+       "count": 17782,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],csr,write>",
+       "count": 418,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],desc,read>",
+       "count": 1419,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],desc,write>",
+       "count": 121,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],swptr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],swptr,write>",
+       "count": 68,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],sz,read>",
+       "count": 1276,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],sz,write>",
+       "count": 361,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],a0,read>",
+       "count": 1493,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],a0,write>",
+       "count": 221,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],a1,read>",
+       "count": 1489,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],a1,write>",
+       "count": 221,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],am0,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],am0,write>",
+       "count": 117,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],am1,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],am1,write>",
+       "count": 105,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],csr,read>",
+       "count": 18998,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],csr,write>",
+       "count": 407,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],desc,read>",
+       "count": 1600,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],desc,write>",
+       "count": 127,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],swptr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],swptr,write>",
+       "count": 61,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],sz,read>",
+       "count": 1435,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],sz,write>",
+       "count": 348,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "alias_x_we",
+     "coverage": 50.0,
+     "crossed": [
+      "alias_",
+      "we"
+     ],
+     "bins": [
+      {
+       "name": "<no,read>",
+       "count": 104433,
+       "at_least": 1
+      },
+      {
+       "name": "<no,write>",
+       "count": 8859,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<yes,write>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 6,
+    "total_crosses": 3,
+    "total_bins": 127,
+    "covered_bins": 100
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "register",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "global_",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "ch_csr",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "ch_other",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "we",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "register_x_we",
+     "coverage": 0.0,
+     "crossed": [
+      "register",
+      "we"
+     ],
+     "bins": [
+      {
+       "name": "<ch_csr,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_csr,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_other,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<ch_other,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<global_,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<global_,write>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
+   "coverage": 0.0,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "idle",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "fetch_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "fetch_hs",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "data_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "data_hs",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "wb_sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "wb_hs",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "channels",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "all",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "several",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "list",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "req_up",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "irq_up",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "paused",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "late",
+     "coverage": 0.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "late_write_if0",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "late_write_if1",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "late_write_back",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [],
+   "statistics": {
+    "total_coverpoints": 7,
+    "total_crosses": 0,
+    "total_bins": 23,
+    "covered_bins": 0
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
+   "coverage": 47.916666666666664,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "after_chunks",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 27,
+       "at_least": 1
+      },
+      {
+       "name": "c2_3",
+       "count": 14,
+       "at_least": 1
+      },
+      {
+       "name": "c4_up",
+       "count": 2,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "src",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "desc",
+       "count": 43,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "rest_en",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 43,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "left",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "some",
+       "count": 43,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "after_x_src",
+     "coverage": 37.5,
+     "crossed": [
+      "after_chunks",
+      "src"
+     ],
+     "bins": [
+      {
+       "name": "<c2_3,desc>",
+       "count": 14,
+       "at_least": 1
+      },
+      {
+       "name": "<c2_3,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c4_up,desc>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c4_up,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<none,desc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<none,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<one,desc>",
+       "count": 27,
+       "at_least": 1
+      },
+      {
+       "name": "<one,sw>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "src_x_rest_en",
+     "coverage": 25.0,
+     "crossed": [
+      "src",
+      "rest_en"
+     ],
+     "bins": [
+      {
+       "name": "<desc,off>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<desc,on>",
+       "count": 43,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,off>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,on>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 22,
+    "covered_bins": 10
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
+   "coverage": 73.80952380952381,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "point",
+     "coverage": 71.42857142857143,
+     "bins": [
+      {
+       "name": "first_word",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "mid_chunk",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "last_word",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "between",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "in_fetch",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "before_first",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "idle",
+       "count": 28,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 23,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 21,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ars_cp",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 34,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 10,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "target",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "own",
+       "count": 44,
+       "at_least": 1
+      },
+      {
+       "name": "target_other_running",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "point_x_mode",
+     "coverage": 57.142857142857146,
+     "crossed": [
+      "point",
+      "mode"
+     ],
+     "bins": [
+      {
+       "name": "<before_first,hs>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<before_first,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<between,hs>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<between,sw>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<first_word,hs>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<first_word,sw>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<idle,hs>",
+       "count": 16,
+       "at_least": 1
+      },
+      {
+       "name": "<idle,sw>",
+       "count": 12,
+       "at_least": 1
+      },
+      {
+       "name": "<in_fetch,hs>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<in_fetch,sw>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<last_word,hs>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<last_word,sw>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<mid_chunk,hs>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<mid_chunk,sw>",
+       "count": 7,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "point_x_ars",
+     "coverage": 64.28571428571429,
+     "crossed": [
+      "point",
+      "ars_cp"
+     ],
+     "bins": [
+      {
+       "name": "<before_first,off>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<before_first,on>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<between,off>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<between,on>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<first_word,off>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<first_word,on>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<idle,off>",
+       "count": 26,
+       "at_least": 1
+      },
+      {
+       "name": "<idle,on>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<in_fetch,off>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<in_fetch,on>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<last_word,off>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<last_word,on>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<mid_chunk,off>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<mid_chunk,on>",
+       "count": 6,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 41,
+    "covered_bins": 27
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
+   "coverage": 55.555555555555564,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "sel",
+     "coverage": 33.333333333333336,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "partial",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "all",
+       "count": 113292,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "we",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 104433,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 8859,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "sel_x_we",
+     "coverage": 33.333333333333336,
+     "crossed": [
+      "sel",
+      "we"
+     ],
+     "bins": [
+      {
+       "name": "<all,read>",
+       "count": 104433,
+       "at_least": 1
+      },
+      {
+       "name": "<all,write>",
+       "count": 8859,
+       "at_least": 1
+      },
+      {
+       "name": "<partial,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<partial,write>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,read>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<zero,write>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 2,
+    "total_crosses": 1,
+    "total_bins": 11,
+    "covered_bins": 5
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "coverage": 87.5,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "port",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "if0",
+       "count": 212115,
+       "at_least": 1
+      },
+      {
+       "name": "if1",
+       "count": 114582,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "dir",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "read",
+       "count": 169229,
+       "at_least": 1
+      },
+      {
+       "name": "write",
+       "count": 157468,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "waits",
+     "coverage": 75.0,
+     "bins": [
+      {
+       "name": "none",
+       "count": 82367,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 84660,
+       "at_least": 1
+      },
+      {
+       "name": "w2_3",
+       "count": 159670,
+       "at_least": 1
+      },
+      {
+       "name": "w4_up",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "load",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "one_channel",
+       "count": 134100,
+       "at_least": 1
+      },
+      {
+       "name": "several",
+       "count": 192597,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "port_x_dir_x_waits",
+     "coverage": 75.0,
+     "crossed": [
+      "port",
+      "dir",
+      "waits"
+     ],
+     "bins": [
+      {
+       "name": "<if0,read,none>",
+       "count": 28871,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,read,one>",
+       "count": 27306,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,read,w2_3>",
+       "count": 54677,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,read,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,write,none>",
+       "count": 26718,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,write,one>",
+       "count": 27387,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,write,w2_3>",
+       "count": 47156,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,write,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,read,none>",
+       "count": 15566,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,read,one>",
+       "count": 14433,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,read,w2_3>",
+       "count": 28376,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,read,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,write,none>",
+       "count": 11212,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,write,one>",
+       "count": 15534,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,write,w2_3>",
+       "count": 29461,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,write,w4_up>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "port_x_load_x_waits",
+     "coverage": 75.0,
+     "crossed": [
+      "port",
+      "load",
+      "waits"
+     ],
+     "bins": [
+      {
+       "name": "<if0,one_channel,none>",
+       "count": 22455,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,one_channel,one>",
+       "count": 24965,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,one_channel,w2_3>",
+       "count": 41467,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,one_channel,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,several,none>",
+       "count": 33134,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,several,one>",
+       "count": 29728,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,several,w2_3>",
+       "count": 60366,
+       "at_least": 1
+      },
+      {
+       "name": "<if0,several,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,one_channel,none>",
+       "count": 10134,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,one_channel,one>",
+       "count": 12914,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,one_channel,w2_3>",
+       "count": 22165,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,one_channel,w4_up>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,several,none>",
+       "count": 16644,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,several,one>",
+       "count": 17053,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,several,w2_3>",
+       "count": 35672,
+       "at_least": 1
+      },
+      {
+       "name": "<if1,several,w4_up>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 4,
+    "total_crosses": 2,
+    "total_bins": 42,
+    "covered_bins": 33
+   }
+  },
+  {
+   "name": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
+   "coverage": 86.85714285714286,
+   "weight": 1,
+   "coverpoints": [
+    {
+     "name": "ch",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "c[0]",
+       "count": 437,
+       "at_least": 1
+      },
+      {
+       "name": "c[1]",
+       "count": 447,
+       "at_least": 1
+      },
+      {
+       "name": "c[2]",
+       "count": 454,
+       "at_least": 1
+      },
+      {
+       "name": "c[3]",
+       "count": 409,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "sw",
+       "count": 712,
+       "at_least": 1
+      },
+      {
+       "name": "hs",
+       "count": 1035,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sel",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "if0_if0",
+       "count": 776,
+       "at_least": 1
+      },
+      {
+       "name": "if0_if1",
+       "count": 292,
+       "at_least": 1
+      },
+      {
+       "name": "if1_if0",
+       "count": 316,
+       "at_least": 1
+      },
+      {
+       "name": "if1_if1",
+       "count": 363,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "inc",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "fix_fix",
+       "count": 373,
+       "at_least": 1
+      },
+      {
+       "name": "fix_inc",
+       "count": 325,
+       "at_least": 1
+      },
+      {
+       "name": "inc_fix",
+       "count": 493,
+       "at_least": 1
+      },
+      {
+       "name": "inc_inc",
+       "count": 556,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "inc_src",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "fix",
+       "count": 698,
+       "at_least": 1
+      },
+      {
+       "name": "inc",
+       "count": 1049,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "tot_sz",
+     "coverage": 57.142857142857146,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 62,
+       "at_least": 1
+      },
+      {
+       "name": "w2_15",
+       "count": 380,
+       "at_least": 1
+      },
+      {
+       "name": "w16_64",
+       "count": 854,
+       "at_least": 1
+      },
+      {
+       "name": "w65_255",
+       "count": 451,
+       "at_least": 1
+      },
+      {
+       "name": "w256_4094",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "max",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "chk_sz",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "zero",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "one",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "w2_15",
+       "count": 127,
+       "at_least": 1
+      },
+      {
+       "name": "w16_510",
+       "count": 1606,
+       "at_least": 1
+      },
+      {
+       "name": "max",
+       "count": 1,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "tot_rel",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "whole",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "divides",
+       "count": 33,
+       "at_least": 1
+      },
+      {
+       "name": "non_multiple",
+       "count": 209,
+       "at_least": 1
+      },
+      {
+       "name": "equal",
+       "count": 8,
+       "at_least": 1
+      },
+      {
+       "name": "greater",
+       "count": 1495,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ars",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 1211,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 536,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "use_ed",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 1241,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 506,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "prio",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "p[0]",
+       "count": 223,
+       "at_least": 1
+      },
+      {
+       "name": "p[1]",
+       "count": 218,
+       "at_least": 1
+      },
+      {
+       "name": "p[2]",
+       "count": 210,
+       "at_least": 1
+      },
+      {
+       "name": "p[3]",
+       "count": 214,
+       "at_least": 1
+      },
+      {
+       "name": "p[4]",
+       "count": 239,
+       "at_least": 1
+      },
+      {
+       "name": "p[5]",
+       "count": 193,
+       "at_least": 1
+      },
+      {
+       "name": "p[6]",
+       "count": 221,
+       "at_least": 1
+      },
+      {
+       "name": "p[7]",
+       "count": 229,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sz_inf",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "off",
+       "count": 1747,
+       "at_least": 1
+      },
+      {
+       "name": "on",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "overlap",
+     "coverage": 50.0,
+     "bins": [
+      {
+       "name": "no",
+       "count": 1747,
+       "at_least": 1
+      },
+      {
+       "name": "yes",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "loops",
+     "coverage": 100.0,
+     "bins": [
+      {
+       "name": "first",
+       "count": 1462,
+       "at_least": 1
+      },
+      {
+       "name": "second",
+       "count": 133,
+       "at_least": 1
+      },
+      {
+       "name": "later",
+       "count": 152,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "crosses": [
+    {
+     "name": "ch_x_tot_x_inc",
+     "coverage": 50.0,
+     "crossed": [
+      "ch",
+      "tot_sz",
+      "inc"
+     ],
+     "bins": [
+      {
+       "name": "<c[0],max,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],max,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],max,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],max,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],one,fix_fix>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],one,fix_inc>",
+       "count": 6,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],one,inc_fix>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],one,inc_inc>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w16_64,fix_fix>",
+       "count": 50,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w16_64,fix_inc>",
+       "count": 53,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w16_64,inc_fix>",
+       "count": 43,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w16_64,inc_inc>",
+       "count": 67,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w256_4094,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w256_4094,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w256_4094,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w256_4094,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w2_15,fix_fix>",
+       "count": 32,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w2_15,fix_inc>",
+       "count": 18,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w2_15,inc_fix>",
+       "count": 22,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w2_15,inc_inc>",
+       "count": 26,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w65_255,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w65_255,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w65_255,inc_fix>",
+       "count": 62,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],w65_255,inc_inc>",
+       "count": 49,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],zero,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],zero,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],zero,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[0],zero,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],max,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],max,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],max,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],max,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],one,fix_fix>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],one,fix_inc>",
+       "count": 3,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],one,inc_fix>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],one,inc_inc>",
+       "count": 6,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w16_64,fix_fix>",
+       "count": 65,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w16_64,fix_inc>",
+       "count": 49,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w16_64,inc_fix>",
+       "count": 38,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w16_64,inc_inc>",
+       "count": 53,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w256_4094,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w256_4094,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w256_4094,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w256_4094,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w2_15,fix_fix>",
+       "count": 22,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w2_15,fix_inc>",
+       "count": 35,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w2_15,inc_fix>",
+       "count": 24,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w2_15,inc_inc>",
+       "count": 20,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w65_255,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w65_255,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w65_255,inc_fix>",
+       "count": 72,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],w65_255,inc_inc>",
+       "count": 54,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],zero,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],zero,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],zero,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[1],zero,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],max,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],max,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],max,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],max,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],one,fix_fix>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],one,fix_inc>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],one,inc_fix>",
+       "count": 6,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],one,inc_inc>",
+       "count": 6,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w16_64,fix_fix>",
+       "count": 77,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w16_64,fix_inc>",
+       "count": 49,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w16_64,inc_fix>",
+       "count": 51,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w16_64,inc_inc>",
+       "count": 51,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w256_4094,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w256_4094,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w256_4094,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w256_4094,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w2_15,fix_fix>",
+       "count": 31,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w2_15,fix_inc>",
+       "count": 26,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w2_15,inc_fix>",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w2_15,inc_inc>",
+       "count": 24,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w65_255,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w65_255,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w65_255,inc_fix>",
+       "count": 56,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],w65_255,inc_inc>",
+       "count": 62,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],zero,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],zero,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],zero,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[2],zero,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],max,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],max,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],max,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],max,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],one,fix_fix>",
+       "count": 4,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],one,fix_inc>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],one,inc_fix>",
+       "count": 2,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],one,inc_inc>",
+       "count": 5,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w16_64,fix_fix>",
+       "count": 60,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w16_64,fix_inc>",
+       "count": 60,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w16_64,inc_fix>",
+       "count": 40,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w16_64,inc_inc>",
+       "count": 48,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w256_4094,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w256_4094,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w256_4094,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w256_4094,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w2_15,fix_fix>",
+       "count": 25,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w2_15,fix_inc>",
+       "count": 19,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w2_15,inc_fix>",
+       "count": 15,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w2_15,inc_inc>",
+       "count": 30,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w65_255,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w65_255,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w65_255,inc_fix>",
+       "count": 45,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],w65_255,inc_inc>",
+       "count": 51,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],zero,fix_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],zero,fix_inc>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],zero,inc_fix>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<c[3],zero,inc_inc>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "inc_src_x_tot",
+     "coverage": 50.0,
+     "crossed": [
+      "inc_src",
+      "tot_sz"
+     ],
+     "bins": [
+      {
+       "name": "<fix,max>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,one>",
+       "count": 27,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,w16_64>",
+       "count": 463,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,w256_4094>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,w2_15>",
+       "count": 208,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,w65_255>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<fix,zero>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,max>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,one>",
+       "count": 35,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,w16_64>",
+       "count": 391,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,w256_4094>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,w2_15>",
+       "count": 172,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,w65_255>",
+       "count": 451,
+       "at_least": 1
+      },
+      {
+       "name": "<inc,zero>",
+       "count": 0,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode_x_chk",
+     "coverage": 80.0,
+     "crossed": [
+      "mode",
+      "chk_sz"
+     ],
+     "bins": [
+      {
+       "name": "<hs,max>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,one>",
+       "count": 11,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,w16_510>",
+       "count": 909,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,w2_15>",
+       "count": 113,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,zero>",
+       "count": 1,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,max>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,one>",
+       "count": 0,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,w16_510>",
+       "count": 697,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,w2_15>",
+       "count": 14,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,zero>",
+       "count": 1,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "sel_x_inc",
+     "coverage": 100.0,
+     "crossed": [
+      "sel",
+      "inc"
+     ],
+     "bins": [
+      {
+       "name": "<if0_if0,fix_fix>",
+       "count": 158,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,fix_inc>",
+       "count": 153,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,inc_fix>",
+       "count": 228,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if0,inc_inc>",
+       "count": 237,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,fix_fix>",
+       "count": 60,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,fix_inc>",
+       "count": 46,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,inc_fix>",
+       "count": 88,
+       "at_least": 1
+      },
+      {
+       "name": "<if0_if1,inc_inc>",
+       "count": 98,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,fix_fix>",
+       "count": 59,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,fix_inc>",
+       "count": 72,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,inc_fix>",
+       "count": 85,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if0,inc_inc>",
+       "count": 100,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,fix_fix>",
+       "count": 96,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,fix_inc>",
+       "count": 54,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,inc_fix>",
+       "count": 92,
+       "at_least": 1
+      },
+      {
+       "name": "<if1_if1,inc_inc>",
+       "count": 121,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "ars_x_loops",
+     "coverage": 100.0,
+     "crossed": [
+      "ars",
+      "loops"
+     ],
+     "bins": [
+      {
+       "name": "<off,first>",
+       "count": 1078,
+       "at_least": 1
+      },
+      {
+       "name": "<off,later>",
+       "count": 95,
+       "at_least": 1
+      },
+      {
+       "name": "<off,second>",
+       "count": 38,
+       "at_least": 1
+      },
+      {
+       "name": "<on,first>",
+       "count": 384,
+       "at_least": 1
+      },
+      {
+       "name": "<on,later>",
+       "count": 57,
+       "at_least": 1
+      },
+      {
+       "name": "<on,second>",
+       "count": 95,
+       "at_least": 1
+      }
+     ]
+    },
+    {
+     "name": "mode_x_ars",
+     "coverage": 100.0,
+     "crossed": [
+      "mode",
+      "ars"
+     ],
+     "bins": [
+      {
+       "name": "<hs,off>",
+       "count": 625,
+       "at_least": 1
+      },
+      {
+       "name": "<hs,on>",
+       "count": 410,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,off>",
+       "count": 586,
+       "at_least": 1
+      },
+      {
+       "name": "<sw,on>",
+       "count": 126,
+       "at_least": 1
+      }
+     ]
+    }
+   ],
+   "statistics": {
+    "total_coverpoints": 14,
+    "total_crosses": 6,
+    "total_bins": 214,
+    "covered_bins": 144
+   }
+  }
+ ],
+ "summary": {
+  "total_covergroups": 28,
+  "overall_coverage": 67.87360638699924
+ }
+}

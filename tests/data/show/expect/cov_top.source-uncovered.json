@@ -1,0 +1,64 @@
+{
+ "database": "cov_top.cdb",
+ "files": [
+  {
+   "file": "cov_top.sv",
+   "by_kind": {
+    "line": {
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    "branch": {
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    "expression": {
+     "covered": 5,
+     "total": 5,
+     "coverage": 100.0
+    }
+   },
+   "lines": [
+    {
+     "line": 45,
+     "count": 1,
+     "status": "partial",
+     "annotations": [
+      {
+       "kind": "branch",
+       "scope": "cov_top.sv:45",
+       "col": 5,
+       "rows": [
+        {
+         "name": "if",
+         "count": 0,
+         "covered": false
+        },
+        {
+         "name": "else",
+         "count": 1,
+         "covered": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    },
+    {
+     "line": 47,
+     "count": 0,
+     "status": "missed",
+     "annotations": []
+    }
+   ],
+   "uncovered_only": true
+  }
+ ]
+}

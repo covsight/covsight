@@ -1,0 +1,16 @@
+{
+ "database": "regress.cdb",
+ "summary": {
+  "total_signals": 0,
+  "fully_toggled": 0,
+  "partially_toggled": 0,
+  "not_toggled": 0,
+  "bins": {
+   "covered": 0,
+   "total": 0,
+   "coverage": 0.0
+  },
+  "coverage_percentage": 0.0
+ },
+ "signals": []
+}

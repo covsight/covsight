@@ -1,0 +1,238 @@
+{
+ "database": "pss1.cdb",
+ "hotspots": {
+  "low_coverage_covergroups": [
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_amask_c",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_descptr_c",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_swptr_c",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_gcsr_c",
+    "coverage": 0.0,
+    "weight": 1,
+    "impact_score": 100.0,
+    "gap": 100.0
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+    "coverage": 49.21875,
+    "weight": 1,
+    "impact_score": 50.78125,
+    "gap": 50.78125
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+    "coverage": 51.5625,
+    "weight": 1,
+    "impact_score": 48.4375,
+    "gap": 48.4375
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+    "coverage": 52.88461538461539,
+    "weight": 1,
+    "impact_score": 47.11538461538461,
+    "gap": 47.11538461538461
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+    "coverage": 59.09090909090909,
+    "weight": 1,
+    "impact_score": 40.90909090909091,
+    "gap": 40.90909090909091
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverage": 65.9090909090909,
+    "weight": 1,
+    "impact_score": 34.09090909090909,
+    "gap": 34.09090909090909
+   }
+  ],
+  "incomplete_coverpoints": [
+   {
+    "covergroup": "xfer_cg",
+    "coverpoint": "cp_ch",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "xfer_cg",
+    "coverpoint": "x_ports",
+    "coverage": 75.0,
+    "total_bins": 4,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+    "coverpoint": "access",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+    "coverpoint": "access",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+    "coverpoint": "access",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+    "coverpoint": "access",
+    "coverage": 50.0,
+    "total_bins": 2,
+    "uncovered_bins": 1,
+    "effort_estimate": 1
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "inc_dst",
+    "coverage": 50.0,
+    "total_bins": 4,
+    "uncovered_bins": 2,
+    "effort_estimate": 2
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "inc_src",
+    "coverage": 50.0,
+    "total_bins": 4,
+    "uncovered_bins": 2,
+    "effort_estimate": 2
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "mode",
+    "coverage": 50.0,
+    "total_bins": 4,
+    "uncovered_bins": 2,
+    "effort_estimate": 2
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "ars",
+    "coverage": 50.0,
+    "total_bins": 4,
+    "uncovered_bins": 2,
+    "effort_estimate": 2
+   }
+  ],
+  "high_value_targets": [
+   {
+    "covergroup": "xfer_cg",
+    "coverpoint": "cp_ch",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "xfer_cg",
+    "coverpoint": "x_ports",
+    "current_coverage": 75.0,
+    "remaining_bins": 1,
+    "value_score": 75.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_addr_c",
+    "coverpoint": "access",
+    "current_coverage": 50.0,
+    "remaining_bins": 1,
+    "value_score": 50.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_sz_c",
+    "coverpoint": "access",
+    "current_coverage": 50.0,
+    "remaining_bins": 1,
+    "value_score": 50.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intmsk_c",
+    "coverpoint": "access",
+    "current_coverage": 50.0,
+    "remaining_bins": 1,
+    "value_score": 50.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_intsrc_c",
+    "coverpoint": "access",
+    "current_coverage": 50.0,
+    "remaining_bins": 1,
+    "value_score": 50.0,
+    "reason": "Only 1 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "inc_dst",
+    "current_coverage": 50.0,
+    "remaining_bins": 2,
+    "value_score": 25.0,
+    "reason": "Only 2 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "inc_src",
+    "current_coverage": 50.0,
+    "remaining_bins": 2,
+    "value_score": 25.0,
+    "reason": "Only 2 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "mode",
+    "current_coverage": 50.0,
+    "remaining_bins": 2,
+    "value_score": 25.0,
+    "reason": "Only 2 bins left to reach 100%"
+   },
+   {
+    "covergroup": "wb_dma_regs_pkg::wb_dma_csr_c",
+    "coverpoint": "ars",
+    "current_coverage": 50.0,
+    "remaining_bins": 2,
+    "value_score": 25.0,
+    "reason": "Only 2 bins left to reach 100%"
+   }
+  ]
+ },
+ "recommendations": [
+  "Overall coverage is 36.9%. Focus on low-coverage covergroups first.",
+  "359 of 575 bins uncovered. Use 'ucis show gaps --threshold 100' to see details."
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "database": "cov_top.cdb",
+ "hierarchy": [
+  {
+   "name": "cov_top",
+   "type": "instance",
+   "depth": 0,
+   "covered": 42,
+   "total": 45,
+   "coverage": 93.33,
+   "children": [
+    {
+     "name": "block",
+     "type": "block",
+     "depth": 1,
+     "covered": 11,
+     "total": 11,
+     "coverage": 100.0
+    },
+    {
+     "name": "cov_top.sv:17",
+     "type": "branch",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "cov_top.sv:25",
+     "type": "branch",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "cov_top.sv:26",
+     "type": "branch",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "cov_top.sv:45",
+     "type": "branch",
+     "depth": 1,
+     "covered": 1,
+     "total": 2,
+     "coverage": 50.0
+    },
+    {
+     "name": "cov_top.sv:13:19",
+     "type": "expr",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "cov_top.sv:17:18",
+     "type": "expr",
+     "depth": 1,
+     "covered": 3,
+     "total": 3,
+     "coverage": 100.0
+    },
+    {
+     "name": "state",
+     "type": "toggle",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "clk",
+     "type": "toggle",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "count",
+     "type": "toggle",
+     "depth": 1,
+     "covered": 7,
+     "total": 8,
+     "coverage": 87.5
+    },
+    {
+     "name": "flag",
+     "type": "toggle",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0
+    },
+    {
+     "name": "state",
+     "type": "fsm",
+     "depth": 1,
+     "covered": 2,
+     "total": 2,
+     "coverage": 100.0,
+     "children": [
+      {
+       "name": "UCIS:STATE",
+       "type": "fsm_states",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "UCIS:TRANSITION",
+       "type": "fsm_trans",
+       "depth": 2
+      }
+     ],
+     "child_count": 2
+    },
+    {
+     "name": "cover@cov_top.sv:42",
+     "type": "cover",
+     "depth": 1,
+     "covered": 1,
+     "total": 1,
+     "coverage": 100.0
+    },
+    {
+     "name": "cg",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 3,
+     "total": 4,
+     "coverage": 75.0,
+     "children": [
+      {
+       "name": "cp_flag",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      },
+      {
+       "name": "cp_count",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 1,
+       "total": 2,
+       "coverage": 50.0
+      }
+     ],
+     "child_count": 2
+    }
+   ],
+   "child_count": 14
+  }
+ ],
+ "summary": {
+  "total_scopes": 19
+ }
+}
