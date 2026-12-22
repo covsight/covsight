@@ -529,6 +529,48 @@ class TestClosure:
         assert "(1/2 closed)" in r.stdout
         assert "good" not in r.stdout
 
+    @pytest.mark.parametrize("embedded", [False, True])
+    def test_verdicts_from_history_nodes(self, tmp_path, embedded):
+        """An imported and merged database lists its tests as history nodes only."""
+        db = tmp_path / "r.cdb"
+        shutil.copyfile(Path(__file__).parent / "data" / "show" / "regress.cdb", db)
+        plan = tmp_path / "plan.yaml"
+        plan.write_text(yaml.safe_dump({"format_version": 1, "name": "r", "testpoints": [
+            {"name": "all", "stage": "V1", "tests": ["stress_*"]},
+            {"name": "one", "stage": "V1", "tests": ["stress_s1"]},
+            {"name": "none", "stage": "V2", "tests": ["directed"]}]}))
+        source = ["--testplan", str(plan)]
+        if embedded:
+            assert run("import", str(db), str(plan)).returncode == 0
+            source = []
+        r = run("closure", str(db), *source, "-of", "json", "--stage", "V1")
+        assert r.returncode == 0, r.stderr
+        assert [(t["name"], t["status"], t["pass_count"], t["fail_count"])
+                for t in json.loads(r.stdout)["testpoints"]] == [
+            ("all", "CLOSED", 60, 0), ("one", "CLOSED", 1, 0), ("none", "NOT_RUN", 0, 0)]
+        assert run("closure", str(db), *source, "--stage", "V2").returncode == 1
+
+    def test_failed_history_node_fails_the_gate(self, tmp_path):
+        from covsight.core.api import HistoryNodeKind
+        from covsight.core.api.enums.test_status import TestStatusT as Status
+        from covsight.core.mem.mem_ucis import MemUCIS
+        from covsight.core.ncdb.ncdb_writer import NcdbWriter
+
+        mem = MemUCIS()
+        for name, status in (("t_1", Status.OK), ("t_2", Status.ERROR)):
+            node = mem.createHistoryNode(None, name, name, HistoryNodeKind.TEST)
+            node.setTestStatus(status)
+        db = tmp_path / "h.cdb"
+        NcdbWriter().write(mem, str(db))
+        plan = tmp_path / "plan.yaml"
+        plan.write_text(yaml.safe_dump({"format_version": 1, "name": "h", "testpoints": [
+            {"name": "good", "stage": "V1", "tests": ["t_1"]},
+            {"name": "bad", "stage": "V1", "tests": ["t_2"]}]}))
+        r = self.closure(db, plan, "-of", "json", "--stage", "V1")
+        assert r.returncode == 1
+        assert {t["name"]: t["status"] for t in json.loads(r.stdout)["testpoints"]} == {
+            "good": "CLOSED", "bad": "FAILING"}
+
     def test_waivers_option_is_refused(self, closure_db, closure_plan, tmp_path):
         """Also when the file is valid, and before any output is written."""
         from covsight.core.ncdb.waivers import Waiver, WaiverSet
