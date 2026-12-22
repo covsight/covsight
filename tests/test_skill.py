@@ -77,6 +77,9 @@ def test_command_runs(command, tmp_path, monkeypatch, capsys):
         args[2] = str(show / "pss1.cdb")
         args[args.index("dma.sv")] = "dma.pss"
 
+    if args[0] == "view":  # there is no terminal here
+        args.append("--screen")
+
     monkeypatch.setattr("sys.argv", ["covsight"] + args)
     try:
         code = main()

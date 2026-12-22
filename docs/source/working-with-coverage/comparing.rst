@@ -4,6 +4,8 @@ Comparing Coverage Databases
 
 ``covsight show compare`` compares two coverage databases and reports what changed.
 Use it in nightly regressions to detect coverage regressions before they accumulate.
+To look through the changes with the keyboard, use ``covsight view`` with
+``--baseline``; see :doc:`viewer`.
 
 Basic Usage
 ===========

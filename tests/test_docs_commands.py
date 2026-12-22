@@ -2,7 +2,8 @@
 
 The literal blocks of each page run in bash, in page order, in one directory that
 holds files with the names the docs use. So pipes, loops and jq filters are tested
-too. `make` and `pip` do nothing here.
+too. `make` and `pip` do nothing here, and `covsight view` prints its first screen,
+as there is no terminal.
 """
 import json
 import os
@@ -22,7 +23,7 @@ DOCS = ROOT / "docs" / "source"
 DATA = Path(__file__).parent / "data"
 
 COMMAND = re.compile(
-    r"(?<![\w`./-])covsight (?:convert|merge|show|report|history|testplan|--help)\b")
+    r"(?<![\w`./-])covsight (?:convert|merge|show|report|history|testplan|view|--help)\b")
 OK = (0, 141)  # 141: the reader of a pipe, such as `head`, stopped early
 
 
@@ -163,7 +164,8 @@ def _make_tools(bindir, log):
     bindir.mkdir()
     python = f'exec "{sys.executable}" "$@"'
     tools = {
-        "covsight": f'"{sys.executable}" -m covsight.cli "$@"\n'
+        "covsight": '[ "$1" = view ] && set -- "$@" --screen\n'
+                    f'"{sys.executable}" -m covsight.cli "$@"\n'
                     f'rc=$?\necho "$rc covsight $*" >> "{log}"\nexit $rc',
         "python": python, "python3": python,
         "make": "exit 0", "pip": "exit 0",

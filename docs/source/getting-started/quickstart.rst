@@ -40,6 +40,13 @@ Get an instant overview without generating a report file:
 This prints the overall coverage percentage and a breakdown by type, as JSON.
 Add ``-of text`` for tables.
 
+To look around in the database with the keyboard, open the
+:doc:`terminal viewer <../working-with-coverage/viewer>`:
+
+.. code-block:: bash
+
+    covsight view coverage.ncdb
+
 Step 3 — Look at Code Coverage
 ===============================
 

@@ -1,11 +1,127 @@
-####################
-Terminal Viewer Keys
-####################
+###############
+Terminal Viewer
+###############
 
-``covsight view`` opens a coverage database in the terminal::
+``covsight view`` opens a coverage database in the terminal, to explore it with
+the keyboard:
+
+.. code-block:: bash
 
     covsight view coverage.cdb
 
-Press :kbd:`?` in the viewer to see the same list of keys.
+It starts with the overall coverage. Press :kbd:`1` to :kbd:`7` to change the
+view, :kbd:`?` for the list of keys and :kbd:`q` to quit. The viewer never
+changes the database.
+
+This is the list of uncovered bins, after pressing :kbd:`3`:
+
+.. literalinclude:: ../../../tests/tui/pictures/gaps-80x24.txt
+   :language: none
+
+The top line lists the views, and the line below it sums up this one. Under the
+rows is more about the selected row, with its name in full. The line that starts
+with ``$`` is the command that prints the same data, ready to copy into a script
+or a report.
+
+The Views
+=========
+
+.. list-table::
+   :header-rows: 1
+   :widths: 8 17 45 30
+
+   * - Key
+     - View
+     - What it answers
+     - Same data
+   * - :kbd:`1`
+     - Dashboard
+     - How good is coverage overall, and for each kind of coverage?
+     - ``show summary``
+   * - :kbd:`2`
+     - Hierarchy
+     - Which part of the design or testbench is behind? :kbd:`→` opens a scope
+       and :kbd:`←` closes it.
+     - ``show hierarchy``
+   * - :kbd:`3`
+     - Gaps
+     - Which bins were not hit often enough?
+     - ``show gaps``
+   * - :kbd:`4`
+     - Tests
+     - Which tests ran, with which seed, and did they pass?
+     - ``show tests``
+   * - :kbd:`5`
+     - Bins
+     - How often was each bin hit, and by which runs?
+     - ``show bins --tests``
+   * - :kbd:`6`
+     - Growth
+     - What did each run add, and do more runs still help?
+     - ``show runs``
+   * - :kbd:`7`
+     - Diff
+     - What changed since an older database?
+     - ``show compare``
+
+Bins and Growth need to know which run hit which bin. When a database does not
+record that, they say so, and how to record it.
+
+Finding a Name
+==============
+
+In every view but the dashboard, press :kbd:`/` and type a part of a name. The
+list gets shorter while you type. :kbd:`Enter` keeps the filter and goes back to
+the list; :kbd:`Escape` removes it. ``*`` and ``?`` work as in the ``--match``
+option; see "Shorter Lists" in :doc:`analyzing`.
+
+Seeing the Source
+=================
+
+In Gaps and Bins, :kbd:`Enter` shows where the selected bin is declared, if the
+database records it. When the database was made on another machine or in another
+directory, say where the source files are now:
+
+.. code-block:: bash
+
+    covsight view coverage.cdb --source-root rtl
+
+A relative path in the database is looked up below that directory. A file that
+is not found under its recorded path is looked for by its name alone, directly
+in that directory.
+
+Comparing Two Databases
+=======================
+
+Give the older database with ``--baseline``, then press :kbd:`7`:
+
+.. code-block:: bash
+
+    covsight view current.ncdb --baseline baseline.ncdb
+
+Each covergroup has its coverage before and after. Below the rows are the bins
+of the selected covergroup that are no longer covered, newly covered, or new.
+The other views show the newer database. :doc:`comparing` has the same
+comparison for scripts.
+
+Scripts and Bug Reports
+=======================
+
+``--screen`` prints one screen as text and exits, so it needs no terminal.
+``--keys`` presses keys first, and ``--size`` sets the width and height:
+
+.. code-block:: bash
+
+    covsight view coverage.cdb --keys "3 / addr_c enter" --size 100x30 --screen
+
+The keys are separated by spaces. A word that is not the name of a key, such as
+``addr_c``, is typed; write ``text:down`` to type a word that is one. Without
+``--screen``, the viewer presses the keys and then stays open.
+
+Such a command and its output make a good bug report. To process the numbers,
+use the ``show`` command instead: its JSON is made for that.
+
+Keys
+====
 
 .. covsight-keys::

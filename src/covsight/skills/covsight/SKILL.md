@@ -36,6 +36,12 @@ Add `-of text` to read the result, or leave it off to get JSON.
 | Did the tests of each testpoint in the plan pass? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
 | Is stage V1 of the plan done? | `covsight testplan closure cov.cdb --testplan plan.yaml --stage V1` |
 
+## The interactive viewer is for people
+
+`covsight view cov.cdb` opens a full-screen viewer that needs a terminal and a
+person at the keyboard. Do not run it yourself: the `show` commands print the same
+data. Suggest it to someone who wants to look around in a database.
+
 ## Listing the top gaps
 
 1. `covsight show hotspots cov.cdb -of text` prints three ranked lists, 10

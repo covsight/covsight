@@ -4,7 +4,8 @@ Analyzing Coverage
 
 The ``covsight show`` sub-commands extract coverage data from any supported
 database and print it as JSON or text. Use them for quick checks,
-scripting, and CI/CD gates.
+scripting, and CI/CD gates. To explore the same data with the keyboard, use the
+:doc:`terminal viewer <viewer>`.
 
 Recommended Workflow
 ====================
