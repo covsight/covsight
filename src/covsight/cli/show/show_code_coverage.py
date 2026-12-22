@@ -23,6 +23,9 @@ class ShowCodeCoverage(ShowBase):
 
     def get_data(self) -> Dict[str, Any]:
         if self.args.output_format in ("lcov", "cobertura"):
+            if self.args.limit is not None or self.args.match is not None:
+                raise ValueError("--limit and --match do not apply to %s output"
+                                 % self.args.output_format)
             return {}  # _export works from the coverage items
         return self.with_database(queries.code_coverage(
             self.db, source_root=self.args.source_root))

@@ -1,0 +1,45 @@
+{
+ "database": "regress.cdb",
+ "summary": {
+  "overall_coverage": 67.58349705304518,
+  "overall_method": "bins",
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "uncovered_bins": 330,
+  "total_coverpoints": 129,
+  "partial_coverpoints": 33,
+  "total_crosses": 44,
+  "partial_crosses": 28
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "takeover_x_chk",
+   "bin": "<between_chunks,zero>",
+   "at_least": 1,
+   "count": 0,
+   "cross": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if0",
+   "at_least": 1,
+   "count": 0
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
+   "coverpoint": "port",
+   "bin": "if1",
+   "at_least": 1,
+   "count": 0
+  }
+ ],
+ "list_counts": {
+  "uncovered_bins": {
+   "shown": 3,
+   "matched": 330,
+   "total": 330
+  }
+ }
+}

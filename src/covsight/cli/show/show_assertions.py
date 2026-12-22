@@ -22,7 +22,7 @@ class ShowAssertions(ShowBase):
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         s = data["summary"]
         fp.write("Assertions: %s\n\n" % data["database"])
-        if not data["assertions"]:
+        if not s["cover"]["total"] and not s["assert"]["total"]:
             fp.write("No cover directives or assertions in this database.\n")
             return
         c, a = s["cover"], s["assert"]
@@ -32,7 +32,7 @@ class ShowAssertions(ShowBase):
             fp.write("Assertions: %d (passed %d, failed %d, not exercised %d)\n" % (
                 a["total"], a["passed"], a["failed"], a["not_exercised"]))
         fp.write("\n")
-        width = max(len(r["name"]) for r in data["assertions"])
+        width = max(len(r["name"]) for r in data["assertions"]) if data["assertions"] else 0
         for r in data["assertions"]:
             counts = " ".join("%s=%d" % kv for kv in r["counts"].items())
             loc = " (%s:%d)" % (r["file"], r["line"]) if "file" in r else ""

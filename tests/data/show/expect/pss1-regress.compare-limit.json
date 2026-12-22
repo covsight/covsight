@@ -1,0 +1,64 @@
+{
+ "baseline": "pss1.cdb",
+ "comparison": "regress.cdb",
+ "summary": {
+  "baseline_coverage": 36.86658653846153,
+  "comparison_coverage": 67.87360638699924,
+  "delta": 31.00701984853771,
+  "delta_percent": 31.00701984853771,
+  "improved": true,
+  "regression": false
+ },
+ "covergroup_changes": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "status": "added",
+   "baseline_coverage": null,
+   "comparison_coverage": 98.14814814814815,
+   "delta": null
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes",
+   "status": "added",
+   "baseline_coverage": null,
+   "comparison_coverage": 100.0,
+   "delta": null
+  }
+ ],
+ "bin_changes": {
+  "newly_covered_bins": [],
+  "newly_covered_count": 0,
+  "lost_coverage_bins": [
+   "xfer_cg.cp_words.small",
+   "xfer_cg.cp_words.mid"
+  ],
+  "lost_coverage_count": 216,
+  "new_bins": [
+   "wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]",
+   "wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]"
+  ],
+  "new_bins_count": 1018
+ },
+ "list_counts": {
+  "covergroup_changes": {
+   "shown": 2,
+   "matched": 38,
+   "total": 38
+  },
+  "bin_changes.newly_covered_bins": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  },
+  "bin_changes.lost_coverage_bins": {
+   "shown": 2,
+   "matched": 216,
+   "total": 216
+  },
+  "bin_changes.new_bins": {
+   "shown": 2,
+   "matched": 1018,
+   "total": 1018
+  }
+ }
+}

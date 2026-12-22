@@ -2,6 +2,7 @@
 
 Each function takes an open database (``compare`` takes two), plus plain
 keyword options, and returns dicts and lists that can be written as JSON.
+``select`` filters and shortens the lists in a result.
 Nothing here prints, reads command-line arguments or closes the database.
 """
 from covsight.analysis.queries.assertions import assertions
@@ -13,6 +14,7 @@ from covsight.analysis.queries.gaps import gaps
 from covsight.analysis.queries.hierarchy import hierarchy
 from covsight.analysis.queries.hotspots import hotspots
 from covsight.analysis.queries.metrics import metrics
+from covsight.analysis.queries.select import select
 from covsight.analysis.queries.source import source
 from covsight.analysis.queries.summary import summary
 from covsight.analysis.queries.tests import tests
@@ -28,6 +30,7 @@ __all__ = [
     "hierarchy",
     "hotspots",
     "metrics",
+    "select",
     "source",
     "summary",
     "tests",

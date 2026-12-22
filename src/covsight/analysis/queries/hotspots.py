@@ -1,14 +1,14 @@
 """Coverage hotspots: where more coverage is needed or cheap to get."""
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 
 
-def hotspots(db, threshold: float = 80.0, limit: int = 10) -> Dict[str, Any]:
+def hotspots(db, threshold: float = 80.0, limit: Optional[int] = 10) -> Dict[str, Any]:
     """Covergroups below ``threshold``, items close to done, and advice.
 
-    ``limit`` applies to each list. A cross is named under "coverpoint" and
+    ``limit`` applies to each list; None lists everything. A cross is named under "coverpoint" and
     has "cross": True.
     """
     # Build coverage report

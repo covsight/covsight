@@ -38,6 +38,12 @@ CASES.update({
     "cov_top.hierarchy-depth": ("hierarchy", ["--max-depth", "1"], ["cov_top"]),
     "cov_top.toggle-uncovered": ("toggle", ["--uncovered"], ["cov_top"]),
     "cov_top.source-uncovered": ("source", ["--uncovered"], ["cov_top"]),
+    "regress.gaps-limit": ("gaps", ["--limit", "3"], ["regress"]),
+    "regress.bins-match": ("bins", ["--match", "cg_arb.*", "--limit", "4"], ["regress"]),
+    "regress.hotspots-match": ("hotspots", ["--match", "CG_ARB"], ["regress"]),
+    "regress.summary-limit": ("summary", ["--limit", "2"], ["regress"]),
+    "pss1-regress.compare-limit": ("compare", ["--limit", "2"], ["pss1", "regress"]),
+    "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 
 

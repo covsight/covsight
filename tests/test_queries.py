@@ -15,7 +15,7 @@ def open_db(name):
         os.path.join(DATA, name + ".cdb"))
 
 
-@pytest.mark.parametrize("name", [n for n in queries.__all__ if n != "compare"])
+@pytest.mark.parametrize("name", [n for n in queries.__all__ if n not in ("compare", "select")])
 def test_query_returns_json_data_and_prints_nothing(name, capsys):
     db = open_db("pss1")
     try:
@@ -32,6 +32,7 @@ def test_query_returns_json_data_and_prints_nothing(name, capsys):
         with open(os.path.join(DATA, "expect", "pss1.%s.json" % name.replace("_", "-"))) as fp:
             expect = json.load(fp)
         del expect["database"]
+        expect.pop("list_counts", None)  # added by select, not by the query
         assert data == expect
 
 

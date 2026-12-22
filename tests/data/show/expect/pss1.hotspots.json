@@ -236,5 +236,22 @@
  "recommendations": [
   "Overall coverage is 36.9%. Focus on low-coverage covergroups first.",
   "359 of 575 bins uncovered. Use 'covsight show gaps --threshold 100' to see details."
- ]
+ ],
+ "list_counts": {
+  "hotspots.low_coverage_covergroups": {
+   "shown": 9,
+   "matched": 9,
+   "total": 9
+  },
+  "hotspots.incomplete_coverpoints": {
+   "shown": 10,
+   "matched": 27,
+   "total": 27
+  },
+  "hotspots.high_value_targets": {
+   "shown": 10,
+   "matched": 28,
+   "total": 28
+  }
+ }
 }

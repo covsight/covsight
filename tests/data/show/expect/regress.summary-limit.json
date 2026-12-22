@@ -1,0 +1,42 @@
+{
+ "database": "regress.cdb",
+ "overall_coverage": 67.87360638699924,
+ "overall_basis": "functional",
+ "overall_method": "covergroup_mean",
+ "coverage_by_type": {
+  "functional": {
+   "coverage": 67.87360638699924,
+   "covergroups": 28
+  }
+ },
+ "statistics": {
+  "total_covergroups": 28,
+  "total_coverpoints": 129,
+  "total_crosses": 44,
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "bin_coverage": 67.58349705304518
+ },
+ "tests": {
+  "total_tests": 60,
+  "tests": [
+   {
+    "name": "stress_s1",
+    "status": 1,
+    "date": "1797954093"
+   },
+   {
+    "name": "stress_s2",
+    "status": 1,
+    "date": "1797954093"
+   }
+  ]
+ },
+ "list_counts": {
+  "tests.tests": {
+   "shown": 2,
+   "matched": 60,
+   "total": 60
+  }
+ }
+}

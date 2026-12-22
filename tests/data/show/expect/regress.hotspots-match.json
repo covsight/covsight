@@ -1,0 +1,49 @@
+{
+ "database": "regress.cdb",
+ "hotspots": {
+  "low_coverage_covergroups": [],
+  "incomplete_coverpoints": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "coverage": 83.33333333333333,
+    "total_bins": 6,
+    "uncovered_bins": 1,
+    "effort_estimate": 1,
+    "cross": true
+   }
+  ],
+  "high_value_targets": [
+   {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+    "coverpoint": "takeover_x_chk",
+    "current_coverage": 83.33333333333333,
+    "remaining_bins": 1,
+    "value_score": 83.33333333333333,
+    "reason": "Only 1 bins left to reach 100%",
+    "cross": true
+   }
+  ]
+ },
+ "recommendations": [
+  "Overall coverage is 67.9%. Focus on low-coverage covergroups first.",
+  "330 of 1018 bins uncovered. Use 'covsight show gaps --threshold 100' to see details."
+ ],
+ "list_counts": {
+  "hotspots.low_coverage_covergroups": {
+   "shown": 0,
+   "matched": 0,
+   "total": 13
+  },
+  "hotspots.incomplete_coverpoints": {
+   "shown": 1,
+   "matched": 1,
+   "total": 61
+  },
+  "hotspots.high_value_targets": {
+   "shown": 1,
+   "matched": 1,
+   "total": 77
+  }
+ }
+}

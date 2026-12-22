@@ -1,0 +1,45 @@
+{
+ "database": "regress.cdb",
+ "bins": [
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "winner_pri",
+   "bin": "p[0]",
+   "count": 587,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "winner_pri",
+   "bin": "p[1]",
+   "count": 800,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "winner_pri",
+   "bin": "p[2]",
+   "count": 775,
+   "at_least": 1,
+   "goal_met": true
+  },
+  {
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "coverpoint": "winner_pri",
+   "bin": "p[3]",
+   "count": 582,
+   "at_least": 1,
+   "goal_met": true
+  }
+ ],
+ "total_bins": 1018,
+ "list_counts": {
+  "bins": {
+   "shown": 4,
+   "matched": 41,
+   "total": 1018
+  }
+ }
+}

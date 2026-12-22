@@ -38,7 +38,8 @@ Step 2 — Gaps
     covsight show gaps coverage.ncdb
 
 Lists every item below 100% coverage. Use ``--threshold`` to show only items
-below a specific percentage, and ``--limit`` to cap the output:
+below a specific percentage, and ``--limit`` to cap the output (see
+:ref:`limit-and-match`):
 
 .. code-block:: bash
 
@@ -87,7 +88,7 @@ Step 4 — Drill Down
 .. code-block:: bash
 
     covsight show covergroups coverage.ncdb
-    covsight show covergroups coverage.ncdb --pattern "alu_*"
+    covsight show covergroups coverage.ncdb --match "alu_*"
 
 .. rubric:: Bins
 
@@ -138,6 +139,52 @@ recorded source paths are read from; ``--file`` / ``-f`` picks files.
 
     covsight show assertions coverage.ncdb
     covsight show toggle coverage.ncdb
+
+.. _limit-and-match:
+
+Shorter Lists
+=============
+
+Every ``show`` command that prints a list takes the same two options:
+
+* ``--limit N`` / ``-l N`` — at most ``N`` entries of each list. ``0`` gives
+  only the counts.
+* ``--match PATTERN`` / ``-m PATTERN`` — only entries whose name matches.
+
+.. code-block:: bash
+
+    covsight show gaps coverage.ncdb --match addr_cg --limit 20
+    covsight show bins coverage.ncdb --match "cg_*.cp_len.*"
+    covsight show tests coverage.ncdb --match smoke
+
+The name is the whole path of the entry, such as ``covergroup.coverpoint.bin``
+for a bin, or the instance path for a signal. Case is ignored.
+
+* Plain text matches anywhere in the name.
+* With ``*`` (any text) or ``?`` (one character), the pattern must match whole
+  parts of the name, separated by ``.``, ``::`` or ``/``: ``cg_*`` finds
+  ``pkg::cg_arb`` but not ``my_cg_arb``. Quote it, so that the shell leaves it
+  alone.
+* Brackets are ordinary characters: ``--match "ch[3]"`` finds the bin ``ch[3]``.
+
+``--match`` is applied before ``--limit``. The output then has ``list_counts``,
+which gives for each list how many entries are ``shown``, how many ``matched``,
+and the ``total`` the command lists without these two options:
+
+.. code-block:: json
+
+    "list_counts": {
+      "uncovered_bins": {"shown": 20, "matched": 41, "total": 330}
+    }
+
+Text output ends with the same counts. All other numbers, such as those under
+``summary``, still describe the whole database.
+
+``show hotspots`` shows 10 entries of each list unless ``--limit`` says
+otherwise. ``show hierarchy`` keeps the parents of each matching scope, without
+counting them. ``show source`` and ``show code-coverage`` choose files (and
+instances), not lines, and the LCOV and Cobertura exports are always complete.
+``show metrics`` prints no list and has neither option.
 
 Other Options
 =============

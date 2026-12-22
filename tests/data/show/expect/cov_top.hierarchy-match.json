@@ -1,0 +1,45 @@
+{
+ "database": "cov_top.cdb",
+ "hierarchy": [
+  {
+   "name": "cov_top",
+   "type": "instance",
+   "depth": 0,
+   "covered": 42,
+   "total": 45,
+   "coverage": 93.33,
+   "children": [
+    {
+     "name": "cg",
+     "type": "covergroup",
+     "depth": 1,
+     "covered": 3,
+     "total": 4,
+     "coverage": 75.0,
+     "children": [
+      {
+       "name": "cp_flag",
+       "type": "coverpoint",
+       "depth": 2,
+       "covered": 2,
+       "total": 2,
+       "coverage": 100.0
+      }
+     ],
+     "child_count": 2
+    }
+   ],
+   "child_count": 14
+  }
+ ],
+ "summary": {
+  "total_scopes": 19
+ },
+ "list_counts": {
+  "hierarchy": {
+   "shown": 1,
+   "matched": 2,
+   "total": 19
+  }
+ }
+}
