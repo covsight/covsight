@@ -157,7 +157,7 @@ def test_database_without_runs():
 
 @pytest.mark.parametrize("order", ["seed", "best"])
 def test_regression_of_60_seeds(order, capsys, monkeypatch):
-    data = json.loads(show(capsys, monkeypatch, "--order", order, SHOW / "runs.cdb"))
+    data = json.loads(show(capsys, monkeypatch, "--order", order, "-of", "json", SHOW / "runs.cdb"))
     total = [r["covered_bins"] for r in data["runs"]]
     assert len(total) == 60 and total[-1] == data["summary"]["covered_bins"] == 688
     assert (total[0], total[9]) == {"seed": (529, 644), "best": (543, 677)}[order]
@@ -221,5 +221,5 @@ def test_bins_tests_text_lists_all_runs_only_for_a_single_bin(capsys, monkeypatc
 
 
 def test_bins_tests_add_up_to_the_count_on_60_seeds(capsys, monkeypatch):
-    data = json.loads(show(capsys, monkeypatch, "--tests", SHOW / "runs.cdb", view="bins"))
+    data = json.loads(show(capsys, monkeypatch, "--tests", "-of", "json", SHOW / "runs.cdb", view="bins"))
     assert all(sum(t["hits"] for t in b["tests"]) == b["count"] for b in data["bins"])

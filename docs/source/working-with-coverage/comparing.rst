@@ -12,7 +12,8 @@ Basic Usage
 
     covsight show compare baseline.ncdb current.ncdb
 
-The output is JSON; add ``-of text`` for tables. It shows:
+The output is a set of tables, at most 20 rows each; ``-of text`` prints every
+row, and ``-of json`` is for scripts. It shows:
 
 * The overall coverage of both databases, and the difference
 * Each covergroup with its coverage before and after, and a status:
@@ -30,14 +31,14 @@ JSON Output
 .. code-block:: bash
 
     # Did the overall coverage go down?
-    covsight show compare baseline.ncdb current.ncdb | jq '.summary.regression'
+    covsight show compare baseline.ncdb current.ncdb -of json | jq '.summary.regression'
 
     # Covergroups that lost coverage
-    covsight show compare baseline.ncdb current.ncdb \
+    covsight show compare baseline.ncdb current.ncdb -of json \
         | jq '.covergroup_changes[] | select(.delta != null and .delta < 0)'
 
     # Bins that were covered and no longer are
-    covsight show compare baseline.ncdb current.ncdb \
+    covsight show compare baseline.ncdb current.ncdb -of json \
         | jq '.bin_changes.lost_coverage_bins'
 
 The exit status is 0 whether or not coverage went down, so a script must check
@@ -56,7 +57,7 @@ Save the previous run's database as the baseline, then compare after each run:
     covsight merge -o regression.ncdb test_*.ncdb
 
     # Check for regressions
-    covsight show compare regression_baseline.ncdb regression.ncdb -of text
+    covsight show compare regression_baseline.ncdb regression.ncdb
 
 For a full CI/CD example see :doc:`../cicd/github-actions`.
 

@@ -182,6 +182,6 @@ def test_cli_run(tmp_path):
              and os.path.basename(root) == "t.merged"]
     assert len(found) == 1
     r = subprocess.run([sys.executable, "-m", "covsight.cli", "show", "summary",
-                        found[0]], capture_output=True, text=True)
+                        "-of", "json", found[0]], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout)["overall_coverage"] == 75.0

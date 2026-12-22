@@ -72,7 +72,8 @@ def test_limit_counts_what_it_leaves_out(command, db, databases, capsys):  # noq
 
 
 def test_match_is_applied_before_limit(capsys):
-    data = json.loads(show(capsys, "gaps", "--match", "cg_bus_err.*", "--limit", "2", REGRESS))
+    data = json.loads(show(capsys, "gaps", "-of", "json", "--match", "cg_bus_err.*",
+                           "--limit", "2", REGRESS))
     counts = data["list_counts"]["uncovered_bins"]
     assert counts["shown"] == len(data["uncovered_bins"]) == 2
     assert 2 < counts["matched"] < counts["total"] == data["summary"]["uncovered_bins"]

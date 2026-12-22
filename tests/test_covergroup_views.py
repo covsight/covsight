@@ -23,7 +23,7 @@ def covsight(*args):
 
 
 def show(view, db, *args):
-    return json.loads(covsight("show", view, *args, db))
+    return json.loads(covsight("show", view, "-of", "json", *args, db))
 
 
 @pytest.fixture(scope="module")

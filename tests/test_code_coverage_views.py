@@ -67,7 +67,7 @@ def cdb(tmp_path_factory):
 
 
 def show(view, db, *args):
-    return json.loads(covsight("show", view, *args, db).stdout)
+    return json.loads(covsight("show", view, "-of", "json", *args, db).stdout)
 
 
 def test_code_coverage_by_kind(cdb):

@@ -3,8 +3,8 @@ Analyzing Coverage
 ######################
 
 The ``covsight show`` sub-commands extract coverage data from any supported
-database and print it as JSON or text. Use them for quick checks,
-scripting, and CI/CD gates.
+database and print it as a short table, or as JSON for scripts and CI/CD gates
+(``-of json``).
 
 Recommended Workflow
 ====================
@@ -25,12 +25,11 @@ Step 1 — Summary
 
 Prints the overall coverage percentage and a breakdown by type: functional
 coverage, code coverage with each of its kinds, and cover directives, as far as
-the database has them. The output is JSON; add ``-of text`` for tables:
+the database has them. Add ``-of json`` for a script:
 
 .. code-block:: bash
 
-    covsight show summary coverage.ncdb -of text
-    covsight show summary coverage.ncdb | jq '.overall_coverage'
+    covsight show summary coverage.ncdb -of json | jq '.overall_coverage'
 
 Step 2 — Gaps
 =============
@@ -106,7 +105,7 @@ Step 4 — Drill Down
 
     covsight show bins coverage.ncdb --covergroup addr_cg
     covsight show bins coverage.ncdb --max-hits 0      # only bins never hit
-    covsight show bins merged.cdb --tests --match "cg_arb.cp_pri.*" -of text
+    covsight show bins merged.cdb --tests --match "cg_arb.cp_pri.*"
 
 Crosses are listed with the coverpoints: ``show covergroups`` has a
 ``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
@@ -144,9 +143,9 @@ recorded one (``covsight convert --seed``).
 
 .. code-block:: bash
 
-    covsight show runs merged.cdb --order seed -of text
-    covsight show runs merged.cdb --order best --limit 10 -of text
-    covsight show runs merged.cdb --keep -of text
+    covsight show runs merged.cdb --order seed
+    covsight show runs merged.cdb --order best --limit 10
+    covsight show runs merged.cdb --keep
 
 Lists the runs of a merged database with three numbers each: the covergroup
 bins the run hit (``bins_hit``), the bins it added (``bins_added``), and the
@@ -183,7 +182,7 @@ merge.
 
 .. code-block:: bash
 
-    covsight show code-coverage coverage.ncdb -of text   # totals per kind, instance, file
+    covsight show code-coverage coverage.ncdb           # totals per kind, instance, file
     covsight show source coverage.ncdb -sr .             # each line with its hit count
     covsight show source coverage.ncdb -sr . -u          # only lines with something missed
 
@@ -205,6 +204,17 @@ recorded source paths are read from; ``--file`` / ``-f`` picks files.
 
 Shorter Lists
 =============
+
+Without other options, a ``show`` command prints at most 20 entries of each list. When
+that leaves some out, the last lines say how many there are:
+
+.. code-block:: text
+
+    uncovered_bins: 20 of 330 shown
+    Use --limit N to show more, or -of text to show all.
+
+Nothing is left out with ``-of text`` or ``-of json``, or when ``--out`` writes a
+file. Use one of them before a pipe: ``| grep`` sees only what is printed. ``show source`` always prints every line.
 
 Every ``show`` command that prints a list takes the same two options:
 
@@ -242,8 +252,8 @@ and the ``total`` the command lists without these two options:
 Text output ends with the same counts. All other numbers, such as those under
 ``summary``, still describe the whole database.
 
-``show hotspots`` shows 10 entries of each list unless ``--limit`` says
-otherwise. ``show hierarchy`` keeps the parents of each matching scope, without
+``show hotspots`` shows 10 entries of each list, in every format, unless
+``--limit`` says otherwise. ``show hierarchy`` keeps the parents of each matching scope, without
 counting them. ``show source`` and ``show code-coverage`` choose files (and
 instances), not lines, and the LCOV and Cobertura exports are always complete.
 ``show metrics`` prints no list and has neither option.
@@ -253,8 +263,10 @@ Other Options
 
 All ``show`` commands accept:
 
-* ``--output-format`` / ``-of`` — ``json`` or ``text``. The default is ``json``,
-  except for ``show source``, which prints text
+* ``--output-format`` / ``-of`` — ``text`` for tables with every entry, or ``json``
+  with every field. Without it you get the same tables, cut to 20 entries of
+  each list (see :ref:`limit-and-match`). Scripts that read JSON
+  must give ``-of json``; before version 0.4.0 it was the default
 * ``--out`` / ``-o`` — write output to a file instead of stdout
 * ``--input-format`` / ``-if`` — source format (default: auto-detected)
 * ``--debug`` — print the Python traceback when the command fails

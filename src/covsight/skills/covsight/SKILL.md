@@ -10,35 +10,36 @@ it. It never changes the database.
 
 ## Which command answers which question
 
-Add `-of text` to read the result, or leave it off to get JSON.
+These print tables, cut to 20 entries of each list. Add `-of text` for every
+entry, or `-of json` to process the result.
 
 | Question | Command |
 |---|---|
-| How good is coverage overall? | `covsight show summary cov.cdb -l 0 -of text` |
-| What are the top gaps? Where should I work next? | `covsight show hotspots cov.cdb -of text` |
-| Which bins are not covered? | `covsight show gaps cov.cdb -l 20 -of text` |
-| Which bins of one covergroup are not covered? | `covsight show gaps cov.cdb -m cg_fifo -of text` |
-| How far is each coverpoint and cross of a covergroup? | `covsight show covergroups cov.cdb -m cg_fifo -of text` |
-| How often was each bin hit? | `covsight show bins cov.cdb -m cg_fifo -of text` |
-| Which bins were hit only once? | `covsight show bins cov.cdb --min-hits 1 --max-hits 1 -of text` |
-| Which runs hit a bin, and how often? | `covsight show bins cov.cdb --tests -m "cg_fifo.cp_level.full" -of text` |
-| How many items are full, partial or empty? | `covsight show metrics cov.cdb -of text` |
-| Which tests ran, with what seed, and did they pass? | `covsight show tests cov.cdb -l 20 -of text` |
-| What did each seed add? Do more seeds still help? | `covsight show runs cov.cdb --order seed -of text` |
-| Which runs matter most for coverage? | `covsight show runs cov.cdb --order best -l 10 -of text` |
+| How good is coverage overall? | `covsight show summary cov.cdb -l 0` |
+| What are the top gaps? Where should I work next? | `covsight show hotspots cov.cdb` |
+| Which bins are not covered? | `covsight show gaps cov.cdb` |
+| Which bins of one covergroup are not covered? | `covsight show gaps cov.cdb -m cg_fifo` |
+| How far is each coverpoint and cross of a covergroup? | `covsight show covergroups cov.cdb -m cg_fifo` |
+| How often was each bin hit? | `covsight show bins cov.cdb -m cg_fifo` |
+| Which bins were hit only once? | `covsight show bins cov.cdb --min-hits 1 --max-hits 1` |
+| Which runs hit a bin, and how often? | `covsight show bins cov.cdb --tests -m "cg_fifo.cp_level.full"` |
+| How many items are full, partial or empty? | `covsight show metrics cov.cdb` |
+| Which tests ran, with what seed, and did they pass? | `covsight show tests cov.cdb` |
+| What did each seed add? Do more seeds still help? | `covsight show runs cov.cdb --order seed` |
+| Which runs matter most for coverage? | `covsight show runs cov.cdb --order best -l 10` |
 | Which runs are enough to keep the coverage? | `covsight show runs cov.cdb --keep -of text` |
-| What changed between two runs? | `covsight show compare old.cdb new.cdb -of text` |
-| What is the line and branch coverage of each file? | `covsight show code-coverage cov.cdb -of text` |
+| What changed between two runs? | `covsight show compare old.cdb new.cdb` |
+| What is the line and branch coverage of each file? | `covsight show code-coverage cov.cdb` |
 | Which source lines were not hit? | `covsight show source cov.cdb --uncovered -f dma.sv` |
-| Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered -l 20 -of text` |
-| Were the assertions and cover properties hit? | `covsight show assertions cov.cdb -l 20 -of text` |
-| What is in each design instance? | `covsight show hierarchy cov.cdb -d 2 -of text` |
+| Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered` |
+| Were the assertions and cover properties hit? | `covsight show assertions cov.cdb` |
+| What is in each design instance? | `covsight show hierarchy cov.cdb -d 2` |
 | Did the tests of each testpoint in the plan pass? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
 | Is stage V1 of the plan done? | `covsight testplan closure cov.cdb --testplan plan.yaml --stage V1` |
 
 ## Listing the top gaps
 
-1. `covsight show hotspots cov.cdb -of text` prints three ranked lists, 10
+1. `covsight show hotspots cov.cdb` prints three ranked lists, 10
    entries each unless `-l` says otherwise:
    - **Covergroups with low coverage** (below 80%; change it with `-t`): the
      largest gaps first, by missing percentage times weight. This is the
@@ -47,7 +48,7 @@ Add `-of text` to read the result, or leave it off to get JSON.
      covered, fewest missing bins first. Items at 0% are not in it.
    - **Closest to complete**: items with at most 5 bins left, the quick wins.
 2. For each covergroup that matters, list its missing bins:
-   `covsight show gaps cov.cdb -m cg_fifo -of text`.
+   `covsight show gaps cov.cdb -m cg_fifo`.
 
 `gaps` alone does not rank: it lists bins in database order, so its first rows
 are not the most important ones.
@@ -57,9 +58,11 @@ are not the most important ones.
 These work on every `show` view except `metrics`:
 
 - `-l N` (`--limit`) shows at most N entries of each list. `-l 0` shows none,
-  only the totals; without `-l` every entry is shown (`hotspots`: 10 of each
-  list). The full count is still given: the last lines in text, `list_counts` in JSON (`shown`,
-  `matched`, `total`). Report the full count, not the number of rows you saw.
+  only the totals. Without `-l`, a table has at most 20 entries of each list, and
+  `-of text`, `-of json` and files written with `-o` have them all (`hotspots`: 10
+  of each list, always). When entries are left out the full count is still given: the
+  last lines in text, `list_counts` in JSON (`shown`, `matched`, `total`; only with
+  `-l` or `-m`, and for `hotspots`). Report the full count, not the number of rows you saw.
 - `-m PATTERN` (`--match`) keeps names that contain PATTERN, ignoring case.
   With `*` or `?` it must match whole parts of the name: `'cg_*'` matches
   `pkg::cg_arb` but not `my_cg_arb`. Quote it for the shell.
@@ -104,7 +107,8 @@ Totals above a list always describe the whole database, not the rows shown.
 
 ## JSON
 
-JSON is the default, except for `source`, which needs `-of json`. The main lists:
+Add `-of json` to any view; up to version 0.3 it was the default. It has every entry
+unless `-l` or `-m` is given. The main lists:
 
 | View | List |
 |---|---|

@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from covsight.cli.main import error_line
+from covsight.cli.main import build_parser, error_line
 from tests.test_show_snapshots import DATA, run_cli
 
 REGRESS = os.path.join(DATA, "regress.cdb")
@@ -156,3 +156,34 @@ def test_compare_text(capsys):
     lost = data["bin_changes"]["lost_coverage_bins"]
     start = text.index("Bins no longer covered") + 1
     assert text[start:start + len(lost)] == ["  " + n for n in lost]
+
+
+def test_show_prints_a_short_table_by_default(tmp_path, capsys):
+    def text(*args):
+        run_cli("show", *args)
+        return capsys.readouterr().out
+
+    everything = text("bins", REGRESS, "-of", "text")
+    short = text("bins", REGRESS).splitlines()
+    # 4 lines of heading and 20 bins; the columns are only as wide as they need to be
+    assert [r.split() for r in short[4:-3]] == [r.split() for r in everything.splitlines()[4:24]]
+    assert short[-3:] == ["", "bins: 20 of 1018 shown",
+                          "Use --limit N to show more, or -of text to show all."]
+    assert text("bins", REGRESS, "--limit", "30") == \
+        text("bins", REGRESS, "--limit", "30", "-of", "text")
+    # Nothing to say about a list that is whole, and a file is never cut
+    assert "shown" not in text("covergroups", PSS1)
+    run_cli("show", "bins", REGRESS, "-o", str(tmp_path / "bins.txt"))
+    assert (tmp_path / "bins.txt").read_text() == everything
+    # --match always tells how many matched; the hint is only for a list that was cut
+    few = text("bins", REGRESS, "--match", "cg_pause.wait_hs")
+    assert "matching shown (1018 in all)" in few and "Use --limit" not in few
+
+
+def test_every_show_view_prints_text_by_default(capsys):
+    show = next(a for a in build_parser()._actions if a.choices).choices["show"]
+    views = next(a for a in show._actions if a.choices).choices
+    for view in views:
+        run_cli("show", view, *[REGRESS] * (2 if view == "compare" else 1))
+        out = capsys.readouterr().out
+        assert out and not out.startswith("{"), view

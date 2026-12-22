@@ -37,15 +37,15 @@ Get an instant overview without generating a report file:
 
     covsight show summary coverage.ncdb
 
-This prints the overall coverage percentage and a breakdown by type, as JSON.
-Add ``-of text`` for tables.
+This prints the overall coverage percentage and a breakdown by type. Add
+``-of json`` for output that a script can read.
 
 Step 3 — Look at Code Coverage
 ===============================
 
 .. code-block:: bash
 
-    covsight show code-coverage coverage.ncdb -of text
+    covsight show code-coverage coverage.ncdb
 
 This prints tables of line, branch, expression and toggle coverage: totals,
 then per instance, then per file. A single-file HTML report
@@ -60,7 +60,7 @@ merged database the same way:
 .. code-block:: bash
 
     covsight merge -o merged.ncdb test1.ncdb test2.ncdb test3.ncdb
-    covsight show code-coverage merged.ncdb -of text
+    covsight show code-coverage merged.ncdb
 
 Next Steps
 ==========

@@ -75,7 +75,7 @@ package:
       commands:
         doc: |
           covsight commands without the database, e.g. "show code-coverage
-          -of text". The database goes after the subcommand words, or in
+          -of text" (every row; without -of, lists are cut to 20). The database goes after the subcommand words, or in
           place of "{db}".
         type: list
         value: []
