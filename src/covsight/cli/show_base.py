@@ -5,6 +5,8 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, TextIO
 
 from covsight.analysis.queries import select
+from covsight.analysis.queries.select import LISTS
+from covsight.cli.cmd_show import SHORT_LIST
 from covsight.cli.format_detection import detect_format, read_db
 from covsight.core.ext import FormatRegistry
 
@@ -13,6 +15,13 @@ class ShowBase(ABC):
     def __init__(self, args):
         self.args = args
         self.db = None
+        # Not told what to print: a table short enough to read. A file gets all of it.
+        self.short = False
+        if getattr(args, "output_format", None) is None:
+            args.output_format = "text"
+            self.short = (getattr(args, "out", None) is None
+                          and getattr(args, "limit", None) is None
+                          and args.show_cmd in LISTS)
 
     def execute(self):
         registry = FormatRegistry()
@@ -28,7 +37,7 @@ class ShowBase(ABC):
 
     def _select(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """Apply --limit and --match; show metrics has no list, so neither option."""
-        limit = getattr(self.args, "limit", None)
+        limit = SHORT_LIST if self.short else getattr(self.args, "limit", None)
         match = getattr(self.args, "match", None)
         if limit is None and match is None:
             return data
@@ -43,7 +52,7 @@ class ShowBase(ABC):
         return {"database": self.args.db, **data}
 
     def _write_output(self, data: Dict[str, Any]):
-        output_format = getattr(self.args, "output_format", "json")
+        output_format = self.args.output_format
         out = getattr(self.args, "out", None)
         fp = sys.stdout if out is None else open(out, "w")
         close_fp = out is not None
@@ -71,6 +80,9 @@ class ShowBase(ABC):
         raise NotImplementedError()
 
     def _write_list_counts(self, counts: Dict[str, Dict[str, int]], fp: TextIO):
+        cut = any(n["shown"] < n["matched"] for n in counts.values())
+        if self.short and self.args.match is None:
+            counts = {k: n for k, n in counts.items() if n["shown"] < n["total"]}
         if counts:
             fp.write("\n")
         for name, n in counts.items():
@@ -79,3 +91,5 @@ class ShowBase(ABC):
             else:
                 fp.write("%s: %d of %d matching shown (%d in all)\n" % (
                     name, n["shown"], n["matched"], n["total"]))
+        if self.short and cut:
+            fp.write("Use --limit N to show more, or -of text to show all.\n")

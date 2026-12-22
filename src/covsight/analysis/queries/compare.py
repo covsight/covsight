@@ -80,23 +80,18 @@ def _compare_covergroups(report1, report2) -> List[Dict[str, Any]]:
 
 
 def _get_bin_changes(report1, report2) -> Dict[str, Any]:
-    """Analyze bin-level changes."""
-    # Collect all bins from both databases
+    """Bins covered on one side only, and bins only the comparison has.
+
+    A bin that a side doesn't have is not covered there, so a covered bin that
+    only the comparison has is in both ``newly_covered_bins`` and ``new_bins``.
+    """
     bins1 = _collect_bins(report1)
     bins2 = _collect_bins(report2)
+    new_bins = [k for k in bins2 if k not in bins1]
 
-    newly_covered = []
-    lost_coverage = []
-
-    for key, count1 in bins1.items():
-        count2 = bins2.get(key, 0)
-        if count1 == 0 and count2 > 0:
-            newly_covered.append(key)
-        elif count1 > 0 and count2 == 0:
-            lost_coverage.append(key)
-
-    # Find bins only in db2 (newly added)
-    new_bins = [k for k in bins2.keys() if k not in bins1]
+    newly_covered = [k for k in [*bins1, *new_bins]
+                     if bins2.get(k) and not bins1.get(k)]
+    lost_coverage = [k for k in bins1 if bins1[k] and not bins2.get(k)]
 
     return {
         "newly_covered_bins": newly_covered,
@@ -108,19 +103,9 @@ def _get_bin_changes(report1, report2) -> Dict[str, Any]:
     }
 
 
-def _collect_bins(report) -> Dict[str, int]:
-    """Collect all bins from a report into a dictionary."""
-    bins = {}
-
-    if not report.covergroups:
-        return bins
-
-    for cg in report.covergroups:
-        if cg.items:
-            for cp in cg.items:
-                if hasattr(cp, 'bins') and cp.bins:
-                    for bin in cp.bins:
-                        key = f"{cg.instname}.{cp.name}.{bin.name}"
-                        bins[key] = bin.count
-
-    return bins
+def _collect_bins(report) -> Dict[str, bool]:
+    """Every bin's name, and whether its hits reach its goal."""
+    return {f"{cg.instname}.{cp.name}.{bin.name}": bin.covered
+            for cg in report.covergroups or []
+            for cp in cg.items
+            for bin in cp.bins}

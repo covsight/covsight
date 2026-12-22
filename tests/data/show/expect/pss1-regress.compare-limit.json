@@ -26,8 +26,11 @@
   }
  ],
  "bin_changes": {
-  "newly_covered_bins": [],
-  "newly_covered_count": 0,
+  "newly_covered_bins": [
+   "wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]",
+   "wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]"
+  ],
+  "newly_covered_count": 688,
   "lost_coverage_bins": [
    "xfer_cg.cp_words.small",
    "xfer_cg.cp_words.mid"
@@ -46,9 +49,9 @@
    "total": 38
   },
   "bin_changes.newly_covered_bins": {
-   "shown": 0,
-   "matched": 0,
-   "total": 0
+   "shown": 2,
+   "matched": 688,
+   "total": 688
   },
   "bin_changes.lost_coverage_bins": {
    "shown": 2,

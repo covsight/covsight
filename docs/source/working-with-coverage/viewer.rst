@@ -101,6 +101,7 @@ Give the older database with ``--baseline``, then press :kbd:`7`:
 
 Each covergroup has its coverage before and after. Below the rows are the bins
 of the selected covergroup that are no longer covered, newly covered, or new.
+A covered bin that the older database does not have is in both of the last two lists.
 The other views show the newer database. :doc:`comparing` has the same
 comparison for scripts.
 
@@ -119,7 +120,7 @@ The keys are separated by spaces. A word that is not the name of a key, such as
 ``--screen``, the viewer presses the keys and then stays open.
 
 Such a command and its output make a good bug report. To process the numbers,
-use the ``show`` command instead: its JSON is made for that.
+use the ``show`` command instead: ``-of json`` prints data for scripts.
 
 Keys
 ====

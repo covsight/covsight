@@ -31,7 +31,7 @@ class ShowCodeCoverage(ShowBase):
             self.db, source_root=self.args.source_root))
 
     def _write_output(self, data: Dict[str, Any]):
-        fmt = getattr(self.args, "output_format", "json")
+        fmt = self.args.output_format
         if fmt not in ("lcov", "cobertura"):
             return super()._write_output(data)
         out = getattr(self.args, "out", None)

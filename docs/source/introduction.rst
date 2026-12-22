@@ -106,7 +106,7 @@ Quick Example
     covsight show summary regression.ncdb
 
     # Code coverage per instance and per file
-    covsight show code-coverage regression.ncdb -of text
+    covsight show code-coverage regression.ncdb
 
 Architecture
 ============

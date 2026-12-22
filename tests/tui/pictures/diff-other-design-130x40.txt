@@ -1,5 +1,5 @@
  Diff: uvm.cdb                                                                1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
-36.87% -> 58.89% (+22.02); bins: 0 gained, 216 lost, 10 new
+36.87% -> 58.89% (+22.02); bins: 6 gained, 216 lost, 10 new
  Before   After   Change  Covergroup
       -  58.89%    added  dma_cg
  59.09%       -  removed  wb_dma_regs_pkg::wb_dma_addr_c
@@ -30,9 +30,9 @@
 
 
 
-
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Not in the baseline
+Newly covered (6): mode.single, mode.ring, size.small, mode_x_size.single,small, mode_x_size.single,large, mode_x_size.ring,small
 New bins (10): mode.single, mode.burst, mode.ring, size.small, size.large, mode_x_size.single,small, mode_x_size.single,large, mod
 e_x_size.burst,small, mode_x_size.burst,large, mode_x_size.ring,small
 dma_cg
