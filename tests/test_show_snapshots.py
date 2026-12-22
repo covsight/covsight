@@ -46,6 +46,9 @@ CASES.update({
     "runs.runs-seed": ("runs", ["--order", "seed"], ["runs"]),
     "runs.runs-best": ("runs", ["--order", "best", "--limit", "20"], ["runs"]),
     "runs.runs-keep": ("runs", ["--keep"], ["runs"]),
+    "runs.bins-tests": ("bins", ["--tests", "--match", "cg_arb.*", "--max-hits", "600",
+                                 "--limit", "2"], ["runs"]),
+    "regress.bins-tests": ("bins", ["--tests", "--limit", "1"], ["regress"]),
     "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 

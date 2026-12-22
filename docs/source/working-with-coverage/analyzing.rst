@@ -106,12 +106,20 @@ Step 4 — Drill Down
 
     covsight show bins coverage.ncdb --covergroup addr_cg
     covsight show bins coverage.ncdb --max-hits 0      # only bins never hit
+    covsight show bins merged.cdb --tests --match "cg_arb.cp_pri.*" -of text
 
 Crosses are listed with the coverpoints: ``show covergroups`` has a
 ``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
 ``coverpoint`` and mark its bins ``"cross": true``. ``show hotspots`` marks crosses the same way,
 and ``show metrics`` counts complete, partial and empty crosses beside the
 coverpoints.
+
+``--tests`` adds the runs that hit each bin, most hits first: ``name``, ``seed``
+and ``hits`` under ``tests``. Text output lists the first 5 runs of each bin, and
+all of them when only one bin is listed. Hits that come from no known run are
+counted in ``hits_without_run``. The database must say which run hit each bin,
+as for `What each run added`_ below; ``runs_without_hits`` and ``note`` are the
+same.
 
 Covergroups count wherever they are in the design. One below a top-level
 instance has an ``instance`` field with the path of the instance that holds it,
@@ -129,6 +137,8 @@ listed.
 
 Shows whether each test passed, its date, and the random seed of each test that
 recorded one (``covsight convert --seed``).
+
+.. _What each run added:
 
 .. rubric:: What each run added
 

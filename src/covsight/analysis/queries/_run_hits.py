@@ -15,6 +15,8 @@ class Run(NamedTuple):
 
 
 class RunHits(NamedTuple):
+    #: The report ``bins`` come from
+    report: CoverageReport
     #: The bins every covergroup view counts, in report order
     bins: List[CoverageReport.CoverBin]
     #: Hits each bin needs, over all runs together, to be covered
@@ -42,7 +44,7 @@ def run_hits(db) -> RunHits:
             hits = {position[flat]: n for flat, n in recorded[i].items()
                     if n > 0 and flat in position}
         runs.append(Run(_run_info(node), hits))
-    return RunHits(bins, goals, runs)
+    return RunHits(report, bins, goals, runs)
 
 
 def missing_hits_note(missing: int, total: int) -> Optional[str]:

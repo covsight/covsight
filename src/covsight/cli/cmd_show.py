@@ -80,6 +80,8 @@ def register(subparsers):
     bins.add_argument("--min-hits", type=int, default=None, help="Minimum hit count")
     bins.add_argument("--max-hits", type=int, default=None, help="Maximum hit count")
     bins.add_argument("--sort", "-s", choices=["count", "name"], default=None, help="Sort bins")
+    bins.add_argument("--tests", action="store_true",
+                      help="List the runs that hit each bin, and how often")
     _add_list_options(bins)
     bins.add_argument("db", help="Path to the coverage database")
 

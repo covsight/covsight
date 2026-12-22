@@ -21,6 +21,7 @@ Add `-of text` to read the result, or leave it off to get JSON.
 | How far is each coverpoint and cross of a covergroup? | `covsight show covergroups cov.cdb -m cg_fifo -of text` |
 | How often was each bin hit? | `covsight show bins cov.cdb -m cg_fifo -of text` |
 | Which bins were hit only once? | `covsight show bins cov.cdb --min-hits 1 --max-hits 1 -of text` |
+| Which runs hit a bin, and how often? | `covsight show bins cov.cdb --tests -m "cg_fifo.cp_level.full" -of text` |
 | How many items are full, partial or empty? | `covsight show metrics cov.cdb -of text` |
 | Which tests ran, with what seed, and did they pass? | `covsight show tests cov.cdb -l 20 -of text` |
 | What did each seed add? Do more seeds still help? | `covsight show runs cov.cdb --order seed -of text` |
@@ -79,6 +80,8 @@ Totals above a list always describe the whole database, not the rows shown.
 - `show runs`: a run adds a bin when it brings the hits of all runs so far to the
   goal, so the same run adds more or less in another order. Runs with "no recorded
   hits" are unknown, not useless: pass on the fix that the output gives.
+- `show bins --tests`: text lists 5 runs per bin, or all when the pattern leaves one
+  bin. "Not known from which run" means just that, not that no run hit the bin.
 - `show runs --keep` gives a small set, not the smallest: do not call it the minimum.
   It looks at covergroup bins only. A run it leaves out may still be the one that
   finds a bug or covers other code, so say that before anyone drops runs.
@@ -108,7 +111,7 @@ JSON is the default, except for `source`, which needs `-of json`. The main lists
 | `gaps` | `uncovered_bins[]`: `covergroup`, `coverpoint`, `bin`, `count`, `at_least` |
 | `hotspots` | `hotspots.low_coverage_covergroups[]`: `covergroup`, `coverage`, `gap`, `impact_score` |
 | `covergroups` | `covergroups[]` |
-| `bins` | `bins[]` |
+| `bins` | `bins[]`: `covergroup`, `coverpoint`, `bin`, `count`, `at_least`, `goal_met`; with `--tests`, also `tests[]`: `name`, `seed`, `hits`, and `hits_without_run` when not all hits have a known run |
 | `tests` | `tests[]`: `name`, `seed`, `passed` |
 | `runs` | `runs[]`: `name`, `seed`, `passed`, `bins_hit`, `bins_added`, `covered_bins`; `runs_without_hits[]`, `note`; with `--keep`, `summary.kept_runs` |
 

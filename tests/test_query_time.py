@@ -21,12 +21,12 @@ def _views():
     return sorted(next(a for a in show._actions if a.choices).choices)
 
 
-@pytest.mark.parametrize("view", _views())
+@pytest.mark.parametrize("view", [*_views(), "bins --tests"])
 def test_query_time(view):
-    # `runs` has the most to do when the database says which run hit each bin
-    database = RUNS if view == "runs" else REGRESS
+    # These have the most to do when the database says which run hit each bin
+    database = RUNS if view in ("runs", "bins --tests") else REGRESS
     databases = [database] * (2 if view == "compare" else 1)
-    command = [sys.executable, "-m", "covsight.cli", "show", view, *databases]
+    command = [sys.executable, "-m", "covsight.cli", "show", *view.split(), *databases]
     best = float("inf")
     for _ in range(TRIES):
         start = time.perf_counter()

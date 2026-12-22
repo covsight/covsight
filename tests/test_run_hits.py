@@ -1,4 +1,4 @@
-"""What each run added to coverage: queries.runs and `covsight show runs`."""
+"""Per-run hits: `covsight show runs` and `covsight show bins --tests`."""
 import json
 from pathlib import Path
 
@@ -43,8 +43,8 @@ def rows(data):
             for r in data["runs"]]
 
 
-def show(capsys, monkeypatch, *args):
-    monkeypatch.setattr("sys.argv", ["covsight", "show", "runs", *map(str, args)])
+def show(capsys, monkeypatch, *args, view="runs"):
+    monkeypatch.setattr("sys.argv", ["covsight", "show", view, *map(str, args)])
     assert not main()
     return capsys.readouterr().out
 
@@ -163,3 +163,63 @@ def test_regression_of_60_seeds(order, capsys, monkeypatch):
     assert (total[0], total[9]) == {"seed": (529, 644), "best": (543, 677)}[order]
     if order == "best":
         assert total.index(688) == 16
+
+
+def test_bins_tests_lists_the_runs_with_most_hits_first():
+    db = build([("a", "1", {0: 2}), ("b", None, {0: 5, 1: 1}), ("c", "3", {0: 2})])
+    data = queries.bins(db, tests=True)
+    assert [b["tests"] for b in data["bins"]] == [
+        [{"name": "b", "hits": 5}, {"name": "a", "seed": "1", "hits": 2},
+         {"name": "c", "seed": "3", "hits": 2}],
+        [{"name": "b", "hits": 1}], []]
+    assert data["total_runs"] == 3 and data["runs_without_hits"] == []
+    assert "note" not in data and not any("hits_without_run" in b for b in data["bins"])
+
+
+def test_bins_tests_with_filters_and_sort():
+    db = build([("a", None, {0: 1, 2: 4}), ("b", None, {2: 1})])
+    data = queries.bins(db, tests=True, min_hits=1, sort="count")
+    assert [(b["bin"], [t["name"] for t in b["tests"]]) for b in data["bins"]] == [
+        ("b2", ["a", "b"]), ("b0", ["a"])]
+
+
+def test_bins_tests_says_which_hits_no_run_is_known_for(capsys, monkeypatch, tmp_path):
+    from covsight.core.ncdb.ncdb_writer import NcdbWriter
+    db = build([("old", "1", None), ("new", "2", {0: 4, 1: 1})])
+    cp = queries.bins(db)["bins"]
+    assert "tests" not in cp[0] and "hits_without_run" not in cp[0]
+    # 3 more hits on b0 and 2 on b2, from the run without recorded hits
+    from covsight.core.api import CoverTypeT
+    from covsight.core.ncdb.dfs_util import dfs_scope_list
+    items = [ci for s in dfs_scope_list(db) for ci in s.coverItems(CoverTypeT.CVGBIN)]
+    items[0].getCoverData().data = 7
+    items[2].getCoverData().data = 2
+    data = queries.bins(db, tests=True)
+    assert [b.get("hits_without_run") for b in data["bins"]] == [3, None, 2]
+    assert [r["name"] for r in data["runs_without_hits"]] == ["old"]
+    assert data["note"].startswith("1 of 2 runs have no recorded hits")
+    path = tmp_path / "some.cdb"
+    NcdbWriter().write(db, str(path))
+    text = show(capsys, monkeypatch, "--tests", "-of", "text", path, view="bins")
+    assert text.endswith("merge.\n\n"
+                         "cg.cp.b0: 7 hits, goal 1, 1 of 2 runs\n"
+                         "  4  new (seed 2)\n"
+                         "  3  not known from which run\n"
+                         "cg.cp.b1: 1 hits, goal 1, 1 of 2 runs\n"
+                         "  1  new (seed 2)\n"
+                         "cg.cp.b2: 2 hits, goal 1\n"
+                         "  2  not known from which run\n")
+
+
+def test_bins_tests_text_lists_all_runs_only_for_a_single_bin(capsys, monkeypatch):
+    def text(match):
+        return show(capsys, monkeypatch, "--tests", "-of", "text", "--match", match,
+                    SHOW / "runs.cdb", view="bins")
+    several, one = text("cg_arb.winner_pri.*"), text("cg_arb.winner_pri.p[0]")
+    assert "  and 52 more runs\n" in several
+    assert one.count("(seed ") == 57 and "more runs" not in one
+
+
+def test_bins_tests_add_up_to_the_count_on_60_seeds(capsys, monkeypatch):
+    data = json.loads(show(capsys, monkeypatch, "--tests", SHOW / "runs.cdb", view="bins"))
+    assert all(sum(t["hits"] for t in b["tests"]) == b["count"] for b in data["bins"])

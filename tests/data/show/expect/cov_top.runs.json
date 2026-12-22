@@ -1,19 +1,21 @@
 {
  "database": "cov_top.cdb",
  "order": "database",
- "runs": [],
- "runs_without_hits": [
+ "runs": [
   {
    "name": "verilator",
-   "passed": true
+   "passed": true,
+   "bins_hit": 3,
+   "bins_added": 3,
+   "covered_bins": 3
   }
  ],
+ "runs_without_hits": [],
  "summary": {
   "total_runs": 1,
-  "runs_with_hits": 0,
+  "runs_with_hits": 1,
   "total_bins": 4,
   "covered_bins": 3,
-  "covered_by_runs": 0
- },
- "note": "1 of 1 runs have no recorded hits, so what they covered is unknown. To record it, import their coverage files again with covsight 0.4.0 or later, and merge."
+  "covered_by_runs": 3
+ }
 }
