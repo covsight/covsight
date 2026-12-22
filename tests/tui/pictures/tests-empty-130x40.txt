@@ -1,0 +1,40 @@
+ Tests: empty.cdb
+0 tests: 0 passed, 0 failed
+ Status  Seed  Date  Test
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+No test is recorded in this database
+$ covsight show tests empty.cdb
+ q Quit  ? Help  / Filter  1 Dashboard  3 Gaps  4 Tests

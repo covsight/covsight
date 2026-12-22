@@ -21,4 +21,4 @@ wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>
   345    // line 345 of a stand-in file
   346    // line 346 of a stand-in file
   347    // line 347 of a stand-in file
- q Quit  ? Help  Escape Back  1 Dashboard  3 Gaps
+ q Quit  ? Help  Escape Back  1 Dashboard  3 Gaps  4 Tests

@@ -3,7 +3,7 @@ import pytest
 
 from covsight.tui.app import VIEWS
 from covsight.tui.database import Database, Place
-from covsight.tui.text import bar, fold
+from covsight.tui.text import bar, date_text, fold
 from tests.tui.support import DATABASES, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
@@ -47,6 +47,38 @@ def test_dashboard_numbers_are_never_squeezed(size):
             assert size[0] < 60 or "░" in line
             await pilot.press("down")
     drive("pss1", script, size=size, view="dashboard")
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("name", ["regress", "long_names", "uvm", "pss1"])
+def test_a_tests_status_and_seed_are_never_squeezed(name, size):
+    async def script(app, pilot):
+        view, screen = app.main.view, lines(app)
+        head = next(i for i, l in enumerate(screen) if l.split()[:2] == ["Status", "Seed"])
+        shown = screen[head + 1:head + 1 + min(view.table.page, len(view.items))]
+        assert shown
+        for row, line in zip(view.table.rows, shown):
+            assert line.split()[:3] == list(row[:3])
+            assert row[3][-8:] in line
+    drive(name, script, size=size, view="tests")
+
+
+@pytest.mark.parametrize("test,expect", [
+    ({"status": 2, "passed": False, "date": 0, "simtime": 1234567.5, "timeunit": "ns"},
+     "WARNING (counted as failed), 1970-01-01 00:00:00 UTC, simulated 1234567.5 ns\na.cdb"),
+    ({"status": 1, "passed": True, "simtime": -1.0, "tool": "sim"}, "OK, sim\na.cdb"),
+    ({"status": 9, "passed": False, "simtime": 5}, "9 (counted as failed), simulated 5\na.cdb"),
+])
+def test_the_pane_of_a_test(test, expect):
+    assert VIEWS["tests"].detail(None, {"name": "t", "physical_name": "a.cdb", **test}) == expect
+
+
+@pytest.mark.parametrize("date,expect", [
+    (1797954093, "2026-12-22 15:41:33 UTC"), ("20261208153305", "2026-12-08 15:33:05"),
+    ("20261399000000", "20261399000000"), ("8 Dec 2026", "8 Dec 2026"),
+    (10 ** 18, "1" + "0" * 18), (None, "-")])
+def test_date_text(date, expect):
+    assert date_text(date) == expect
 
 
 @pytest.mark.parametrize("view", VIEWS)

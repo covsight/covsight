@@ -4,6 +4,7 @@ import json
 import shlex
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -13,6 +14,8 @@ from covsight.tui.app import VIEWS, ListView
 LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
+#: Filters for the names of tests
+TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing"}
 
 
 def cli_json(command, name):
@@ -31,6 +34,12 @@ def cells_of(view, item):
         return [str(item["count"]), str(item["at_least"]),
                 "cross" if item.get("cross") else "point",
                 "%s.%s.%s" % (item["covergroup"], item["coverpoint"], item["bin"])]
+    if view == "tests":
+        status = {1: "OK", 3: "ERROR", 5: "MISSING"}[item["status"]]
+        date = item["date"]
+        day = (time.strftime("%Y-%m-%d", time.gmtime(date)) if isinstance(date, int)
+               else "-".join((date[:4], date[4:6], date[6:8])))
+        return [status, item["seed"], day, item["name"]]
     raise NotImplementedError("say how a row of %s looks" % view)
 
 
@@ -39,7 +48,8 @@ def cells_of(view, item):
 def test_rows_equal_the_json_of_the_command_shown(view_name, name):
     async def script(app, pilot):
         app.action_view(view_name)
-        for match in (None, FILTERS.get(name, "a")):
+        filters = TEST_FILTERS if view_name == "tests" else FILTERS
+        for match in (None, filters.get(name, "a")):
             view = app.main.view
             if match:
                 await pilot.press("slash", *match, "enter")
@@ -47,6 +57,16 @@ def test_rows_equal_the_json_of_the_command_shown(view_name, name):
             assert view.items == expect[view.list_name]
             assert view.table.rows == [cells_of(view_name, i) for i in view.items]
     drive(name, script)
+
+
+@pytest.mark.parametrize("name", DATABASES)
+def test_tests_totals_equal_the_json(name):
+    async def script(app, pilot):
+        s = cli_json(app.main.view.data.command("tests"), name)["summary"]
+        n = s["total_tests"]
+        assert lines(app)[1] == "%d test%s: %d passed, %d failed" % (
+            n, "" if n == 1 else "s", s["passed"], s["failed"])
+    drive(name, script, view="tests")
 
 
 def dashboard_of(s):

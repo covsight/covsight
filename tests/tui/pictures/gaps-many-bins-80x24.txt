@@ -21,4 +21,4 @@
 no source position recorded
 cg.cp_99.b99996
 $ covsight show gaps many_bins.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps  4 Tests

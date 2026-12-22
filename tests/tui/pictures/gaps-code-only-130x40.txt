@@ -37,4 +37,4 @@ This database has no covergroup bins
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
 $ covsight show gaps code_only.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps
+ q Quit  ? Help  / Filter  Enter Source  1 Dashboard  3 Gaps  4 Tests

@@ -104,7 +104,7 @@ async def _(app, pilot, key):
     assert len(app.main.view.items) == total and app.main.view.match is None
 
 
-@checks("list", "open")
+@checks("bins", "open")
 async def _(app, pilot, key):
     b = app.main.view.selected
     place, = app.main.view.data.places(b["covergroup"], b["coverpoint"])
@@ -206,6 +206,17 @@ def test_letters_typed_in_the_filter_do_not_act_as_keys():
         await pilot.press("escape", "q")
         assert app._exit
     drive("regress", script)
+
+
+def test_enter_and_click_open_nothing_in_the_tests_view():
+    async def script(app, pilot):
+        assert "Source" not in lines(app)[-1] and "Filter" in lines(app)[-1]
+        await pilot.press("enter", "down", "enter")
+        await pilot.click("#tests RowTable", offset=(10, 2))
+        assert app.screen is app.main and app.main.view.table.cursor == 1
+        await pilot.press("3")
+        assert "Source" in lines(app)[-1]
+    drive("regress", script, view="tests")
 
 
 def test_bin_without_a_position_says_so():

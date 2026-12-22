@@ -7,9 +7,10 @@ from textual.containers import Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
+from covsight.cli.show.text_table import test_status
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
-from covsight.tui.text import clean
+from covsight.tui.text import clean, date_text
 from covsight.tui.widgets import Column, Folded, Hints, RowTable, bindings
 
 
@@ -146,9 +147,6 @@ class ListView(View):
         self.query_one(".name", Folded).update(clean(name))
         self.query_one(".name").display = bool(name)
 
-    def on_row_table_opened(self):
-        self.action_open()
-
     def on_input_changed(self, event):
         self.match = event.value or None
         self.load()
@@ -168,8 +166,11 @@ class ListView(View):
         box.value = ""
         box.display = False
 
-    def action_open(self):
-        pass
+    def filtered(self, text: str, result) -> str:
+        """The summary ``text``, with how many rows the filter leaves."""
+        if "list_counts" in result:
+            text += "; filter shows %d" % result["list_counts"][self.list_name]["matched"]
+        return text
 
 
 def _count(n: int, one: str) -> str:
@@ -235,6 +236,8 @@ class DashboardView(View):
 
 
 class GapsView(ListView):
+    BINDINGS = bindings("bins")
+    hints = "bins"
     title = "Gaps"
     query_name = "gaps"
     list_name = "uncovered_bins"
@@ -253,11 +256,8 @@ class GapsView(ListView):
         s = result["summary"]
         if not s["total_bins"]:
             return "This database has no covergroup bins"
-        text = "%d of %d bins uncovered, %.2f%% covered" % (
-            s["uncovered_bins"], s["total_bins"], s["overall_coverage"])
-        if "list_counts" in result:
-            text += "; filter shows %d" % result["list_counts"][self.list_name]["matched"]
-        return text
+        return self.filtered("%d of %d bins uncovered, %.2f%% covered" % (
+            s["uncovered_bins"], s["total_bins"], s["overall_coverage"]), result)
 
     def detail(self, b) -> str:
         places = self.data.places(b["covergroup"], b["coverpoint"])
@@ -266,6 +266,9 @@ class GapsView(ListView):
             where += " and %d more" % (len(places) - 1)
         return where
 
+    def on_row_table_opened(self):
+        self.action_open()
+
     def action_open(self):
         if self.selected is not None:
             b = self.selected
@@ -273,8 +276,41 @@ class GapsView(ListView):
                 self.data, self.name_of(b), self.data.places(b["covergroup"], b["coverpoint"])))
 
 
+class TestsView(ListView):
+    title = "Tests"
+    query_name = "tests"
+    list_name = "tests"
+    empty = "No test is recorded in this database"
+    columns = (Column("Status"), Column("Seed", right=True), Column("Date"),
+               Column("Test", keep="end"))
+
+    def cells(self, t):
+        return (test_status(t["status"]), str(t.get("seed", "-")),
+                date_text(t.get("date"))[:10], self.name_of(t))  # the pane has the time
+
+    def name_of(self, t) -> str:
+        return str(t["name"])
+
+    def summary(self, result) -> str:
+        s = result["summary"]
+        return self.filtered("%s: %d passed, %d failed" % (
+            _count(s["total_tests"], "test"), s["passed"], s["failed"]), result)
+
+    def detail(self, t) -> str:
+        status = test_status(t["status"])
+        # Only OK is a pass, which is not obvious for a WARNING
+        facts = [status if t["passed"] else status + " (counted as failed)"]
+        if "date" in t:
+            facts.append(date_text(t["date"]))
+        if "tool" in t:
+            facts.append(str(t["tool"]))
+        if t.get("simtime", -1) >= 0:  # -1: not known
+            facts.append("simulated %.15g %s" % (t["simtime"], t.get("timeunit", "")))
+        return ", ".join(facts).rstrip() + "\n" + str(t["physical_name"] or "no file recorded")
+
+
 #: In key order. The number keys are in the key table.
-VIEWS = {"dashboard": DashboardView, "gaps": GapsView}
+VIEWS = {"dashboard": DashboardView, "gaps": GapsView, "tests": TestsView}
 FIRST_VIEW = "dashboard"
 
 

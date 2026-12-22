@@ -3,7 +3,7 @@
 The key bindings, the hint line, the help screen, the manual's key list and the
 key tests all come from ``KEYS``. Does not import Textual, so the docs can use it.
 """
-from typing import Dict, List, NamedTuple, Tuple
+from typing import Dict, List, NamedTuple, Optional, Tuple
 
 
 class Key(NamedTuple):
@@ -23,10 +23,14 @@ class Key(NamedTuple):
 PLACES: Dict[str, str] = {
     "everywhere": "Everywhere",
     "list": "In a list",
+    "bins": "In a list of bins",
     "filter": "While typing a filter",
     "source": "In the source window",
     "help": "In the help",
 }
+
+#: Place -> the place whose keys work there too.
+WITHIN = {"bins": "list"}
 
 KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
@@ -36,9 +40,9 @@ KEYS: List[Key] = [
         "Dashboard"),
     Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough",
         "Gaps"),
+    Key("everywhere", ("4",), "view('tests')", "Tests: the runs in the database", "Tests"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
-    Key("list", ("enter",), "open", "Show where the selected bin is declared", "Source"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),
     Key("list", ("down", "j"), "cursor_down", "Next row"),
     Key("list", ("up", "k"), "cursor_up", "Previous row"),
@@ -46,6 +50,8 @@ KEYS: List[Key] = [
     Key("list", ("pageup",), "page_up", "One page up"),
     Key("list", ("home", "g"), "first", "First row"),
     Key("list", ("end", "G"), "last", "Last row"),
+
+    Key("bins", ("enter",), "open", "Show where the selected bin is declared", "Source"),
 
     Key("filter", ("enter",), "accept", "Keep the filter and go back to the list", "Keep"),
     Key("filter", ("escape",), "cancel", "Remove the filter and go back to the list", "Remove"),
@@ -77,7 +83,7 @@ def key_name(key: str) -> str:
     return _NAMES.get(key, key)
 
 
-def keys_in(place: str) -> List[Key]:
+def keys_in(place: Optional[str]) -> List[Key]:
     return [k for k in KEYS if k.place == place]
 
 
@@ -91,7 +97,8 @@ def help_sections() -> List[Tuple[str, List[Tuple[str, str]]]]:
 def hints(place: str) -> List[Tuple[str, str]]:
     """The hint line, most important first: Quit is the last one to be dropped,
     the other views are the first."""
-    here = [(key_name(k.keys[0]), k.hint) for k in keys_in(place) if k.hint]
+    here = [(key_name(k.keys[0]), k.hint) for p in (WITHIN.get(place), place)
+            for k in keys_in(p) if k.hint]
     if place == "filter":  # the keys that work everywhere type their letter here
         return [(key_name("ctrl+c"), "Quit")] + here
     always = [k for k in keys_in("everywhere") if k.hint]

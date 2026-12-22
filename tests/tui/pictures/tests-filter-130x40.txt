@@ -1,0 +1,40 @@
+ Tests: regress.cdb
+60 tests: 60 passed, 0 failed; filter shows 11
+ s1
+ Status  Seed  Date        Test
+ OK         1  2026-12-22  stress_s1
+ OK        10  2026-12-22  stress_s10
+ OK        11  2026-12-22  stress_s11
+ OK        12  2026-12-22  stress_s12
+ OK        13  2026-12-22  stress_s13
+ OK        14  2026-12-22  stress_s14
+ OK        15  2026-12-22  stress_s15
+ OK        16  2026-12-22  stress_s16
+ OK        17  2026-12-22  stress_s17
+ OK        18  2026-12-22  stress_s18
+ OK        19  2026-12-22  stress_s19
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+OK, 2026-12-22 15:41:33 UTC, simulator
+/work/bench/rundir/bench.regress-runs.s1_0/coverage.dat
+stress_s1
+$ covsight show tests regress.cdb --match s1
+ q Quit  ? Help  / Filter  1 Dashboard  3 Gaps  4 Tests

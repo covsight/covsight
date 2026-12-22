@@ -21,4 +21,4 @@ No covergroups and no code coverage; 0 tests
 ────────────────────────────────────────────────────────────────────────────────
 Nothing here has been measured
 $ covsight show summary empty.cdb
- q Quit  ? Help  1 Dashboard  3 Gaps
+ q Quit  ? Help  1 Dashboard  3 Gaps  4 Tests

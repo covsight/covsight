@@ -1,0 +1,40 @@
+ Tests: uvm.cdb
+3 tests: 2 passed, 1 failed
+ Status  Seed  Date        Test
+ OK         1  2026-01-01  smoke_1
+ OK         2  2026-01-01  random_2
+ ERROR      3  2026-01-01  random_3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ERROR (counted as failed), 2026-01-01 00:00:00, sim
+random_3.cdb
+random_3
+$ covsight show tests uvm.cdb
+ q Quit  ? Help  / Filter  1 Dashboard  3 Gaps  4 Tests

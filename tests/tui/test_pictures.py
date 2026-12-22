@@ -35,6 +35,10 @@ SCENES = {
     "gaps-empty": ("empty", []),
     "gaps-covered": ("fully_covered", []),
     "gaps-code-only": ("code_only", []),
+    "tests": ("regress", []),
+    "tests-failed": ("uvm", ["end"]),
+    "tests-filter": ("regress", ["slash", *"s1", "enter"]),
+    "tests-empty": ("empty", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }
