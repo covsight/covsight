@@ -21,7 +21,7 @@ UPDATE = bool(os.environ.get("COVSIGHT_UPDATE_SNAPSHOTS"))
 
 COMMANDS = ["summary", "gaps", "covergroups", "bins", "tests", "hierarchy",
             "metrics", "hotspots", "code-coverage", "assertions", "toggle",
-            "source"]
+            "source", "runs"]
 
 # name -> (command, options, databases)
 CASES = {f"{db}.{cmd}": (cmd, [], [db])
@@ -43,6 +43,8 @@ CASES.update({
     "regress.hotspots-match": ("hotspots", ["--match", "CG_ARB"], ["regress"]),
     "regress.summary-limit": ("summary", ["--limit", "2"], ["regress"]),
     "pss1-regress.compare-limit": ("compare", ["--limit", "2"], ["pss1", "regress"]),
+    "runs.runs-seed": ("runs", ["--order", "seed"], ["runs"]),
+    "runs.runs-best": ("runs", ["--order", "best", "--limit", "20"], ["runs"]),
     "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 
@@ -60,7 +62,7 @@ def run_cli(*args):
 def databases(tmp_path_factory):
     cov_top = str(tmp_path_factory.mktemp("show") / "cov_top.cdb")
     run_cli("convert", "--out", cov_top, os.path.join(VLTCOV, "cov_top.dat"))
-    dbs = {n: os.path.join(DATA, n + ".cdb") for n in ("regress", "pss1", "pss2")}
+    dbs = {n: os.path.join(DATA, n + ".cdb") for n in ("regress", "pss1", "pss2", "runs")}
     dbs["cov_top"] = cov_top
     return dbs
 

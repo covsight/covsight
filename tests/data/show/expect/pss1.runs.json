@@ -1,0 +1,22 @@
+{
+ "database": "pss1.cdb",
+ "order": "database",
+ "runs": [
+  {
+   "name": "pss_top::cov.1",
+   "seed": "1",
+   "passed": false,
+   "bins_hit": 216,
+   "bins_added": 216,
+   "covered_bins": 216
+  }
+ ],
+ "runs_without_hits": [],
+ "summary": {
+  "total_runs": 1,
+  "runs_with_hits": 1,
+  "total_bins": 575,
+  "covered_bins": 216,
+  "covered_by_runs": 216
+ }
+}

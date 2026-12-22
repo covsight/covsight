@@ -1,0 +1,494 @@
+{
+ "database": "runs.cdb",
+ "order": "seed",
+ "runs": [
+  {
+   "name": "stress_s1",
+   "seed": "1",
+   "passed": true,
+   "bins_hit": 529,
+   "bins_added": 529,
+   "covered_bins": 529
+  },
+  {
+   "name": "stress_s2",
+   "seed": "2",
+   "passed": true,
+   "bins_hit": 511,
+   "bins_added": 39,
+   "covered_bins": 568
+  },
+  {
+   "name": "stress_s3",
+   "seed": "3",
+   "passed": true,
+   "bins_hit": 505,
+   "bins_added": 21,
+   "covered_bins": 589
+  },
+  {
+   "name": "stress_s4",
+   "seed": "4",
+   "passed": true,
+   "bins_hit": 520,
+   "bins_added": 23,
+   "covered_bins": 612
+  },
+  {
+   "name": "stress_s5",
+   "seed": "5",
+   "passed": true,
+   "bins_hit": 514,
+   "bins_added": 12,
+   "covered_bins": 624
+  },
+  {
+   "name": "stress_s6",
+   "seed": "6",
+   "passed": true,
+   "bins_hit": 527,
+   "bins_added": 2,
+   "covered_bins": 626
+  },
+  {
+   "name": "stress_s7",
+   "seed": "7",
+   "passed": true,
+   "bins_hit": 509,
+   "bins_added": 1,
+   "covered_bins": 627
+  },
+  {
+   "name": "stress_s8",
+   "seed": "8",
+   "passed": true,
+   "bins_hit": 518,
+   "bins_added": 1,
+   "covered_bins": 628
+  },
+  {
+   "name": "stress_s9",
+   "seed": "9",
+   "passed": true,
+   "bins_hit": 528,
+   "bins_added": 14,
+   "covered_bins": 642
+  },
+  {
+   "name": "stress_s10",
+   "seed": "10",
+   "passed": true,
+   "bins_hit": 485,
+   "bins_added": 2,
+   "covered_bins": 644
+  },
+  {
+   "name": "stress_s11",
+   "seed": "11",
+   "passed": true,
+   "bins_hit": 476,
+   "bins_added": 1,
+   "covered_bins": 645
+  },
+  {
+   "name": "stress_s12",
+   "seed": "12",
+   "passed": true,
+   "bins_hit": 487,
+   "bins_added": 4,
+   "covered_bins": 649
+  },
+  {
+   "name": "stress_s13",
+   "seed": "13",
+   "passed": true,
+   "bins_hit": 530,
+   "bins_added": 7,
+   "covered_bins": 656
+  },
+  {
+   "name": "stress_s14",
+   "seed": "14",
+   "passed": true,
+   "bins_hit": 490,
+   "bins_added": 0,
+   "covered_bins": 656
+  },
+  {
+   "name": "stress_s15",
+   "seed": "15",
+   "passed": true,
+   "bins_hit": 490,
+   "bins_added": 2,
+   "covered_bins": 658
+  },
+  {
+   "name": "stress_s16",
+   "seed": "16",
+   "passed": true,
+   "bins_hit": 496,
+   "bins_added": 1,
+   "covered_bins": 659
+  },
+  {
+   "name": "stress_s17",
+   "seed": "17",
+   "passed": true,
+   "bins_hit": 498,
+   "bins_added": 1,
+   "covered_bins": 660
+  },
+  {
+   "name": "stress_s18",
+   "seed": "18",
+   "passed": true,
+   "bins_hit": 473,
+   "bins_added": 0,
+   "covered_bins": 660
+  },
+  {
+   "name": "stress_s19",
+   "seed": "19",
+   "passed": true,
+   "bins_hit": 473,
+   "bins_added": 0,
+   "covered_bins": 660
+  },
+  {
+   "name": "stress_s20",
+   "seed": "20",
+   "passed": true,
+   "bins_hit": 448,
+   "bins_added": 1,
+   "covered_bins": 661
+  },
+  {
+   "name": "stress_s21",
+   "seed": "21",
+   "passed": true,
+   "bins_hit": 524,
+   "bins_added": 0,
+   "covered_bins": 661
+  },
+  {
+   "name": "stress_s22",
+   "seed": "22",
+   "passed": true,
+   "bins_hit": 517,
+   "bins_added": 1,
+   "covered_bins": 662
+  },
+  {
+   "name": "stress_s23",
+   "seed": "23",
+   "passed": true,
+   "bins_hit": 505,
+   "bins_added": 0,
+   "covered_bins": 662
+  },
+  {
+   "name": "stress_s24",
+   "seed": "24",
+   "passed": true,
+   "bins_hit": 509,
+   "bins_added": 0,
+   "covered_bins": 662
+  },
+  {
+   "name": "stress_s25",
+   "seed": "25",
+   "passed": true,
+   "bins_hit": 522,
+   "bins_added": 3,
+   "covered_bins": 665
+  },
+  {
+   "name": "stress_s26",
+   "seed": "26",
+   "passed": true,
+   "bins_hit": 501,
+   "bins_added": 1,
+   "covered_bins": 666
+  },
+  {
+   "name": "stress_s27",
+   "seed": "27",
+   "passed": true,
+   "bins_hit": 507,
+   "bins_added": 0,
+   "covered_bins": 666
+  },
+  {
+   "name": "stress_s28",
+   "seed": "28",
+   "passed": true,
+   "bins_hit": 458,
+   "bins_added": 4,
+   "covered_bins": 670
+  },
+  {
+   "name": "stress_s29",
+   "seed": "29",
+   "passed": true,
+   "bins_hit": 474,
+   "bins_added": 1,
+   "covered_bins": 671
+  },
+  {
+   "name": "stress_s30",
+   "seed": "30",
+   "passed": true,
+   "bins_hit": 466,
+   "bins_added": 0,
+   "covered_bins": 671
+  },
+  {
+   "name": "stress_s31",
+   "seed": "31",
+   "passed": true,
+   "bins_hit": 510,
+   "bins_added": 0,
+   "covered_bins": 671
+  },
+  {
+   "name": "stress_s32",
+   "seed": "32",
+   "passed": true,
+   "bins_hit": 468,
+   "bins_added": 2,
+   "covered_bins": 673
+  },
+  {
+   "name": "stress_s33",
+   "seed": "33",
+   "passed": true,
+   "bins_hit": 543,
+   "bins_added": 2,
+   "covered_bins": 675
+  },
+  {
+   "name": "stress_s34",
+   "seed": "34",
+   "passed": true,
+   "bins_hit": 494,
+   "bins_added": 2,
+   "covered_bins": 677
+  },
+  {
+   "name": "stress_s35",
+   "seed": "35",
+   "passed": true,
+   "bins_hit": 536,
+   "bins_added": 0,
+   "covered_bins": 677
+  },
+  {
+   "name": "stress_s36",
+   "seed": "36",
+   "passed": true,
+   "bins_hit": 531,
+   "bins_added": 0,
+   "covered_bins": 677
+  },
+  {
+   "name": "stress_s37",
+   "seed": "37",
+   "passed": true,
+   "bins_hit": 536,
+   "bins_added": 0,
+   "covered_bins": 677
+  },
+  {
+   "name": "stress_s38",
+   "seed": "38",
+   "passed": true,
+   "bins_hit": 507,
+   "bins_added": 2,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s39",
+   "seed": "39",
+   "passed": true,
+   "bins_hit": 488,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s40",
+   "seed": "40",
+   "passed": true,
+   "bins_hit": 512,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s41",
+   "seed": "41",
+   "passed": true,
+   "bins_hit": 454,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s42",
+   "seed": "42",
+   "passed": true,
+   "bins_hit": 495,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s43",
+   "seed": "43",
+   "passed": true,
+   "bins_hit": 529,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s44",
+   "seed": "44",
+   "passed": true,
+   "bins_hit": 481,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s45",
+   "seed": "45",
+   "passed": true,
+   "bins_hit": 533,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s46",
+   "seed": "46",
+   "passed": true,
+   "bins_hit": 495,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s47",
+   "seed": "47",
+   "passed": true,
+   "bins_hit": 464,
+   "bins_added": 0,
+   "covered_bins": 679
+  },
+  {
+   "name": "stress_s48",
+   "seed": "48",
+   "passed": true,
+   "bins_hit": 513,
+   "bins_added": 1,
+   "covered_bins": 680
+  },
+  {
+   "name": "stress_s49",
+   "seed": "49",
+   "passed": true,
+   "bins_hit": 494,
+   "bins_added": 0,
+   "covered_bins": 680
+  },
+  {
+   "name": "stress_s50",
+   "seed": "50",
+   "passed": true,
+   "bins_hit": 526,
+   "bins_added": 0,
+   "covered_bins": 680
+  },
+  {
+   "name": "stress_s51",
+   "seed": "51",
+   "passed": true,
+   "bins_hit": 527,
+   "bins_added": 2,
+   "covered_bins": 682
+  },
+  {
+   "name": "stress_s52",
+   "seed": "52",
+   "passed": true,
+   "bins_hit": 473,
+   "bins_added": 0,
+   "covered_bins": 682
+  },
+  {
+   "name": "stress_s53",
+   "seed": "53",
+   "passed": true,
+   "bins_hit": 501,
+   "bins_added": 0,
+   "covered_bins": 682
+  },
+  {
+   "name": "stress_s54",
+   "seed": "54",
+   "passed": true,
+   "bins_hit": 472,
+   "bins_added": 0,
+   "covered_bins": 682
+  },
+  {
+   "name": "stress_s55",
+   "seed": "55",
+   "passed": true,
+   "bins_hit": 487,
+   "bins_added": 6,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s56",
+   "seed": "56",
+   "passed": true,
+   "bins_hit": 492,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s57",
+   "seed": "57",
+   "passed": true,
+   "bins_hit": 473,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s58",
+   "seed": "58",
+   "passed": true,
+   "bins_hit": 503,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s59",
+   "seed": "59",
+   "passed": true,
+   "bins_hit": 505,
+   "bins_added": 0,
+   "covered_bins": 688
+  },
+  {
+   "name": "stress_s60",
+   "seed": "60",
+   "passed": true,
+   "bins_hit": 532,
+   "bins_added": 0,
+   "covered_bins": 688
+  }
+ ],
+ "runs_without_hits": [],
+ "summary": {
+  "total_runs": 60,
+  "runs_with_hits": 60,
+  "total_bins": 1018,
+  "covered_bins": 688,
+  "covered_by_runs": 688
+ }
+}

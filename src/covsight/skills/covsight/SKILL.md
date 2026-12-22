@@ -23,6 +23,8 @@ Add `-of text` to read the result, or leave it off to get JSON.
 | Which bins were hit only once? | `covsight show bins cov.cdb --min-hits 1 --max-hits 1 -of text` |
 | How many items are full, partial or empty? | `covsight show metrics cov.cdb -of text` |
 | Which tests ran, with what seed, and did they pass? | `covsight show tests cov.cdb -l 20 -of text` |
+| What did each seed add? Do more seeds still help? | `covsight show runs cov.cdb --order seed -of text` |
+| Which runs matter most for coverage? | `covsight show runs cov.cdb --order best -l 10 -of text` |
 | What changed between two runs? | `covsight show compare old.cdb new.cdb -of text` |
 | What is the line and branch coverage of each file? | `covsight show code-coverage cov.cdb -of text` |
 | Which source lines were not hit? | `covsight show source cov.cdb --uncovered -f dma.sv` |
@@ -73,6 +75,9 @@ Totals above a list always describe the whole database, not the rows shown.
   that path before its name in text. Covergroups of one name in different
   instances are separate: give the path when you name one.
 - Crosses are included, marked `"cross": true` in JSON and `cross` in text.
+- `show runs`: a run adds a bin when it brings the hits of all runs so far to the
+  goal, so the same run adds more or less in another order. Runs with "no recorded
+  hits" are unknown, not useless: pass on the fix that the output gives.
 - "No toggle coverage in this database" means none was collected. It does not
   mean 0%.
 
@@ -101,6 +106,7 @@ JSON is the default, except for `source`, which needs `-of json`. The main lists
 | `covergroups` | `covergroups[]` |
 | `bins` | `bins[]` |
 | `tests` | `tests[]`: `name`, `seed`, `passed` |
+| `runs` | `runs[]`: `name`, `seed`, `passed`, `bins_hit`, `bins_added`, `covered_bins`; `runs_without_hits[]`, `note` |
 
 ## Getting a database
 

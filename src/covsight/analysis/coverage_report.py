@@ -116,11 +116,12 @@ class CoverageReport(object):
             
     class CoverBin(object):
         
-        def __init__(self, name, goal, count):
+        def __init__(self, name, goal, count, item=None):
             self.name = name
             self.goal = goal
             self.at_least = goal
             self.count = count
+            self.item = item  # the database's cover item, if built from one
 
         @property            
         def hit(self):

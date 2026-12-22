@@ -9,6 +9,7 @@ _SHOW_IMPLS = {
     "covergroups": ("covsight.cli.show.show_covergroups", "ShowCovergroups"),
     "bins": ("covsight.cli.show.show_bins", "ShowBins"),
     "tests": ("covsight.cli.show.show_tests", "ShowTests"),
+    "runs": ("covsight.cli.show.show_runs", "ShowRuns"),
     "hierarchy": ("covsight.cli.show.show_hierarchy", "ShowHierarchy"),
     "metrics": ("covsight.cli.show.show_metrics", "ShowMetrics"),
     "compare": ("covsight.cli.show.show_compare", "ShowCompare"),
@@ -88,6 +89,16 @@ def register(subparsers):
     tests.add_argument("--output-format", "-of", default="json", choices=["json", "text", "txt"])
     _add_list_options(tests)
     tests.add_argument("db", help="Path to the coverage database")
+
+    runs = show_sub.add_parser("runs", help="Display what each run added to covergroup coverage")
+    runs.add_argument("--out", "-o", help="Output location")
+    runs.add_argument("--input-format", "-if", help="Input database format")
+    runs.add_argument("--output-format", "-of", default="json", choices=["json", "text", "txt"])
+    runs.add_argument("--order", choices=["seed", "best"], default=None,
+                      help="Add up the runs by seed, or the run that helps most first "
+                           "(default: as in the database)")
+    _add_list_options(runs)
+    runs.add_argument("db", help="Path to the coverage database")
 
     hierarchy = show_sub.add_parser("hierarchy", help="Display design hierarchy structure")
     hierarchy.add_argument("--out", "-o", help="Output location")

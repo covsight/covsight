@@ -10,6 +10,7 @@ import pytest
 from covsight.cli.main import build_parser
 
 REGRESS = str(Path(__file__).parent / "data" / "show" / "regress.cdb")
+RUNS = str(Path(__file__).parent / "data" / "show" / "runs.cdb")
 # A query takes less than 0.1 s on a desktop. CI runners are slower and shared.
 BUDGET = 0.3 * (2 if os.environ.get("CI") else 1)
 TRIES = 5  # the best one counts: the others tell how busy the machine is
@@ -22,7 +23,9 @@ def _views():
 
 @pytest.mark.parametrize("view", _views())
 def test_query_time(view):
-    databases = [REGRESS] * (2 if view == "compare" else 1)
+    # `runs` has the most to do when the database says which run hit each bin
+    database = RUNS if view == "runs" else REGRESS
+    databases = [database] * (2 if view == "compare" else 1)
     command = [sys.executable, "-m", "covsight.cli", "show", view, *databases]
     best = float("inf")
     for _ in range(TRIES):

@@ -170,7 +170,7 @@ class CoverageReportBuilder(object):
             for ci_n, ct in _collect_items(src):
                 cvg_data = ci_n.getCoverData()
                 bin_obj = CoverageReport.CoverBin(
-                    ci_n.getName(), cvg_data.at_least, cvg_data.data)
+                    ci_n.getName(), cvg_data.at_least, cvg_data.data, ci_n)
                 if ct == CoverTypeT.CVGBIN:
                     cp_r.bins.append(bin_obj)
                     total += 1
@@ -208,7 +208,8 @@ class CoverageReportBuilder(object):
             cr_r.bins.append(CoverageReport.CoverBin(
                     ci_n.getName(),
                     cvg_data.at_least,
-                    cvg_data.data))
+                    cvg_data.data,
+                    ci_n))
 
             total += 1
 

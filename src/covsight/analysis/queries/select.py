@@ -28,6 +28,7 @@ LISTS: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "hotspots.incomplete_coverpoints": _ITEM[:2],
         "hotspots.high_value_targets": _ITEM[:2],
     },
+    "runs": {"runs": ("name",), "runs_without_hits": ("name",)},
     "source": {"files": ("file",)},
     "summary": {"tests.tests": ("name",)},
     "tests": {"tests": ("name",)},

@@ -62,6 +62,8 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
        - Bin-level hit counts and status
      * - ``show tests``
        - Pass/fail, date and seed of each test
+     * - ``show runs``
+       - What each run added to covergroup coverage
      * - ``show hierarchy``
        - Design hierarchy tree
      * - ``show metrics``

@@ -130,6 +130,32 @@ listed.
 Shows whether each test passed, its date, and the random seed of each test that
 recorded one (``covsight convert --seed``).
 
+.. rubric:: What each run added
+
+.. code-block:: bash
+
+    covsight show runs merged.cdb --order seed -of text
+    covsight show runs merged.cdb --order best --limit 10 -of text
+
+Lists the runs of a merged database with three numbers each: the covergroup
+bins the run hit (``bins_hit``), the bins it added (``bins_added``), and the
+bins covered so far (``covered_bins``). A run adds a bin when its hits, together
+with those of the runs listed before it, reach the bin's goal. A bin with a goal
+of 10 can so be covered by several runs together, and the last of them adds it.
+
+``--order`` says how the runs are added up:
+
+* ``seed`` — by seed number. When the last runs add nothing, more seeds of the
+  same test are unlikely to help.
+* ``best`` — next comes the run that brings the bins closest to their goals. The
+  top of the list is where most of the coverage comes from.
+* without it, the order in the database.
+
+The database must say which run hit each bin. Runs for which it does not are
+listed under ``runs_without_hits``, never as adding 0, and ``note`` says how to
+get them: import their coverage files again with covsight 0.4.0 or later, and
+merge.
+
 .. rubric:: Hierarchy
 
 .. code-block:: bash
