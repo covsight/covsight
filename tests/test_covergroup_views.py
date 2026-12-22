@@ -117,7 +117,9 @@ def test_tests_show_seed(cdb):
     assert (t["name"], t["seed"]) == ("probe_1", "1")
     merged = {t["name"]: t["seed"] for t in show("tests", cdb["merged"])["tests"]}
     assert merged == {"probe_1": "1", "probe_2": "2"}
-    assert "seed: 2" in covsight("show", "tests", "-of", "text", cdb["labs_probe_2"]).lower()
+    text = covsight("show", "tests", "-of", "text", cdb["labs_probe_2"]).splitlines()
+    assert text[-2].split() == ["Status", "Seed", "Date", "Test"]
+    assert text[-1].split()[1] == "2"
 
 
 def test_tests_without_seed(cdb):

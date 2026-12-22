@@ -1,4 +1,6 @@
 """Detect database format from file content or path."""
+import errno
+import os
 import pathlib
 from typing import Optional
 
@@ -44,8 +46,11 @@ def detect_format(path: str, registry: Optional[FormatRegistry] = None) -> str:
 
     Content is checked before the extension, so a renamed file is still read
     correctly.  Raises ValueError when the format cannot be determined or is
-    not installed -- callers should report that rather than guess.
+    not installed -- callers should report that rather than guess -- and
+    FileNotFoundError when there is no such file.
     """
+    if not os.path.exists(path):
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), str(path))
     if registry is None:
         registry = FormatRegistry()
     available = registry.db_formats()
@@ -64,3 +69,14 @@ def detect_format(path: str, registry: Optional[FormatRegistry] = None) -> str:
     raise ValueError(
         f"Cannot detect the format of '{path}'; specify it with "
         f"--input-format. Installed formats: {installed}")
+
+
+def read_db(path: str, format_name: str, registry: Optional[FormatRegistry] = None):
+    """Open the database at ``path``; the error names the file that can't be read."""
+    fmt_if = (registry or FormatRegistry()).get_db_format(format_name).fmt_if
+    try:
+        return fmt_if.read(path)
+    except OSError:
+        raise  # names the file already
+    except Exception as e:
+        raise ValueError(f"Cannot read '{path}' as {format_name}: {e or type(e).__name__}") from e

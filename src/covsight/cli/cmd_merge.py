@@ -1,7 +1,7 @@
 """Merge command."""
 from typing import List
 
-from covsight.cli.format_detection import detect_format
+from covsight.cli.format_detection import detect_format, read_db
 from covsight.core.api import UCIS
 from covsight.core.ext import FormatRegistry
 from covsight.core.merge import DbMerger
@@ -28,13 +28,12 @@ def merge(args):
         NcdbMerger().merge(args.db, args.out)
         return
 
-    input_desc = registry.get_db_format(args.input_format)
     output_desc = registry.get_db_format(args.output_format)
 
     db_l: List[UCIS] = []
     try:
         for input_path in args.db:
-            db_l.append(input_desc.fmt_if.read(input_path))
+            db_l.append(read_db(input_path, args.input_format, registry))
         out_db: UCIS = output_desc.fmt_if.create()
         try:
             DbMerger().merge(out_db, db_l)

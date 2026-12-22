@@ -1,5 +1,5 @@
 """Convert command."""
-from covsight.cli.format_detection import detect_format
+from covsight.cli.format_detection import detect_format, read_db
 from covsight.core.conversion import ConversionContext, ConversionListener
 from covsight.core.ext import FormatRegistry
 
@@ -20,13 +20,11 @@ def convert(args):
     if args.output_format is None:
         args.output_format = _default_db_format(registry)
 
-    input_desc = registry.get_db_format(args.input_format)
     output_desc = registry.get_db_format(args.output_format)
-    input_if = input_desc.fmt_if
     output_if = output_desc.fmt_if
 
     ctx = ConversionContext(strict=getattr(args, "strict", False), listener=ConversionListener())
-    in_db = input_if.read(args.input)
+    in_db = read_db(args.input, args.input_format, registry)
     try:
         _apply_test_info(in_db, args)
         try:

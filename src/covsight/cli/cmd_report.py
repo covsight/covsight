@@ -3,7 +3,7 @@ import os
 import shutil
 import sys
 
-from covsight.cli.format_detection import detect_format
+from covsight.cli.format_detection import detect_format, read_db
 from covsight.core.ext import FormatRegistry, FormatRptOutFlags
 
 
@@ -14,9 +14,8 @@ def report(args):
     if args.output_format is None:
         args.output_format = "text"
 
-    input_desc = registry.get_db_format(args.input_format)
     output_desc = registry.get_rpt_format(args.output_format)
-    in_db = input_desc.fmt_if.read(args.db)
+    in_db = read_db(args.db, args.input_format, registry)
 
     fp = None
     try:

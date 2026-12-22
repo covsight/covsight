@@ -4,7 +4,14 @@ Stats cells are the dicts produced by
 ``covsight.analysis.code_coverage.stats_dict``
 (``{"covered", "total", "coverage"}``).
 """
-from typing import Dict, List, Sequence, TextIO, Tuple
+from typing import Any, Dict, List, Sequence, TextIO, Tuple
+
+#: ``overall_method`` values in words
+METHODS = {
+    "covergroup_mean": "mean over covergroups",
+    "bins": "covered bins of all bins",
+    "code_items": "covered code items of all code items",
+}
 
 
 def _cell(st) -> str:
@@ -38,3 +45,38 @@ def matrix_table(fp: TextIO, label: str, kinds: Sequence[str],
     _write(fp, [label] + list(kinds),
            [[name] + [_cell(by_kind.get(k)) for k in kinds]
             for name, by_kind in rows])
+
+
+def name_last(fp: TextIO, header: Sequence[str], rows: List[Sequence[Any]]):
+    """One row per entry: short right-aligned columns, then the name in full.
+
+    The name is not padded, so long names cost nothing on the other rows.
+    Writes nothing when there are no rows.
+    """
+    if not rows:
+        return
+    cells = [[str(c) for c in row] for row in [header, *rows]]
+    widths = [max(len(row[i]) for row in cells) for i in range(len(header) - 1)]
+    for row in cells:
+        fp.write("  ".join([c.rjust(w) for w, c in zip(widths, row)] + [row[-1]]) + "\n")
+
+
+def percent(value) -> str:
+    return "-" if value is None else "%.2f%%" % value
+
+
+def item_kind(entry: Dict[str, Any]) -> str:
+    return "cross" if entry.get("cross") else "coverpoint"
+
+
+def bin_name(entry: Dict[str, Any]) -> str:
+    return "%s.%s.%s" % (entry["covergroup"], entry["coverpoint"], entry["bin"])
+
+
+def test_status(status) -> str:
+    """A UCIS test status by name, such as OK or ERROR."""
+    from covsight.core.api import TestStatusT
+    try:
+        return TestStatusT(status).name
+    except ValueError:
+        return "-" if status is None else str(status)

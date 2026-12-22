@@ -1,5 +1,6 @@
 """covsight CLI entry point."""
 import argparse
+import os
 import sys
 import traceback
 from importlib.metadata import entry_points
@@ -31,10 +32,51 @@ def build_parser():
         except Exception:
             pass
 
+    _add_debug(parser)
     return parser
 
 
+def _add_debug(parser):
+    """--debug on ``parser`` and all its subcommands, so it works in any place."""
+    if "--debug" not in parser._option_string_actions:
+        # No default here: a subcommand's would overwrite `covsight --debug show ...`
+        parser.add_argument("--debug", action="store_true", default=argparse.SUPPRESS,
+                            help="Print the Python traceback when a command fails")
+    for action in parser._actions:
+        if isinstance(action, argparse._SubParsersAction):
+            for sub in action.choices.values():
+                _add_debug(sub)
+
+
+def error_line(e):
+    """What to tell the user about ``e``, on one line."""
+    if isinstance(e, OSError) and e.strerror and e.filename is not None:
+        text = "%s: %s" % (e.filename, e.strerror)
+    elif isinstance(e, KeyError) and len(e.args) == 1 and " " in str(e.args[0]):
+        text = str(e.args[0])  # a message; str(e) would put it in quotes
+    elif type(e) in (Exception, ValueError, RuntimeError, NotImplementedError) and str(e):
+        text = str(e)
+    else:
+        # Not written for the user, so say what it is
+        text = "%s: %s (use --debug for the traceback)" % (type(e).__name__, e)
+    return "Error: " + " ".join(text.split())
+
+
 def main():
+    try:
+        try:
+            _run()
+        finally:
+            # Here and not at exit, where Python would complain about a closed pipe
+            sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader, such as `head`, has seen enough. End like other tools do
+        # (128 + SIGPIPE), with nothing left for Python to flush at exit.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(141)
+
+
+def _run():
     parser = build_parser()
     if len(sys.argv) >= 2 and sys.argv[1] in ("--version", "-V"):
         try:
@@ -51,7 +93,10 @@ def main():
 
     try:
         args.func(args)
+    except BrokenPipeError:
+        raise
     except Exception as e:
-        traceback.print_exc()
-        print(f"Error: {e}", file=sys.stderr)
+        if getattr(args, "debug", False):
+            traceback.print_exc()
+        print(error_line(e), file=sys.stderr)
         sys.exit(1)

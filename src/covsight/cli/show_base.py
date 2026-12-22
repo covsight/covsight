@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, TextIO
 
 from covsight.analysis.queries import select
-from covsight.cli.format_detection import detect_format
+from covsight.cli.format_detection import detect_format, read_db
 from covsight.core.ext import FormatRegistry
 
 
@@ -19,8 +19,7 @@ class ShowBase(ABC):
         if self.args.input_format is None:
             self.args.input_format = detect_format(self.args.db, registry)
 
-        input_desc = registry.get_db_format(self.args.input_format)
-        self.db = input_desc.fmt_if.read(self.args.db)
+        self.db = read_db(self.args.db, self.args.input_format, registry)
         try:
             self._write_output(self._select(self.get_data()))
         finally:
@@ -66,8 +65,10 @@ class ShowBase(ABC):
         json.dump(data, fp, indent=2)
         fp.write("\n")
 
+    @abstractmethod
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
-        self._format_text_recursive(data, fp, indent=0)
+        """Write ``data``, without ``list_counts``, for reading; lists may be empty."""
+        raise NotImplementedError()
 
     def _write_list_counts(self, counts: Dict[str, Dict[str, int]], fp: TextIO):
         if counts:
@@ -78,21 +79,3 @@ class ShowBase(ABC):
             else:
                 fp.write("%s: %d of %d matching shown (%d in all)\n" % (
                     name, n["shown"], n["matched"], n["total"]))
-
-    def _format_text_recursive(self, obj: Any, fp: TextIO, indent: int = 0):
-        ind = "  " * indent
-        if isinstance(obj, dict):
-            for key, value in obj.items():
-                if isinstance(value, (dict, list)):
-                    fp.write(f"{ind}{key}:\n")
-                    self._format_text_recursive(value, fp, indent + 1)
-                else:
-                    fp.write(f"{ind}{key}: {value}\n")
-        elif isinstance(obj, list):
-            for item in obj:
-                if isinstance(item, (dict, list)):
-                    self._format_text_recursive(item, fp, indent)
-                else:
-                    fp.write(f"{ind}- {item}\n")
-        else:
-            fp.write(f"{ind}{obj}\n")

@@ -45,7 +45,7 @@ def _add_list_options(parser, limit=None):
 
 def register(subparsers):
     parser = subparsers.add_parser("show", help="Query and display coverage information")
-    show_sub = parser.add_subparsers(dest="show_cmd")
+    show_sub = parser.add_subparsers(dest="show_cmd", required=True)
 
     summary = show_sub.add_parser("summary", help="Display overall coverage summary")
     summary.add_argument("--out", "-o", help="Output location")

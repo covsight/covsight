@@ -194,6 +194,21 @@ All ``show`` commands accept:
 * ``--output-format`` / ``-of`` — ``json``, ``text`` (default varies by command)
 * ``--out`` / ``-o`` — write output to a file instead of stdout
 * ``--input-format`` / ``-if`` — source format (default: auto-detected)
+* ``--debug`` — print the Python traceback when the command fails
+
+Text output has one row per entry, with the name in full at the end of the row,
+so it is shorter than JSON and works with ``grep`` and ``head``:
+
+.. code-block:: bash
+
+    covsight show gaps coverage.ncdb -of text | head -20
+
+In ``show covergroups --include-bins -of text``, the two numbers of a bin are its
+hits and its goal. JSON has every field; text leaves some out, such as the
+physical name of a test.
+
+An error is one line on stderr, starting with ``Error:``, and the exit status
+is 1. A mistake in the options also prints the usage, and exits with 2.
 
 Coverage Gate Script
 ====================
