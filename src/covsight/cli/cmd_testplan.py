@@ -715,18 +715,21 @@ def cmd_testplan_closure(args) -> None:
         report_testpoint_closure, format_testpoint_closure,
         report_stage_gate, format_stage_gate,
     )
-    from covsight.core.ncdb.waivers import WaiverSet
+
+    if args.waivers:
+        print("Error: --waivers is not supported yet: closure does not apply waivers. "
+              "Run it without --waivers for the unwaived result.", file=sys.stderr)
+        sys.exit(1)
 
     db = _open_existing_ncdb(args.db)
     plan = _closure_plan(args, db)
 
-    waivers = None
-    if getattr(args, "waivers", None):
-        waivers = WaiverSet.load(args.waivers)
-    elif hasattr(db, "getWaivers"):
-        waivers = db.getWaivers()
+    embedded = db.getWaivers()
+    if embedded and embedded.waivers:
+        print(f"Note: the waivers in {args.db} ({len(embedded.waivers)}) are not applied: "
+              "closure does not support waivers yet.", file=sys.stderr)
 
-    results = all_results = compute_closure(plan, db, waivers=waivers)
+    results = all_results = compute_closure(plan, db)
 
     # The gate looks at every testpoint, also those --filter-status hides
     gate = None
@@ -805,7 +808,8 @@ def _render_closure_goals(plan, results, all_results, show_coverage: bool, out) 
                 f"{sym} {r.status.value:<12}  {tests}\n")
         if show_coverage and r.coverage_results:
             for cr in r.coverage_results:
-                pct = f"{cr.coverage_pct:.1f}%" if cr.coverage_pct is not None else "n/a"
+                pct = (f"{cr.coverage_pct:.1f}%" if cr.coverage_pct is not None
+                       else "not evaluated")
                 line += f"{indent}  ↳ {cr.binding_type:<12} {cr.path_pattern}  {pct}\n"
         return line
 
@@ -967,7 +971,8 @@ def register(subparsers):
     closure.add_argument("--testplan", default=None, metavar="PATH",
                          help="External testplan file: YAML, JSON or Hjson")
     closure.add_argument("--waivers", default=None, metavar="PATH",
-                         help="External waivers JSON file")
+                         help="Not supported yet: closure does not apply waivers, so this "
+                              "option stops with an error")
     closure.add_argument("--stage", default=None, metavar="STAGE",
                          help="Evaluate the gate of this stage; exit 1 when it fails")
     closure.add_argument("--out", "-o", default=None, help="Output file")
@@ -979,7 +984,8 @@ def register(subparsers):
     closure.add_argument("--filter-status", action="append", metavar="STATUS",
                          help="Only show testpoints with this closure status (repeatable)")
     closure.add_argument("--show-coverage", action="store_true", default=False,
-                         help="Include per-binding coverage %% in output")
+                         help="With --show-goals, list the coverage bindings of each "
+                              "testpoint (their coverage is not evaluated yet)")
     closure.set_defaults(func=cmd_testplan_closure)
 
     # ── export-junit (unchanged) ──────────────────────────────────────────────

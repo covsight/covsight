@@ -529,6 +529,52 @@ class TestClosure:
         assert "(1/2 closed)" in r.stdout
         assert "good" not in r.stdout
 
+    def test_waivers_option_is_refused(self, closure_db, closure_plan, tmp_path):
+        """Also when the file is valid, and before any output is written."""
+        from covsight.core.ncdb.waivers import Waiver, WaiverSet
+
+        waivers = tmp_path / "waivers.json"
+        WaiverSet([Waiver(id="W1", scope_pattern="a", bin_pattern="b")]).save(str(waivers))
+        out = tmp_path / "closure.txt"
+        r = self.closure(closure_db, closure_plan, "--waivers", str(waivers), "-o", str(out))
+        assert r.returncode == 1
+        assert r.stdout == ""
+        assert r.stderr.startswith("Error: --waivers is not supported yet")
+        assert r.stderr.count("\n") == 1
+        assert not out.exists()
+
+    @pytest.mark.parametrize("count", [0, 2])
+    def test_embedded_waivers_are_noted(self, closure_db, closure_plan, count):
+        from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
+        from covsight.core.ncdb.ncdb_writer import NcdbWriter
+        from covsight.core.ncdb.waivers import Waiver, WaiverSet
+
+        db = NcdbUCIS(str(closure_db))
+        db._ensure_v2_history()
+        db.setWaivers(WaiverSet([Waiver(id=f"W{i}", scope_pattern="a", bin_pattern="b")
+                                 for i in range(count)]))
+        NcdbWriter().write(db, str(closure_db))
+        r = self.closure(closure_db, closure_plan, "-of", "json")
+        assert r.returncode == 0, r.stderr
+        assert len(json.loads(r.stdout)["testpoints"]) == 3
+        if count:
+            assert r.stderr.startswith("Note: the waivers in ")
+            assert "(2) are not applied" in r.stderr
+        else:
+            assert r.stderr == ""
+
+    def test_coverage_bindings_read_not_evaluated(self, closure_db, tmp_path):
+        plan = tmp_path / "bound.yaml"
+        plan.write_text(yaml.safe_dump({"format_version": 1, "name": "b", "testpoints": [
+            {"name": "x", "stage": "V1", "tests": ["t_pass"],
+             "coverage": [{"type": "covergroup", "path": "cg_*"},
+                          {"type": "covergroup", "path": "top.cg"}]}]}))
+        r = self.closure(closure_db, plan, "--show-goals", "--show-coverage")
+        assert r.returncode == 0, r.stderr
+        lines = [l for l in r.stdout.splitlines() if "covergroup" in l]
+        assert len(lines) == 2
+        assert all(l.endswith("  not evaluated") for l in lines)
+
     def test_gate_that_checks_nothing_is_an_error(self, closure_db, tmp_path):
         plan = tmp_path / "late.yaml"
         plan.write_text(yaml.safe_dump({"format_version": 1, "name": "late", "testpoints": [

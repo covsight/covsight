@@ -84,6 +84,8 @@ Totals above a list always describe the whole database, not the rows shown.
 - `--stage V2` checks V1 and V2, and exits 1 when a testpoint blocks the gate
   (`stage_gate` in JSON). That exit is a verdict, not a broken command. A
   testpoint with no tests (UNIMPLEMENTED) does not block it, so report those too.
+- Waivers are not applied yet: `--waivers` is an error, and waivers stored in the
+  database only cause a note on stderr. Verdicts are always unwaived.
 
 ## JSON
 

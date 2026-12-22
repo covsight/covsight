@@ -234,6 +234,10 @@ CLI closure output with goal tree and coverage::
 
     covsight testplan closure coverage.cdb --show-goals --show-coverage
 
+``--show-coverage`` lists the coverage bindings of each testpoint. Their coverage
+is not looked up yet, so each one reads ``not evaluated``. The verdict of a
+testpoint depends only on its tests: CLOSED does not say that its coverage is met.
+
 Use a plan from a file (YAML, JSON or Hjson) instead of the embedded one::
 
     covsight testplan closure coverage.cdb --testplan uart.yaml
@@ -296,8 +300,14 @@ Extract the embedded testplan back to a file::
 Waivers
 **********************
 
-Coverage and test failures can be suppressed with a
-:class:`~covsight.core.ncdb.waivers.WaiverSet`::
+.. note::
+
+   Waivers can be stored in a database, but nothing applies them yet: they change
+   no coverage number and no closure verdict. Applying them is planned. Until then
+   ``covsight testplan closure --waivers FILE`` stops with an error, and ``closure``
+   on a database that holds waivers prints a note that they are not applied.
+
+Store a :class:`~covsight.core.ncdb.waivers.WaiverSet` in a database::
 
     from covsight.core.ncdb.waivers import Waiver, WaiverSet
 
