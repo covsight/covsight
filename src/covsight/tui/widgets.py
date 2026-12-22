@@ -195,7 +195,9 @@ class Title(Widget):
         for k in view_keys():
             here = k.action == "view('%s')" % self.current
             keys += [Segment(key_name(k.keys[0]), style + _BOLD),
-                     Segment(" %s " % k.hint, style + Style(bold=here, underline=here))]
+                     Segment(" ", style),
+                     Segment(k.hint, style + Style(bold=here, underline=here)),
+                     Segment(" ", style)]
         space = width - sum(len(s.text) for s in keys)
         if space < self.MIN_TEXT:
             keys, space = [], width
