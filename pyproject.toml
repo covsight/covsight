@@ -27,11 +27,17 @@ json = "covsight.analysis.report_json:JsonReportPlugin"
 [project.entry-points."dv_flow.mgr"]
 covsight = "covsight.dvflow.__ext__"
 
+# Read by ivpm, which links the skill for coding agents (.agents/skills/,
+# .claude/skills/, ...). The name must match the one in SKILL.md.
+[project.entry-points."agent.skills"]
+covsight = "covsight.skills:get_skill_dirs"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 "covsight.dvflow" = ["*.yaml", "*.json"]
+"covsight.skills" = ["*/SKILL.md"]
 
 [tool.setuptools_scm]
 root = "."

@@ -1,0 +1,96 @@
+---
+name: covsight
+description: Answer questions about hardware verification coverage with the covsight command line - overall percentage, top gaps and uncovered bins, covergroups, coverpoints and crosses, tests in a regression, line/branch/toggle/assertion coverage, uncovered source lines, and what changed between two runs. Also imports Verilator coverage.dat and merges runs. Use when there is a coverage database (.cdb, .ncdb, or Verilator coverage.dat), or when asked what is not covered, where to work next, or whether coverage went up or down.
+---
+
+# covsight
+
+`covsight show VIEW DATABASE` reads a coverage database and prints one view of
+it. It never changes the database.
+
+## Which command answers which question
+
+Add `-of text` to read the result, or leave it off to get JSON.
+
+| Question | Command |
+|---|---|
+| How good is coverage overall? | `covsight show summary cov.cdb -l 0 -of text` |
+| What are the top gaps? Where should I work next? | `covsight show hotspots cov.cdb -of text` |
+| Which bins are not covered? | `covsight show gaps cov.cdb -l 20 -of text` |
+| Which bins of one covergroup are not covered? | `covsight show gaps cov.cdb -m cg_fifo -of text` |
+| How far is each coverpoint and cross of a covergroup? | `covsight show covergroups cov.cdb -m cg_fifo -of text` |
+| How often was each bin hit? | `covsight show bins cov.cdb -m cg_fifo -of text` |
+| Which bins were hit only once? | `covsight show bins cov.cdb --min-hits 1 --max-hits 1 -of text` |
+| How many items are full, partial or empty? | `covsight show metrics cov.cdb -of text` |
+| Which tests ran, with what seed, and did they pass? | `covsight show tests cov.cdb -l 20 -of text` |
+| What changed between two runs? | `covsight show compare old.cdb new.cdb -of text` |
+| What is the line and branch coverage of each file? | `covsight show code-coverage cov.cdb -of text` |
+| Which source lines were not hit? | `covsight show source cov.cdb --uncovered -f dma.sv` |
+| Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered -l 20 -of text` |
+| Were the assertions and cover properties hit? | `covsight show assertions cov.cdb -l 20 -of text` |
+| What is in each design instance? | `covsight show hierarchy cov.cdb -d 2 -of text` |
+
+## Listing the top gaps
+
+1. `covsight show hotspots cov.cdb -of text` prints three ranked lists, 10
+   entries each unless `-l` says otherwise:
+   - **Covergroups with low coverage** (below 80%; change it with `-t`): the
+     largest gaps first, by missing percentage times weight. This is the
+     answer to "what are the top gaps?".
+   - **Incomplete coverpoints and crosses**: only those already partly
+     covered, fewest missing bins first. Items at 0% are not in it.
+   - **Closest to complete**: items with at most 5 bins left, the quick wins.
+2. For each covergroup that matters, list its missing bins:
+   `covsight show gaps cov.cdb -m cg_fifo -of text`.
+
+`gaps` alone does not rank: it lists bins in database order, so its first rows
+are not the most important ones.
+
+## Keeping the output short
+
+These work on every `show` view except `metrics`:
+
+- `-l N` (`--limit`) shows at most N entries of each list. `-l 0` shows none,
+  only the totals; without `-l` every entry is shown (`hotspots`: 10 of each
+  list). The full count is still given: the last lines in text, `list_counts` in JSON (`shown`,
+  `matched`, `total`). Report the full count, not the number of rows you saw.
+- `-m PATTERN` (`--match`) keeps names that contain PATTERN, ignoring case.
+  With `*` or `?` it must match whole parts of the name: `'cg_*'` matches
+  `pkg::cg_arb` but not `my_cg_arb`. Quote it for the shell.
+
+Totals above a list always describe the whole database, not the rows shown.
+
+## Reading the numbers
+
+- `summary` and `metrics` give the mean over covergroups; `gaps` gives covered
+  bins over all bins. The two percentages differ on the same database and both
+  are right. Say which one you quote; `overall_method` in the JSON names it.
+- A bin is covered when its hits reach its goal (`at_least`), so a bin with
+  some hits can still be a gap.
+- Crosses are included, marked `"cross": true` in JSON and `cross` in text.
+- "No toggle coverage in this database" means none was collected. It does not
+  mean 0%.
+
+## JSON
+
+JSON is the default, except for `source`, which needs `-of json`. The main lists:
+
+| View | List |
+|---|---|
+| `gaps` | `uncovered_bins[]`: `covergroup`, `coverpoint`, `bin`, `count`, `at_least` |
+| `hotspots` | `hotspots.low_coverage_covergroups[]`: `covergroup`, `coverage`, `gap`, `impact_score` |
+| `covergroups` | `covergroups[]` |
+| `bins` | `bins[]` |
+| `tests` | `tests[]`: `name`, `seed`, `passed` |
+
+## Getting a database
+
+- From Verilator:
+  `covsight convert -if vltcov coverage.dat -o t1.cdb --test-name t1 --seed 1 --status pass`
+- From several runs: `covsight merge t1.cdb t2.cdb -o all.cdb`
+
+## When a command fails
+
+A failure prints one line, `Error: ...`, and exits 1. A wrong option exits 2 and
+prints the usage. `--debug` adds the Python traceback. For options not listed
+here: `covsight show VIEW --help`.
