@@ -136,6 +136,7 @@ recorded one (``covsight convert --seed``).
 
     covsight show runs merged.cdb --order seed -of text
     covsight show runs merged.cdb --order best --limit 10 -of text
+    covsight show runs merged.cdb --keep -of text
 
 Lists the runs of a merged database with three numbers each: the covergroup
 bins the run hit (``bins_hit``), the bins it added (``bins_added``), and the
@@ -150,6 +151,12 @@ of 10 can so be covered by several runs together, and the last of them adds it.
 * ``best`` — next comes the run that brings the bins closest to their goals. The
   top of the list is where most of the coverage comes from.
 * without it, the order in the database.
+
+``--keep`` lists only a small set of runs that together cover the same bins as
+all of them, best first; ``kept_runs`` in the summary counts them. None of these
+runs can be left out without losing a bin, but another, smaller set may exist.
+The set looks at covergroup bins only: a run that is not in it may still find a
+bug or cover other code.
 
 The database must say which run hit each bin. Runs for which it does not are
 listed under ``runs_without_hits``, never as adding 0, and ``note`` says how to

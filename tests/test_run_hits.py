@@ -79,6 +79,53 @@ def test_unknown_order_is_an_error():
         queries.runs(build([]), order="worst")
 
 
+def kept(db):
+    data = queries.runs(db, keep=True)
+    assert data["summary"]["kept_runs"] == len(data["runs"])
+    # covers what all runs cover
+    assert data["summary"]["covered_by_runs"] == queries.runs(db)["summary"]["covered_by_runs"]
+    return [r["name"] for r in data["runs"]]
+
+
+def test_keep_both_runs_that_cover_a_bin_only_together():
+    db = build([("half", None, {0: 1}), ("same", None, {1: 2}), ("wide", None, {0: 1, 1: 2})],
+               at_least=2)
+    assert kept(db) == ["wide", "half"]
+
+
+def test_keep_no_run_for_a_bin_that_stays_below_its_goal():
+    assert kept(build([("a", None, {0: 3}), ("b", None, {1: 2})], at_least=3)) == ["a"]
+
+
+def test_keep_leaves_out_a_run_that_later_ones_make_up_for():
+    # "first" helps most, but the other two cover its bins as well
+    db = build([("first", None, {1: 1, 2: 1, 3: 1, 4: 1}), ("low", None, {0: 1, 1: 1, 2: 1}),
+                ("high", None, {3: 1, 4: 1, 5: 1})], bins=6)
+    assert queries.runs(db, order="best")["runs"][0]["name"] == "first"
+    assert kept(db) == ["low", "high"]
+
+
+def test_keep_nothing_when_nothing_is_covered():
+    assert kept(build([("a", None, {0: 1})], at_least=2)) == []
+
+
+def test_keep_does_not_judge_runs_without_hits():
+    data = queries.runs(build([("old", "1", None), ("new", "2", {0: 1})]), keep=True)
+    assert [r["name"] for r in data["runs"]] == ["new"]
+    assert [r["name"] for r in data["runs_without_hits"]] == ["old"]
+    assert "do not drop them" in data["note"]
+
+
+def test_keep_is_best_first_only():
+    with pytest.raises(ValueError, match="best first"):
+        queries.runs(build([]), order="seed", keep=True)
+
+
+def test_keep_text(capsys, monkeypatch):
+    text = show(capsys, monkeypatch, "--keep", "-of", "text", SHOW / "runs.cdb")
+    assert " of the 60 runs to cover the same 688 bins. A smaller set may exist.\n" in text
+
+
 def test_runs_without_hits_are_never_said_to_add_nothing():
     data = queries.runs(build([("old", "1", None), ("new", "2", {0: 1})]))
     assert rows(data) == [("new", 1, 1, 1)]

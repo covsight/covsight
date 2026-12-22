@@ -45,6 +45,7 @@ CASES.update({
     "pss1-regress.compare-limit": ("compare", ["--limit", "2"], ["pss1", "regress"]),
     "runs.runs-seed": ("runs", ["--order", "seed"], ["runs"]),
     "runs.runs-best": ("runs", ["--order", "best", "--limit", "20"], ["runs"]),
+    "runs.runs-keep": ("runs", ["--keep"], ["runs"]),
     "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 

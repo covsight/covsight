@@ -97,6 +97,9 @@ def register(subparsers):
     runs.add_argument("--order", choices=["seed", "best"], default=None,
                       help="Add up the runs by seed, or the run that helps most first "
                            "(default: as in the database)")
+    runs.add_argument("--keep", action="store_true",
+                      help="List only a small set of runs that together cover the same "
+                           "covergroup bins as all runs")
     _add_list_options(runs)
     runs.add_argument("db", help="Path to the coverage database")
 
