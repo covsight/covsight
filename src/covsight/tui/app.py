@@ -9,8 +9,8 @@ from textual.widgets import ContentSwitcher, Input, Static
 
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
-from covsight.tui.text import clean, clean_lines
-from covsight.tui.widgets import Column, Hints, RowTable, bindings
+from covsight.tui.text import clean
+from covsight.tui.widgets import Column, Folded, Hints, RowTable, bindings
 
 
 class FilterInput(Input):
@@ -36,8 +36,9 @@ class ListView(Vertical):
     ListView > .summary { height: 1; }
     ListView > FilterInput { height: 1; border: none; padding: 0 1; display: none; }
     ListView > FilterInput:focus { border: none; }
-    ListView > .detail { height: auto; max-height: 4; overflow: hidden; border-top: solid $primary; }
-    ListView > .command { height: auto; max-height: 3; overflow: hidden; color: $text-muted; }
+    ListView > .detail { max-height: 3; border-top: solid $primary; }
+    ListView > .name { max-height: 2; }
+    ListView > .command { max-height: 3; color: $text-muted; }
     """
 
     title = ""
@@ -59,6 +60,11 @@ class ListView(Vertical):
         raise NotImplementedError
 
     def detail(self, item) -> str:
+        """What the pane below the list says about the selected item."""
+        raise NotImplementedError
+
+    def name_of(self, item) -> str:
+        """The item's full name, which the list may have to cut."""
         raise NotImplementedError
 
     def compose(self) -> ComposeResult:
@@ -67,8 +73,10 @@ class ListView(Vertical):
         yield FilterInput(placeholder="part of a name, or a pattern with * and ?",
                           select_on_focus=False)
         yield RowTable(self.columns)
-        yield Static(classes="detail", markup=False)
-        yield Static(classes="command", markup=False)
+        # The end of a path or of a bin's name says most
+        yield Folded(classes="detail", keep="end")
+        yield Folded(classes="name", keep="end")
+        yield Folded(classes="command")
 
     def on_mount(self):
         self.query_one(FilterInput).cursor_blink = False
@@ -87,17 +95,20 @@ class ListView(Vertical):
         result = self.data.query(self.query_name, self.match)
         self.items = result[self.list_name]
         self.query_one(".summary", Static).update(clean(self.summary(result)))
-        self.query_one(".command", Static).update(
+        self.query_one(".command", Folded).update(
             "$ " + clean(self.data.command(self.query_name, self.match)))
         self.table.set_rows([self.cells(i) for i in self.items])
         self._show_detail()
 
     def _show_detail(self):
+        name = ""
         if self.selected is not None:
-            text = self.detail(self.selected)
+            text, name = self.detail(self.selected), self.name_of(self.selected)
         else:
             text = self.empty if self.match is None else "No name matches the filter"
-        self.query_one(".detail", Static).update(clean_lines(text))
+        self.query_one(".detail", Folded).update(text)
+        self.query_one(".name", Folded).update(clean(name))
+        self.query_one(".name").display = bool(name)
 
     def on_row_table_moved(self):
         self._show_detail()
@@ -141,8 +152,7 @@ class GapsView(ListView):
         return (str(b["count"]), str(b["at_least"]),
                 "cross" if b.get("cross") else "point", self.name_of(b))
 
-    @staticmethod
-    def name_of(b) -> str:
+    def name_of(self, b) -> str:
         return "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
 
     def summary(self, result) -> str:
@@ -160,7 +170,7 @@ class GapsView(ListView):
         where = "%s:%d" % places[0] if places else "no source position recorded"
         if len(places) > 1:
             where += " and %d more" % (len(places) - 1)
-        return "%s\n%s" % (where, self.name_of(b))
+        return where
 
     def action_open(self):
         if self.selected is not None:
@@ -210,8 +220,8 @@ class SourceScreen(Screen):
 
     BINDINGS = [b for b in bindings("source") if not hasattr(RowTable, "action_" + b.action)]
     CSS = """
-    SourceScreen > .title { height: auto; max-height: 3; overflow: hidden; background: $panel; text-style: bold; }
-    SourceScreen > .where { height: auto; max-height: 4; overflow: hidden; }
+    SourceScreen > .title { max-height: 50%; background: $panel; text-style: bold; }
+    SourceScreen > .where { max-height: 4; }
     """
 
     def __init__(self, data: Database, name: str, places: List[Place]):
@@ -222,8 +232,8 @@ class SourceScreen(Screen):
         self.index = 0
 
     def compose(self) -> ComposeResult:
-        yield Static(clean(self.bin), classes="title", markup=False)
-        yield Static(classes="where", markup=False)
+        yield Folded(clean(self.bin), classes="title", keep="end")
+        yield Folded(classes="where", keep="end")
         yield RowTable([Column("Line", right=True), Column("Source")], place="source")
         yield Hints("source")
 
@@ -232,7 +242,7 @@ class SourceScreen(Screen):
         self.show_place()
 
     def show_place(self):
-        table, where = self.query_one(RowTable), self.query_one(".where", Static)
+        table, where = self.query_one(RowTable), self.query_one(".where", Folded)
         if not self.places:
             where.update("The database does not record where this bin is declared.")
             return
@@ -245,9 +255,9 @@ class SourceScreen(Screen):
             text += "\nThis file is not here. Give its folder with --source-root."
         elif place.line > len(lines):
             text += "\nThis file has only %d lines; it may have changed." % len(lines)
-        where.update(clean_lines(text))
+        where.update(text)
         table.set_rows([(str(n), line.expandtabs(4)) for n, line in enumerate(lines or (), 1)],
-                       cursor=place.line - 1)
+                       cursor=place.line - 1, lead=True)
 
     def action_next_place(self):
         if self.places:

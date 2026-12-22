@@ -1,0 +1,24 @@
+ Gaps: many_bins.cdb
+25000 of 100000 bins uncovered, 75.00% covered
+ Hits  Goal  Kind   Uncovered bin
+    0     1  point  cg.cp_99.b99936
+    0     1  point  cg.cp_99.b99940
+    0     1  point  cg.cp_99.b99944
+    0     1  point  cg.cp_99.b99948
+    0     1  point  cg.cp_99.b99952
+    0     1  point  cg.cp_99.b99956
+    0     1  point  cg.cp_99.b99960
+    0     1  point  cg.cp_99.b99964
+    0     1  point  cg.cp_99.b99968
+    0     1  point  cg.cp_99.b99972
+    0     1  point  cg.cp_99.b99976
+    0     1  point  cg.cp_99.b99980
+    0     1  point  cg.cp_99.b99984
+    0     1  point  cg.cp_99.b99988
+    0     1  point  cg.cp_99.b99992
+    0     1  point  cg.cp_99.b99996
+────────────────────────────────────────────────────────────────────────────────
+no source position recorded
+cg.cp_99.b99996
+$ covsight show gaps many_bins.cdb
+ q Quit  ? Help  / Filter  Enter Source

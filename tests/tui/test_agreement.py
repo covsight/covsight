@@ -7,17 +7,17 @@ import sys
 
 import pytest
 
-from tests.tui.support import DATABASES, database, drive
+from tests.tui.support import DATABASES, database, drive, path_of
 from covsight.tui.app import VIEWS
 
-FILTERS = {"regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
+FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
 
 
 def cli_json(command, name):
     """Run the command as the view shows it, on the database's real path."""
     words = shlex.split(command)
     assert words[0] == "covsight"
-    words = [DATABASES[name] if w == name + ".cdb" else w for w in words[1:]]
+    words = [path_of(name) if w == name + ".cdb" else w for w in words[1:]]
     out = subprocess.run([sys.executable, "-m", "covsight.cli", *words, "--output-format", "json"],
                          capture_output=True, text=True, check=True).stdout
     return json.loads(out)

@@ -1,6 +1,8 @@
 """What must be readable on every screen, whatever the pictures show."""
 import pytest
 
+from covsight.tui.database import Database, Place
+from covsight.tui.text import fold
 from tests.tui.support import DATABASES, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
@@ -58,3 +60,57 @@ def test_filter_text_is_readable_while_typing():
         await pilot.press("slash", *"cg_stop")
         assert any(line.strip() == "cg_stop" for line in lines(app))
     drive("regress", script)
+
+
+@pytest.mark.parametrize("size", [(80, 24), (130, 40)], ids="{0[0]}x{0[1]}".format)
+def test_long_name_keeps_its_end(size):
+    """The end of the name, here `_2`, is what tells two bins apart."""
+    async def script(app, pilot):
+        name = app.main.view.name_of(app.main.view.selected)
+        assert len(name) > 1000
+        assert "".join(lines(app)).count("bbb_2") == 2  # the row, and the pane below
+        await pilot.press("enter")
+        shown = "".join(lines(app)[:size[1] // 2])
+        assert name in shown if size == (130, 40) else name[-900:] in shown
+        assert "does not record" in "\n".join(lines(app))
+    drive("long_names", script, size=size)
+
+
+def test_long_path_does_not_hide_the_name(monkeypatch):
+    place = Place("/a/long/path" * 30 + "/env.svh", 334)
+    monkeypatch.setattr(Database, "places", lambda *_: [place])
+
+    async def script(app, pilot):
+        screen = "\n".join(lines(app))
+        assert "/env.svh:334" in screen
+        assert "\n" + app.main.view.name_of(app.main.view.selected) in screen
+    drive("regress", script)
+
+
+@pytest.mark.parametrize("line", [334, 1, 3, 500])
+def test_source_shows_lines_around_the_declaration(line, monkeypatch, tmp_path):
+    (tmp_path / "a.svh").write_text("".join("text %d\n" % n for n in range(1, 501)))
+    monkeypatch.setattr(Database, "places", lambda *_: [Place(str(tmp_path / "a.svh"), line)])
+
+    async def script(app, pilot):
+        await pilot.press("enter")
+        for size in [(80, 24), (130, 40)]:
+            await pilot.resize_terminal(*size)
+            shown = [int(l.split()[0]) for l in lines(app) if " text " in l]
+            assert line in shown
+            assert shown[0] == 1 or line - shown[0] >= 5
+            assert shown[-1] == 500 or shown[-1] - line >= 10
+    drive("regress", script)
+
+
+@pytest.mark.parametrize("text,width,height,keep,expect", [
+    ("abcdef", 3, 2, "start", ["abc", "def"]),
+    ("abcdefg", 3, 2, "start", ["abc", "de…"]),
+    ("abcdefg", 3, 2, "end", ["…ef", "g"]),
+    ("ab\n\nc", 3, 3, "start", ["ab", "", "c"]),
+    ("日本語", 4, 2, "start", ["日本", "語"]),
+    ("", 3, 1, "start", [""]),
+    ("abc", 0, 1, "start", []),
+])
+def test_fold(text, width, height, keep, expect):
+    assert fold(text, width, height, keep) == expect

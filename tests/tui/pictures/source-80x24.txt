@@ -1,24 +1,24 @@
 wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>
 /work/bench/bench/env/wb_dma_coverage.svh:334
  Line  Source
+  328    // line 328 of a stand-in file
+  329    // line 329 of a stand-in file
+  330    // line 330 of a stand-in file
+  331    // line 331 of a stand-in file
+  332    // line 332 of a stand-in file
+  333    // line 333 of a stand-in file
   334    // line 334 of a stand-in file
   335    // line 335 of a stand-in file
   336    // line 336 of a stand-in file
   337    // line 337 of a stand-in file
   338    // line 338 of a stand-in file
   339    // line 339 of a stand-in file
-  340    // line 340 of a stand-in file
-  341    // line 341 of a stand-in file
+  340    // line 340 of a stand-in file                                        ▃
+  341    // line 341 of a stand-in file                                        ▃
   342    // line 342 of a stand-in file
   343    // line 343 of a stand-in file
   344    // line 344 of a stand-in file
   345    // line 345 of a stand-in file
   346    // line 346 of a stand-in file
   347    // line 347 of a stand-in file
-  348    // line 348 of a stand-in file
-  349    // line 349 of a stand-in file
-  350    // line 350 of a stand-in file
-  351    // line 351 of a stand-in file
-  352    // line 352 of a stand-in file
-  353    // line 353 of a stand-in file
  q Quit  ? Help  Escape Back

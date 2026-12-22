@@ -2,29 +2,55 @@
 import contextlib
 import functools
 import os
+import tempfile
+import warnings
 from pathlib import Path
 
 from covsight.cli.format_detection import detect_format, read_db
 from covsight.core import testdata
+from covsight.core.ncdb.ncdb_merger import NcdbMerger
+from covsight.core.ncdb.ncdb_writer import NcdbWriter
 from covsight.tui.app import ViewApp, screen_text
 from covsight.tui.database import Database
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "show"
 SIZES = [(80, 24), (130, 40)]
 
-#: name -> path. The hard cases come from covsight-core.
+
+
+def _merge(out):
+    """A UVM and a PSS run in one database, as a mixed regression gives."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # that the two designs differ is the point
+        NcdbMerger().merge([str(testdata.path("uvm")), str(testdata.path("pss"))], out)
+
+
+#: name -> path, or what makes the file. The hard cases come from covsight-core.
 DATABASES = {
-    "regress": str(DATA / "regress.cdb"),
-    "pss1": str(DATA / "pss1.cdb"),
-    **{n: str(testdata.path(n)) for n in (
+    "regress": DATA / "regress.cdb",
+    "pss1": DATA / "pss1.cdb",
+    **{n: testdata.path(n) for n in (
         "empty", "fully_covered", "long_names", "code_only", "uvm", "pss",
         "cross_exclusions")},
+    "uvm_and_pss": _merge,
+    "many_bins": lambda out: NcdbWriter().write(testdata.many_bins(), out),  # 100,000
 }
+_made = tempfile.TemporaryDirectory(prefix="covsight-tui-")
+
+
+@functools.lru_cache(maxsize=None)
+def path_of(name) -> str:
+    source = DATABASES[name]
+    if not callable(source):
+        return str(source)
+    out = os.path.join(_made.name, name + ".cdb")
+    source(out)
+    return out
 
 
 @contextlib.contextmanager
 def database(name, source_root=None):
-    path = DATABASES[name]
+    path = path_of(name)
     db = read_db(path, detect_format(path))
     try:
         yield Database(db, os.path.basename(path), source_root=source_root)

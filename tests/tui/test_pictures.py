@@ -25,6 +25,8 @@ SCENES = {
     "gaps-filter": ("regress", ["slash", *"cg_stop"]),
     "gaps-no-match": ("regress", ["slash", *"nothing", "enter"]),
     "gaps-uvm": ("uvm", ["down"]),
+    "gaps-uvm-and-pss": ("uvm_and_pss", ["end"]),
+    "gaps-many-bins": ("many_bins", ["end"]),
     "gaps-long-names": ("long_names", []),
     "gaps-empty": ("empty", []),
     "gaps-covered": ("fully_covered", []),

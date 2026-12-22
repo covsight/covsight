@@ -1,5 +1,7 @@
 """Fitting names from a database into a terminal. Does not import Textual."""
-from rich.cells import cell_len, set_cell_size
+from typing import List
+
+from rich.cells import cell_len, chop_cells, set_cell_size
 
 
 def clean(text) -> str:
@@ -38,3 +40,22 @@ def fit(text: str, width: int, keep: str = "start") -> str:
         tail.append(c)
         used += n
     return "…" + "".join(reversed(tail)) + " " * (width - 1 - used)
+
+
+def fold(text: str, width: int, height: int, keep: str = "start") -> List[str]:
+    """``text`` in lines of at most ``width`` cells, broken anywhere, so nothing
+    is lost at a line's end. If it needs more than ``height`` lines, only the
+    ``keep`` part ("start" or "end") is left, with an ellipsis where it was cut.
+    """
+    if width <= 0 or height <= 0:
+        return []
+    lines = [part for line in text.split("\n") for part in chop_cells(line, width) or [""]]
+    if len(lines) <= height:
+        return lines
+    if keep == "start":
+        lines = lines[:height]
+        lines[-1] = fit(lines[-1] + " " * width + ".", width)
+    else:
+        lines = lines[-height:]
+        lines[0] = "…" + lines[0][1:]
+    return lines

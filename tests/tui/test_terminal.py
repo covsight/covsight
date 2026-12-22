@@ -22,10 +22,10 @@ fcntl = pytest.importorskip("fcntl", reason="needs a Unix terminal")
 termios = pytest.importorskip("termios", reason="needs a Unix terminal")
 import pyte  # noqa: E402
 
-from tests.tui.support import DATABASES  # noqa: E402
+from tests.tui.support import path_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-REGRESS = DATABASES["regress"]
+REGRESS = path_of("regress")
 DEADLINE = 60  # seconds; only a failing test waits this long
 FIRST = "wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover_x_chk.<between_chunks,zero>"
 SECOND = "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err.port.if0"

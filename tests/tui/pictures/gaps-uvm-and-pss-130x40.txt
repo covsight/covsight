@@ -1,0 +1,40 @@
+ Gaps: uvm_and_pss.cdb
+5 of 14 bins uncovered, 64.29% covered
+ Hits  Goal  Kind   Uncovered bin
+    1     2  point  dma_cg.size.large
+    0     1  cross  dma_cg.mode_x_size.burst,small
+    0     1  cross  dma_cg.mode_x_size.burst,large
+    0     1  point  pss_cg.action.chain
+    0     1  point  pss_cg.action.abort
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+no source position recorded
+pss_cg.action.abort
+$ covsight show gaps uvm_and_pss.cdb
+ q Quit  ? Help  / Filter  Enter Source

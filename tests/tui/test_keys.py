@@ -95,7 +95,9 @@ async def _(app, pilot, key):
     assert isinstance(app.screen, SourceScreen)
     text = "\n".join(lines(app))
     assert "%s:%d" % place in text.replace("\n", "")
-    assert "// line %d\n" % place.line in text
+    # The scrollbar may follow the text
+    assert any(
+        line.split()[:4] == [str(place.line), "//", "line", str(place.line)] for line in lines(app))
 
 
 @checks("filter", "accept")
