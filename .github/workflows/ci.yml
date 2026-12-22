@@ -48,7 +48,7 @@ jobs:
           python-version: "3.11"
 
       # The dvflow-dev dep-set adds dv-flow-mgr, dv-flow-libhdlsim and
-      # Verilator 5.052; ivpm installs the Python packages into packages/python.
+      # the latest Verilator; ivpm installs the Python packages into packages/python.
       - name: Install ivpm and fetch dependencies
         run: pip install ivpm uv && ivpm update -a -d dvflow-dev
 

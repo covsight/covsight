@@ -13,8 +13,8 @@ section), from the output of running it when the docs are built.
 ## Running
 
 Tools come from ivpm (see the top-level README): `ivpm update -a -d examples`
-fetches dv-flow and Verilator 5.052, the version the examples' expected
-numbers were recorded with.
+fetches dv-flow and the latest Verilator release (5.054 or newer is needed,
+for `--coverage-branch`).
 
 ```bash
 export PATH=$PWD/../packages/python/bin:$PWD/../packages/verilator/bin:$PATH

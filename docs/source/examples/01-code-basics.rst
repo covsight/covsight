@@ -48,9 +48,9 @@ not go.
 What Verilator measures in it
 -----------------------------
 
-The build uses Verilator's ``--coverage-line --coverage-expr``. That gives
-three kinds of points in ``acc``; the testbench's own code is excluded with
-``// verilator coverage_off``.
+The build uses Verilator's ``--coverage-line``, ``--coverage-branch`` and
+``--coverage-expr``. That gives three kinds of points in ``acc``; the
+testbench's own code is excluded with ``// verilator coverage_off``.
 
 **Line points (9).** A line point is a block of statements that always run
 together, and its count is how many times the block ran. One point can span

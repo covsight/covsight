@@ -9,8 +9,8 @@ Dependencies are fetched by [ivpm](https://github.com/fvutils/ivpm) into
 | Dep-set | Use it for | Adds |
 | --- | --- | --- |
 | `dev` (default) | CLI and analysis work | covsight-core, sphinx-systemverilog, EDA tools |
-| `examples` | the SystemVerilog examples and the dv-flow tests | dv-flow, Verilator 5.052 (pinned) |
-| `docs` | what the Forgejo docs job installs | `examples` with every dependency pinned, plus Sphinx |
+| `examples` | the SystemVerilog examples and the dv-flow tests | dv-flow, Verilator (latest release) |
+| `docs` | what the Forgejo docs job installs | `examples` with every dependency but Verilator pinned, plus Sphinx |
 
 ```bash
 ivpm update -a -d examples          # --force when switching from another dep-set

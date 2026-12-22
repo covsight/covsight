@@ -35,7 +35,8 @@ def write_flow(d, runs, cov="full", check=False, merge=True):
          "with": {"type": "systemVerilogSource", "base": DATA,
                   "include": "cov_top.sv"}},
         {"name": "img", "uses": "hdlsim.vlt.SimImage", "needs": ["src"],
-         "with": {"top": ["cov_top"], "cov": cov}},
+         "with": {"top": ["cov_top"], "cov": cov,
+                  "args": ["--coverage-branch"]}},
     ]
     imp_needs = []
     for i, seed in enumerate(runs):
@@ -108,8 +109,8 @@ def test_import_single_run(tmp_path):
     assert "format=ncdb" in out[0].attributes
 
     db = NcdbReader().read(path)
-    assert bins_of(db, "cov_top", "cg", "cp_flag") == {"hit_low": 8, "hit_high": 2}
-    assert bins_of(db, "cov_top", "cg", "cp_count")["never"] == 0
+    assert bins_of(db, "cov_top", "cov_top.cg", "cp_flag") == {"hit_low": 8, "hit_high": 2}
+    assert bins_of(db, "cov_top", "cov_top.cg", "cp_count")["never"] == 0
     assert bins_of(db, "cov_top", "cover@cov_top.sv:42") == {"coverBin": 1}
     (test,) = history_tests(db).values()
     assert test.getSeed() == "11"
@@ -165,7 +166,7 @@ def test_check_verdicts_and_merge(tmp_path):
     assert len(tests) == 2
     assert sorted(t.getSeed() for t in tests.values()) == ["3", "4"]
     # ... and the counts are the sum of two identical runs.
-    assert bins_of(db, "cov_top", "cg", "cp_flag") == {"hit_low": 16, "hit_high": 4}
+    assert bins_of(db, "cov_top", "cov_top.cg", "cp_flag") == {"hit_low": 16, "hit_high": 4}
 
 
 def test_cli_run(tmp_path):
@@ -176,7 +177,9 @@ def test_cli_run(tmp_path):
                        cwd=d, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     found = [os.path.join(root, f) for root, _, files in os.walk(d)
-             for f in files if f == "merged.cdb"]
+             for f in files if f == "merged.cdb"
+             # dv-flow also copies results to rundir/out/<timestamp>/results.
+             and os.path.basename(root) == "t.merged"]
     assert len(found) == 1
     r = subprocess.run([sys.executable, "-m", "covsight.cli", "show", "summary",
                         found[0]], capture_output=True, text=True)

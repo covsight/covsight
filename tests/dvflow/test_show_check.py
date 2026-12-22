@@ -72,7 +72,7 @@ package:
   - name: img
     uses: hdlsim.vlt.SimImage
     needs: [src]
-    with: {top: [cov_top], cov: full}
+    with: {top: [cov_top], cov: full, args: [--coverage-branch]}
   - name: run0
     uses: hdlsim.vlt.SimRun
     needs: [img]

@@ -47,7 +47,8 @@ individual flags instead:
 ==============================  ==============================================
 Flag                            Effect
 ==============================  ==============================================
-``--coverage-line``             Line and branch (block) coverage
+``--coverage-line``             Line (block) coverage; before 5.054, also branch
+``--coverage-branch``           Branch coverage (5.054 and newer)
 ``--coverage-toggle``           Toggle coverage of signals and ports
 ``--coverage-expr``             Expression term coverage
 ``--coverage-fsm``              FSM state and arc coverage

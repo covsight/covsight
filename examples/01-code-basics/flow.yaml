@@ -24,7 +24,8 @@ package:
     needs: [rtl]
     with:
       top: [tb]
-      cov: code            # --coverage-line --coverage-expr (branches come with lines)
+      cov: code            # --coverage-line --coverage-expr
+      args: [--coverage-branch]   # separate from lines since Verilator 5.054
 
   - name: t_basic
     uses: hdlsim.vlt.SimRun

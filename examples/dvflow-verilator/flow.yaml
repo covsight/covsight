@@ -24,6 +24,7 @@ package:
     with:
       top: [cov_top]
       cov: full            # none | func | code | full
+      args: [--coverage-branch]   # not part of `full`; Verilator 5.054 or newer
 
   - name: run_s1
     uses: hdlsim.vlt.SimRun
