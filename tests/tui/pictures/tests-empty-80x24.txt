@@ -1,4 +1,4 @@
- Tests: empty.cdb
+ Tests: empty.cdb                      1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 0 tests: 0 passed, 0 failed
  Status  Seed  Date  Test
 
@@ -21,4 +21,4 @@
 ────────────────────────────────────────────────────────────────────────────────
 No test is recorded in this database
 $ covsight show tests empty.cdb
- q Quit  ? Help  / Filter  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter

@@ -78,6 +78,16 @@ for name in VIEWS:
     shows(name)
 
 
+def test_enter_in_the_bins_view_shows_where_the_bin_is_declared():
+    async def script(app, pilot):
+        await pilot.press("enter")
+        assert isinstance(app.screen, SourceScreen)
+        assert app.screen.bin.endswith("cg_arb.winner_pri.p[0]") and app.screen.places
+        await pilot.press("escape")
+        assert app.main.view.id == "bins"
+    drive("regress", script, view="bins")
+
+
 def test_the_dashboard_comes_first_and_a_view_keeps_its_place():
     async def script(app, pilot):
         assert app.main.view.id == "dashboard"

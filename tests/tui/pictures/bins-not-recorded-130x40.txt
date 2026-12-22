@@ -1,0 +1,40 @@
+ Bins: regress.cdb                                                                       1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+1018 bins, 60 runs (all without recorded hits)
+   Hits  Goal  Runs  Bin
+    587     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]                                                     ▇
+    800     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+    775     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[2]
+    582     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[3]
+    740     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[4]
+    685     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[5]
+    594     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[6]
+    777     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[7]
+   4051     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[0]
+    975     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[1]
+    344     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[2]
+    170     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[3]
+     70     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[0]
+     38     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[1]
+     39     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[2]
+     23     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[3]
+   4051     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.alone
+   1302     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.priority_
+    113     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.rr
+     74     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.both
+   1770     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner.sw
+   3770     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner.hs
+   4637     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.no
+    155     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.between_chunks
+    748     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.at_end
+     66     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.prev_chk.zero
+   5474     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.prev_chk.some
+   3070     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_x_won_by.<hs,alone>
+     48     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_x_won_by.<hs,both>
+    583     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_x_won_by.<hs,priority_>
+     69     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_x_won_by.<hs,rr>
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+60 of 60 runs have no recorded hits, so what they covered is unknown. To record it, import their coverage files again with covsigh
+t 0.4.0 or later, and merge.
+wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]
+$ covsight show bins regress.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

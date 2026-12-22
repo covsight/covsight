@@ -11,7 +11,7 @@ from covsight.cli.show.text_table import test_status
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
 from covsight.tui.text import clean, date_text
-from covsight.tui.widgets import Column, Folded, Hints, RowTable, bindings
+from covsight.tui.widgets import Column, Folded, Hints, RowTable, Title, bindings
 
 
 class FilterInput(Input):
@@ -39,6 +39,7 @@ class View(Vertical):
 
     title = ""
     query_name = ""    # as in `covsight show <query_name>`
+    flags: Sequence[str] = ()  # options of that command, without the --
     hints = ""         # the place in the key table with this view's own keys
     empty = "Nothing to show"
     columns: Sequence[Column] = ()
@@ -87,11 +88,11 @@ class View(Vertical):
     def load(self):
         """Run the query and show its rows."""
         self.loaded = True
-        result = self.data.query(self.query_name, self.match)
+        result = self.data.query(self.query_name, self.match, self.flags)
         self.items = self.items_of(result)
         self.query_one(".summary", Static).update(clean(self.summary(result)))
         self.query_one(".command", Folded).update(
-            "$ " + clean(self.data.command(self.query_name, self.match)))
+            "$ " + clean(self.data.command(self.query_name, self.match, self.flags)))
         self.table.set_rows([self.cells(i) for i in self.items])
         self._show_detail()
 
@@ -115,6 +116,7 @@ class ListView(View):
 
     hints = "list"
     list_name = ""     # the list in the query's result
+    detail_keep = "end"  # which part of a too long detail stays
 
     def items_of(self, result):
         return result[self.list_name]
@@ -130,7 +132,7 @@ class ListView(View):
                           select_on_focus=False)
         yield RowTable(self.columns)
         # The end of a path or of a bin's name says most
-        yield Folded(classes="detail", keep="end")
+        yield Folded(classes="detail", keep=self.detail_keep)
         yield Folded(classes="name", keep="end")
         yield Folded(classes="command")
 
@@ -342,9 +344,26 @@ class HierarchyView(ListView):
         self.action_toggle()
 
 
-class GapsView(ListView):
+class BinListView(ListView):
+    """A list of bins. Enter shows where the selected one is declared."""
+
     BINDINGS = bindings("bins")
     hints = "bins"
+
+    def name_of(self, b) -> str:
+        return "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
+
+    def on_row_table_opened(self):
+        self.action_open()
+
+    def action_open(self):
+        if self.selected is not None:
+            b = self.selected
+            self.app.push_screen(SourceScreen(
+                self.data, self.name_of(b), self.data.places(b["covergroup"], b["coverpoint"])))
+
+
+class GapsView(BinListView):
     title = "Gaps"
     query_name = "gaps"
     list_name = "uncovered_bins"
@@ -355,9 +374,6 @@ class GapsView(ListView):
     def cells(self, b):
         return (str(b["count"]), str(b["at_least"]),
                 "cross" if b.get("cross") else "point", self.name_of(b))
-
-    def name_of(self, b) -> str:
-        return "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
 
     def summary(self, result) -> str:
         s = result["summary"]
@@ -373,14 +389,53 @@ class GapsView(ListView):
             where += " and %d more" % (len(places) - 1)
         return where
 
-    def on_row_table_opened(self):
-        self.action_open()
 
-    def action_open(self):
-        if self.selected is not None:
-            b = self.selected
-            self.app.push_screen(SourceScreen(
-                self.data, self.name_of(b), self.data.places(b["covergroup"], b["coverpoint"])))
+class BinsView(BinListView):
+    """Every bin, with the runs that hit the selected one."""
+
+    # A third of the view, so that rows stay visible on a small screen
+    DEFAULT_CSS = "BinsView > .detail { max-height: 35%; }"
+    MOST_RUNS = 5  # in the pane, as in the CLI's text
+
+    title = "Bins"
+    query_name = "bins"
+    flags = ("tests",)
+    list_name = "bins"
+    detail_keep = "start"  # the runs with most hits
+    empty = "This database has no covergroup bins"
+    columns = (Column("Hits", right=True), Column("Goal", right=True),
+               Column("Runs", right=True), Column("Bin", keep="end"))
+
+    def cells(self, b):
+        runs = str(len(b["tests"]))
+        if "hits_without_run" in b:  # there may be more
+            runs = runs + "+" if b["tests"] else "?"
+        return str(b["count"]), str(b["at_least"]), runs, self.name_of(b)
+
+    def summary(self, result) -> str:
+        self.note = result.get("note", "")
+        text = "%s, %s" % (_count(result["total_bins"], "bin"), _count(result["total_runs"], "run"))
+        missing = len(result["runs_without_hits"])
+        if missing:
+            text += " (%s without recorded hits)" % (
+                "all" if missing == result["total_runs"] else missing)
+        return self.filtered(text, result)
+
+    def detail(self, b) -> str:
+        tests, rest = b["tests"], b.get("hits_without_run", 0)
+        if not tests:
+            if not rest:
+                return "No run hit this bin"
+            return self.note or "The database does not say which run hit this bin"
+        shown = tests[:self.MOST_RUNS]
+        width = len(str(max(shown[0]["hits"], rest)))
+        ret = ["%*d  %s%s" % (width, t["hits"], t["name"],
+                              " (seed %s)" % t["seed"] if "seed" in t else "") for t in shown]
+        if len(shown) < len(tests):
+            ret.append("and " + _count(len(tests) - len(shown), "more run"))
+        if rest:
+            ret.append("%*d  not known from which run" % (width, rest))
+        return "\n".join(ret)
 
 
 class TestsView(ListView):
@@ -417,13 +472,13 @@ class TestsView(ListView):
 
 
 #: In key order. The number keys are in the key table.
-VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView}
+VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView,
+         "bins": BinsView}
 FIRST_VIEW = "dashboard"
 
 
 class MainScreen(Screen):
     CSS = """
-    MainScreen > .title { height: 1; background: $panel; text-style: bold; }
     MainScreen > ContentSwitcher { height: 1fr; }
     """
 
@@ -432,7 +487,7 @@ class MainScreen(Screen):
         self.data = data
 
     def compose(self) -> ComposeResult:
-        yield Static(classes="title", markup=False)
+        yield Title()
         with ContentSwitcher(initial=FIRST_VIEW):
             for name, cls in VIEWS.items():
                 yield cls(self.data, id=name)
@@ -447,9 +502,7 @@ class MainScreen(Screen):
 
     def show_view(self, name: str):
         self.query_one(ContentSwitcher).current = name
-        self.query_one(".title", Static).update(
-            Text(" %s: %s" % (self.view.title, clean(self.data.name)),
-                 no_wrap=True, overflow="ellipsis"))
+        self.query_one(Title).show("%s: %s" % (self.view.title, self.data.name), name)
         self.view.activate()
 
 

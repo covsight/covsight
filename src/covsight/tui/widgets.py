@@ -10,7 +10,7 @@ from textual.scroll_view import ScrollView
 from textual.strip import Strip
 from textual.widget import Widget
 
-from covsight.tui.keys import hints, keys_in
+from covsight.tui.keys import hints, key_name, keys_in, view_keys
 from covsight.tui.text import bar, clean, clean_lines, fit, fit_branch, fold
 
 
@@ -166,6 +166,35 @@ class Folded(Widget):
         lines = fold(self.text, width, height, self.keep)
         text = lines[y] if y < len(lines) else ""
         return Strip([Segment(fit(text, width), self.rich_style)], width)
+
+
+class Title(Widget):
+    """The top line: what is shown, and at its right the keys of all views.
+
+    On a narrow screen the keys are left out; the help has them."""
+
+    DEFAULT_CSS = "Title { height: 1; background: $panel; }"
+    MIN_TEXT = 20
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.text = self.current = ""
+
+    def show(self, text: str, view: str):
+        self.text, self.current = clean(text), view
+        self.refresh()
+
+    def render_line(self, y: int) -> Strip:
+        width, style, keys = self.size.width, self.rich_style, []
+        for k in view_keys():
+            here = k.action == "view('%s')" % self.current
+            keys += [Segment(key_name(k.keys[0]), style + _BOLD),
+                     Segment(" %s " % k.hint, style + Style(bold=here, underline=here))]
+        space = width - sum(len(s.text) for s in keys)
+        if space < self.MIN_TEXT:
+            keys, space = [], width
+        text = fit(" " + self.text, space - 1).ljust(space)
+        return Strip([Segment(text, style + _BOLD)] + keys, width)
 
 
 class Hints(Widget):

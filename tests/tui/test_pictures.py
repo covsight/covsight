@@ -44,6 +44,11 @@ SCENES = {
     "tests-failed": ("uvm", ["end"]),
     "tests-filter": ("regress", ["slash", *"s1", "enter"]),
     "tests-empty": ("empty", []),
+    "bins": ("runs", ["down"]),
+    "bins-one-run": ("runs", ["slash", *"cg_stop", "enter"]),
+    "bins-not-recorded": ("regress", []),
+    "bins-some-recorded": ("uvm_and_pss", []),
+    "bins-empty": ("empty", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }

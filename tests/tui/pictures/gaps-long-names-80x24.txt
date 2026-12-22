@@ -1,4 +1,4 @@
- Gaps: long_names.cdb
+ Gaps: long_names.cdb                  1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 1 of 2 bins uncovered, 50.00% covered
  Hits  Goal  Kind   Uncovered bin
     0     1  point  …bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb_2
@@ -21,4 +21,4 @@ no source position recorded
 …bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 bbbbbbbbbbbbbbbbbbbbbbbb_2
 $ covsight show gaps long_names.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source

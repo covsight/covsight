@@ -15,7 +15,7 @@ class Key(NamedTuple):
     action: str
     #: What it does, for the help screen and the manual.
     help: str
-    #: One word for the hint line; empty: not shown there.
+    #: One word for the hint line, or for a view the title line; empty: not shown.
     hint: str = ""
 
 
@@ -44,6 +44,7 @@ KEYS: List[Key] = [
     Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough",
         "Gaps"),
     Key("everywhere", ("4",), "view('tests')", "Tests: the runs in the database", "Tests"),
+    Key("everywhere", ("5",), "view('bins')", "Bins: every bin, and the runs that hit it", "Bins"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),
@@ -102,14 +103,16 @@ def help_sections() -> List[Tuple[str, List[Tuple[str, str]]]]:
             for place, title in PLACES.items()]
 
 
+def view_keys() -> List[Key]:
+    """The keys that go to a view, for the title line."""
+    return [k for k in keys_in("everywhere") if k.action.startswith("view(")]
+
+
 def hints(place: str) -> List[Tuple[str, str]]:
-    """The hint line, most important first: Quit is the last one to be dropped,
-    the other views are the first."""
+    """The hint line, most important first: Quit is the last one to be dropped."""
     here = [(key_name(k.keys[0]), k.hint) for p in (WITHIN.get(place), place)
             for k in keys_in(p) if k.hint]
     if place == "filter":  # the keys that work everywhere type their letter here
         return [(key_name("ctrl+c"), "Quit")] + here
-    always = [k for k in keys_in("everywhere") if k.hint]
-    views = [k for k in always if k.action.startswith("view(")]
-    return ([(key_name(k.keys[0]), k.hint) for k in always if k not in views] + here
-            + [(key_name(k.keys[0]), k.hint) for k in views])
+    return [(key_name(k.keys[0]), k.hint) for k in keys_in("everywhere")
+            if k.hint and k not in view_keys()] + here

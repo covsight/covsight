@@ -1,0 +1,24 @@
+ Bins: regress.cdb                     1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+1018 bins, 60 runs (all without recorded hits)
+   Hits  Goal  Runs  Bin
+    587     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]
+    800     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+    775     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[2]
+    582     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[3]
+    740     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[4]
+    685     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[5]
+    594     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[6]
+    777     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[7]
+   4051     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[0]
+    975     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[1]
+    344     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[2]
+    170     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[3]
+     70     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[0]
+     38     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[1]
+     39     1     ?  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[2]
+────────────────────────────────────────────────────────────────────────────────
+60 of 60 runs have no recorded hits, so what they covered is unknown. To record
+it, import their coverage files again with covsight 0.4.0 or later, and merge.
+wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]
+$ covsight show bins regress.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

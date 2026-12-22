@@ -1,4 +1,4 @@
- Gaps: code_only.cdb
+ Gaps: code_only.cdb                                                                     1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 This database has no covergroup bins
  Hits  Goal  Kind  Uncovered bin
 
@@ -37,4 +37,4 @@ This database has no covergroup bins
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
 $ covsight show gaps code_only.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source

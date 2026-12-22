@@ -14,7 +14,8 @@ from covsight.tui.app import VIEWS, ListView
 #: The hierarchy is a tree, with a test of its own
 LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView) and n != "hierarchy"]
 
-FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*"}
+FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
+           "runs": "cg_arb"}
 #: Filters for the names of tests
 TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing"}
 
@@ -35,6 +36,11 @@ def cells_of(view, item):
         return [str(item["count"]), str(item["at_least"]),
                 "cross" if item.get("cross") else "point",
                 "%s.%s.%s" % (item["covergroup"], item["coverpoint"], item["bin"])]
+    if view == "bins":
+        runs, unknown = len(item["tests"]), item.get("hits_without_run")
+        return [str(item["count"]), str(item["at_least"]),
+                str(runs) if not unknown else "%d+" % runs if runs else "?",
+                "%s.%s.%s" % (item["covergroup"], item["coverpoint"], item["bin"])]
     if view == "tests":
         status = {1: "OK", 3: "ERROR", 5: "MISSING"}[item["status"]]
         date = item["date"]
@@ -54,7 +60,7 @@ def test_rows_equal_the_json_of_the_command_shown(view_name, name):
             view = app.main.view
             if match:
                 await pilot.press("slash", *match, "enter")
-            expect = cli_json(view.data.command(view.query_name, view.match), name)
+            expect = cli_json(view.data.command(view.query_name, view.match, view.flags), name)
             assert view.items == expect[view.list_name]
             assert view.table.rows == [cells_of(view_name, i) for i in view.items]
     drive(name, script)

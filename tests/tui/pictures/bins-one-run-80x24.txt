@@ -1,0 +1,24 @@
+ Bins: runs.cdb                        1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+1018 bins, 60 runs; filter shows 41
+ cg_stop
+ Hits  Goal  Runs  Bin
+    1     1     1  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.first_word
+   11     1     8  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.mid_chunk
+    2     1     2  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.last_word
+    0     1     0  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.between
+    2     1     2  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.in_fetch
+    0     1     0  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.before_first ▇
+   28     1    21  wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.idle
+   23     1    17  wb_dma_env_pkg::wb_dma_coverage::cg_stop.mode.sw
+   21     1    16  wb_dma_env_pkg::wb_dma_coverage::cg_stop.mode.hs
+   34     1    24  wb_dma_env_pkg::wb_dma_coverage::cg_stop.ars_cp.off
+   10     1     8  wb_dma_env_pkg::wb_dma_coverage::cg_stop.ars_cp.on
+   44     1    29  wb_dma_env_pkg::wb_dma_coverage::cg_stop.target.own
+    0     1     0  …v_pkg::wb_dma_coverage::cg_stop.target.target_other_running
+    0     1     0  …kg::wb_dma_coverage::cg_stop.point_x_mode.<before_first,hs>
+    0     1     0  …kg::wb_dma_coverage::cg_stop.point_x_mode.<before_first,sw>
+────────────────────────────────────────────────────────────────────────────────
+1  stress_s4 (seed 4)
+wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.first_word
+$ covsight show bins runs.cdb --tests --match cg_stop
+ q Quit  ? Help  / Filter  Enter Source

@@ -1,7 +1,7 @@
 """The open database behind the views: query results, and where bins are declared."""
 import os
 import shlex
-from typing import Any, Dict, List, NamedTuple, Optional, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from covsight.analysis import queries
 from covsight.analysis.source_view import _find, _read
@@ -23,23 +23,26 @@ class Database:
         self.path = path
         self.input_format = input_format  # None: detected
         self.source_root = source_root
-        self._results: Dict[str, Dict[str, Any]] = {}
+        self._results: Dict[Tuple[str, ...], Dict[str, Any]] = {}
         self._places: Optional[Dict[Tuple[str, str], List[Place]]] = None
 
     @property
     def name(self) -> str:
         return os.path.basename(self.path) or self.path
 
-    def query(self, name: str, match: Optional[str] = None) -> Dict[str, Any]:
-        """What ``covsight show <name> --match <match>`` prints as JSON."""
-        if name not in self._results:
+    def query(self, name: str, match: Optional[str] = None,
+              flags: Sequence[str] = ()) -> Dict[str, Any]:
+        """What ``covsight show <name> --<flag> --match <match>`` prints as JSON."""
+        key = (name, *flags)
+        if key not in self._results:
             query = getattr(queries, name.replace("-", "_"))
-            self._results[name] = query(self.db)
-        return queries.select(name, self._results[name], match=match)
+            self._results[key] = query(self.db, **{f: True for f in flags})
+        return queries.select(name, self._results[key], match=match)
 
-    def command(self, name: str, match: Optional[str] = None) -> str:
-        """The command that prints the data of ``query(name, match)``."""
-        words = ["covsight", "show", name, self.path]
+    def command(self, name: str, match: Optional[str] = None,
+                flags: Sequence[str] = ()) -> str:
+        """The command that prints the data of ``query(name, match, flags)``."""
+        words = ["covsight", "show", name, self.path] + ["--" + f for f in flags]
         if self.input_format:
             words += ["--input-format", self.input_format]
         if match is not None:

@@ -3,7 +3,7 @@ import pytest
 
 from covsight.tui.app import VIEWS
 from covsight.tui.database import Database, Place
-from covsight.tui.keys import keys_in
+from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, date_text, fit_branch, fold
 from tests.tui.support import DATABASES, drive, lines
 
@@ -73,9 +73,9 @@ def test_the_trees_numbers_are_never_squeezed(name, size, monkeypatch):
             node = {"name": "u_level_%d" % n, "type": "instance", "depth": n, "covered": 1,
                     "total": 123456, "coverage": 0.0, "children": [node], "child_count": 1}
         query = Database.query
-        monkeypatch.setattr(Database, "query", lambda self, q, match=None: {
+        monkeypatch.setattr(Database, "query", lambda self, q, match=None, flags=(): {
             "hierarchy": [node], "summary": {"total_scopes": 31}}
-            if q == "hierarchy" else query(self, q, match))
+            if q == "hierarchy" else query(self, q, match, flags))
 
     async def script(app, pilot):
         view = app.main.view
@@ -124,14 +124,63 @@ def test_command_is_shown_whole_at_80x24(name, view):
     drive(name, script, view=view)
 
 
-def test_the_hint_line_names_every_view_at_80x24():
+def test_the_title_line_names_the_database_and_every_view_at_80x24():
     async def script(app, pilot):
-        for view in VIEWS:
-            app.action_view(view)
+        for name, view in VIEWS.items():
+            app.action_view(name)
             await pilot.pause()
-            assert all("%s %s" % (k.keys[0], k.hint) in lines(app)[-1]
-                       for k in keys_in("everywhere") if k.action.startswith("view("))
+            assert lines(app)[0].startswith(" %s: regress.cdb " % view.title)
+            assert lines(app)[0].endswith(" ".join("%s %s" % (k.keys[0], k.hint)
+                                                   for k in view_keys()))
+    assert len(view_keys()) == len(VIEWS)
     drive("regress", script)
+
+
+@pytest.mark.parametrize("size", [(60, 15), (40, 12)])
+def test_a_narrow_title_line_keeps_the_name(size):
+    async def script(app, pilot):
+        assert lines(app)[0].rstrip() == " Gaps: regress.cdb"
+    drive("regress", script, size=size)
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("name", ["runs", "regress", "long_names", "uvm_and_pss"])
+def test_the_runs_of_a_bin_are_never_squeezed(name, size):
+    async def script(app, pilot):
+        view, screen = app.main.view, lines(app)
+        head = next(i for i, l in enumerate(screen) if l.split() == ["Hits", "Goal", "Runs", "Bin"])
+        shown = screen[head + 1:head + 1 + min(view.table.page, len(view.items))]
+        assert shown
+        for item, row, line in zip(view.items, view.table.rows, shown):
+            assert line.split()[:3] == list(row[:3])
+            assert item["bin"][-8:] in line
+        # and the pane has room for the run with most hits
+        best = view.items[0]["tests"][:1]
+        assert all(any(l.split()[:2] == [str(t["hits"]), t["name"]] for l in screen) for t in best)
+    drive(name, script, size=size, view="bins")
+
+
+def _run(name, hits, **more):
+    return {"name": name, "hits": hits, **more}
+
+
+@pytest.mark.parametrize("item,runs,expect", [
+    ({"count": 0, "tests": []}, "0", "No run hit this bin"),
+    ({"count": 4, "tests": [], "hits_without_run": 4}, "?", "import them again"),
+    ({"count": 12, "tests": [_run("a", 10, seed="7"), _run("b", 2)]}, "2",
+     "10  a (seed 7)\n 2  b"),
+    ({"count": 14, "tests": [_run("a", 2)], "hits_without_run": 12}, "1+",
+     " 2  a\n12  not known from which run"),
+    ({"count": 5, "tests": [_run("r", 1)] * 5}, "5", "\n".join(["1  r"] * 5)),
+    ({"count": 6, "tests": [_run("r", 1)] * 6}, "6",
+     "\n".join(["1  r"] * 5 + ["and 1 more run"])),
+])
+def test_the_runs_of_a_bin(item, runs, expect):
+    view = VIEWS["bins"](None)
+    view.note = "import them again"
+    assert view.detail(item) == expect
+    assert view.cells({"covergroup": "g", "coverpoint": "p", "bin": "b", "at_least": 1,
+                       **item})[2] == runs
 
 
 @pytest.mark.parametrize("name,text", [

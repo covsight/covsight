@@ -1,4 +1,4 @@
- Dashboard: code_only.cdb
+ Dashboard: code_only.cdb              1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 Overall 62.50%, from code coverage; 1 test
  Coverage  Covered  Total  Kind
    62.50%        5      8  Code      ██████████████████████████░░░░░░░░░░░░░░░░░
@@ -21,4 +21,4 @@ Overall 62.50%, from code coverage; 1 test
 ────────────────────────────────────────────────────────────────────────────────
 5 of 8 code items covered
 $ covsight show summary code_only.cdb
- q Quit  ? Help  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help

@@ -1,4 +1,4 @@
- Gaps: regress.cdb
+ Gaps: regress.cdb                     1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 330 of 1018 bins uncovered, 67.58% covered; filter shows 0
  nothing
  Hits  Goal  Kind  Uncovered bin
@@ -21,4 +21,4 @@
 ────────────────────────────────────────────────────────────────────────────────
 No name matches the filter
 $ covsight show gaps regress.cdb --match nothing
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source

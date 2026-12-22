@@ -1,4 +1,4 @@
- Hierarchy: regress.cdb
+ Hierarchy: regress.cdb                                                                  1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 202 scopes; filter shows 7
  cg_stop
  Coverage  Covered  Total  Scope
@@ -37,4 +37,4 @@
 covergroup, 6 scopes in it
 $unit.wb_dma_env_pkg::wb_dma_coverage::cg_stop
 $ covsight show hierarchy regress.cdb --match cg_stop
- q Quit  ? Help  / Filter  → Open  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  → Open

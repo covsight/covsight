@@ -1,0 +1,24 @@
+ Bins: empty.cdb                       1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+0 bins, 0 runs
+ Hits  Goal  Runs  Bin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+This database has no covergroup bins
+$ covsight show bins empty.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

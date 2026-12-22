@@ -1,0 +1,40 @@
+ Bins: runs.cdb                                                                          1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+1018 bins, 60 runs
+   Hits  Goal  Runs  Bin
+    587     1    57  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]
+    800     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+    775     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[2]
+    582     1    57  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[3]
+    740     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[4]
+    685     1    55  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[5]
+    594     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[6]
+    777     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[7]
+   4051     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[0]
+    975     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[1]
+    344     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[2]
+    170     1    34  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[3]
+     70     1    32  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[0]
+     38     1    19  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[1]
+     39     1    20  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[2]
+     23     1    18  wb_dma_env_pkg::wb_dma_coverage::cg_arb.rr.d[3]
+   4051     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.alone
+   1302     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.priority_
+    113     1    38  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.rr
+     74     1    39  wb_dma_env_pkg::wb_dma_coverage::cg_arb.won_by.both
+   1770     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner.sw
+   3770     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner.hs
+   4637     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.no
+    155     1    47  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.between_chunks
+    748     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.takeover.at_end
+     66     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.prev_chk.zero
+   5474     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.prev_chk.some
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+128  stress_s36 (seed 36)
+ 95  stress_s37 (seed 37)
+ 57  stress_s8 (seed 8)
+ 31  stress_s45 (seed 45)
+ 29  stress_s60 (seed 60)
+and 53 more runs
+wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+$ covsight show bins runs.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

@@ -1,4 +1,4 @@
- Gaps: fully_covered.cdb
+ Gaps: fully_covered.cdb               1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 0 of 8 bins uncovered, 100.00% covered
  Hits  Goal  Kind  Uncovered bin
 
@@ -21,4 +21,4 @@
 ────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
 $ covsight show gaps fully_covered.cdb
- q Quit  ? Help  / Filter  Enter Source  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help  / Filter  Enter Source

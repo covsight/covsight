@@ -1,0 +1,24 @@
+ Bins: uvm_and_pss.cdb                 1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+14 bins, 4 runs (3 without recorded hits)
+ Hits  Goal  Runs  Bin
+    6     1    1+  dma_cg.mode.single
+    2     1     1  dma_cg.mode.burst
+    2     1     ?  dma_cg.mode.ring
+    6     2     ?  dma_cg.size.small
+    1     2     ?  dma_cg.size.large
+    4     1     ?  dma_cg.mode_x_size.single,small
+    1     1     ?  dma_cg.mode_x_size.single,large
+    0     1     0  dma_cg.mode_x_size.burst,small
+    0     1     0  dma_cg.mode_x_size.burst,large
+    2     1     ?  dma_cg.mode_x_size.ring,small
+    3     1     1  pss_cg.action.copy
+    1     1     1  pss_cg.action.fill
+    0     1     0  pss_cg.action.chain
+    0     1     0  pss_cg.action.abort
+
+────────────────────────────────────────────────────────────────────────────────
+1  pss_xfer (seed 7)
+5  not known from which run
+dma_cg.mode.single
+$ covsight show bins uvm_and_pss.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

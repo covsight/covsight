@@ -1,4 +1,4 @@
- Dashboard: regress.cdb
+ Dashboard: regress.cdb                                                                  1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
 Overall 67.87%, the mean of the covergroups; 60 tests
  Coverage  Covered  Total  Kind
    67.87%                  Covergroups      █████████████████████████████████░░░░░░░░░░░░░░░░░
@@ -37,4 +37,4 @@ Overall 67.87%, the mean of the covergroups; 60 tests
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 The mean of 28 covergroups, whatever their number of bins
 $ covsight show summary regress.cdb
- q Quit  ? Help  1 Dashboard  2 Tree  3 Gaps  4 Tests
+ q Quit  ? Help

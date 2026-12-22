@@ -35,3 +35,15 @@ def test_open_and_filter_take_seconds_at_most():
         assert app.main.view.table.cursor == 24_999
     drive("many_bins", script)
     assert time.monotonic() - start < 20
+
+
+def test_every_bin_with_its_runs_takes_seconds_at_most():
+    """The limit only catches work that grows with rows squared."""
+    start = time.monotonic()
+
+    async def script(app, pilot):
+        assert len(app.main.view.items) == 100_000
+        await pilot.press("end", "slash", *"b9999", "enter")
+        assert "filter shows" in lines(app)[1]
+    drive("many_bins", script, view="bins")
+    assert time.monotonic() - start < 20

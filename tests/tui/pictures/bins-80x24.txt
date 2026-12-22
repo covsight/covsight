@@ -1,0 +1,24 @@
+ Bins: runs.cdb                        1 Dashboard 2 Tree 3 Gaps 4 Tests 5 Bins
+1018 bins, 60 runs
+   Hits  Goal  Runs  Bin
+    587     1    57  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]
+    800     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+    775     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[2]
+    582     1    57  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[3]
+    740     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[4]
+    685     1    55  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[5]
+    594     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[6]
+    777     1    58  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[7]
+   4051     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[0]
+    975     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[1]
+    344     1    60  wb_dma_env_pkg::wb_dma_coverage::cg_arb.contenders.n[2]
+────────────────────────────────────────────────────────────────────────────────
+128  stress_s36 (seed 36)
+ 95  stress_s37 (seed 37)
+ 57  stress_s8 (seed 8)
+ 31  stress_s45 (seed 45)
+ 29  stress_s60 (seed 60)
+and 53 more runs
+wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[1]
+$ covsight show bins runs.cdb --tests
+ q Quit  ? Help  / Filter  Enter Source

@@ -29,6 +29,7 @@ def _merge(out):
 DATABASES = {
     "regress": DATA / "regress.cdb",
     "pss1": DATA / "pss1.cdb",
+    "runs": DATA / "runs.cdb",  # 60 runs, with the hits of each
     **{n: testdata.path(n) for n in (
         "empty", "fully_covered", "long_names", "code_only", "uvm", "pss",
         "cross_exclusions")},
