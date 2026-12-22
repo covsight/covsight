@@ -75,7 +75,8 @@ Totals above a list always describe the whole database, not the rows shown.
   bins over all bins. The two percentages differ on the same database and both
   are right. Say which one you quote; `overall_method` in the JSON names it.
 - A bin is covered when its hits reach its goal (`at_least`), so a bin with
-  some hits can still be a gap.
+  some hits can still be a gap. `show compare` lists a bin only when it crosses its
+  goal; a covered bin that only one database has is newly covered or lost too.
 - A covergroup below a top-level instance has an `instance` path in JSON, and
   that path before its name in text. Covergroups of one name in different
   instances are separate: give the path when you name one.

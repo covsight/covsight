@@ -22,6 +22,11 @@ row, and ``-of json`` is for scripts. It shows:
 * The bins that are newly covered, those no longer covered, and those that are
   new in ``current``
 
+A bin is covered when its hits reach its goal (``at_least``). With a goal of 3, a
+bin that goes from 1 hit to 3 is newly covered, and one that goes from 0 to 1 is
+not listed. A bin that one database doesn't have is not covered there, so a new
+bin that is covered is in both lists.
+
 A covergroup below a top-level instance is compared with the one in the same
 instance; its ``instance`` field and its bins' names give the path.
 
