@@ -89,8 +89,9 @@ Export closure results as a JUnit XML file for CI dashboards::
 
     export_junit_xml(results, "closure_results.xml")
 
-Or via the CLI::
+Or via the CLI, once the testplan is in the database::
 
+    covsight testplan import coverage.cdb uart.yaml
     covsight testplan export-junit coverage.cdb --out closure_results.xml
 
 The XML maps each testpoint to a ``<testcase>`` element. FAILING and

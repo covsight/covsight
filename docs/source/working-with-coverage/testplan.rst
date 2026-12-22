@@ -70,6 +70,12 @@ Testplan format
 The preferred format is **YAML** (``$schema`` field enables editor validation).
 JSON and Hjson are also accepted by all commands.
 
+Reading Hjson and checking a plan against the JSON Schema each need a package
+that ``pip install covsight`` does not bring. Without the second one,
+``testplan validate`` skips the schema check and says so in a warning::
+
+    pip install "covsight-core[hjson,validate]"
+
 A minimal example::
 
     $schema: "https://schema.covsight.io/testplan/v1"

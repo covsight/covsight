@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<UCIS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ucisVersion="1.0" writtenBy="example" writtenTime="2024-01-01T00:00:00">
+  <sourceFiles fileName="a.sv" id="1"/>
+  <historyNodes historyNodeId="0" logicalName="t1" physicalName="t1" kind="HistoryNodeKind_test" testStatus="true" date="2024-01-01T00:00:00" toolCategory="sim" ucisVersion="1.0" vendorId="example" vendorTool="example" vendorToolVersion="1"/>
+  <instanceCoverages name="top" key="0" moduleName="top">
+    <id file="1" line="1" inlineCount="1"/>
+    <covergroupCoverage>
+      <cgInstance name="cg" key="0">
+        <options/>
+        <cgId cgName="cg" moduleName="top">
+          <cginstSourceId file="1" line="1" inlineCount="1"/>
+          <cgSourceId file="1" line="1" inlineCount="1"/>
+        </cgId>
+        <coverpoint name="cp" key="0">
+          <options/>
+          <coverpointBin name="a" type="bins" key="0"><range from="0" to="0"><contents coverageCount="5"/></range></coverpointBin>
+          <coverpointBin name="b" type="bins" key="0"><range from="1" to="1"><contents coverageCount="0"/></range></coverpointBin>
+        </coverpoint>
+      </cgInstance>
+    </covergroupCoverage>
+  </instanceCoverages>
+</UCIS>
