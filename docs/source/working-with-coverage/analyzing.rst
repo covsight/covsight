@@ -3,7 +3,7 @@ Analyzing Coverage
 ######################
 
 The ``covsight show`` sub-commands extract coverage data from any supported
-database and print it in text or JSON format. Use them for quick checks,
+database and print it as JSON or text. Use them for quick checks,
 scripting, and CI/CD gates.
 
 Recommended Workflow
@@ -23,12 +23,14 @@ Step 1 — Summary
 
     covsight show summary coverage.ncdb
 
-Prints overall coverage percentage and a breakdown by type (functional, code,
-assertion, toggle). Add ``--output-format json`` for machine-readable output:
+Prints the overall coverage percentage and a breakdown by type: functional
+coverage, code coverage with each of its kinds, and cover directives, as far as
+the database has them. The output is JSON; add ``-of text`` for tables:
 
 .. code-block:: bash
 
-    covsight show summary coverage.ncdb --output-format json | jq '.overall_coverage'
+    covsight show summary coverage.ncdb -of text
+    covsight show summary coverage.ncdb | jq '.overall_coverage'
 
 Step 2 — Gaps
 =============
@@ -37,8 +39,8 @@ Step 2 — Gaps
 
     covsight show gaps coverage.ncdb
 
-Lists every item below 100% coverage. Use ``--threshold`` to show only items
-below a specific percentage, and ``--limit`` to cap the output (see
+Lists every uncovered bin. Use ``--threshold`` to show only the bins of
+coverpoints and crosses below a specific percentage, and ``--limit`` to cap the output (see
 :ref:`limit-and-match`):
 
 .. code-block:: bash
@@ -73,12 +75,20 @@ Step 3 — Hotspots
 
     covsight show hotspots coverage.ncdb
 
-Provides prioritized recommendations (P0/P1/P2) based on coverage percentage
-and potential impact. The ``--target`` option sets the goal:
+Prints three lists, each with the best place to start first, and a few lines of
+advice:
+
+* ``low_coverage_covergroups`` — covergroups below the threshold, by weight and
+  missing coverage
+* ``incomplete_coverpoints`` — coverpoints and crosses that are partly covered
+* ``high_value_targets`` — coverpoints and crosses that need only a few more bins
+
+``--threshold`` sets the percentage below which a covergroup is in the first
+list (default 80):
 
 .. code-block:: bash
 
-    covsight show hotspots coverage.ncdb --target 90
+    covsight show hotspots coverage.ncdb --threshold 90
 
 Step 4 — Drill Down
 ===================
@@ -95,7 +105,7 @@ Step 4 — Drill Down
 .. code-block:: bash
 
     covsight show bins coverage.ncdb --covergroup addr_cg
-    covsight show bins coverage.ncdb --status missed   # only uncovered bins
+    covsight show bins coverage.ncdb --max-hits 0      # only bins never hit
 
 Crosses are listed with the coverpoints: ``show covergroups`` has a
 ``crosses`` list, and ``show bins`` and ``show gaps`` name the cross under
@@ -109,14 +119,14 @@ coverpoints.
 
     covsight show tests coverage.ncdb
 
-Shows per-test pass/fail status and test-specific coverage contribution, and
-the random seed of each test that recorded one (``covsight convert --seed``).
+Shows whether each test passed, its date, and the random seed of each test that
+recorded one (``covsight convert --seed``).
 
 .. rubric:: Hierarchy
 
 .. code-block:: bash
 
-    covsight show hierarchy coverage.ncdb --depth 3
+    covsight show hierarchy coverage.ncdb --max-depth 3
 
 .. rubric:: Code coverage on the source
 
@@ -191,7 +201,8 @@ Other Options
 
 All ``show`` commands accept:
 
-* ``--output-format`` / ``-of`` — ``json``, ``text`` (default varies by command)
+* ``--output-format`` / ``-of`` — ``json`` or ``text``. The default is ``json``,
+  except for ``show source``, which prints text
 * ``--out`` / ``-o`` — write output to a file instead of stdout
 * ``--input-format`` / ``-if`` — source format (default: auto-detected)
 * ``--debug`` — print the Python traceback when the command fails

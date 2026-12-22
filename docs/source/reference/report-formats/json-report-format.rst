@@ -49,39 +49,43 @@ The ``CoverageReport`` object is a tree of covergroups and coverpoints.
 JSON Schema Overview
 ====================
 
-The top-level JSON object has a ``covergroups`` array and a ``coverage``
-percentage field:
+The top-level JSON object has a ``coverage`` percentage and a ``covergroups``
+array:
 
 .. code-block:: json
 
    {
-     "coverage": 73.5,
+     "coverage": 50.0,
      "covergroups": [
        {
          "name": "my_covergroup",
-         "coverage": 68.0,
-         "instances": [
+         "instname": "my_covergroup",
+         "coverage": 50.0,
+         "weight": 1,
+         "coverpoints": [
            {
-             "name": "top.cg_i1",
-             "coverage": 68.0,
-             "coverpoints": [
-               {
-                 "name": "cp1",
-                 "coverage": 50.0,
-                 "bins": [
-                   {"name": "a", "count": 5, "at_least": 1, "covered": true},
-                   {"name": "b", "count": 0, "at_least": 1, "covered": false}
-                 ]
-               }
-             ],
-             "crosses": []
+             "name": "cp1",
+             "coverage": 50.0,
+             "weight": 1,
+             "bins": [
+               {"name": "a", "goal": 1, "count": 5, "hit": true},
+               {"name": "b", "goal": 1, "count": 0, "hit": false}
+             ]
            }
          ]
        }
      ]
    }
 
+``goal`` is the number of hits the bin needs (``at_least``). These arrays are
+present only when they have entries:
+
+* in a covergroup: ``coverpoints``, ``crosses`` (``name``, ``coverage``,
+  ``weight`` and ``bins``), and ``covergroups``, its instances, each with the
+  same fields as a covergroup
+* in a coverpoint: ``bins``, ``ignorebins`` and ``illegalbins``
+
 .. seealso::
 
-   * :doc:`html-report-format` — Interactive HTML report
+   * :doc:`html-report-format` — The planned HTML report
    * :doc:`../formats/ncdb-format` — Primary storage format

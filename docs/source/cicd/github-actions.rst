@@ -3,17 +3,11 @@ GitHub Actions
 ##############
 
 The examples below show a complete coverage workflow for GitHub Actions: run tests,
-merge coverage, export to Codecov, publish an HTML report artifact, and gate the
+merge coverage, export to Codecov, publish a text report as an artifact, and gate the
 build on a minimum coverage threshold.
 
 Full Workflow Example
 =====================
-
-.. note::
-
-   The HTML report (``-of html``) is planned and not available yet; see
-   :doc:`../reporting/html-report`. Until then, publish the LCOV or Cobertura
-   export, or the output of ``covsight show code-coverage -of text``.
 
 .. code-block:: yaml
 
@@ -59,14 +53,14 @@ Full Workflow Example
             with:
               files: ./coverage.info
 
-          - name: Generate HTML report
-            run: covsight report merged.ncdb -of html -o coverage_report.html
+          - name: Write the code coverage report
+            run: covsight show code-coverage merged.ncdb -of text -o coverage_report.txt
 
-          - name: Upload HTML report artifact
+          - name: Upload the report
             uses: actions/upload-artifact@v4
             with:
               name: coverage-report
-              path: coverage_report.html
+              path: coverage_report.txt
 
 Verilator Projects
 ==================

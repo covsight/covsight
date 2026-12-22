@@ -4,16 +4,10 @@ GitLab CI
 
 The example below shows a complete coverage workflow for GitLab CI: merge
 coverage, export Cobertura for the GitLab coverage visualization, and publish
-an HTML report as a job artifact.
+a text report as a job artifact.
 
 Full Workflow Example
 =====================
-
-.. note::
-
-   The HTML report (``-of html``) is planned and not available yet; see
-   :doc:`../reporting/html-report`. Until then, publish the LCOV or Cobertura
-   export, or the output of ``covsight show code-coverage -of text``.
 
 .. code-block:: yaml
 
@@ -47,8 +41,8 @@ Full Workflow Example
         # Export Cobertura for the GitLab coverage visualization
         - covsight show code-coverage merged.ncdb --output-format cobertura --source-root . -o coverage.xml
 
-        # Generate shareable HTML report
-        - covsight report merged.ncdb -of html -o coverage_report.html
+        # Code coverage tables, kept as an artifact
+        - covsight show code-coverage merged.ncdb -of text -o coverage_report.txt
 
       coverage: '/Coverage:\s+(\d+\.\d+)%/'
 
@@ -58,7 +52,7 @@ Full Workflow Example
             coverage_format: cobertura
             path: coverage.xml
         paths:
-          - coverage_report.html
+          - coverage_report.txt
         expire_in: 1 week
 
 Verilator Projects

@@ -9,8 +9,8 @@ Naming Cross Bins
 =================
 
 Most recorded cross bins pertain to auto-cross bins between coverpoints.
-Bins have arbitrary names, but downstream tools (especially the XML
-interchange format export) depend on being able to determine the
+Bins have arbitrary names, but downstream tools (especially
+the XML interchange format) depend on being able to determine the
 relationship between a cross bin and its associated coverpoint bins.
 
 The suggested name format for a cross bin is:

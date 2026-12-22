@@ -20,10 +20,11 @@ Supported Input Formats
 
 * **NCDB** — Native Coverage DataBase; compact ZIP-based binary format (default)
 * **UCIS XML** — Accellera-defined interchange format
-* **UCIS YAML** — Human-readable text format
 * **Verilator** — SystemC::Coverage-3 ``.dat`` files (functional + code coverage)
-* **cocotb-coverage** — XML or YAML output from cocotb-coverage
-* **AVL** — JSON output from the Apheleia Verification Library
+
+Planned, not available yet: :doc:`cocotb-coverage <importing/cocotb>` (XML and
+YAML), :doc:`AVL <importing/avl>` (JSON) and
+:doc:`YAML <reference/formats/yaml-format>`.
 
 Command-Line Tools
 ==================
@@ -31,7 +32,7 @@ Command-Line Tools
 The ``covsight`` command provides several sub-commands for coverage analysis:
 
 **Convert**
-  Convert coverage data between supported formats::
+  Read coverage in any supported format and write an NCDB database::
 
       covsight convert --input-format vltcov coverage.dat -o coverage.ncdb
 
@@ -41,7 +42,7 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
       covsight merge -o merged.ncdb test1.ncdb test2.ncdb
 
 **Show**
-  Extract and analyze coverage data in text or JSON format:
+  Extract and analyze coverage data as JSON or text:
 
   .. list-table::
      :header-rows: 1
@@ -52,15 +53,15 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
      * - ``show summary``
        - Overall coverage percentage and per-type breakdown
      * - ``show gaps``
-       - Items below 100% coverage
+       - Uncovered bins
      * - ``show hotspots``
-       - Priority-ordered recommendations (P0/P1/P2)
+       - Where to work next: low covergroups, and coverpoints close to done
      * - ``show covergroups``
        - Detailed covergroup information
      * - ``show bins``
        - Bin-level hit counts and status
      * - ``show tests``
-       - Per-test pass/fail and coverage contribution
+       - Pass/fail, date and seed of each test
      * - ``show hierarchy``
        - Design hierarchy tree
      * - ``show metrics``
@@ -68,7 +69,9 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
      * - ``show compare``
        - Regression detection against a baseline
      * - ``show code-coverage``
-       - Export to Cobertura or LCOV
+       - Code coverage per kind, instance and file; export to Cobertura or LCOV
+     * - ``show source``
+       - Source lines with their hit counts
      * - ``show assertions``
        - SVA/PSL assertion coverage
      * - ``show toggle``

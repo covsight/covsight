@@ -12,21 +12,33 @@ Basic Usage
 
     covsight show compare baseline.ncdb current.ncdb
 
-Output (text format) shows:
+The output is JSON; add ``-of text`` for tables. It shows:
 
-* Items whose coverage **increased**
-* Items whose coverage **decreased** (regressions)
-* New items present in ``current`` but absent from ``baseline``
-* Removed items present in ``baseline`` but absent from ``current``
-* Bin-level changes for any changed coverpoint
+* The overall coverage of both databases, and the difference
+* Each covergroup with its coverage before and after, and a status:
+  ``modified``, ``unchanged``, ``added`` (only in ``current``) or ``removed``
+  (only in ``baseline``)
+* The bins that are newly covered, those no longer covered, and those that are
+  new in ``current``
 
 JSON Output
 ===========
 
 .. code-block:: bash
 
-    covsight show compare baseline.ncdb current.ncdb --output-format json \
-        | jq '.regressions'
+    # Did the overall coverage go down?
+    covsight show compare baseline.ncdb current.ncdb | jq '.summary.regression'
+
+    # Covergroups that lost coverage
+    covsight show compare baseline.ncdb current.ncdb \
+        | jq '.covergroup_changes[] | select(.delta != null and .delta < 0)'
+
+    # Bins that were covered and no longer are
+    covsight show compare baseline.ncdb current.ncdb \
+        | jq '.bin_changes.lost_coverage_bins'
+
+The exit status is 0 whether or not coverage went down, so a script must check
+``summary.regression`` itself.
 
 Typical Regression Integration
 ===============================
@@ -41,12 +53,12 @@ Save the previous run's database as the baseline, then compare after each run:
     covsight merge -o regression.ncdb test_*.ncdb
 
     # Check for regressions
-    covsight show compare regression_baseline.ncdb regression.ncdb
+    covsight show compare regression_baseline.ncdb regression.ncdb -of text
 
 For a full CI/CD example see :doc:`../cicd/github-actions`.
 
 Next Steps
 ==========
 
-* :doc:`../reporting/html-report` — generate a detailed visual report
+* :doc:`../reporting/html-report` — the planned HTML report
 * :doc:`../cicd/index` — automate comparison in your pipeline

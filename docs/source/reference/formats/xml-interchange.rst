@@ -6,16 +6,14 @@ The Accelera UCIS Standard specifies an XML interchange format. While the
 XML document structure has some similarities with the data model accessed
 via the UCIS C API, there are also significant differences.
 
-``covsight`` can import and export the UCIS XML interchange format using
-the ``covsight convert`` command:
+``covsight convert`` reads the UCIS XML interchange format:
 
 .. code-block:: bash
 
-   # Convert XML to NCDB
-   covsight convert coverage.xml coverage.cdb
+   covsight convert --input-format xml coverage.xml -o coverage.cdb
 
-   # Export NCDB to XML
-   covsight convert coverage.cdb coverage.xml
+Writing XML is planned, not available yet. What this page says about writing
+describes the intended output.
 
 .. contents::
    :local:

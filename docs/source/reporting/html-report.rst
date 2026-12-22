@@ -10,19 +10,12 @@ Interactive HTML Report
    rather than the JavaScript-based design below; this page will be
    rewritten when it ships.
 
-``covsight report -of html`` generates a **single self-contained HTML file** with
-interactive charts, expandable hierarchy, and bin-level details. It can be
-opened in any modern browser and shared via email or file hosting — no web
-server required.
+The report will be a **single self-contained HTML file** with expandable
+hierarchy and bin-level details. It can be opened in any modern browser and
+shared via email or file hosting — no web server required.
 
-Generating
-==========
-
-.. code-block:: bash
-
-    covsight report coverage.ncdb -of html -o report.html
-
-Open ``report.html`` directly in a browser.
+Until then, use the tables of ``covsight show code-coverage -of text``, or an
+export that another tool can display (:doc:`exporting`).
 
 Report Features
 ===============
@@ -36,22 +29,11 @@ Report Features
 Sharing
 =======
 
-Because the report is a single file it is easy to:
+Because the report is a single file it will be easy to:
 
 * Attach to a pull request or email
 * Publish as a CI/CD artifact (e.g. GitHub Actions ``upload-artifact``)
 * Archive alongside the test results
-
-.. code-block:: yaml
-
-    # GitHub Actions example — publish the report as an artifact
-    - name: Generate HTML report
-      run: covsight report merged.ncdb -of html -o coverage_report.html
-
-    - uses: actions/upload-artifact@v4
-      with:
-        name: coverage-report
-        path: coverage_report.html
 
 See :doc:`../reference/report-formats/html-report-format` for the full technical
 specification of the HTML report format.
@@ -60,4 +42,4 @@ Next Steps
 ==========
 
 * :doc:`exporting` — export to CI/CD tool formats
-* :doc:`../cicd/github-actions` — publish reports in GitHub Actions
+* :doc:`../cicd/github-actions` — publish coverage in GitHub Actions

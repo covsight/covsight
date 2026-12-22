@@ -2,8 +2,8 @@
 Importing Coverage
 ##################
 
-covsight reads coverage from several simulator and verification framework formats and
-converts them all into the same internal model. Once imported, every tool in
+covsight reads coverage from several formats and converts them all into the same
+internal model. Once imported, every tool in
 covsight works identically regardless of the original source.
 
 Supported Sources
@@ -21,26 +21,26 @@ Supported Sources
      - ``vltcov``
      - ``.dat``
      - :doc:`verilator`
-   * - cocotb-coverage (XML)
-     - ``cocotb-xml``
-     - ``.xml``, ``.cov``
-     - :doc:`cocotb`
-   * - cocotb-coverage (YAML)
-     - ``cocotb-yaml``
-     - ``.yml``, ``.yaml``
-     - :doc:`cocotb`
-   * - AVL (JSON)
-     - ``avl-json``
-     - ``.json``
-     - :doc:`avl`
    * - UCIS XML
-     - ``xml`` *(default)*
+     - ``xml``
      - ``.xml``
-     - —
-   * - UCIS YAML
-     - ``yaml``
-     - ``.yaml``
-     - —
+     - :doc:`../reference/formats/xml-interchange`
+   * - NCDB
+     - ``ncdb``
+     - ``.cdb``, ``.ncdb``
+     - :doc:`../reference/formats/ncdb-format`
+
+``--input-format`` can be left out: covsight then finds the format from the
+content of the file, or else from its extension.
+
+Planned
+=======
+
+These are not available yet, and ``--input-format`` does not accept them:
+
+* cocotb-coverage, XML and YAML: :doc:`cocotb`
+* AVL, JSON: :doc:`avl`
+* YAML: :doc:`../reference/formats/yaml-format`
 
 .. toctree::
    :maxdepth: 1

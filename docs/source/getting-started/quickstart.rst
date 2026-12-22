@@ -18,19 +18,13 @@ Convert your simulator's native coverage output to the NCDB format:
 
           covsight convert --input-format vltcov coverage.dat -o coverage.ncdb
 
-   .. tab-item:: cocotb-coverage
+   .. tab-item:: UCIS XML
 
       .. code-block:: bash
 
-          covsight convert --input-format cocotb-xml coverage.xml -o coverage.ncdb
-          # or for YAML output from cocotb-coverage:
-          covsight convert --input-format cocotb-yaml coverage.yml -o coverage.ncdb
+          covsight convert --input-format xml coverage.xml -o coverage.ncdb
 
-   .. tab-item:: AVL
-
-      .. code-block:: bash
-
-          covsight convert --input-format avl-json coverage.json -o coverage.ncdb
+Import from cocotb-coverage and AVL is planned, not available yet.
 
 See :doc:`../importing/index` for more detail on each source.
 
@@ -43,8 +37,8 @@ Get an instant overview without generating a report file:
 
     covsight show summary coverage.ncdb
 
-This prints the overall coverage percentage and a breakdown by type (functional,
-code, assertion, toggle).
+This prints the overall coverage percentage and a breakdown by type, as JSON.
+Add ``-of text`` for tables.
 
 Step 3 — Look at Code Coverage
 ===============================

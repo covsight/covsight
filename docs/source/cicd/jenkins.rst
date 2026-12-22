@@ -3,7 +3,7 @@ Jenkins
 #######
 
 The declarative pipeline below merges coverage, publishes a Cobertura report
-via the Jenkins Cobertura plugin, and generates an HTML report artifact.
+via the Jenkins Cobertura plugin, and archives a text report.
 
 Prerequisites
 =============
@@ -13,12 +13,6 @@ Jenkins.
 
 Full Pipeline Example
 =====================
-
-.. note::
-
-   The HTML report (``-of html``) is planned and not available yet; see
-   :doc:`../reporting/html-report`. Until then, publish the LCOV or Cobertura
-   export, or the output of ``covsight show code-coverage -of text``.
 
 .. code-block:: groovy
 
@@ -50,8 +44,8 @@ Full Pipeline Example
                     // Export Cobertura for the Jenkins plugin
                     sh 'covsight show code-coverage merged.ncdb --output-format cobertura --source-root . -o coverage.xml'
 
-                    // Generate HTML report
-                    sh 'covsight report merged.ncdb -of html -o coverage_report.html'
+                    // Code coverage tables
+                    sh 'covsight show code-coverage merged.ncdb -of text -o coverage_report.txt'
                 }
 
                 post {
@@ -60,7 +54,7 @@ Full Pipeline Example
                                   failUnhealthy: false,
                                   failUnstable: false
 
-                        archiveArtifacts artifacts: 'coverage_report.html'
+                        archiveArtifacts artifacts: 'coverage_report.txt'
                     }
                 }
             }

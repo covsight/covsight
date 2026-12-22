@@ -14,8 +14,8 @@ Common Options
 
 ``--input-format`` / ``-if``
     Source format. Specify once and it applies to all inputs.
-    Defaults to auto-detection. Use ``vltcov``, ``cocotb-xml``, etc. to merge
-    directly from simulator output without a prior convert step.
+    Defaults to auto-detection. Use ``vltcov`` to merge
+    directly from Verilator output without a prior convert step.
 
     .. code-block:: bash
 
@@ -23,7 +23,7 @@ Common Options
             test1/coverage.dat test2/coverage.dat
 
 ``--output-format`` / ``-of``
-    Output format. Defaults to ``ncdb``.
+    Output format. ``ncdb`` is the default and the only one that can be written.
 
     .. code-block:: bash
 
@@ -54,12 +54,6 @@ See :doc:`../reference/formats/ncdb-format` for technical details.
 Typical Regression Workflow
 ============================
 
-.. note::
-
-   The HTML report (``-of html``) is planned and not available yet; see
-   :doc:`../reporting/html-report`. Until then, publish the LCOV or Cobertura
-   export, or the output of ``covsight show code-coverage -of text``.
-
 .. code-block:: bash
 
     # 1. Run tests (each produces a coverage file)
@@ -70,10 +64,10 @@ Typical Regression Workflow
 
     # 3. Analyze or report
     covsight show summary regression.ncdb
-    covsight report regression.ncdb -of html -o regression_report.html
+    covsight show code-coverage regression.ncdb -of text -o code_coverage.txt
 
 Next Steps
 ==========
 
 * :doc:`analyzing` — summarize, find gaps, identify hotspots
-* :doc:`../reporting/html-report` — generate a shareable HTML report
+* :doc:`../reporting/html-report` — the planned HTML report

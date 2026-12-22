@@ -229,7 +229,7 @@ CLI closure output with goal tree and coverage::
 
 Filter by closure status::
 
-    covsight testplan closure coverage.cdb --filter-status NOT_RUN FAILING
+    covsight testplan closure coverage.cdb --filter-status NOT_RUN --filter-status FAILING
 
 -----------
 

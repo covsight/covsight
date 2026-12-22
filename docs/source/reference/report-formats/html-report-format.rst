@@ -24,38 +24,6 @@ dependencies.
 * **Zero Dependencies** — JavaScript libraries loaded from CDN (works offline if cached)
 * **Responsive Design** — Professional UI that works on desktop and tablet
 
-Generating HTML Reports
-=======================
-
-Command Line
-------------
-
-Use ``covsight report`` with the ``-of html`` option:
-
-.. code-block:: bash
-
-   # Basic HTML report
-   covsight report coverage.cdb -of html -o report.html
-
-   # Open in default browser
-   xdg-open report.html    # Linux
-   open report.html        # macOS
-
-CI/CD Integration
------------------
-
-.. code-block:: bash
-
-   #!/bin/bash
-   # Run tests and collect coverage
-   run_tests.sh
-
-   # Generate HTML report
-   covsight report coverage.cdb -of html -o coverage_report.html
-
-   # Archive as build artifact
-   cp coverage_report.html $ARTIFACTS_DIR/
-
 Report Features
 ===============
 

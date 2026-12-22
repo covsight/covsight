@@ -2,14 +2,15 @@
 YAML Coverage Data Format
 #########################
 
+.. warning::
+
+   **Planned, not yet available.** covsight cannot read YAML coverage files
+   yet; this page describes the intended format. (Testplans in YAML do work,
+   see :ref:`testplan`.)
+
 The YAML coverage-data format is used to represent functional coverage
 data in a manner that is accurate and relatively easy for humans and
-tools to create and process. covsight can import YAML coverage files
-using ``covsight convert``:
-
-.. code-block:: bash
-
-   covsight convert coverage.yaml coverage.cdb
+tools to create and process.
 
 Format Overview
 ===============

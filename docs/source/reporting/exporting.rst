@@ -55,7 +55,7 @@ written before covsight-core recorded per-item locations
 (``coveritem_sources.bin``) produce reports with branch-decision lines only;
 re-import the simulator coverage to fix this.
 
-JaCoCo and Clover output are not available.
+JaCoCo and Clover output are planned, not available yet.
 
 For complete per-platform pipeline examples see :doc:`../cicd/index`.
 
