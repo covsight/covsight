@@ -25,12 +25,12 @@ PLACES: Dict[str, str] = {
     "list": "In a list",
     "filter": "While typing a filter",
     "source": "In the source window",
-    "help": "In this help",
+    "help": "In the help",
 }
 
 KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
-    Key("everywhere", ("question_mark",), "help", "Show this help", "Help"),
+    Key("everywhere", ("question_mark",), "help", "Show the help", "Help"),
     Key("everywhere", ("ctrl+c",), "force_quit", "Quit, also while typing a filter"),
     Key("everywhere", ("3",), "view('gaps')", "Gaps: the bins that were not hit often enough"),
 

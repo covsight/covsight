@@ -1,7 +1,7 @@
  Keys
 Everywhere
   q          Quit (while typing a filter, press Escape first)
-  ?          Show this help
+  ?          Show the help
   Ctrl+C     Quit, also while typing a filter
   3          Gaps: the bins that were not hit often enough
 In a list
@@ -26,7 +26,7 @@ In the source window
   PgUp       One page up
   Home g     First line
   End G      Last line
-In this help
+In the help
   Escape     Back
   ↓ j        Scroll down
   ↑ k        Scroll up

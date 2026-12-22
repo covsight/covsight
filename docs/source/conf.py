@@ -25,6 +25,7 @@ extensions = [
     "sphinx_issues",
     "sphinxarg.ext",
     "covsight_example",
+    "covsight_keys",
 ]
 
 # Section labels are "<doc path>:<title>", so the same heading in two pages

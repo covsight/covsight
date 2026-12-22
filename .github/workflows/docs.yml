@@ -59,3 +59,7 @@ jobs:
 
       - name: Build docs
         run: sphinx-build -b html docs/source docs/_build/html
+
+      # The Python tests' job has no Sphinx and skips these.
+      - name: Test the docs' own directives
+        run: pip install pytest && pytest tests/docs

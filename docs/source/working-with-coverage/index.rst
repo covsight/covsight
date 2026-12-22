@@ -13,6 +13,7 @@ After importing your coverage data, the typical analysis workflow is:
 
    merging
    analyzing
+   viewer
    comparing
    test-history
    testplan
