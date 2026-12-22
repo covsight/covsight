@@ -8,8 +8,17 @@ on:
 
 jobs:
   python:
-    name: Python tests
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Python tests
+            tests: --ignore tests/tui
+          # These mostly wait for the screen to settle, so more workers than cores.
+          - name: Viewer tests
+            tests: -n 6 tests/tui
 
     steps:
       - uses: actions/checkout@v5
@@ -32,7 +41,15 @@ jobs:
         run: pip install -e ".[dev]"
 
       - name: Test
-        run: pytest
+        run: pytest ${{ matrix.tests }}
+
+      - name: Keep the pictures that differ
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viewer-pictures
+          path: tests/tui/pictures/new/
+          if-no-files-found: ignore
 
   dvflow:
     name: dv-flow + Verilator tests
