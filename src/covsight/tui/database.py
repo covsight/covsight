@@ -36,6 +36,7 @@ class Database:
         self.waivers_path = waivers_path
         self._results: Dict[Tuple[str, ...], Dict[str, Any]] = {}
         self._places: Optional[Dict[Tuple[str, str], List[Place]]] = None
+        self._bins: Optional[Dict[str, Dict[str, Any]]] = None
 
     @property
     def name(self) -> str:
@@ -80,6 +81,13 @@ class Database:
         if match is not None:
             words += _option("--match", match) or ["--match", ""]
         return shlex.join(words)
+
+    def bins_by_name(self) -> Dict[str, Dict[str, Any]]:
+        """The rows of the Bins view, by covergroup, coverpoint and bin."""
+        if self._bins is None:
+            self._bins = {"%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"]): b
+                          for b in self.query("bins", flags=("tests",))["bins"]}
+        return self._bins
 
     def places(self, covergroup: str, coverpoint: str) -> List[Place]:
         """Where a coverpoint or cross is declared; its covergroup's line if it

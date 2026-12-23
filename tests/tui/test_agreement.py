@@ -9,7 +9,7 @@ import time
 import pytest
 
 from tests.tui.support import DATABASES, PLAN, PLANS, database, drive, lines, path_of
-from covsight.tui.app import VIEWS, ListView
+from covsight.tui.app import VIEWS, ListView, TestpointScreen
 from covsight.tui.database import Database
 
 #: The hierarchy is a tree, the diff needs two databases and the testplan a plan;
@@ -185,6 +185,67 @@ def test_each_testpoint_shows_its_whole_reason_and_its_gate():
             for part in ("%s: %s" % (STATE_NAMES.get(t["status"], t["status"]), t["reason"]),
                          gates[t["stage"]]["message"]):
                 assert part.replace(" ", "") in text
+    drive("bench", script, view="testplan")
+
+
+def test_an_open_testpoint_shows_everything_the_json_has():
+    """R-002: each exception is there, with its reason."""
+    async def script(app, pilot):
+        view = app.main.view
+        expect = cli_json(view.command(), "bench")
+        why = {(w["id"], b): " ".join(w["rationale"].split())
+               for w in expect["waivers"] for b in w["bins"]}
+        seen = set()
+        for row, t in enumerate(expect["testpoints"]):
+            view.table.move_to(row)
+            await pilot.press("enter")
+            screen = app.screen
+            want = [("error", "error", "", "", e) for e in t["errors"]]
+            want += [("must-fail" if i["must_fail"] else "test", i["status"].replace("_", " "),
+                      "", "", i["name"]) for i in t["tests"]]
+            want += [("bin", b["status"], str(b["count"]), str(b["at_least"]), b["name"])
+                     for b in t["bins"]]
+            want += [("deferred", "deferred", "", "", n) for n in t["deferred_coverage"]]
+            table = screen.query_one("RowTable")
+            assert sorted(map(tuple, table.rows)) == sorted(want)
+            assert ("%s: %s" % (STATE_NAMES.get(t["status"], t["status"]), t["reason"])
+                    ).replace(" ", "") in "".join(lines(app)).replace(" ", "")
+            for n, i in enumerate(screen.items):
+                seen.add((i["kind"], i["status"]))
+                if i["kind"] == "bin" and i["status"] in ("waived", "infeasible"):
+                    reason = why[i["waiver"], i["name"]]
+                elif i["kind"] == "deferred":
+                    reason = t["deferred_coverage"][i["name"]]
+                else:
+                    continue
+                table.move_to(n)
+                await pilot.pause()
+                assert reason and reason.replace(" ", "") in "".join(lines(app)).replace(" ", "")
+            await pilot.press("escape")
+        assert {("bin", "waived"), ("bin", "hit"), ("must-fail", "failed"), ("test", "passed"),
+                ("deferred", "deferred")} <= seen
+    drive("bench", script, view="testplan")
+
+
+def test_every_bin_and_test_of_the_plan_is_found_in_its_view():
+    async def script(app, pilot):
+        plan = app.main.view
+        done = set()
+        for t in plan.items:
+            screen = TestpointScreen(plan.data, t, "", [])
+            for i in screen.items:
+                key = i.get("path", i["name"])
+                if key in done or i["kind"] in ("error", "deferred") or not i.get("runs", True):
+                    continue
+                done.add(key)
+                if i["kind"] == "bin":
+                    b = screen._row_in_bins(i)
+                    name = "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
+                    assert i["path"].endswith(name) and name.endswith(i["name"])
+                else:
+                    names = {r["name"] for r in plan.data.query("tests")["tests"]}
+                    assert set(i["runs"]) <= names
+        assert len(done) > 300
     drive("bench", script, view="testplan")
 
 

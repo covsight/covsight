@@ -168,6 +168,18 @@ class ListView(View):
         self.match = event.value or None
         self.load()
 
+    def show_item(self, match: str, name: str):
+        """Come to the front, filtered by ``match``, with the item ``name`` selected."""
+        box = self.query_one(FilterInput)
+        with box.prevent(Input.Changed):  # it would load again, and lose the row
+            box.value = match
+        self.match = match
+        self.load()
+        self.app.action_view(self.id)
+        names = [self.name_of(i) for i in self.items]
+        if name in names:
+            self.table.move_to(names.index(name))
+
     def action_filter(self):
         box = self.query_one(FilterInput)
         box.display = True
@@ -710,6 +722,15 @@ class TestplanView(ListView):
             # The list shows it whole; again it would only take a row from the list
             self.query_one(".name").display = False
 
+    def on_row_table_opened(self):
+        self.action_open()
+
+    def action_open(self):
+        if self.selected is not None:
+            self.app.push_screen(TestpointScreen(
+                self.data, self.selected, self.state_name(self.selected["status"]),
+                self.data.query(self.query_name)["waivers"]))
+
     def action_next_state(self):
         if self.data.plan is not None:
             self.state = _next(self.state, self.data.query(self.query_name)["by_state"])
@@ -821,6 +842,187 @@ class SourceScreen(Screen):
         if self.places:
             self.index = (self.index + 1) % len(self.places)
             self.show_place()
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class TestpointScreen(Screen):
+    """What a testpoint's verdict comes from: its tests, its bins and what is put off."""
+
+    BINDINGS = bindings("testpoint")
+    # Shares of the height, so that a small screen has room for some rows too
+    VERTICAL_BREAKPOINTS = [(0, "-short"), (24, "-tall")]
+    CSS = """
+    TestpointScreen > .title { max-height: 10%; background: $panel; text-style: bold; }
+    TestpointScreen > .reason { max-height: 20%; }
+    TestpointScreen > .counts { max-height: 15%; }
+    TestpointScreen > .detail { max-height: 40%; border-top: solid $primary; }
+    TestpointScreen > .name { max-height: 10%; }
+    TestpointScreen.-short > .counts { max-height: 8%; }
+    TestpointScreen.-short > .detail { max-height: 25%; }
+    """
+    COLUMNS = (Column("Kind"), Column("State"), Column("Hits", right=True),
+               Column("Goal", right=True), Column("Name", keep="end"))
+    #: Kind -> what one is called in the counts
+    KINDS = {"error": "error", "test": "test", "must-fail": "must-fail test", "bin": "bin",
+             "deferred": "deferred coverage item"}
+    MOST_RUNS = 5  # in the pane, as in the Bins view
+
+    def __init__(self, data: Database, testpoint: Dict[str, Any], state: str,
+                 waivers: List[Dict[str, Any]]):
+        super().__init__()
+        self.data = data
+        self.testpoint = testpoint
+        self.state = state
+        self.waivers = waivers
+        self.items = self.items_of(testpoint)
+
+    @staticmethod
+    def items_of(t) -> List[Dict[str, Any]]:
+        """Everything the verdict looks at, each with its "kind": first what keeps the
+        testpoint open, then the exceptions, then what is as it should be."""
+        items = [{"kind": "error", "status": "error", "name": e, "rank": 0} for e in t["errors"]]
+        for test in t["tests"]:
+            if test["must_fail"]:
+                rank = 1 if test["status"] == "failed" else 0
+            else:
+                rank = 2 if test["status"] == "passed" else 0
+            items.append({**test, "kind": "must-fail" if test["must_fail"] else "test",
+                          "rank": rank})
+        items += [{**b, "kind": "bin", "rank": {"unhit": 0, "hit": 2}.get(b["status"], 1)}
+                  for b in t["bins"]]
+        items += [{"kind": "deferred", "status": "deferred", "name": n, "why": why, "rank": 1}
+                  for n, why in t["deferred_coverage"].items()]
+        return sorted(items, key=lambda i: i["rank"])
+
+    def compose(self) -> ComposeResult:
+        t = self.testpoint
+        facts = ["stage " + t["stage"]] if t["stage"] else []
+        facts += ["priority " + t["priority"]] if t["priority"] else []
+        yield Folded(clean(" ".join([t["name"]] + (["(%s)" % ", ".join(facts)] if facts else []))),
+                     classes="title")
+        yield Folded("%s: %s" % (self.state, t["reason"]), classes="reason")
+        yield Folded(self.counts(), classes="counts")
+        yield RowTable(self.COLUMNS)
+        yield Folded(classes="detail")
+        yield Folded(classes="name", keep="end")
+        yield Hints("testpoint")
+
+    def on_mount(self):
+        table = self.query_one(RowTable)
+        table.set_rows([self.cells(i) for i in self.items])
+        table.focus()
+        self.on_row_table_moved()
+
+    def cells(self, i):
+        is_bin = i["kind"] == "bin"
+        return (i["kind"], i["status"].replace("_", " "), str(i["count"]) if is_bin else "",
+                str(i["at_least"]) if is_bin else "", i["name"])
+
+    def counts(self) -> str:
+        """How many of each kind there are, in each state."""
+        text = []
+        for kind, one in self.KINDS.items():
+            states = [i["status"].replace("_", " ") for i in self.items if i["kind"] == kind]
+            if not states:
+                continue
+            line = _count(len(states), one)
+            if kind not in ("error", "deferred"):
+                line += ": " + ", ".join(
+                    "%d %s" % (states.count(s), s) for s in dict.fromkeys(states))
+            stale = sum(bool(i.get("stale")) for i in self.items) if kind == "bin" else 0
+            text.append(line + (", %d with a stale waiver" % stale if stale else ""))
+        return "; ".join(text) or "No test and no bin was checked"
+
+    @property
+    def selected(self) -> Optional[Dict[str, Any]]:
+        return self.items[self.query_one(RowTable).cursor] if self.items else None
+
+    def on_row_table_moved(self):
+        i = self.selected
+        if i is None:
+            text = ("The plan says that this testpoint does not apply"
+                    if self.testpoint["status"] == "na" else
+                    "The plan names no test and no coverage for this testpoint")
+        else:
+            text = {"error": self._error, "bin": self._bin,
+                    "deferred": self._deferred}.get(i["kind"], self._test)(i)
+        self.query_one(".detail", Folded).update(text)
+        name = self.query_one(".name", Folded)
+        name.update(clean(i.get("path", i["name"])) if i and i["kind"] != "error" else "")
+        name.display = bool(name.text)
+
+    def _error(self, i) -> str:
+        return i["name"]
+
+    def _deferred(self, i) -> str:
+        return "Deferred, so it was not checked: " + (i["why"] or "no reason given")
+
+    def _test(self, i) -> str:
+        if i["status"] == "not_run":
+            return "No run of this test is in the database"
+        text = "%s passed, %d failed" % (_count(i["passed"], "run"), i["failed"])
+        if i["must_fail"]:
+            text += ("; it must fail, and did" if i["status"] == "failed" else
+                     "; it must fail, but passed")
+        if i["runs"] != [i["name"]]:
+            more = len(i["runs"]) - self.MOST_RUNS
+            text += "\nRuns: " + ", ".join(i["runs"][:self.MOST_RUNS])
+            text += " and %d more" % more if more > 0 else ""
+        return text
+
+    def _bin(self, i) -> str:
+        text = []
+        if i["waiver"]:
+            if i["stale"]:
+                text.append("Waiver %s is stale: the bin is hit, although it covers it"
+                            % i["waiver"])
+            else:
+                text.append("%s by %s: %s" % (
+                    i["status"].capitalize(), i["waiver"], self._rationale(i)))
+        elif i["status"] == "unhit":
+            text.append("Not hit often enough, and no waiver covers it")
+        else:
+            text.append("Hit often enough")
+        row = self._row_in_bins(i)
+        if row is None:
+            text.append("It is not in the Bins view, which has the bins of covergroups only")
+        elif row["count"] != i["count"]:
+            text.append("Bins shows %d hits; those of failing runs do not count here"
+                        % row["count"])
+        return "\n".join(text)
+
+    def _rationale(self, i) -> str:
+        """Why the waiver was given. Two waivers may have one id."""
+        same = [w for w in self.waivers if w["id"] == i["waiver"]]
+        same = [w for w in same if i["name"] in w["bins"]] or same
+        return " ".join(same[0]["rationale"].split() if same else ()) or "no reason given"
+
+    def _row_in_bins(self, i) -> Optional[Dict[str, Any]]:
+        """The same bin in the Bins view, which names it by the end of its path."""
+        rows, name = self.data.bins_by_name(), i["path"]
+        while name not in rows and "." in name:
+            name = name.split(".", 1)[1]
+        return rows.get(name)
+
+    def on_row_table_opened(self):
+        self.action_go()
+
+    def action_go(self):
+        i = self.selected
+        if i is None:
+            return
+        if i["kind"] == "bin":
+            row = self._row_in_bins(i)
+            if row is not None:
+                view = self.app.main.query_one(BinsView)
+                name = view.name_of(row)
+                view.show_item(i["name"] if i["name"] in name else name, name)
+        elif i.get("runs"):
+            # The plan's name of several runs is the start of theirs, or has a * for the rest
+            view = self.app.main.query_one(TestsView)
+            view.show_item(i["runs"][0] if len(i["runs"]) == 1 else i["name"], i["runs"][0])
 
     def action_close(self):
         self.app.pop_screen()

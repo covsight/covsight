@@ -130,6 +130,18 @@ and the gates.
 command below the list has no option for the testpoints of one stage, so it then
 prints those of all stages, and says so.
 
+:kbd:`Enter` opens the selected testpoint and shows what its state comes from:
+
+.. literalinclude:: ../../../tests/tui/pictures/testplan-open-80x24.txt
+   :language: none
+
+What keeps the testpoint open comes first, then the exceptions: waived and infeasible
+bins, tests that must fail, and deferred coverage. The rest follows. Below the list is
+the reason for the selected exception. :kbd:`Enter` goes to the selected test in the
+Tests view, or to the bin in the Bins view, and sets the filter there; :kbd:`8` comes
+back to the testplan. Bins of code coverage are not in the Bins view, so :kbd:`Enter`
+does nothing on them.
+
 Comparing Two Databases
 =======================
 

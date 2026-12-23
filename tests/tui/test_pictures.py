@@ -60,6 +60,7 @@ SCENES = {
     "diff-no-baseline": ("pss2", []),
     "testplan": ("bench", ["end"]),
     "testplan-filter": ("bench", ["s", "s", "t", "t"]),
+    "testplan-open": ("bench", ["slash", *"STOP-2", "enter", "enter", "down"]),
     "testplan-no-plan": ("regress", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),

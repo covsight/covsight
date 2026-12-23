@@ -1,0 +1,40 @@
+STOP-2 (stage V2, priority P2)
+must-fail: failed as expected: live_di3_s1; 1 bin waived or infeasible (DI-3)
+1 must-fail test: 1 failed; 2 bins: 1 waived, 1 hit
+ Kind       State   Hits  Goal  Name
+ must-fail  failed              live_di3_s1
+ bin        waived     0     1  cg_stop.target.target_other_running
+ bin        hit      341     1  cg_stop.target.own
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Waived by DI-3: DI-3 (docs/rtl-notes.md): STOP is global in the RTL; writing STOP on any channel aborts whichever channel is runni
+ng. Testplan STOP-2 (STOP on an idle channel leaves a running one alone) cannot pass; wb_dma_stop_global_test checks the spec and
+fails as expected, so it is not in the cases matrix.
+Bins shows 2 hits; those of failing runs do not count here
+$unit.wb_dma_env_pkg::wb_dma_coverage::cg_stop.target.target_other_running
+ q Quit  ? Help  Escape Back  Enter Go to

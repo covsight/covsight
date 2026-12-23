@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from covsight.tui.app import VIEWS, HelpScreen, SourceScreen
+from covsight.tui.app import VIEWS, HelpScreen, SourceScreen, TestpointScreen
 from covsight.tui.keys import KEYS, PLACES, help_sections, key_name
 from covsight.tui.script import parse_keys
 from tests.tui.support import drive, lines
@@ -36,9 +36,12 @@ def test_key(entry, key):
             await pilot.press("question_mark")
         elif entry.place == "testplan":
             app.action_view("testplan")
+        elif entry.place == "testpoint":
+            app.action_view("testplan")
+            await pilot.press("enter")
         await CHECKS[entry.place, entry.action](app, pilot, key)
     # Small, so that the list, the source and the help all scroll
-    drive("bench" if entry.place == "testplan" else "regress", script, size=(80, 15),
+    drive("bench" if entry.place in ("testplan", "testpoint") else "regress", script, size=(80, 15),
           source_root=SOURCE)
 
 
@@ -217,6 +220,70 @@ async def _(app, pilot, key):
 async def _(app, pilot, key):
     await pilot.press(key)
     assert {t["stage"] for t in app.main.view.items} == {"V1"}
+
+
+@checks("testplan", "open")
+async def _(app, pilot, key):
+    await pilot.press("down", key)
+    assert isinstance(app.screen, TestpointScreen)
+    assert app.screen.testpoint is app.main.view.items[1]
+
+
+@checks("testpoint", "close")
+async def _(app, pilot, key):
+    assert isinstance(app.screen, TestpointScreen)
+    await pilot.press(key)
+    assert app.screen is app.main and app.main.view.id == "testplan"
+
+
+@checks("testpoint", "go")
+async def _(app, pilot, key):
+    test = app.screen.selected
+    assert test["kind"] == "test"
+    await pilot.press(key)
+    assert app.screen is app.main and app.main.view.id == "tests"
+    assert app.main.view.selected["name"] == test["runs"][0]
+
+
+async def open_testpoint(app, pilot, name):
+    app.action_view("testplan")
+    view = app.main.view
+    view.table.move_to([t["name"] for t in view.items].index(name))
+    await pilot.press("enter")
+    return app.screen
+
+
+def test_a_testpoint_goes_to_its_bins_and_tests_and_back():
+    async def script(app, pilot):
+        for kind, view in (("bin", "bins"), ("must-fail", "tests")):
+            screen = await open_testpoint(app, pilot, "STOP-2")
+            row = [i["kind"] for i in screen.items].index(kind)
+            item = screen.items[row]
+            screen.query_one("RowTable").move_to(row)
+            await pilot.press("enter")
+            assert app.screen is app.main and app.main.view.id == view
+            shown = app.main.view.selected
+            if kind == "bin":
+                assert "%s.%s.%s" % (shown["covergroup"].split("::")[-1], shown["coverpoint"],
+                                     shown["bin"]) == item["name"]
+            else:
+                assert [shown["name"]] == item["runs"]
+            # The screen says why the list is short
+            assert "filter shows 1" in "\n".join(lines(app))
+            await pilot.press("8")
+            assert app.main.view.selected["name"] == "STOP-2"
+    drive("bench", script)
+
+
+def test_a_second_click_opens_a_testpoint_and_goes_to_its_test():
+    async def script(app, pilot):
+        await pilot.click("#testplan RowTable", offset=(10, 2))
+        assert app.screen is app.main and app.main.view.table.cursor == 1
+        await pilot.click("#testplan RowTable", offset=(10, 2))
+        assert isinstance(app.screen, TestpointScreen)
+        await pilot.click("TestpointScreen RowTable", offset=(10, 1))
+        assert app.screen is app.main and app.main.view.id == "tests"
+    drive("bench", script, view="testplan")
 
 
 @checks("filter", "accept")

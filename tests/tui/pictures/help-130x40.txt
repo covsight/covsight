@@ -27,14 +27,14 @@ In the hierarchy
 In a list of bins
   Enter      Show where the selected bin is declared
 In the testplan
+  Enter      Show the tests and bins of the selected testpoint                                                                  ▅▅
   s          Only testpoints in the next state; after the last, all
   t          Only testpoints of the next stage; after the last, all
-While typing a filter                                                                                                           ▂▂
+In an open testpoint
+  Escape     Back to the testplan
+  Enter      Go to the selected test in Tests, or bin in Bins
+While typing a filter
   Enter      Keep the filter and go back to the list
   Escape     Remove the filter and go back to the list
 In the source window
-  Escape     Back to the list
-  n          Next place, when a bin is declared in several
-  ↓ j        Next line
-  ↑ k        Previous line
  q Quit  ? Help  Escape Back

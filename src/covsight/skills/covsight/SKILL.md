@@ -44,7 +44,8 @@ entry, or `-of json` to process the result.
 person at the keyboard. Do not run it yourself: the `show` commands print the same
 data. Suggest it to someone who wants to look around in a database. With
 `--waivers waivers.json` it shows which waiver covers a bin, and why; with
-`--testplan plan.yaml` it lists the testpoints with their state and reason (key `8`).
+`--testplan plan.yaml` it lists the testpoints with their state and reason (key `8`), and
+`Enter` opens one to show its tests and bins.
 
 ## Listing the top gaps
 

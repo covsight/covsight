@@ -2,7 +2,7 @@
 import pytest
 
 from covsight.core.ncdb.testplan_yaml import load_testplan
-from covsight.tui.app import VIEWS, _by_covergroup
+from covsight.tui.app import VIEWS, TestpointScreen, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, date_text, fit_branch, fold
@@ -297,6 +297,94 @@ def test_the_state_of_a_testpoint_is_never_squeezed(size):
             assert any(line.split()[:1] == [t["stage"]] and " %s " % state in line
                        and t["name"] in line for line in lines(app))
     drive("bench", script, size=size, view="testplan")
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+def test_an_open_testpoint_leaves_room_for_its_rows(size):
+    async def script(app, pilot):
+        view = app.main.view
+        for i, t in enumerate(view.items):
+            if len(t["reason"]) + len(t["bins"]) < 60 and t["name"] != "STOP-2":
+                continue
+            view.table.move_to(i)
+            await pilot.press("enter")
+            table = app.screen.query_one("RowTable")
+            for row in {0, len(table.rows) - 1}:
+                table.move_to(row)
+                await pilot.pause()
+                kind, state = table.rows[row][:2]
+                assert any(line.split()[:1] == [kind] and " %s " % state in line
+                           for line in lines(app))
+            assert "Quit" in lines(app)[-1]
+            await pilot.press("escape")
+    drive("bench", script, size=size, view="testplan")
+
+
+def _bin(status, **more):
+    return {"name": "cg.cp.b", "path": "no.such.cg.cp.b", "status": status, "count": 0,
+            "at_least": 1, "waiver": "", "stale": False, **more}
+
+
+def _test(status, runs=("t",), must_fail=False):
+    failed = len(runs) if status == "failed" else 0
+    return {"name": "t", "status": status, "must_fail": must_fail, "runs": list(runs),
+            "passed": len(runs) - failed, "failed": failed}
+
+
+WAIVERS = [{"id": "W1", "rationale": "", "bins": ["cg.cp.b"]},
+           {"id": "W2", "rationale": "another bin", "bins": ["cg.cp.c"]},
+           {"id": "W2", "rationale": "not\n  reachable", "bins": ["cg.cp.b"]}]
+
+
+@pytest.mark.parametrize("more, expect", [
+    ({"errors": ["no covergroup cg_x"]}, ["1 error", "error  error", "no covergroup cg_x"]),
+    ({"tests": [_test("not_run", ())]},
+     ["1 test: 1 not run", "No run of this test is in the database"]),
+    ({"tests": [_test("passed", must_fail=True)]},
+     ["1 must-fail test: 1 passed", "it must fail, but passed"]),
+    ({"tests": [_test("failed", ["t_s%d" % n for n in range(7)])]},
+     ["1 test: 1 failed", "0 runs passed, 7 failed", "t_s4 and 2 more"]),
+    ({"bins": [_bin("unhit")]}, ["1 bin: 1 unhit", "no waiver covers it"]),
+    ({"bins": [_bin("infeasible", waiver="W1")]},
+     ["1 bin: 1 infeasible", "Infeasible by W1: no reason given"]),
+    ({"bins": [_bin("waived", waiver="W2")]}, ["Waived by W2: not reachable"]),
+    ({"bins": [_bin("hit", count=3, waiver="W2", stale=True)]},
+     ["1 with a stale waiver", "Waiver W2 is stale"]),
+    ({"bins": [_bin("hit", count=3)]}, ["It is not in the Bins view"]),
+    ({"deferred_coverage": {"cg_y": ""}},
+     ["1 deferred coverage item", "Deferred, so it was not checked: no reason given"]),
+    ({"status": "na"}, ["No test and no bin was checked", "does not apply"]),
+    ({}, ["No test and no bin was checked", "names no test and no coverage"]),
+])
+def test_an_open_testpoint_says_what_is_wrong(more, expect):
+    """R-001: nothing that was not checked looks closed; R-002: exceptions have a reason."""
+    async def script(app, pilot):
+        t = {"name": "TP", "stage": "", "priority": "", "status": "open", "reason": "why",
+             "tests": [], "bins": [], "errors": [], "deferred_coverage": {}, **more}
+        app.push_screen(TestpointScreen(app.main.view.data, t, "open", WAIVERS))
+        await pilot.pause()
+        text = "\n".join(lines(app))
+        for part in ["TP", "open: why"] + expect:
+            assert part in text
+        assert "closed" not in text
+        assert ("Hit often enough" in text) == (t["bins"] == [_bin("hit", count=3)])
+        view = app.main.view
+        await pilot.press("enter")  # nothing to go to
+        if not any(i["runs"] for i in t["tests"]):
+            assert isinstance(app.screen, TestpointScreen) and app.main.view is view
+    drive("bench", script, view="testplan")
+
+
+def test_a_failing_run_comes_before_what_is_as_it_should_be():
+    items = TestpointScreen.items_of({
+        "tests": [_test("passed"), _test("failed", must_fail=True),
+                  _test("passed", must_fail=True), _test("failed")],
+        "bins": [_bin("hit"), _bin("waived"), _bin("unhit")],
+        "errors": ["e"], "deferred_coverage": {"d": "later"}})
+    assert [(i["kind"], i["status"]) for i in items] == [
+        ("error", "error"), ("must-fail", "passed"), ("test", "failed"), ("bin", "unhit"),
+        ("must-fail", "failed"), ("bin", "waived"), ("deferred", "deferred"),
+        ("test", "passed"), ("bin", "hit")]
 
 
 def test_a_long_testpoint_name_leaves_room_for_the_reason():
