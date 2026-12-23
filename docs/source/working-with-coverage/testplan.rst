@@ -205,46 +205,70 @@ Preserve ``imports`` without resolving them::
 Closure computation
 **********************
 
-:func:`~covsight.core.ncdb.testplan_closure.compute_closure` evaluates each
-testpoint against the test history stored in the database:
+``covsight testplan closure`` gives each testpoint a state, from its tests, the
+bins it names and the waivers, and says why::
+
+    covsight testplan closure coverage.cdb
 
 .. list-table::
    :header-rows: 1
-   :widths: 20 80
+   :widths: 15 65 20
 
-   * - Status
+   * - State
      - Meaning
-   * - ``CLOSED``
-     - Every recorded run of the mapped tests passed. A mapped test that has no run
-       is not counted, so check the matched tests when a list names several
-   * - ``PARTIAL``
-     - Some runs passed, some failed
-   * - ``FAILING``
-     - Every recorded run failed
-   * - ``NOT_RUN``
-     - None of the mapped tests appear in the database
-   * - ``N/A``
-     - Testpoint has ``na = True``
-   * - ``UNIMPLEMENTED``
-     - Testpoint has an empty ``tests`` list
+     - Stage gate
+   * - ``error``
+     - The plan names coverage that is not in the database
+     - blocks
+   * - ``failing``
+     - A test failed, or a test that must fail passed
+     - blocks
+   * - ``deferred``
+     - The plan says that it is not expected yet, and why
+     - passes, listed
+   * - ``not_run``
+     - A mapped test has no run in the database
+     - blocks
+   * - ``open``
+     - The tests passed, but a bin it names is not hit and not waived
+     - blocks
+   * - ``closed``
+     - All tests passed, and every bin is hit, waived or infeasible
+     - passes
+   * - ``tests_only``
+     - All tests passed; the plan names no coverage for it
+     - passes
+   * - ``must_fail``
+     - It has only tests that must fail, and they failed
+     - passes, listed
+   * - ``no_test``
+     - No test is mapped to it, or none of the coverage it names was seen
+     - blocks
+   * - ``na``
+     - The testpoint has ``na = True``
+     - passes
 
-Test name matching uses exact match, seed-suffix strip, and wildcard prefix strategies.
+The first state in this table that fits is the one reported. Seeds of one test count
+as one test, which fails if any of its runs failed. Hits of failing runs do not count;
+when they cannot be told apart, a note below the table says so.
 
-CLI closure output with goal tree and coverage::
+Below the table are the number of testpoints in each state, the coverage score, and
+every waiver with its reason. The score counts all bins. When there are waivers, a
+second number leaves out the waived and infeasible bins and says how many they are.
+
+``--show-coverage`` lists the bins of each testpoint, and ``--show-goals`` groups the
+testpoints by goal::
 
     covsight testplan closure coverage.cdb --show-goals --show-coverage
-
-``--show-coverage`` lists the coverage bindings of each testpoint. Their coverage
-is not looked up yet, so each one reads ``not evaluated``. The verdict of a
-testpoint depends only on its tests: CLOSED does not say that its coverage is met.
 
 Use a plan from a file (YAML, JSON or Hjson) instead of the embedded one::
 
     covsight testplan closure coverage.cdb --testplan uart.yaml
 
-Filter by closure status::
+List only some testpoints, by state, by name, or the first few::
 
-    covsight testplan closure coverage.cdb --filter-status NOT_RUN --filter-status FAILING
+    covsight testplan closure coverage.cdb --filter-status not_run --filter-status failing
+    covsight testplan closure coverage.cdb --match "uart_*" --limit 20
 
 -----------
 
@@ -252,32 +276,31 @@ Filter by closure status::
 Stage gate evaluation
 **********************
 
-:func:`~covsight.core.ncdb.testplan_closure.stage_gate_status` determines whether
-a regression is ready to advance to the next stage. On the command line, name
-the stage with ``--stage``::
+A stage gate says whether a regression is ready for the next stage. Name the stage
+with ``--stage``::
 
     covsight testplan closure coverage.cdb --stage V2 || echo "not ready for V2"
+
+The gate looks at the testpoints of that stage **and all stages below it**
+(V1 < V2 < V2S < V3), and passes when none of them is in a state that blocks. It
+lists every blocking testpoint, and the deferred and must-fail ones that it let pass.
 
 The command exits with status 1 when the gate fails, after writing its report, so
 it can stop a CI job. Without ``--stage`` the exit status does not depend on the
 verdicts. With ``-of json`` the result is in the ``stage_gate`` field:
-``passed``, ``message`` and the ``blocking`` testpoints. ``--filter-status``
-shortens the list of testpoints but does not change the gate.
+``passed``, ``message`` and the ``blocking``, ``deferred`` and ``must_fail``
+testpoints. ``--filter-status``, ``--match`` and ``--limit`` shorten the list of
+testpoints but do not change the gate. When the plan has no testpoint at or below the
+stage, the command reports an error instead of a pass.
 
 The same check in Python::
 
-    gate = stage_gate_status(results, "V2", plan)
-    if gate["passed"]:
-        print("Ready to tape-out!")
-    else:
-        for r in gate["blocking"]:
-            print(f"  BLOCKING: {r.testpoint.name}")
+    from covsight.core.ncdb.closure import evaluate_closure
 
-The gate passes when all testpoints at the target stage **and all stages
-below it** (V1 < V2 < V2S < V3) are CLOSED or N/A. A testpoint that lists no
-tests (UNIMPLEMENTED) does not block the gate; find those with
-``--filter-status UNIMPLEMENTED``. When the plan has no testpoint at or below the
-stage, the command reports an error instead of a pass.
+    gate = evaluate_closure(plan, db).gate("V2")
+    print(gate.message)
+    for row in gate.blocking:
+        print(f"  BLOCKING: {row.name}: {row.reason}")
 
 -----------
 
@@ -300,12 +323,37 @@ Extract the embedded testplan back to a file::
 Waivers
 **********************
 
-.. note::
+A waiver accepts that a bin is not hit, and says why. With ``kind="infeasible"`` it
+says that the bin cannot be hit. ``covsight testplan closure`` applies the waivers
+stored in the database, or those in a file instead::
 
-   Waivers can be stored in a database, but nothing applies them yet: they change
-   no coverage number and no closure verdict. Applying them is planned. Until then
-   ``covsight testplan closure --waivers FILE`` stops with an error, and ``closure``
-   on a database that holds waivers prints a note that they are not applied.
+    covsight testplan closure coverage.cdb --waivers waivers.json
+
+The report lists every waiver with its reason and what it did:
+
+* ``applied``: it covers at least one bin that is not hit
+* ``stale``: all bins it covers are hit, so it can go
+* ``unmatched``: it covers no bin in this database
+* ``expired`` or ``revoked``: it was not applied
+
+A hit bin counts as hit, also when a waiver covers it. A testpoint whose bins are
+all waived is not closed by passing tests. A waiver on an instance does not reach the
+covergroups inside it; end the pattern with ``**`` for that.
+
+.. warning::
+
+   Merging databases of different designs, or of one design that changed between the
+   runs, drops the stored waivers without a message. Their bins then count as not hit.
+   Keep the waivers in a file, and pass it with ``--waivers`` after such a merge.
+
+The file is what ``WaiverSet.save`` writes. Each waiver needs an ``id`` and a
+``scope_pattern``:
+
+.. code-block:: json
+
+   {"format_version": 1,
+    "waivers": [{"id": "W-001", "scope_pattern": "cg_uart/cp_baud",
+                 "bin_pattern": "b115200", "rationale": "not on this board"}]}
 
 Store a :class:`~covsight.core.ncdb.waivers.WaiverSet` in a database::
 

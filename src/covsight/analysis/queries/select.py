@@ -13,6 +13,7 @@ _ITEM = ("covergroup", "coverpoint", "bin")
 LISTS: Dict[str, Dict[str, Tuple[str, ...]]] = {
     "assertions": {"assertions": ("name",)},
     "bins": {"bins": _ITEM},
+    "closure": {"testpoints": ("name",)},
     "code-coverage": {"instances": ("instance",), "files": ("file",)},
     "compare": {
         "covergroup_changes": ("covergroup",),

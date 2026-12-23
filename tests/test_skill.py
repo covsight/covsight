@@ -87,7 +87,7 @@ def test_command_runs(command, tmp_path, monkeypatch, capsys):
         code = e.code
     captured = capsys.readouterr()
     if "--stage" in args:  # nothing ran, so the gate fails, and says so
-        assert code == 1 and "gate FAILED" in captured.err
+        assert code == 1 and "gate BLOCKED" in captured.err
     else:
         assert not code, captured.err
     assert out.is_file() if out else captured.out.strip()

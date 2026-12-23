@@ -155,6 +155,9 @@ def _make_files(cwd):
         shutil.copyfile(source, cwd / name)
     for name in ("uart.yaml", "plan_v1.yaml", "plan_v2.yaml"):
         (cwd / name).write_text(plan, encoding="utf-8")
+    page = DOCS / "working-with-coverage" / "testplan.rst"
+    (cwd / "waivers.json").write_text(
+        next(b.text for b in blocks(page) if b.language == "json" and '"waivers"' in b.text))
     # JSON is valid Hjson
     (cwd / "uart.hjson").write_text(json.dumps(yaml.safe_load(plan)), encoding="utf-8")
 
@@ -197,7 +200,7 @@ def test_commands_run(page, tmp_path):
     for block in blocks(page):
         for script in scripts(block):
             r, ran = run(script)
-            closed = "gate FAILED" in r.stderr  # a testplan stage gate: a verdict
+            closed = "gate BLOCKED" in r.stderr  # a testplan stage gate: a verdict
             bad = [f"exit {rc}: {c}" for rc, c in ran
                    if rc not in OK and not (rc == 1 and closed and "--stage" in c)]
             if not ran:

@@ -34,7 +34,7 @@ entry, or `-of json` to process the result.
 | Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered` |
 | Were the assertions and cover properties hit? | `covsight show assertions cov.cdb` |
 | What is in each design instance? | `covsight show hierarchy cov.cdb -d 2` |
-| Did the tests of each testpoint in the plan pass? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
+| Which testpoints of the plan are closed, and why are the others not? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
 | Is stage V1 of the plan done? | `covsight testplan closure cov.cdb --testplan plan.yaml --stage V1` |
 
 ## The interactive viewer is for people
@@ -101,16 +101,24 @@ Totals above a list always describe the whole database, not the rows shown.
 ## Testplan closure
 
 - `testplan closure` prints text by default; `-of json` gives `testpoints[]`:
-  `name`, `stage`, `status`, `pass_count`, `fail_count`. Without `--testplan`
-  it uses the plan stored in the database.
-- CLOSED means every recorded run of the testpoint's tests passed. A listed test
-  that never ran is not counted: compare `matched_tests` with the plan. CLOSED
-  says nothing about the coverage the testpoint names.
+  `name`, `stage`, `status`, `reason`, `tests`, `bins`. Quote `reason`: it names the
+  test or bin that is missing. Without `--testplan` it uses the plan stored in the
+  database.
+- `closed`: all its tests ran and passed, and every bin it names is hit or excused by
+  a waiver. `tests_only`: the tests passed, but the plan names no coverage for it, so
+  say so. Both count as closed.
+- Not closed: `error` (the plan names coverage that is not in the database, often a
+  typo), `failing` (also a must-fail test that passed), `not_run`, `open` (bins not
+  hit), `no_test`. These block a gate.
+- `deferred` and `must_fail` pass a gate but are not done: report them with their reason.
 - `--stage V2` checks V1 and V2, and exits 1 when a testpoint blocks the gate
-  (`stage_gate` in JSON). That exit is a verdict, not a broken command. A
-  testpoint with no tests (UNIMPLEMENTED) does not block it, so report those too.
-- Waivers are not applied yet: `--waivers` is an error, and waivers stored in the
-  database only cause a note on stderr. Verdicts are always unwaived.
+  (`stage_gate` in JSON, with all of them in `blocking`). That exit is a verdict, not a
+  broken command.
+- Waivers stored in the database apply; `--waivers FILE` replaces them. Merging
+  databases of different designs drops the stored ones, so pass the file then. When
+  you report the second coverage number, add how many bins are waived or infeasible.
+  Mention `stale` waivers (the bin is hit) and `unmatched` ones (no such bin).
+- `--limit`, `--match` and `--filter-status` shorten the list, never the gate.
 
 ## JSON
 

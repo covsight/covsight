@@ -36,10 +36,10 @@ def test_name_matcher(pattern, name, expect):
 
 
 def test_every_command_with_a_list_is_covered():
-    assert set(LISTS) == set(_SHOW_IMPLS) - {"metrics"}
+    assert set(LISTS) == set(_SHOW_IMPLS) - {"metrics"} | {"closure"}  # testplan closure
 
 
-@pytest.mark.parametrize("command", sorted(LISTS))
+@pytest.mark.parametrize("command", sorted(set(LISTS) - {"closure"}))
 @pytest.mark.parametrize("db", ["regress", "cov_top"])
 def test_limit_counts_what_it_leaves_out(command, db, databases, capsys):  # noqa: F811
     paths = [databases[db]] * (2 if command == "compare" else 1)

@@ -695,155 +695,160 @@ def cmd_testplan_export(args) -> None:
             out.close()
 
 
-# ── closure (existing, extended) ─────────────────────────────────────────────
+# ── closure ───────────────────────────────────────────────────────────────────
 
-def _check_stage(plan, stage: str) -> None:
-    """Exit when *plan* has nothing at or below *stage*: such a gate always passes."""
-    # The order used by covsight.core.ncdb.testplan_closure.stage_gate_status
-    order = {"V1": 0, "V2": 1, "V2S": 2, "V3": 3}
-    stages = plan.stages()
-    if not any(order.get(s, 99) <= order.get(stage, 99) for s in stages):
-        have = ", ".join(s or "(none)" for s in stages) or "(no testpoints)"
-        print(f"Error: no testpoint is at or below stage {stage}, so its gate checks "
-              f"nothing. Stages in the testplan: {have}", file=sys.stderr)
-        sys.exit(1)
+def _closure_states(values) -> Optional[set]:
+    """The states named by --filter-status; None for all of them."""
+    from covsight.core.ncdb.closure import RowState
+
+    if not values:
+        return None
+    valid = [s.value for s in RowState]
+    states = {v: v.lower().replace("-", "_").replace(" ", "_") for v in values}
+    invalid = [v for v, state in states.items() if state not in valid]
+    if invalid:
+        raise ValueError(f"invalid --filter-status value(s): {', '.join(invalid)}. "
+                         f"Valid: {', '.join(valid)}")
+    return set(states.values())
 
 
 def cmd_testplan_closure(args) -> None:
-    from covsight.core.ncdb.testplan_closure import compute_closure, TPStatus
-    from covsight.core.ncdb.reports import (
-        report_testpoint_closure, format_testpoint_closure,
-        report_stage_gate, format_stage_gate,
-    )
+    from covsight.analysis.queries import closure, select
+    from covsight.cli.waivers import load_waivers
 
-    if args.waivers:
-        print("Error: --waivers is not supported yet: closure does not apply waivers. "
-              "Run it without --waivers for the unwaived result.", file=sys.stderr)
-        sys.exit(1)
-
+    states = _closure_states(args.filter_status)
+    waivers = load_waivers(args.waivers) if args.waivers else None
     db = _open_existing_ncdb(args.db)
     plan = _closure_plan(args, db)
+    data = closure(db, plan, waivers, stage=args.stage, states=states)
 
-    embedded = db.getWaivers()
-    if embedded and embedded.waivers:
-        print(f"Note: the waivers in {args.db} ({len(embedded.waivers)}) are not applied: "
-              "closure does not support waivers yet.", file=sys.stderr)
+    gate = data.get("stage_gate")
+    if gate and not gate["covered"]:
+        have = ", ".join(s or "(none)" for s in plan.stages()) or "(no testpoints)"
+        print(f"Error: no testpoint is at or below stage {args.stage}, so its gate checks "
+              f"nothing. Stages in the testplan: {have}", file=sys.stderr)
+        sys.exit(1)
 
-    results = all_results = compute_closure(plan, db)
-
-    # The gate looks at every testpoint, also those --filter-status hides
-    gate = None
-    if getattr(args, "stage", None):
-        _check_stage(plan, args.stage)
-        gate = report_stage_gate(all_results, args.stage, plan)
-
-    # Apply --filter-status
-    filter_statuses = set(s.upper() for s in (getattr(args, "filter_status", None) or []))
-    if filter_statuses:
-        valid = {s.value.upper() for s in TPStatus}
-        invalid = filter_statuses - valid
-        if invalid:
-            print(f"Error: invalid --filter-status value(s): {', '.join(sorted(invalid))}\n"
-                  f"  Valid: {', '.join(sorted(valid))}", file=sys.stderr)
-            sys.exit(1)
-        results = [r for r in results if r.status.value.upper() in filter_statuses]
-
+    # A goal counts all its testpoints, also those that the options below hide
+    status = None
+    if args.show_goals:
+        every = closure(db, plan, waivers) if states else data
+        status = {t["name"]: t["status"] for t in every["testpoints"]}
+    data = select("closure", data, limit=args.limit, match=args.match)
     out, should_close = _open_output(args)
     try:
-        summary = report_testpoint_closure(results)
-        output_format = getattr(args, "output_format", "text") or "text"
-
-        if output_format == "json":
-            data = json.loads(summary.to_json())
-            if gate:
-                data["stage_gate"] = json.loads(gate.to_json())
+        if args.output_format == "json":
             out.write(json.dumps(data, indent=2) + "\n")
         else:
-            show_goals = getattr(args, "show_goals", False)
-            show_coverage = getattr(args, "show_coverage", False)
-
-            if show_goals:
-                _render_closure_goals(plan, results, all_results, show_coverage, out)
-            else:
-                out.write(format_testpoint_closure(summary) + "\n")
-
-            if gate:
-                out.write("\n" + format_stage_gate(gate) + "\n")
+            _render_closure(plan, data, status, args.show_coverage, out)
     finally:
         if should_close:
             out.close()
 
-    if gate and not gate.passed:
-        print(f"Error: {gate.message}", file=sys.stderr)
+    if gate and not gate["passed"]:
+        print(f"Error: {gate['message']}", file=sys.stderr)
         sys.exit(1)
 
 
-def _render_closure_goals(plan, results, all_results, show_coverage: bool, out) -> None:
+def _render_closure(plan, data, status, show_coverage: bool, out) -> None:
+    """Write the text form of *data*; as a goal tree when there is a *status*."""
+    rows = data["testpoints"]
+    if status is not None:
+        _render_closure_goals(plan, rows, status, show_coverage, out)
+    elif rows:
+        width = max(len(t["name"]) for t in rows)
+        out.write(f"{'Stage':<6} {'Testpoint':<{width}}  {'State':<10}  Reason\n")
+        for t in rows:
+            out.write(f"{t['stage'] or '-':<6} {t['name']:<{width}}  "
+                      f"{t['status']:<10}  {t['reason']}\n")
+            if show_coverage:
+                _render_closure_bins(t, "         ", out)
+
+    states = data["by_state"]
+    total = sum(states.values())
+    if len(rows) < total:
+        out.write(f"\n{len(rows)} of {total} testpoints shown\n")
+    out.write(f"\nTestpoints: {total}"
+              + "".join(f", {n} {s}" for s, n in states.items()) + "\n")
+
+    score = data["score"]
+    if score["total"]:
+        out.write(f"Coverage:   {score['percent']:.1f}% "
+                  f"({score['hit']} of {score['total']} bins hit)\n")
+        if score["waived"] or score["infeasible"]:
+            adjusted = score["adjusted_percent"]
+            pct = "no bins" if adjusted is None else f"{adjusted:.1f}%"
+            out.write(f"            {pct} ({score['hit']} of {score['adjusted_total']}) "
+                      f"without {score['waived']} waived and "
+                      f"{score['infeasible']} infeasible bins\n")
+
+    if data["waivers"]:
+        out.write(f"\nWaivers ({len(data['waivers'])}):\n")
+    for w in data["waivers"]:
+        bins = f"{len(w['bins'])} not hit"
+        if w["stale_bins"]:
+            bins += f", {len(w['stale_bins'])} hit without it"
+        out.write(f"  {w['id']}  {w['status']}, {w['kind']}, bins: {bins}  "
+                  f"{' '.join(w['rationale'].split()) or '(no reason given)'}\n")
+    if data["notes"]:
+        out.write("\n" + "".join(f"Note: {n}\n" for n in data["notes"]))
+
+    gate = data.get("stage_gate")
+    if gate:
+        out.write(f"\n{gate['message']}\n")
+        for title, key in (("Blocking", "blocking"), ("Deferred", "deferred"),
+                           ("Must-fail", "must_fail")):
+            if gate[key]:
+                out.write(f"{title} testpoints ({len(gate[key])}):\n")
+            for t in gate[key]:
+                stage = f"[{t['stage']}] " if t["stage"] else ""
+                out.write(f"  {stage}{t['name']}  {t['status']}: {t['reason']}\n")
+
+
+def _render_closure_bins(row, indent: str, out) -> None:
+    """The bins of one testpoint, and the coverage it does not expect yet."""
+    for b in row["bins"]:
+        by = f" by {b['waiver']}" if b["waiver"] and not b["stale"] else ""
+        stale = f", waiver {b['waiver']} is stale" if b["stale"] else ""
+        out.write(f"{indent}↳ {b['name']}  {b['status']}{by}  "
+                  f"({b['count']} of {b['at_least']}{stale})\n")
+    for name, why in row["deferred_coverage"].items():
+        out.write(f"{indent}↳ {name}  deferred: {why}\n")
+
+
+def _render_closure_goals(plan, rows, status, show_coverage: bool, out) -> None:
     """Render closure results as an indented goal tree.
 
-    Lists the testpoints in *results*; the totals of a goal count *all_results*.
+    Lists the testpoints in *rows*; the totals of a goal count all of them, by
+    the *status* of each name.
     """
-    from covsight.core.ncdb.testplan_closure import TPStatus
+    by_name = {t["name"]: t for t in rows}
 
-    # Build testpoint-name → result lookup
-    by_name = {r.testpoint.name: r for r in results}
-    status = {r.testpoint.name: r.status for r in all_results}
+    def _testpoints(tps, indent):
+        for tp in tps:
+            t = by_name.get(tp.name)
+            if t:
+                stage = f"[{t['stage']}] " if t["stage"] else ""
+                out.write(f"{indent}{stage}{t['name']:<30} {t['status']:<10}  {t['reason']}\n")
+                if show_coverage:
+                    _render_closure_bins(t, indent + "  ", out)
 
-    _STATUS_SYM = {
-        TPStatus.CLOSED:        "✓",
-        TPStatus.PARTIAL:       "~",
-        TPStatus.FAILING:       "✗",
-        TPStatus.NOT_RUN:       "?",
-        TPStatus.NA:            "N/A",
-        TPStatus.UNIMPLEMENTED: "-",
-    }
-
-    def _tp_result_line(r, indent: str) -> str:
-        sym = _STATUS_SYM.get(r.status, "?")
-        stage = f"[{r.testpoint.stage}] " if r.testpoint.stage else ""
-        tests = ", ".join(r.matched_tests[:3])
-        if len(r.matched_tests) > 3:
-            tests += f" (+{len(r.matched_tests)-3})"
-        line = (f"{indent}{stage}{r.testpoint.name:<30} "
-                f"{sym} {r.status.value:<12}  {tests}\n")
-        if show_coverage and r.coverage_results:
-            for cr in r.coverage_results:
-                pct = (f"{cr.coverage_pct:.1f}%" if cr.coverage_pct is not None
-                       else "not evaluated")
-                line += f"{indent}  ↳ {cr.binding_type:<12} {cr.path_pattern}  {pct}\n"
-        return line
-
-    def _goal_closed_total(goal):
-        tps = []
-        _collect_tps(goal, tps)
-        closed = sum(1 for tp in tps
-                     if status.get(tp.name) in (TPStatus.CLOSED, TPStatus.NA))
-        return closed, len(tps)
-
-    def _collect_tps(goal, acc):
-        acc.extend(goal.testpoints)
-        for sg in goal.goals:
-            _collect_tps(sg, acc)
+    def _names(goal):
+        return [tp.name for tp in goal.testpoints] + [
+            n for sub in goal.goals for n in _names(sub)]
 
     def _render(goal, indent):
-        closed, total = _goal_closed_total(goal)
-        pct = f"{100*closed//total}%" if total else "—"
+        names = _names(goal)
+        closed = sum(status.get(n) in ("closed", "tests_only", "na") for n in names)
+        pct = f"{100*closed//len(names)}%" if names else "—"
         status_str = f"  [{goal.status}]" if goal.status else ""
         out.write(f"{indent}Goal: {goal.title or goal.id}{status_str}"
-                  f"  {pct}  ({closed}/{total} closed)\n")
-        for tp in goal.testpoints:
-            r = by_name.get(tp.name)
-            if r:
-                out.write(_tp_result_line(r, indent + "  "))
+                  f"  {pct}  ({closed}/{len(names)} closed)\n")
+        _testpoints(goal.testpoints, indent + "  ")
         for sub in goal.goals:
             _render(sub, indent + "  ")
 
-    # Top-level testpoints
-    for tp in plan.testpoints:
-        r = by_name.get(tp.name)
-        if r:
-            out.write(_tp_result_line(r, ""))
-
+    _testpoints(plan.testpoints, "")
     for goal in plan.goals:
         _render(goal, "")
 
@@ -867,6 +872,8 @@ def cmd_testplan_export_junit(args) -> None:
 # ── registration ──────────────────────────────────────────────────────────────
 
 def register(subparsers):
+    from covsight.cli.cmd_show import _add_list_options
+
     parser = subparsers.add_parser(
         "testplan",
         help="Author, validate, and manage testplans",
@@ -965,14 +972,14 @@ def register(subparsers):
     # ── closure (extended) ────────────────────────────────────────────────────
     closure = tp.add_parser(
         "closure",
-        help="Compute and display testpoint closure",
+        help="Say which testpoints are closed, and why the others are not",
     )
     closure.add_argument("db", help="Path to the NCDB .cdb file")
     closure.add_argument("--testplan", default=None, metavar="PATH",
                          help="External testplan file: YAML, JSON or Hjson")
     closure.add_argument("--waivers", default=None, metavar="PATH",
-                         help="Not supported yet: closure does not apply waivers, so this "
-                              "option stops with an error")
+                         help="Waiver file (JSON) to apply instead of the waivers stored in "
+                              "the database")
     closure.add_argument("--stage", default=None, metavar="STAGE",
                          help="Evaluate the gate of this stage; exit 1 when it fails")
     closure.add_argument("--out", "-o", default=None, help="Output file")
@@ -981,11 +988,12 @@ def register(subparsers):
                          help="Output format")
     closure.add_argument("--show-goals", action="store_true", default=False,
                          help="Display results as goal-tree with per-goal aggregates")
-    closure.add_argument("--filter-status", action="append", metavar="STATUS",
-                         help="Only show testpoints with this closure status (repeatable)")
+    closure.add_argument("--filter-status", action="append", metavar="STATE",
+                         help="Only list testpoints in this state, such as open or not_run "
+                              "(repeatable); the gate still looks at all of them")
     closure.add_argument("--show-coverage", action="store_true", default=False,
-                         help="With --show-goals, list the coverage bindings of each "
-                              "testpoint (their coverage is not evaluated yet)")
+                         help="List the bins of each testpoint: hit, waived, infeasible or unhit")
+    _add_list_options(closure)
     closure.set_defaults(func=cmd_testplan_closure)
 
     # ── export-junit (unchanged) ──────────────────────────────────────────────

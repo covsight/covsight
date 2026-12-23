@@ -15,7 +15,7 @@ def open_db(name):
         os.path.join(DATA, name + ".cdb"))
 
 
-@pytest.mark.parametrize("name", [n for n in queries.__all__ if n not in ("compare", "select")])
+@pytest.mark.parametrize("name", [n for n in queries.__all__ if n not in ("closure", "compare", "select")])
 def test_query_returns_json_data_and_prints_nothing(name, capsys):
     db = open_db("pss1")
     try:
@@ -62,6 +62,23 @@ def test_every_overall_percentage_names_its_method():
     assert gaps["overall_coverage"] == pytest.approx(688 / 1018 * 100)
     assert summary["statistics"]["bin_coverage"] == pytest.approx(gaps["overall_coverage"])
     assert overall["coverage_percentage"] == pytest.approx(gaps["overall_coverage"])
+
+
+def test_closure_returns_json_data_and_prints_nothing(capsys):
+    from covsight.core.ncdb.testplan import Testplan, Testpoint
+
+    plan = Testplan(testpoints=[Testpoint("t", "V1", tests=["no_such_test"])])
+    db = open_db("pss1")
+    try:
+        data = queries.closure(db, plan, stage="V1")
+        assert json.loads(json.dumps(data)) == data
+        assert queries.closure(db, plan, stage="V1") == data
+    finally:
+        db.close()
+    assert data["stage_gate"]["blocking"] == [
+        {"name": "t", "stage": "V1", "status": "not_run", "reason": "not run: no_such_test"}]
+    out = capsys.readouterr()
+    assert (out.out, out.err) == ("", "")
 
 
 def test_metrics_and_hotspots_tell_crosses_from_coverpoints():

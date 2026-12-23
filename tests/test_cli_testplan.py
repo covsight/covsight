@@ -459,7 +459,7 @@ class TestClosure:
         assert r.returncode == 0, r.stderr
         data = json.loads(r.stdout)
         assert {t["name"]: t["status"] for t in data["testpoints"]} == {
-            "top": "CLOSED", "good": "CLOSED", "bad": "FAILING"}
+            "top": "tests_only", "good": "tests_only", "bad": "failing"}
         assert "stage_gate" not in data
 
     def test_embedded_plan(self, closure_db, closure_plan):
@@ -497,7 +497,7 @@ class TestClosure:
         r = self.closure(closure_db, closure_plan, "--stage", "V2")
         assert r.returncode == 1
         assert "Blocking testpoints (1)" in r.stdout
-        assert r.stderr.startswith("Error: Stage V2 gate FAILED")
+        assert r.stderr.startswith("Error: Stage V2 gate BLOCKED by 1 of 3 rows: bad")
         assert r.stderr.count("\n") == 1
 
     def test_gate_in_json(self, closure_db, closure_plan):
@@ -507,7 +507,8 @@ class TestClosure:
         assert json.loads(passed.stdout)["stage_gate"]["passed"] is True
         gate = json.loads(failed.stdout)["stage_gate"]
         assert gate["passed"] is False
-        assert gate["blocking"] == [{"name": "bad", "stage": "V2", "status": "FAILING"}]
+        assert gate["blocking"] == [{"name": "bad", "stage": "V2", "status": "failing",
+                                     "reason": "failed: t_fail"}]
 
     def test_failed_gate_still_writes_the_file(self, closure_db, closure_plan, tmp_path):
         out = tmp_path / "closure.json"
@@ -517,11 +518,12 @@ class TestClosure:
 
     def test_filter_does_not_hide_failures_from_the_gate(self, closure_db, closure_plan):
         r = self.closure(closure_db, closure_plan, "--stage", "V2",
-                         "--filter-status", "CLOSED", "-of", "json")
+                         "--filter-status", "TESTS-ONLY", "-of", "json")
         assert r.returncode == 1
         data = json.loads(r.stdout)
         assert [t["name"] for t in data["testpoints"]] == ["top", "good"]
         assert [t["name"] for t in data["stage_gate"]["blocking"]] == ["bad"]
+        assert data["by_state"] == {"failing": 1, "tests_only": 2}
 
     def test_filter_does_not_change_goal_totals(self, closure_db, closure_plan):
         r = self.closure(closure_db, closure_plan, "--show-goals", "--filter-status", "FAILING")
@@ -547,7 +549,7 @@ class TestClosure:
         assert r.returncode == 0, r.stderr
         assert [(t["name"], t["status"], t["pass_count"], t["fail_count"])
                 for t in json.loads(r.stdout)["testpoints"]] == [
-            ("all", "CLOSED", 60, 0), ("one", "CLOSED", 1, 0), ("none", "NOT_RUN", 0, 0)]
+            ("all", "tests_only", 60, 0), ("one", "tests_only", 1, 0), ("none", "not_run", 0, 0)]
         assert run("closure", str(db), *source, "--stage", "V2").returncode == 1
 
     def test_failed_history_node_fails_the_gate(self, tmp_path):
@@ -569,53 +571,19 @@ class TestClosure:
         r = self.closure(db, plan, "-of", "json", "--stage", "V1")
         assert r.returncode == 1
         assert {t["name"]: t["status"] for t in json.loads(r.stdout)["testpoints"]} == {
-            "good": "CLOSED", "bad": "FAILING"}
+            "good": "tests_only", "bad": "failing"}
 
-    def test_waivers_option_is_refused(self, closure_db, closure_plan, tmp_path):
-        """Also when the file is valid, and before any output is written."""
-        from covsight.core.ncdb.waivers import Waiver, WaiverSet
-
-        waivers = tmp_path / "waivers.json"
-        WaiverSet([Waiver(id="W1", scope_pattern="a", bin_pattern="b")]).save(str(waivers))
-        out = tmp_path / "closure.txt"
-        r = self.closure(closure_db, closure_plan, "--waivers", str(waivers), "-o", str(out))
+    @pytest.mark.parametrize("name", ["PARTIAL", "unimplemented"])
+    def test_old_status_names_are_refused(self, closure_db, closure_plan, name):
+        r = self.closure(closure_db, closure_plan, "--filter-status", name)
         assert r.returncode == 1
-        assert r.stdout == ""
-        assert r.stderr.startswith("Error: --waivers is not supported yet")
-        assert r.stderr.count("\n") == 1
-        assert not out.exists()
+        assert r.stderr.startswith(f"Error: invalid --filter-status value(s): {name}. Valid: ")
+        assert "not_run" in r.stderr and r.stderr.count("\n") == 1
 
-    @pytest.mark.parametrize("count", [0, 2])
-    def test_embedded_waivers_are_noted(self, closure_db, closure_plan, count):
-        from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
-        from covsight.core.ncdb.ncdb_writer import NcdbWriter
-        from covsight.core.ncdb.waivers import Waiver, WaiverSet
-
-        db = NcdbUCIS(str(closure_db))
-        db._ensure_v2_history()
-        db.setWaivers(WaiverSet([Waiver(id=f"W{i}", scope_pattern="a", bin_pattern="b")
-                                 for i in range(count)]))
-        NcdbWriter().write(db, str(closure_db))
-        r = self.closure(closure_db, closure_plan, "-of", "json")
-        assert r.returncode == 0, r.stderr
-        assert len(json.loads(r.stdout)["testpoints"]) == 3
-        if count:
-            assert r.stderr.startswith("Note: the waivers in ")
-            assert "(2) are not applied" in r.stderr
-        else:
-            assert r.stderr == ""
-
-    def test_coverage_bindings_read_not_evaluated(self, closure_db, tmp_path):
-        plan = tmp_path / "bound.yaml"
-        plan.write_text(yaml.safe_dump({"format_version": 1, "name": "b", "testpoints": [
-            {"name": "x", "stage": "V1", "tests": ["t_pass"],
-             "coverage": [{"type": "covergroup", "path": "cg_*"},
-                          {"type": "covergroup", "path": "top.cg"}]}]}))
-        r = self.closure(closure_db, plan, "--show-goals", "--show-coverage")
-        assert r.returncode == 0, r.stderr
-        lines = [l for l in r.stdout.splitlines() if "covergroup" in l]
-        assert len(lines) == 2
-        assert all(l.endswith("  not evaluated") for l in lines)
+    def test_unknown_stage_is_an_error(self, closure_db, closure_plan):
+        r = self.closure(closure_db, closure_plan, "--stage", "V9")
+        assert (r.returncode, r.stdout) == (1, "")
+        assert r.stderr.startswith("Error: unknown stage 'V9'; the plan has: V1, V2")
 
     def test_gate_that_checks_nothing_is_an_error(self, closure_db, tmp_path):
         plan = tmp_path / "late.yaml"
@@ -625,6 +593,171 @@ class TestClosure:
         assert r.returncode == 1
         assert "no testpoint is at or below stage V1" in r.stderr
         assert "V3" in r.stderr
+
+
+COVERED_PLAN = {
+    "format_version": 1,
+    "name": "covered",
+    "testpoints": [
+        {"name": name, "stage": stage, **row,
+         "coverage": [{"type": "functional", "path": path} for path in paths]}
+        for name, stage, row, paths in [
+            ("closed", "V1", {"tests": ["t_pass"]}, ["cg.cp.hit"]),
+            ("waivable", "V1", {"tests": ["t_pass"]}, ["cg.cp"]),
+            ("tests_only", "V1", {"tests": ["t_pass"]}, []),
+            ("must_fail", "V1", {"must_fail_tests": ["t_fail"]}, []),
+            ("deferred", "V1", {"tests": ["t_pass"], "deferred": "next year"}, []),
+            ("na", "V1", {"na": True}, []),
+            ("failing", "V2", {"tests": ["t_fail"]}, []),
+            ("fixed", "V2", {"must_fail_tests": ["t_pass"]}, []),
+            ("not_run", "V2", {"tests": ["t_pass", "t_absent"]}, []),
+            ("unknown", "V2", {"tests": ["t_pass"]}, ["cg_typo"]),
+            ("no_test", "V2", {}, []),
+        ]
+    ],
+}
+BLOCKING = ["waivable", "failing", "fixed", "not_run", "unknown", "no_test"]
+
+
+def waiver(id, bin, **more):
+    return {"id": id, "scope_pattern": "cg/cp", "bin_pattern": bin,
+            "rationale": f"why {id}", **more}
+
+
+@pytest.fixture
+def covered(tmp_path: Path):
+    """Runs closure on COVERED_PLAN: coverpoint cg.cp has a bin "hit" and a bin "miss"."""
+    from covsight.core.api import (
+        FlagsT, HistoryNodeKind, ScopeTypeT, SourceInfo, SourceT, TestStatusT as Status)
+    from covsight.core.mem.mem_ucis import MemUCIS
+    from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
+    from covsight.core.ncdb.ncdb_writer import NcdbWriter
+    from covsight.core.ncdb.waivers import WaiverSet
+
+    mem = MemUCIS()
+    for name, status in (("t_pass", Status.OK), ("t_fail", Status.ERROR)):
+        mem.createHistoryNode(None, name, name, HistoryNodeKind.TEST).setTestStatus(status)
+    src = SourceInfo(mem.createFileHandle("dut.sv", "."), 1, 0)
+    du = mem.createScope("work.dut", src, 1, SourceT.SV, ScopeTypeT.DU_MODULE,
+                         FlagsT.INST_ONCE | FlagsT.SCOPE_UNDER_DU)
+    top = mem.createInstance("top", src, 1, SourceT.SV, ScopeTypeT.INSTANCE, du,
+                             FlagsT.INST_ONCE)
+    cp = top.createCovergroup("cg", src, 1, SourceT.SV).createCoverpoint(
+        "cp", src, 1, SourceT.SV)
+    cp.createBin("hit", src, 1, 1, "0")
+    cp.createBin("miss", src, 1, 0, "1")
+    db = tmp_path / "covered.cdb"
+    NcdbWriter().write(mem, str(db))
+    plan = tmp_path / "covered.json"
+    plan.write_text(json.dumps(COVERED_PLAN))
+
+    def closure(*args, embedded=(), waivers=None):
+        if embedded:
+            ncdb = NcdbUCIS(str(db))
+            ncdb.setWaivers(WaiverSet.from_dict({"waivers": list(embedded)}))
+            NcdbWriter().write(ncdb, str(db))
+        if waivers is not None:
+            path = tmp_path / "waivers.json"
+            path.write_text(waivers if isinstance(waivers, str)
+                            else json.dumps({"waivers": waivers}))
+            args += ("--waivers", str(path))
+        return run("closure", str(db), "--testplan", str(plan), *args)
+    return closure
+
+
+class TestClosureVerdicts:
+    def rows(self, r):
+        return {t["name"]: t for t in json.loads(r.stdout)["testpoints"]}
+
+    def test_states_and_reasons(self, covered):
+        r = covered("-of", "json")
+        assert (r.returncode, r.stderr) == (0, "")
+        rows = self.rows(r)
+        assert {n: t["status"] for n, t in rows.items()} == {
+            "closed": "closed", "waivable": "open", "tests_only": "tests_only",
+            "must_fail": "must_fail", "deferred": "deferred", "na": "na",
+            "failing": "failing", "fixed": "failing", "not_run": "not_run",
+            "unknown": "error", "no_test": "no_test"}
+        assert rows["fixed"]["reason"] == "must fail but passed: t_pass"
+        assert rows["not_run"]["reason"] == "not run: t_absent"
+        assert rows["deferred"]["reason"] == "next year"
+        assert "cg_typo" in rows["unknown"]["reason"]
+        assert rows["waivable"]["reason"] == "1 of 2 bins not hit: cg.cp.miss"
+        data = json.loads(r.stdout)
+        assert (data["total"], data["total_closed"], data["total_na"]) == (11, 2, 1)
+        assert data["by_stage"] == {"V1": {"closed": 2, "total": 5, "pct": 40.0},
+                                    "V2": {"closed": 0, "total": 5, "pct": 0.0}}
+
+    def test_text_lists_every_blocking_row_and_every_exception(self, covered):
+        r = covered("--stage", "V2")
+        assert r.returncode == 1
+        report, gate = r.stdout.split("Blocking testpoints (6):\n")
+        for name in BLOCKING:
+            assert f"] {name}  " in gate
+        assert "deferred: next year" in gate
+        assert "must_fail: failed as expected: t_fail" in gate
+        assert len(r.stderr.splitlines()) == 1
+
+    def test_waivers_file_opens_the_gate(self, covered):
+        assert covered("--stage", "V1").returncode == 1
+        r = covered("--stage", "V1", waivers=[waiver("W1", "miss")])
+        assert r.returncode == 0, r.stderr
+        assert "50.0% (1 of 2 bins hit)" in r.stdout
+        assert "100.0% (1 of 1) without 1 waived and 0 infeasible bins" in r.stdout
+        assert "W1  applied" in r.stdout and "why W1" in r.stdout
+
+    def test_embedded_waivers_apply_until_replaced(self, covered):
+        embedded = [waiver("W1", "miss", kind="infeasible")]
+        r = covered("-of", "json", embedded=embedded)
+        assert self.rows(r)["waivable"]["status"] == "closed"
+        assert json.loads(r.stdout)["score"]["infeasible"] == 1
+        r = covered("-of", "json", waivers=[])
+        assert self.rows(r)["waivable"]["status"] == "open"
+        assert json.loads(r.stdout)["waivers"] == []
+
+    def test_waivers_that_do_nothing_are_listed(self, covered):
+        r = covered(waivers=[waiver("W-hit", "hit"), waiver("W-none", "nope"),
+                             waiver("W-old", "miss", expires_at="2020-01-01T00:00:00"),
+                             waiver("W-off", "miss", status="revoked")])
+        assert r.returncode == 0, r.stderr
+        for text in ("W-hit  stale", "W-none  unmatched", "W-old  expired", "W-off  revoked"):
+            assert text in r.stdout
+        assert "waivable    open" in r.stdout
+
+    @pytest.mark.parametrize("text, error", [
+        ("{", "which is JSON"),
+        ("[]", 'no "waivers" list'),
+        ('{"waiver": []}', 'no "waivers" list'),
+        ('{"waivers": [{"id": "W1", "scope": "cg"}]}', 'waiver 1 has no "scope_pattern"'),
+        ('{"waivers": [{"id": "W1", "scope_pattern": "a", "kind": "x"}]}', "unknown kind"),
+    ])
+    def test_bad_waivers_file(self, covered, tmp_path, text, error):
+        out = tmp_path / "out.txt"
+        r = covered("-o", str(out), waivers=text)
+        assert (r.returncode, r.stdout) == (1, "")
+        assert "waivers.json: " in r.stderr and error in r.stderr
+        assert r.stderr.count("\n") == 1
+        assert not out.exists()
+
+    def test_limit_and_match_change_only_the_list(self, covered):
+        full = json.loads(covered("--stage", "V2", "-of", "json").stdout)
+        r = covered("--stage", "V2", "-of", "json", "--match", "not_*", "--limit", "1")
+        assert r.returncode == 1
+        cut = json.loads(r.stdout)
+        assert [t["name"] for t in cut.pop("testpoints")] == ["not_run"]
+        assert cut.pop("list_counts") == {
+            "testpoints": {"shown": 1, "matched": 1, "total": 11}}
+        del full["testpoints"]
+        assert cut == full
+        assert "1 of 11 testpoints shown" in covered("--limit", "1").stdout
+
+    def test_show_coverage_lists_the_bins(self, covered):
+        r = covered("--show-coverage", "--match", "waivable", waivers=[
+            waiver("W1", "miss"), waiver("W2", "hit")])
+        assert r.returncode == 0, r.stderr
+        lines = [l.strip() for l in r.stdout.splitlines() if "↳" in l]
+        assert lines == ["↳ cg.cp.hit  hit  (1 of 1, waiver W2 is stale)",
+                         "↳ cg.cp.miss  waived by W1  (0 of 1)"]
 
 
 @pytest.mark.parametrize("command", ["closure", "export-junit", "export"])
