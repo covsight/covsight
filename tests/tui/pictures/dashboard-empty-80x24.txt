@@ -1,4 +1,4 @@
- Dashboard: empty.cdb       1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Dashboard: empty.cdb   1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 No covergroups and no code coverage; 0 tests
  Coverage  Covered  Total  Kind
 

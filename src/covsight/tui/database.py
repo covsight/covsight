@@ -42,12 +42,13 @@ class Database:
         return os.path.basename(self.path) or self.path
 
     def query(self, name: str, match: Optional[str] = None,
-              flags: Sequence[str] = ()) -> Dict[str, Any]:
+              flags: Sequence[str] = (), states: Sequence[str] = ()) -> Dict[str, Any]:
         """What ``covsight show <name> --<flag> --match <match>`` prints as JSON.
 
         "closure" is ``covsight testplan closure``, and needs a plan.
+        ``states`` are its ``--filter-status`` options.
         """
-        key = (name, *flags)
+        key = (name, *flags, *("filter-status=" + s for s in states))
         if key not in self._results:
             query = getattr(queries, name.replace("-", "_"))
             args = {"compare": (self.baseline, self.db),
@@ -55,23 +56,27 @@ class Database:
             options = {f: True for f in flags}
             if name in _WITH_WAIVERS:
                 options["waivers"] = self.waivers
+            if states:
+                options["states"] = states
             self._results[key] = query(*args, **options)
         return queries.select(name, self._results[key], match=match)
 
     def command(self, name: str, match: Optional[str] = None,
-                flags: Sequence[str] = ()) -> str:
-        """The command that prints the data of ``query(name, match, flags)``."""
+                flags: Sequence[str] = (), states: Sequence[str] = ()) -> str:
+        """The command that prints the data of ``query`` with the same arguments."""
         paths = [self.path]
         if name == "compare":
             paths.insert(0, self.baseline_path or "BASELINE")
         words = ["covsight", "testplan" if name == "closure" else "show", name, *paths]
         words += ["--" + f for f in flags]
         if name == "closure":  # it has no --input-format
-            words += _option("--testplan", self.plan_path)
+            words += _option("--testplan", self.plan_path or ("" if self.plan else "PLAN"))
         elif self.input_format:
             words += ["--input-format", self.input_format]
         if name in _WITH_WAIVERS:
             words += _option("--waivers", self.waivers_path)
+        for s in states:
+            words += ["--filter-status", s]
         if match is not None:
             words += _option("--match", match) or ["--match", ""]
         return shlex.join(words)

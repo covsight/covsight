@@ -198,6 +198,7 @@ class Title(Widget):
                      Segment(" ", style),
                      Segment(k.hint, style + Style(bold=here, underline=here)),
                      Segment(" ", style)]
+        keys.pop()  # the space after the last one
         space = width - sum(len(s.text) for s in keys)
         if space < self.MIN_TEXT:
             keys, space = [], width

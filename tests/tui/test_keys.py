@@ -34,9 +34,12 @@ def test_key(entry, key):
             await pilot.press("enter")
         elif entry.place == "help":
             await pilot.press("question_mark")
+        elif entry.place == "testplan":
+            app.action_view("testplan")
         await CHECKS[entry.place, entry.action](app, pilot, key)
     # Small, so that the list, the source and the help all scroll
-    drive("regress", script, size=(80, 15), source_root=SOURCE)
+    drive("bench" if entry.place == "testplan" else "regress", script, size=(80, 15),
+          source_root=SOURCE)
 
 
 @pytest.fixture(autouse=True, scope="module")
@@ -202,6 +205,18 @@ async def _(app, pilot, key):
     # The scrollbar may follow the text
     assert any(
         line.split()[:4] == [str(place.line), "//", "line", str(place.line)] for line in lines(app))
+
+
+@checks("testplan", "next_state")
+async def _(app, pilot, key):
+    await pilot.press(key)
+    assert {t["status"] for t in app.main.view.items} == {"deferred"}
+
+
+@checks("testplan", "next_stage")
+async def _(app, pilot, key):
+    await pilot.press(key)
+    assert {t["stage"] for t in app.main.view.items} == {"V1"}
 
 
 @checks("filter", "accept")

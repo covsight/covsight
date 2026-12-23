@@ -1,4 +1,4 @@
- Bins: runs.cdb             1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Bins: runs.cdb         1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 1018 bins, 60 runs
    Hits  Goal  Runs  Bin
     587     1    57  wb_dma_env_pkg::wb_dma_coverage::cg_arb.winner_pri.p[0]

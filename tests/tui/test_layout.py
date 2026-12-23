@@ -1,11 +1,12 @@
 """What must be readable on every screen, whatever the pictures show."""
 import pytest
 
+from covsight.core.ncdb.testplan_yaml import load_testplan
 from covsight.tui.app import VIEWS, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, date_text, fit_branch, fold
-from tests.tui.support import DATABASES, drive, lines
+from tests.tui.support import DATABASES, PLAN, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
 
@@ -121,8 +122,8 @@ def test_date_text(date, expect):
 def test_command_is_shown_whole_at_80x24(name, view):
     async def script(app, pilot):
         old = "pss1.cdb " if view == "diff" else ""
-        assert "$ covsight show %s %s%s.cdb" % (
-            VIEWS[view].query_name, old, name) in "\n".join(lines(app))
+        assert "$ covsight %s %s %s%s.cdb" % (
+            "testplan" if view == "testplan" else "show", VIEWS[view].query_name, old, name) in "\n".join(lines(app))
     drive(name, script, view=view, baseline="pss1")
 
 
@@ -261,6 +262,53 @@ def test_the_diff_without_a_baseline_says_how_to_give_one():
             await pilot.press(*keys)
             assert "start the viewer with --baseline" in "\n".join(lines(app))
     drive("pss2", script, view="diff")
+
+
+def test_the_testplan_view_without_a_plan_says_how_to_give_one():
+    async def script(app, pilot):
+        for keys in ([], ["s", "t"], ["slash", "x", "enter"], ["down", "escape"]):
+            await pilot.press(*keys)
+            text = "".join(lines(app))
+            assert "No testplan to check" in text and "closed:" not in text
+            assert "--testplan PLAN" in text and "covsight testplan import" in text
+    drive("regress", script, view="testplan")
+
+
+def test_a_plan_without_testpoints_does_not_look_closed():
+    """R-001: any JSON object loads as a plan, and then nothing was checked."""
+    async def script(app, pilot):
+        app.main.view.data.plan = load_testplan(str(PLAN / "bench-expect.json"))
+        for keys in ("8", "s", "t", "escape"):
+            await pilot.press(keys)
+            text = "\n".join(lines(app))
+            assert "This testplan has no testpoints" in text and "Nothing is checked" in text
+            assert "PASSED" not in text and "100" not in text and " closed" not in text
+    drive("bench", script)
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+def test_the_state_of_a_testpoint_is_never_squeezed(size):
+    async def script(app, pilot):
+        for i in (0, 3, 6):
+            app.main.view.table.move_to(i)
+            await pilot.pause()
+            t = app.main.view.selected
+            state = t["status"].replace("_", " ")
+            assert any(line.split()[:1] == [t["stage"]] and " %s " % state in line
+                       and t["name"] in line for line in lines(app))
+    drive("bench", script, size=size, view="testplan")
+
+
+def test_a_long_testpoint_name_leaves_room_for_the_reason():
+    async def script(app, pilot):
+        view, name = app.main.view, "uart_" + "very_" * 10 + "long"
+        view.items[0] = {**view.items[0], "name": name}
+        view.table.set_rows([view.cells(t) for t in view.items])
+        view._show_detail()
+        await pilot.pause()
+        assert "…  3 tests passed, 127 bins hit" in "\n".join(lines(app))
+        assert name in lines(app)
+    drive("bench", script, view="testplan")
 
 
 @pytest.mark.parametrize("name,text", [

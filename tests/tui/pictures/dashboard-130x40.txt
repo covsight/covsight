@@ -1,4 +1,4 @@
- Dashboard: regress.cdb                                                       1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Dashboard: regress.cdb                                                   1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 Overall 67.87%, the mean of the covergroups; 60 tests
  Coverage  Covered  Total  Kind
    67.87%                  Covergroups      █████████████████████████████████░░░░░░░░░░░░░░░░░

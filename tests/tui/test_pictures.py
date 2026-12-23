@@ -58,6 +58,9 @@ SCENES = {
     "diff-filter": ("pss2", ["slash", *"sz_c", "enter"]),
     "diff-other-design": ("uvm", []),
     "diff-no-baseline": ("pss2", []),
+    "testplan": ("bench", ["end"]),
+    "testplan-filter": ("bench", ["s", "s", "t", "t"]),
+    "testplan-no-plan": ("regress", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }

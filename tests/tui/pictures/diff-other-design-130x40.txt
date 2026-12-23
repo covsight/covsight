@@ -1,4 +1,4 @@
- Diff: uvm.cdb                                                                1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Diff: uvm.cdb                                                            1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 36.87% -> 58.89% (+22.02); bins: 6 gained, 216 lost, 10 new
  Before   After   Change  Covergroup
       -  58.89%    added  dma_cg

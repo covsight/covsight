@@ -9,8 +9,9 @@ Everywhere
   4          Tests: the runs in the database
   5          Bins: every bin, and the runs that hit it
   6          Growth: how coverage grew from run to run
-  7          Diff: what changed since the --baseline database
-In a list                                                                     ▅▅
+  7          Diff: what changed since the --baseline database                 ▅▅
+  8          Testplan: which testpoints are closed, and why the others are not
+In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
   ↓ j        Next row
@@ -20,5 +21,4 @@ In a list                                                                     �
   Home g     First row
   End G      Last row
 In the hierarchy
-  →          Open the scope; when it is open, go to the first one in it
  q Quit  ? Help  Escape Back

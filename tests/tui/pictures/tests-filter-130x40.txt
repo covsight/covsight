@@ -1,4 +1,4 @@
- Tests: regress.cdb                                                           1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Tests: regress.cdb                                                       1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 60 tests: 60 passed, 0 failed; filter shows 11
  s1
  Status  Seed  Date        Test

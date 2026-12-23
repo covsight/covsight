@@ -9,7 +9,7 @@ the keyboard:
 
     covsight view coverage.cdb
 
-It starts with the overall coverage. Press :kbd:`1` to :kbd:`7` to change the
+It starts with the overall coverage. Press :kbd:`1` to :kbd:`8` to change the
 view, :kbd:`?` for the list of keys and :kbd:`q` to quit. The viewer never
 changes the database.
 
@@ -63,6 +63,10 @@ The Views
      - Diff
      - What changed since an older database?
      - ``show compare``
+   * - :kbd:`8`
+     - Testplan
+     - Which testpoints are closed, and why are the others not?
+     - ``testplan closure``
 
 Bins and Growth need to know which run hit which bin. When a database does not
 record that, they say so, and how to record it.
@@ -103,8 +107,28 @@ database, or those in a file:
 
 Gaps lists waived bins too. See :ref:`waivers` for the file.
 
-``--testplan`` takes a testplan file, as ``covsight testplan closure`` does. No view
-shows the testplan yet; use that command to see its closure.
+Seeing What the Testplan Still Needs
+====================================
+
+Give the testplan with ``--testplan``, then press :kbd:`8`. Without the option, the
+viewer uses the plan stored in the database, if there is one:
+
+.. code-block:: bash
+
+    covsight view coverage.cdb --testplan uart.yaml --waivers waivers.json
+
+.. literalinclude:: ../../../tests/tui/pictures/testplan-80x24.txt
+   :language: none
+
+Each testpoint has its state and the reason for it. Above the list is how many
+testpoints are in each state, and how many of all bins were hit. Below it are the
+whole reason and the gate of the testpoint's stage. :doc:`testplan` explains the states
+and the gates.
+
+:kbd:`s` lists only the testpoints in one state, and goes to the next state each time.
+:kbd:`t` does the same for the stages. :kbd:`Escape` shows all testpoints again. The
+command below the list has no option for the testpoints of one stage, so it then
+prints those of all stages, and says so.
 
 Comparing Two Databases
 =======================

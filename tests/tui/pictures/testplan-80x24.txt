@@ -1,0 +1,24 @@
+ Testplan: bench.cdb    1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
+122 testpoints: 9 deferred, 2 open, 82 closed, 19 tests only, 4 must-fail, 6 no
+test
+964 of 1018 bins hit, 94.7%
+96.6% (964 of 998) without 20 waived and 0 infeasible bins
+ Stage  State       Testpoint  Reason
+ V1     closed      MC-1       65 tests passed, 10 bins hit
+ V1     closed      MC-2       67 tests passed, 3 bins hit
+ V1     closed      MC-3       67 tests passed, 4 bins hit
+ V1     tests only  MC-4       65 tests passed; no coverage named
+ V1     closed      MC-5       65 tests passed, 16 bins hit
+ V1     tests only  MC-6       65 tests passed; no coverage named
+ V1     tests only  MC-7       65 tests passed; no coverage named
+ V3     open        RST-1      1 of 23 bins not hit: cg_reset.point.wb_sw
+ V2     deferred    CFG-1      cg_cfg: configurations CFG-B..D (M8)
+ V1     tests only  CFG-2      3 tests passed; no coverage named               ▂
+ V2     tests only  CFG-3      65 tests passed; no coverage named
+────────────────────────────────────────────────────────────────────────────────
+tests only: 65 tests passed; no coverage named
+Stage V2 gate BLOCKED by 1 of 97 rows: PAUSE-1 (8 deferred, 2 must-fail, 25 rows
+ not covered by this gate)
+$ covsight testplan closure bench.cdb --testplan bench-plan.json --waivers bench
+-waivers.json
+ q Quit  ? Help  / Filter  s State  t Stage

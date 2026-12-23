@@ -1,4 +1,4 @@
- Diff: pss2.cdb                                                               1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Growth 7 Diff
+ Diff: pss2.cdb                                                           1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
 36.87% -> 36.61% (-0.26); bins: 3 gained, 4 lost, 0 new
  Before   After  Change  Covergroup
  59.09%  58.33%   -0.76  wb_dma_regs_pkg::wb_dma_addr_c

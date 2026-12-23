@@ -1,5 +1,5 @@
 """The application: one main screen that holds the views, plus source and help."""
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from rich.text import Text
 from textual.app import App, ComposeResult
@@ -8,9 +8,10 @@ from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
 from covsight.cli.show.text_table import covergroup_name, percent, test_status
+from covsight.cli.waivers import adjusted_score
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
-from covsight.tui.text import clean, date_text
+from covsight.tui.text import clean, clean_lines, date_text, fit
 from covsight.tui.widgets import Column, Folded, Hints, RowTable, Title, bindings
 
 
@@ -85,16 +86,30 @@ class View(Vertical):
     def selected(self) -> Optional[Dict[str, Any]]:
         return self.items[self.table.cursor] if self.items else None
 
+    def arguments(self) -> Dict[str, Any]:
+        """What the view passes to the query, and so to the command it shows."""
+        return {"match": self.match, "flags": self.flags}
+
+    def command(self) -> str:
+        return self.data.command(self.query_name, **self.arguments())
+
     def load(self):
         """Run the query and show its rows."""
         self.loaded = True
-        result = self.data.query(self.query_name, self.match, self.flags)
+        result = self.data.query(self.query_name, **self.arguments())
         self.items = self.items_of(result)
-        self.query_one(".summary", Static).update(clean(self.summary(result)))
-        self.query_one(".command", Folded).update(
-            "$ " + clean(self.data.command(self.query_name, self.match, self.flags)))
+        self.query_one(".summary", Static).update(clean_lines(self.summary(result)))
+        self.query_one(".command", Folded).update("$ " + clean(self.command()))
         self.table.set_rows([self.cells(i) for i in self.items])
         self._show_detail()
+
+    def load_nothing(self, summary: str, why: str):
+        """Say that the query lacks an input, and how to give it."""
+        self.loaded = True
+        self.empty = why
+        self.query_one(".summary", Static).update(summary)
+        self.query_one(".command", Folded).update("$ " + clean(self.command()))
+        self.query_one(".detail", Folded).update(why)
 
     def _show_detail(self):
         self.query_one(".detail", Folded).update(
@@ -552,12 +567,9 @@ class DiffView(ListView):
         if self.data.baseline is not None:
             super().load()
             return
-        self.loaded = True
-        self.empty = "To see what changed, start the viewer with --baseline and an older database"
-        self.query_one(".summary", Static).update("No baseline to compare with")
-        self.query_one(".command", Folded).update(
-            "$ " + clean(self.data.command(self.query_name, self.match)))
-        self.query_one(".detail", Folded).update(self.empty)
+        self.load_nothing(
+            "No baseline to compare with",
+            "To see what changed, start the viewer with --baseline and an older database")
 
     def cells(self, c):
         change = {"unchanged": "same", "modified": "%+.2f" % (c["delta"] or 0)}
@@ -603,9 +615,132 @@ def _by_covergroup(bins: List[str], covergroups: Set[str]) -> Dict[str, List[str
     return ret
 
 
+class TestplanView(ListView):
+    """The verdict on each testpoint of the plan, with its reason."""
+
+    # Room for the totals, and for a long reason and the gate below the rows
+    DEFAULT_CSS = """
+    TestplanView > .summary { height: auto; max-height: 25%; }
+    TestplanView > .detail { max-height: 25%; }
+    """
+    BINDINGS = bindings("testplan")
+
+    title = "Testplan"
+    query_name = "closure"
+    list_name = "testpoints"
+    hints = "testplan"
+    detail_keep = "start"
+    columns = (Column("Stage"), Column("State"), Column("Testpoint"), Column("Reason"))
+    #: States that read badly as they are in the JSON
+    STATES = {"must_fail": "must-fail", "na": "N/A"}
+    MAX_NAME = 24  # cells in the list, so that the reason is seen; the pane has all of it
+
+    def __init__(self, data: Database, **kwargs):
+        super().__init__(data, **kwargs)
+        self.state: Optional[str] = None  # only rows in this state
+        self.stage: Optional[str] = None  # only rows of this stage; "": those without one
+
+    def arguments(self):
+        return {**super().arguments(), "states": (self.state,) if self.state else ()}
+
+    def command(self) -> str:
+        text = super().command()
+        # Its --stage is for the gate, which looks at the stages before it too
+        return text if self.stage is None else text + "  # all stages"
+
+    def load(self):
+        if self.data.plan is not None:
+            super().load()
+            return
+        self.load_nothing(
+            "No testplan to check",
+            "To see which testpoints are closed, start the viewer with --testplan PLAN, or "
+            "store the plan in the database with: covsight testplan import")
+
+    def items_of(self, result):
+        rows = super().items_of(result)
+        return rows if self.stage is None else [t for t in rows if t["stage"] == self.stage]
+
+    def state_name(self, state: str) -> str:
+        return self.STATES.get(state, state.replace("_", " "))
+
+    def cells(self, t):
+        name = clean(self.name_of(t))
+        return (t["stage"] or "-", self.state_name(t["status"]),
+                fit(name, self.MAX_NAME) if len(name) > self.MAX_NAME else name, t["reason"])
+
+    def name_of(self, t) -> str:
+        return str(t["name"])
+
+    def summary(self, result) -> str:
+        states, score = result["by_state"], result["score"]
+        self.gates = result["gates"]
+        total = sum(states.values())
+        if not total:
+            self.empty = "Nothing is checked: is this file a testplan?"
+            return "This testplan has no testpoints"
+        self.empty = "No testpoint matches the filter"
+        only = [self.state_name(self.state)] if self.state else []
+        if self.stage is not None:
+            only.append("stage " + self.stage if self.stage else "without a stage")
+        if self.match is not None:
+            only.append("name " + self.match)
+        text = ["Filter shows %d: %s" % (len(self.items), ", ".join(only))] if only else []
+        # Each state by its name: "closed" alone would hide those without coverage
+        text.append("%s: %s" % (_count(total, "testpoint"), ", ".join(
+            "%d %s" % (n, self.state_name(s)) for s, n in states.items())))
+        if score["total"]:
+            text.append("%d of %d bins hit, %.1f%%" % (
+                score["hit"], score["total"], score["percent"]))
+            if score["waived"] or score["infeasible"]:
+                text.append(adjusted_score(score))
+        return "\n".join(text)
+
+    def detail(self, t) -> str:
+        text = [self.state_name(t["status"]) + ": " + t["reason"]]
+        if t["stage"] in self.gates:
+            text.append(self.gates[t["stage"]]["message"])
+        return "\n".join(text)
+
+    def _show_detail(self):
+        super()._show_detail()
+        if self.selected is None:  # it may be the state or the stage that leaves none
+            self.query_one(".detail", Folded).update(self.empty)
+        elif len(self.name_of(self.selected)) <= self.MAX_NAME:
+            # The list shows it whole; again it would only take a row from the list
+            self.query_one(".name").display = False
+
+    def action_next_state(self):
+        if self.data.plan is not None:
+            self.state = _next(self.state, self.data.query(self.query_name)["by_state"])
+            self.load()
+
+    def action_next_stage(self):
+        if self.data.plan is not None:
+            result = self.data.query(self.query_name)
+            stages = dict.fromkeys(t["stage"] for t in result[self.list_name])
+            order = [*result["gates"], *stages]  # the gates are in the order of the stages
+            self.stage = _next(self.stage, sorted(stages, key=order.index))
+            self.load()
+
+    def action_clear_filter(self):
+        changed = self.state is not None or self.stage is not None
+        self.state = self.stage = None
+        super().action_clear_filter()
+        if changed:
+            self.load()
+
+
+def _next(value: Optional[str], values: Iterable[str]) -> Optional[str]:
+    """The one after ``value``; None stands before the first and after the last."""
+    ring = [None, *values]
+    return ring[(ring.index(value) + 1) % len(ring)]
+
+
 #: In key order. The number keys are in the key table.
 VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView,
-         "bins": BinsView, "growth": GrowthView, "diff": DiffView}
+         "bins": BinsView, "growth": GrowthView, "diff": DiffView,
+         "testplan": TestplanView}
 FIRST_VIEW = "dashboard"
 
 

@@ -25,13 +25,14 @@ PLACES: Dict[str, str] = {
     "list": "In a list",
     "tree": "In the hierarchy",
     "bins": "In a list of bins",
+    "testplan": "In the testplan",
     "filter": "While typing a filter",
     "source": "In the source window",
     "help": "In the help",
 }
 
 #: Place -> the place whose keys work there too.
-WITHIN = {"bins": "list", "tree": "list"}
+WITHIN = {"bins": "list", "tree": "list", "testplan": "list"}
 
 KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
@@ -46,9 +47,11 @@ KEYS: List[Key] = [
     Key("everywhere", ("4",), "view('tests')", "Tests: the runs in the database", "Tests"),
     Key("everywhere", ("5",), "view('bins')", "Bins: every bin, and the runs that hit it", "Bins"),
     Key("everywhere", ("6",), "view('growth')", "Growth: how coverage grew from run to run",
-        "Growth"),
+        "Grow"),
     Key("everywhere", ("7",), "view('diff')", "Diff: what changed since the --baseline database",
         "Diff"),
+    Key("everywhere", ("8",), "view('testplan')",
+        "Testplan: which testpoints are closed, and why the others are not", "Plan"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),
@@ -65,6 +68,11 @@ KEYS: List[Key] = [
     Key("tree", ("enter",), "toggle", "Open or close the scope"),
 
     Key("bins", ("enter",), "open", "Show where the selected bin is declared", "Source"),
+
+    Key("testplan", ("s",), "next_state", "Only testpoints in the next state; after the last, all",
+        "State"),
+    Key("testplan", ("t",), "next_stage", "Only testpoints of the next stage; after the last, all",
+        "Stage"),
 
     Key("filter", ("enter",), "accept", "Keep the filter and go back to the list", "Keep"),
     Key("filter", ("escape",), "cancel", "Remove the filter and go back to the list", "Remove"),

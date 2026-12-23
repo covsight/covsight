@@ -1,0 +1,40 @@
+ Testplan: regress.cdb                                                    1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
+No testplan to check
+ Stage  State  Testpoint  Reason
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+To see which testpoints are closed, start the viewer with --testplan PLAN, or store the plan in the database with: covsight testpl
+an import
+
+$ covsight testplan closure regress.cdb --testplan PLAN
+ q Quit  ? Help  / Filter  s State  t Stage

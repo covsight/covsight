@@ -10,6 +10,7 @@ Everywhere
   5          Bins: every bin, and the runs that hit it
   6          Growth: how coverage grew from run to run
   7          Diff: what changed since the --baseline database
+  8          Testplan: which testpoints are closed, and why the others are not
 In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
@@ -25,16 +26,15 @@ In the hierarchy
   Enter      Open or close the scope
 In a list of bins
   Enter      Show where the selected bin is declared
-While typing a filter
+In the testplan
+  s          Only testpoints in the next state; after the last, all
+  t          Only testpoints of the next stage; after the last, all
+While typing a filter                                                                                                           ▂▂
   Enter      Keep the filter and go back to the list
   Escape     Remove the filter and go back to the list
 In the source window
   Escape     Back to the list
   n          Next place, when a bin is declared in several
   ↓ j        Next line
-  ↑ k        Previous line                                                                                                      ▃▃
-  PgDn       One page down
-  PgUp       One page up
-  Home g     First line
-  End G      Last line
+  ↑ k        Previous line
  q Quit  ? Help  Escape Back

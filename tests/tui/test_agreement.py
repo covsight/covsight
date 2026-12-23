@@ -8,13 +8,14 @@ import time
 
 import pytest
 
-from tests.tui.support import DATABASES, PLANS, database, drive, lines, path_of
+from tests.tui.support import DATABASES, PLAN, PLANS, database, drive, lines, path_of
 from covsight.tui.app import VIEWS, ListView
 from covsight.tui.database import Database
 
-#: The hierarchy is a tree and the diff needs two databases; they have tests of their own
+#: The hierarchy is a tree, the diff needs two databases and the testplan a plan;
+#: they have tests of their own
 LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)
-         and n not in ("hierarchy", "diff")]
+         and n not in ("hierarchy", "diff", "testplan")]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
            "runs": "cg_arb", "bench": "cg_stop"}
@@ -25,7 +26,7 @@ TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing",
 
 def cli_json(command, *names):
     """Run the command as the view shows it, on the databases' real paths."""
-    words = shlex.split(command)
+    words = shlex.split(command, comments=True)
     assert words[0] == "covsight"
     paths = {name + ".cdb": path_of(name) for name in names}
     paths.update((p.name, str(p)) for name in names for p in PLANS.get(name, ()))
@@ -107,6 +108,84 @@ def test_the_diff_equals_the_json_of_the_command_shown(old, new, match):
             assert "%d gained, %d lost, %d new" % tuple(changes[k + "_count"] for k in (
                 "newly_covered", "lost_coverage", "new_bins")) in lines(app)[1]
     drive(new, script, view="diff", baseline=old)
+
+
+STATE_NAMES = {"tests_only": "tests only", "must_fail": "must-fail", "not_run": "not run",
+               "no_test": "no test", "na": "N/A"}
+
+
+def check_testplan(app, stage=None):
+    """The rows on screen are those of the command shown, of ``stage`` if given."""
+    view = app.main.view
+    expect = cli_json(view.command(), "bench")
+    rows = [t for t in expect["testpoints"] if stage in (None, t["stage"])]
+    assert view.items == rows
+    assert [list(r) for r in view.table.rows] == [
+        [t["stage"], STATE_NAMES.get(t["status"], t["status"]), t["name"], t["reason"]]
+        for t in rows]
+    return expect
+
+
+def test_the_testplan_equals_the_json_of_the_command_shown():
+    async def script(app, pilot):
+        expect = check_testplan(app)
+        verdicts = json.loads((PLAN / "bench-expect.json").read_text())
+        assert {t["name"]: t["status"] for t in app.main.view.items} == verdicts
+        assert len(verdicts) == 122
+        head = " ".join(lines(app)[1:5])
+        for state, n in expect["by_state"].items():
+            assert "%d %s" % (n, STATE_NAMES.get(state, state)) in head
+        assert "964 of 1018 bins hit, 94.7%" in head
+        assert "96.6% (964 of 998) without 20 waived and 0 infeasible bins" in head
+        await pilot.press("slash", *"RF-", "enter")
+        assert {t["name"][:3] for t in check_testplan(app)["testpoints"]} == {"RF-"}
+        assert "Filter shows 11: name RF-" in lines(app)[1]
+    drive("bench", script, view="testplan")
+
+
+def test_the_state_and_stage_filters_of_the_testplan():
+    async def script(app, pilot):
+        view = app.main.view
+        everything = check_testplan(app)
+        for state in everything["by_state"]:
+            await pilot.press("s")
+            assert view.state == state and "--filter-status " + state in view.command()
+            check_testplan(app)
+            assert len(view.items) == everything["by_state"][state]
+        await pilot.press("s")
+        assert view.state is None and len(view.items) == 122
+        for stage in ("V1", "V2", "V3"):
+            await pilot.press("t")
+            check_testplan(app, stage)
+            assert len(view.items) == everything["by_stage"][stage]["total"]
+            # The command has no such filter, and the screen says so
+            assert "stage " + stage in lines(app)[1] and "# all stages" in "\n".join(lines(app))
+        await pilot.press("t")
+        assert view.stage is None and len(view.items) == 122
+        await pilot.press("s", "s", "t", "t", "slash", *"pause", "enter")
+        check_testplan(app, "V2")
+        assert [t["name"] for t in view.items] == ["PAUSE-1"]
+        assert lines(app)[1] == "Filter shows 1: open, stage V2, name pause"
+        await pilot.press("t")
+        assert not view.items and "No testpoint matches" in "\n".join(lines(app))
+        await pilot.press("escape")
+        assert len(view.items) == 122 and "Filter" not in "\n".join(lines(app)[1:5])
+    drive("bench", script, view="testplan")
+
+
+def test_each_testpoint_shows_its_whole_reason_and_its_gate():
+    """R-002: an exception is not shown without its reason."""
+    async def script(app, pilot):
+        view = app.main.view
+        gates = cli_json(view.command(), "bench")["gates"]
+        for i, t in enumerate(view.items):
+            view.table.move_to(i)
+            await pilot.pause()
+            text = "".join(lines(app)).replace(" ", "")  # a line may end at a space
+            for part in ("%s: %s" % (STATE_NAMES.get(t["status"], t["status"]), t["reason"]),
+                         gates[t["stage"]]["message"]):
+                assert part.replace(" ", "") in text
+    drive("bench", script, view="testplan")
 
 
 def tree_rows(nodes, depth=0):
