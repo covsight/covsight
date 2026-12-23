@@ -96,6 +96,7 @@ def pairs(a, b, names=None, pss_space=None) -> Dict[str, Any]:
 
     for key, side, rest in zip(("a", "b"), sides, matched.rest):
         side["unpaired_covergroups"] = len(rest)
+        side["unpaired_bins_in_pairs"] = len(bins["unpaired_" + key])
         side["unpaired_bins"] = (len(bins["unpaired_" + key])
                                  + sum(r["bins"] for r in lone if r["side"] == key))
     result = {"a": sides[0], "b": sides[1]}

@@ -16,6 +16,7 @@ _SHOW_IMPLS = {
     "hierarchy": ("covsight.cli.show.show_hierarchy", "ShowHierarchy"),
     "metrics": ("covsight.cli.show.show_metrics", "ShowMetrics"),
     "compare": ("covsight.cli.show.show_compare", "ShowCompare"),
+    "pairs": ("covsight.cli.show.show_pairs", "ShowPairs"),
     "hotspots": ("covsight.cli.show.show_hotspots", "ShowHotspots"),
     "code-coverage": ("covsight.cli.show.show_code_coverage", "ShowCodeCoverage"),
     "assertions": ("covsight.cli.show.show_assertions", "ShowAssertions"),
@@ -148,6 +149,28 @@ def register(subparsers):
     _add_list_options(compare)
     compare.add_argument("db", help="Path to the baseline coverage database")
     compare.add_argument("compare_db", help="Path to the comparison database")
+
+    pairs = show_sub.add_parser(
+        "pairs", help="Put two databases that measure the same things side by side",
+        description="What A and B hit in the covergroups that both have. Covergroups pair by "
+                    "the last part of their type name; coverpoints, crosses and bins by name.")
+    pairs.add_argument("--out", "-o", help="Output location")
+    pairs.add_argument("--input-format", "-if",
+                       help="Format of both databases (default: detected for each)")
+    _add_format_option(pairs)
+    pairs.add_argument("--names", default=None, metavar="FILE",
+                       help="YAML or JSON file that pairs what A and B name differently")
+    pairs.add_argument("--list", action="append", default=None, metavar="NAME",
+                       choices=["both", "only_a", "only_b", "neither", "infeasible",
+                                "unpaired_a", "unpaired_b", "unpaired_covergroups", "all"],
+                       help="List these bins or covergroups in the text output too: both, "
+                            "only_a, only_b, neither, infeasible (always listed), unpaired_a, "
+                            "unpaired_b, unpaired_covergroups or all; may be repeated. "
+                            "JSON has every list")
+    _add_list_options(pairs)
+    add_pss_space_option(pairs)
+    pairs.add_argument("db", metavar="A", help="Path to a coverage database")
+    pairs.add_argument("db_b", metavar="B", help="Path to the database to put beside it")
 
     hotspots = show_sub.add_parser("hotspots", help="Identify coverage hotspots")
     hotspots.add_argument("--out", "-o", help="Output location")

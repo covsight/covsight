@@ -149,6 +149,8 @@ def _make_files(cwd):
         "test1/coverage.dat": dat, "test2/coverage.dat": dat, "test3/coverage.dat": dat,
         "tests/a/coverage.dat": dat, "tests/b/coverage.dat": dat,
         "pss.cdb": DATA / "pss_space" / "targeted.cdb",
+        "uvm.cdb": DATA / "pss_space" / "uvm.cdb",
+        "random.cdb": DATA / "pss_space" / "random.cdb",
         "space.json": DATA / "pss_space" / "space.json",
         "coverage.xml": DATA / "docs" / "coverage.xml",
     }
@@ -160,6 +162,9 @@ def _make_files(cwd):
     page = DOCS / "working-with-coverage" / "testplan.rst"
     (cwd / "waivers.json").write_text(
         next(b.text for b in blocks(page) if b.language == "json" and '"waivers"' in b.text))
+    page = DOCS / "working-with-coverage" / "comparing.rst"
+    (cwd / "names.yaml").write_text(
+        next(b.text for b in blocks(page) if b.text.startswith("# names.yaml")))
     # JSON is valid Hjson
     (cwd / "uart.hjson").write_text(json.dumps(yaml.safe_load(plan)), encoding="utf-8")
 

@@ -1,0 +1,928 @@
+{
+ "a": {
+  "database": "random.cdb",
+  "runs": 6,
+  "runs_not_passed": 0,
+  "covergroups": 2,
+  "bins": 85,
+  "unpaired_covergroups": 0,
+  "unpaired_bins_in_pairs": 0,
+  "unpaired_bins": 0
+ },
+ "b": {
+  "database": "targeted.cdb",
+  "runs": 6,
+  "runs_not_passed": 0,
+  "covergroups": 2,
+  "bins": 85,
+  "unpaired_covergroups": 0,
+  "unpaired_bins_in_pairs": 0,
+  "unpaired_bins": 0
+ },
+ "pss_space": {
+  "file": "space.json",
+  "plan_hash": "a23d7d21666a51a6d39ff25ae53bc10714ea227a9871263edf354279c83e27ea",
+  "contradictions": [],
+  "notes": [],
+  "goals": 85,
+  "goals_in_databases": 85,
+  "infeasible": 3,
+  "infeasible_in_databases": 3,
+  "not_in_databases": []
+ },
+ "pairs": [
+  {
+   "covergroup": "cg_stop",
+   "a": {
+    "covergroup": "stop_a::cg_stop"
+   },
+   "b": {
+    "covergroup": "stop_a::cg_stop"
+   },
+   "paired": 41,
+   "hit_a": 32,
+   "hit_b": 36,
+   "both": 27,
+   "only_a": 5,
+   "only_b": 9,
+   "neither": 0,
+   "infeasible": 0,
+   "unpaired_a": 0,
+   "unpaired_b": 0
+  },
+  {
+   "covergroup": "cg_xfer",
+   "a": {
+    "covergroup": "xfer_a::cg_xfer"
+   },
+   "b": {
+    "covergroup": "xfer_a::cg_xfer"
+   },
+   "paired": 44,
+   "hit_a": 19,
+   "hit_b": 39,
+   "both": 19,
+   "only_a": 0,
+   "only_b": 20,
+   "neither": 2,
+   "infeasible": 3,
+   "unpaired_a": 0,
+   "unpaired_b": 0
+  }
+ ],
+ "ambiguous": [],
+ "unpaired_covergroups": [],
+ "bins": {
+  "both": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "first_word",
+    "hits_a": 3,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "mid_chunk",
+    "hits_a": 2,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "last_word",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "between",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "in_fetch",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "before_first",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "idle",
+    "hits_a": 3,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "mode",
+    "bin": "sw",
+    "hits_a": 7,
+    "goal_a": 1,
+    "hits_b": 6,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "mode",
+    "bin": "hs",
+    "hits_a": 5,
+    "goal_a": 1,
+    "hits_b": 10,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "ars_cp",
+    "bin": "off",
+    "hits_a": 5,
+    "goal_a": 1,
+    "hits_b": 8,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "ars_cp",
+    "bin": "on",
+    "hits_a": 7,
+    "goal_a": 1,
+    "hits_b": 8,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "tgt",
+    "bin": "own",
+    "hits_a": 5,
+    "goal_a": 1,
+    "hits_b": 9,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "tgt",
+    "bin": "target_other_running",
+    "hits_a": 7,
+    "goal_a": 1,
+    "hits_b": 7,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<first_word,sw>",
+    "cross": true,
+    "hits_a": 2,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<first_word,hs>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<mid_chunk,hs>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<in_fetch,hs>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<before_first,hs>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<idle,sw>",
+    "cross": true,
+    "hits_a": 2,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<idle,hs>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<first_word,off>",
+    "cross": true,
+    "hits_a": 2,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<first_word,on>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<mid_chunk,on>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<between,off>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<in_fetch,off>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<before_first,on>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<idle,on>",
+    "cross": true,
+    "hits_a": 3,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "ch",
+    "bin": "c[0]",
+    "hits_a": 7,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "ch",
+    "bin": "c[1]",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 5,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "ch",
+    "bin": "c[2]",
+    "hits_a": 8,
+    "goal_a": 1,
+    "hits_b": 4,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "ch",
+    "bin": "c[3]",
+    "hits_a": 8,
+    "goal_a": 1,
+    "hits_b": 5,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode",
+    "bin": "sw",
+    "hits_a": 12,
+    "goal_a": 1,
+    "hits_b": 8,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode",
+    "bin": "hs",
+    "hits_a": 12,
+    "goal_a": 1,
+    "hits_b": 8,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src",
+    "bin": "fix",
+    "hits_a": 15,
+    "goal_a": 1,
+    "hits_b": 6,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src",
+    "bin": "inc",
+    "hits_a": 9,
+    "goal_a": 1,
+    "hits_b": 10,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "w2_15",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "w16_64",
+    "hits_a": 14,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "w256_4094",
+    "hits_a": 9,
+    "goal_a": 1,
+    "hits_b": 5,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "chk_sz",
+    "bin": "w2_15",
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "chk_sz",
+    "bin": "w16_510",
+    "hits_a": 23,
+    "goal_a": 1,
+    "hits_b": 9,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w2_15>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w16_64>",
+    "cross": true,
+    "hits_a": 14,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,w256_4094>",
+    "cross": true,
+    "hits_a": 9,
+    "goal_a": 1,
+    "hits_b": 5,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<sw,w16_510>",
+    "cross": true,
+    "hits_a": 12,
+    "goal_a": 1,
+    "hits_b": 4,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<hs,w2_15>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<hs,w16_510>",
+    "cross": true,
+    "hits_a": 11,
+    "goal_a": 1,
+    "hits_b": 5,
+    "goal_b": 1
+   }
+  ],
+  "only_a": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<mid_chunk,sw>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<last_word,sw>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<between,sw>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<mid_chunk,off>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<last_word,on>",
+    "cross": true,
+    "hits_a": 1,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   }
+  ],
+  "only_b": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<last_word,hs>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<between,hs>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<in_fetch,sw>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<before_first,sw>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<last_word,off>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<between,on>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<in_fetch,on>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<before_first,off>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_ars",
+    "bin": "<idle,off>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "zero",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "one",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "w65_255",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "tot_sz",
+    "bin": "max",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "chk_sz",
+    "bin": "zero",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "chk_sz",
+    "bin": "one",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "chk_sz",
+    "bin": "max",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,zero>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 2,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,one>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,zero>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,one>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,w16_64>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,w65_255>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,max>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<sw,zero>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<sw,one>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<sw,w2_15>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<sw,max>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<hs,zero>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<hs,one>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   }
+  ],
+  "neither": [
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<inc,w2_15>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "mode_x_chk",
+    "bin": "<hs,max>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   }
+  ],
+  "infeasible": [
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w65_255>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1,
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ]
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w256_4094>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1,
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ]
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,max>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1,
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ]
+   }
+  ],
+  "unpaired_a": [],
+  "unpaired_b": []
+ },
+ "notes": []
+}

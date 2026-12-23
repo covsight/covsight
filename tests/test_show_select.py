@@ -7,7 +7,8 @@ import pytest
 from covsight.analysis import queries
 from covsight.analysis.queries.select import LISTS, name_matcher, select
 from covsight.cli.cmd_show import _SHOW_IMPLS
-from tests.test_show_snapshots import DATA, databases, run_cli  # noqa: F401 (fixture)
+from tests.test_show_snapshots import (  # noqa: F401 (fixture)
+    DATA, TWO_DATABASES, databases, run_cli)
 
 REGRESS = os.path.join(DATA, "regress.cdb")
 
@@ -42,8 +43,8 @@ def test_every_command_with_a_list_is_covered():
 @pytest.mark.parametrize("command", sorted(set(LISTS) - {"closure"}))
 @pytest.mark.parametrize("db", ["regress", "cov_top"])
 def test_limit_counts_what_it_leaves_out(command, db, databases, capsys):  # noqa: F811
-    paths = [databases[db]] * (2 if command == "compare" else 1)
-    if command == "compare" and db == "regress":
+    paths = [databases[db]] * (2 if command in TWO_DATABASES else 1)
+    if command in TWO_DATABASES and db == "regress":
         paths[0] = databases["pss1"]
     big = json.loads(show(capsys, command, "-of", "json", "-l", "1000000", *paths))
     cut = json.loads(show(capsys, command, "-of", "json", "-l", "1", *paths))
@@ -65,6 +66,8 @@ def test_limit_counts_what_it_leaves_out(command, db, databases, capsys):  # noq
         assert big == json.loads(show(capsys, command, "-of", "json", *paths))
     # Text output works on short and empty lists, and gives the counts too.
     for opt in (["-l", "1"], ["-m", "no such name"]):
+        if command == "pairs":  # counts only the lists that it prints
+            opt = [*opt, "--list", "all"]
         text = show(capsys, command, "-of", "text", *opt, *paths)
         for path, n in cut["list_counts"].items():
             assert "\n%s: " % path in text

@@ -1,0 +1,3 @@
+# uvm.cdb against the PSS runs: "target" is a keyword in PSS
+coverpoints:
+  - {covergroup: cg_stop, a: target, b: tgt}

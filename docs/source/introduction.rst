@@ -70,6 +70,8 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
        - Statistical analysis
      * - ``show compare``
        - Regression detection against a baseline
+     * - ``show pairs``
+       - What two regressions that measure the same things each hit
      * - ``show code-coverage``
        - Code coverage per kind, instance and file; export to Cobertura or LCOV
      * - ``show source``

@@ -15,7 +15,7 @@ def open_db(name):
         os.path.join(DATA, name + ".cdb"))
 
 
-@pytest.mark.parametrize("name", [n for n in queries.__all__ if n not in ("closure", "compare", "select")])
+@pytest.mark.parametrize("name", [n for n in queries.__all__ if n not in ("closure", "compare", "pairs", "select")])
 def test_query_returns_json_data_and_prints_nothing(name, capsys):
     db = open_db("pss1")
     try:

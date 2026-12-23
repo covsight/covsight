@@ -24,6 +24,8 @@ COMMANDS = ["summary", "gaps", "covergroups", "bins", "tests", "hierarchy",
             "metrics", "hotspots", "code-coverage", "assertions", "toggle",
             "source", "runs"]
 
+TWO_DATABASES = ("compare", "pairs")
+
 # name -> (command, options, databases)
 CASES = {f"{db}.{cmd}": (cmd, [], [db])
          for db in ("regress", "pss1", "cov_top") for cmd in COMMANDS}
@@ -52,6 +54,14 @@ CASES.update({
     "regress.bins-tests": ("bins", ["--tests", "--limit", "1"], ["regress"]),
     **{f"{db}.{cmd}-pss-space": (cmd, ["--pss-space", os.path.join(PSS, "space.json")], [db])
        for db in ("targeted", "random") for cmd in ("summary", "gaps", "bins")},
+    "random-targeted.pairs": ("pairs", ["--pss-space", os.path.join(PSS, "space.json")],
+                              ["random", "targeted"]),
+    "uvm-targeted.pairs-limit": (
+        "pairs", ["--pss-space", os.path.join(PSS, "space.json"),
+                  "--names", os.path.join(PSS, "names.yaml"), "--limit", "2"],
+        ["uvm", "targeted"]),
+    "uvm-targeted.pairs-match": ("pairs", ["--names", os.path.join(PSS, "names.yaml"),
+                                           "--match", "tgt"], ["uvm", "targeted"]),
     "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 
@@ -70,7 +80,7 @@ def databases(tmp_path_factory):
     cov_top = str(tmp_path_factory.mktemp("show") / "cov_top.cdb")
     run_cli("convert", "--out", cov_top, os.path.join(VLTCOV, "cov_top.dat"))
     dbs = {n: os.path.join(DATA, n + ".cdb") for n in ("regress", "pss1", "pss2", "runs")}
-    dbs.update((n, os.path.join(PSS, n + ".cdb")) for n in ("targeted", "random"))
+    dbs.update((n, os.path.join(PSS, n + ".cdb")) for n in ("targeted", "random", "uvm"))
     dbs["cov_top"] = cov_top
     return dbs
 

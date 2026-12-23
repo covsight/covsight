@@ -11,6 +11,7 @@ _ITEM = ("covergroup", "coverpoint", "bin")
 # The lists that a query has besides with a PSS export. Its contradictions are not here:
 # they are always listed, every one.
 _PSS_SPACE = {"pss_space.infeasible_bins": _ITEM, "pss_space.not_in_database": ()}
+_PSS_SPACE_OF = {"pairs": {"pss_space.not_in_databases": ()}}  # where they differ
 
 # query -> {list, as a dotted path: the fields that make up a row's name}.
 # No fields: the row is a plain string, and is its own name.
@@ -32,6 +33,12 @@ LISTS: Dict[str, Dict[str, Tuple[str, ...]]] = {
         "hotspots.low_coverage_covergroups": _ITEM[:1],
         "hotspots.incomplete_coverpoints": _ITEM[:2],
         "hotspots.high_value_targets": _ITEM[:2],
+    },
+    "pairs": {
+        "pairs": ("covergroup",),
+        "unpaired_covergroups": ("covergroup",),
+        **{f"bins.{state}": _ITEM for state in (
+            "both", "only_a", "only_b", "neither", "infeasible", "unpaired_a", "unpaired_b")},
     },
     "runs": {"runs": ("name",), "runs_without_hits": ("name",)},
     "source": {"files": ("file",)},
@@ -58,7 +65,7 @@ def select(query: str, data: Dict[str, Any], limit: Optional[int] = None,
     ok = name_matcher(match)
     data = dict(data)
     counts = {}
-    lists = {**LISTS[query], **(_PSS_SPACE if "pss_space" in data else {})}
+    lists = {**LISTS[query], **(_PSS_SPACE_OF.get(query, _PSS_SPACE) if "pss_space" in data else {})}
     for path, fields in lists.items():
         *parents, key = path.split(".")
         holder = data
@@ -69,7 +76,7 @@ def select(query: str, data: Dict[str, Any], limit: Optional[int] = None,
         if query == "hierarchy":
             holder[key], counts[path] = _prune(rows, ok, limit)
             continue
-        kept = [r for r in rows if ok(_name(r, fields))]
+        kept = [r for r in rows if any(map(ok, _names(r, fields)))]
         holder[key] = kept[:limit]
         counts[path] = _counts(len(holder[key]), len(kept), len(rows))
     data["list_counts"] = counts
@@ -105,6 +112,16 @@ def _name(row, fields: Tuple[str, ...]) -> str:
     if fields[0] in ("covergroup", "name") and row.get("instance"):
         name = "%s.%s" % (row["instance"], name)
     return name
+
+
+def _names(row, fields: Tuple[str, ...]) -> List[str]:
+    """Every name of a row: one of ``pairs`` may have another name in each database."""
+    names = [_name(row, fields)]
+    if fields == _ITEM and ("coverpoint_b" in row or "bin_b" in row):
+        names.append(_name({**row, **{f: row.get(f + "_b", row[f]) for f in _ITEM}}, fields))
+    elif fields == _ITEM[:1] and "a" in row and "b" in row:
+        names += [_name(row[side], fields) for side in "ab"]
+    return names
 
 
 def _counts(shown: int, matched: int, total: int) -> Dict[str, int]:

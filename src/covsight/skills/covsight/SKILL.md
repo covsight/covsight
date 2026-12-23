@@ -1,6 +1,6 @@
 ---
 name: covsight
-description: Answer questions about hardware verification coverage with the covsight command line - overall percentage, top gaps and uncovered bins, covergroups, coverpoints and crosses, tests in a regression, line/branch/toggle/assertion coverage, uncovered source lines, what changed between two runs, and whether the testpoints of a testplan are closed. Also imports Verilator coverage.dat and merges runs. Use when there is a coverage database (.cdb, .ncdb, or Verilator coverage.dat), or when asked what is not covered, where to work next, or whether coverage went up or down.
+description: Answer questions about hardware verification coverage with the covsight command line - overall percentage, top gaps and uncovered bins, covergroups, coverpoints and crosses, tests in a regression, line/branch/toggle/assertion coverage, uncovered source lines, what changed between two runs, what a random and a targeted regression each hit, and whether the testpoints of a testplan are closed. Also imports Verilator coverage.dat and merges runs. Use when there is a coverage database (.cdb, .ncdb, or Verilator coverage.dat), or when asked what is not covered, where to work next, or whether coverage went up or down.
 ---
 
 # covsight
@@ -30,6 +30,7 @@ entry, or `-of json` to process the result.
 | Which runs matter most for coverage? | `covsight show runs cov.cdb --order best -l 10` |
 | Which runs are enough to keep the coverage? | `covsight show runs cov.cdb --keep -of text` |
 | What changed between two runs? | `covsight show compare old.cdb new.cdb` |
+| What does only one of two regressions hit (random and targeted, UVM and PSS)? | `covsight show pairs uvm.cdb pss.cdb --list only_a --list only_b` |
 | What is the line and branch coverage of each file? | `covsight show code-coverage cov.cdb` |
 | Which source lines were not hit? | `covsight show source cov.cdb --uncovered -f dma.sv` |
 | Which signals did not toggle? | `covsight show toggle cov.cdb --uncovered` |
@@ -40,7 +41,7 @@ entry, or `-of json` to process the result.
 
 ## Bins that a PSS model rules out
 
-`--pss-space space.json` on `show summary`, `show gaps` and `show bins` reads the output
+`--pss-space space.json` on `show summary`, `show gaps`, `show bins` and `show pairs` reads the output
 of `pssc cov space model.pss --json` (not in a released pssc yet). Bins that the model's
 constraints make impossible get the status `infeasible` and the constraint's line.
 
@@ -48,6 +49,22 @@ constraints make impossible get the status `infeasible` and the constraint's lin
   says it cannot be. The model and the export disagree, or the bench broke a constraint.
 - Pass on `pss_space.notes`: the export may be of another model or another version.
 - `testplan closure`, `view` and `report` do not have the option and ignore the export.
+
+## Two regressions side by side
+
+`covsight show pairs uvm.cdb pss.cdb --names names.yaml --pss-space space.json` compares the
+covergroups that both databases have, paired by the last part of their type name.
+`show compare` is for an older and a newer database of one bench, and pairs none of these.
+
+- Always say what was not compared: the unpaired bins, the covergroups without a partner
+  (`--list unpaired_covergroups`) and the ambiguous names. Do not work out a percentage.
+- Give the number of runs of both sides. More hits from more runs is not a better bench.
+- `--names` pairs items with different names; `Warning: entry ...` means an entry was not
+  used. Look at `--list unpaired_a --list unpaired_b` for likely renames, and ask the user
+  before you write one: `coverpoints: [{covergroup: cg_stop, a: target, b: tgt}]`.
+  The lists `covergroups` (`a`, `b`) and `bins` (also `coverpoint`) work the same way.
+- Without `--pss-space`, "neither" may include bins that are impossible.
+- Waivers are not applied, and hits of runs that did not pass count.
 
 ## The interactive viewer is for people
 
@@ -159,6 +176,7 @@ unless `-l` or `-m` is given. The main lists:
 | `hotspots` | `hotspots.low_coverage_covergroups[]`: `covergroup`, `coverage`, `gap`, `impact_score` |
 | `covergroups` | `covergroups[]` |
 | `bins` | `bins[]`: `covergroup`, `coverpoint`, `bin`, `count`, `at_least`, `goal_met`; with `--tests`, also `tests[]`: `name`, `seed`, `hits`, and `hits_without_run` when not all hits have a known run |
+| `pairs` | `pairs[]`: `covergroup`, `paired`, `hit_a`, `hit_b`, `both`, `only_a`, `only_b`, `neither`, `infeasible`, `unpaired_a`, `unpaired_b`; `bins.only_a[]` and so on for each: `covergroup`, `coverpoint`, `bin`, `hits_a`, `hits_b`; `unpaired_covergroups[]`, `ambiguous[]` |
 | `tests` | `tests[]`: `name`, `seed`, `passed` |
 | `runs` | `runs[]`: `name`, `seed`, `passed`, `bins_hit`, `bins_added`, `covered_bins`; `runs_without_hits[]`, `note`; with `--keep`, `summary.kept_runs` |
 

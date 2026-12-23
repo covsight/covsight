@@ -27,7 +27,7 @@ def _views():
 def test_query_time(view):
     # These have the most to do when the database says which run hit each bin
     database = RUNS if view in ("runs", "bins --tests") else REGRESS
-    databases = [database] * (2 if view == "compare" else 1)
+    databases = [database] * (2 if view in ("compare", "pairs") else 1)
     command = [sys.executable, "-m", "covsight.cli", "show", *view.split(), *databases]
     _check(f"show {view}", command)
 
@@ -36,6 +36,14 @@ def test_query_time(view):
 def test_pss_space_time(view):
     _check(f"show {view} --pss-space", [
         sys.executable, "-m", "covsight.cli", "show", view, str(PSS / "targeted.cdb"),
+        "--pss-space", str(PSS / "space.json")])
+
+
+def test_pairs_time():
+    """The databases it is for, with everything it can read."""
+    _check("show pairs", [
+        sys.executable, "-m", "covsight.cli", "show", "pairs", str(PSS / "uvm.cdb"),
+        str(PSS / "targeted.cdb"), "--names", str(PSS / "names.yaml"),
         "--pss-space", str(PSS / "space.json")])
 
 

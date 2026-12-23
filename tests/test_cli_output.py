@@ -8,7 +8,7 @@ import sys
 import pytest
 
 from covsight.cli.main import build_parser, error_line
-from tests.test_show_snapshots import DATA, run_cli
+from tests.test_show_snapshots import DATA, TWO_DATABASES, run_cli
 
 REGRESS = os.path.join(DATA, "regress.cdb")
 PSS1 = os.path.join(DATA, "pss1.cdb")
@@ -27,6 +27,7 @@ def fails(capsys, *args):
     ("show", "gaps", "MISSING"),
     ("show", "gaps", "-if", "ncdb", "MISSING"),
     ("show", "compare", REGRESS, "MISSING"),
+    ("show", "pairs", REGRESS, "MISSING"),
     ("report", "MISSING"),
     ("merge", "-o", "OUT", "MISSING"),
     ("convert", "-o", "OUT", "MISSING"),
@@ -39,7 +40,8 @@ def test_missing_file(args, name, tmp_path, capsys):
 
 
 @pytest.mark.parametrize("args", [
-    ("show", "gaps"), ("show", "compare", REGRESS), ("report",)])
+    ("show", "gaps"), ("show", "compare", REGRESS), ("show", "pairs", REGRESS),
+    ("report",)])
 def test_unreadable_file_is_named(args, tmp_path, capsys):
     path = tmp_path / "junk.cdb"
     path.write_text("not a database\n")
@@ -184,6 +186,6 @@ def test_every_show_view_prints_text_by_default(capsys):
     show = next(a for a in build_parser()._actions if a.choices).choices["show"]
     views = next(a for a in show._actions if a.choices).choices
     for view in views:
-        run_cli("show", view, *[REGRESS] * (2 if view == "compare" else 1))
+        run_cli("show", view, *[REGRESS] * (2 if view in TWO_DATABASES else 1))
         out = capsys.readouterr().out
         assert out and not out.startswith("{"), view

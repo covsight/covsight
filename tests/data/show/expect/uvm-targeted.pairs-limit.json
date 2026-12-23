@@ -1,0 +1,261 @@
+{
+ "a": {
+  "database": "uvm.cdb",
+  "runs": 161,
+  "runs_not_passed": 0,
+  "covergroups": 28,
+  "bins": 1018,
+  "unpaired_covergroups": 26,
+  "unpaired_bins_in_pairs": 170,
+  "unpaired_bins": 933
+ },
+ "b": {
+  "database": "targeted.cdb",
+  "runs": 6,
+  "runs_not_passed": 0,
+  "covergroups": 2,
+  "bins": 85,
+  "unpaired_covergroups": 0,
+  "unpaired_bins_in_pairs": 0,
+  "unpaired_bins": 0
+ },
+ "names": {
+  "file": "names.yaml",
+  "entries": 1,
+  "used": 1,
+  "problems": []
+ },
+ "pss_space": {
+  "file": "space.json",
+  "plan_hash": "a23d7d21666a51a6d39ff25ae53bc10714ea227a9871263edf354279c83e27ea",
+  "contradictions": [],
+  "notes": [],
+  "goals": 85,
+  "goals_in_databases": 85,
+  "infeasible": 3,
+  "infeasible_in_databases": 3,
+  "not_in_databases": []
+ },
+ "pairs": [
+  {
+   "covergroup": "cg_stop",
+   "a": {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop"
+   },
+   "b": {
+    "covergroup": "stop_a::cg_stop"
+   },
+   "paired": 41,
+   "hit_a": 40,
+   "hit_b": 36,
+   "both": 35,
+   "only_a": 5,
+   "only_b": 1,
+   "neither": 0,
+   "infeasible": 0,
+   "unpaired_a": 0,
+   "unpaired_b": 0
+  },
+  {
+   "covergroup": "cg_xfer",
+   "a": {
+    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer"
+   },
+   "b": {
+    "covergroup": "xfer_a::cg_xfer"
+   },
+   "paired": 44,
+   "hit_a": 41,
+   "hit_b": 39,
+   "both": 39,
+   "only_a": 2,
+   "only_b": 0,
+   "neither": 0,
+   "infeasible": 3,
+   "unpaired_a": 170,
+   "unpaired_b": 0
+  }
+ ],
+ "ambiguous": [],
+ "unpaired_covergroups": [
+  {
+   "side": "a",
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
+   "bins": 41,
+   "hit": 41,
+   "reason": "no partner"
+  },
+  {
+   "side": "a",
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes",
+   "bins": 11,
+   "hit": 11,
+   "reason": "no partner"
+  }
+ ],
+ "bins": {
+  "both": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "first_word",
+    "hits_a": 14,
+    "goal_a": 1,
+    "hits_b": 3,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point",
+    "bin": "mid_chunk",
+    "hits_a": 96,
+    "goal_a": 1,
+    "hits_b": 1,
+    "goal_b": 1
+   }
+  ],
+  "only_a": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<between,sw>",
+    "cross": true,
+    "hits_a": 49,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   },
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "point_x_mode",
+    "bin": "<last_word,sw>",
+    "cross": true,
+    "hits_a": 46,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1
+   }
+  ],
+  "only_b": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "target",
+    "bin": "target_other_running",
+    "coverpoint_b": "tgt",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 7,
+    "goal_b": 1
+   }
+  ],
+  "neither": [],
+  "infeasible": [
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,max>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1,
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ]
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w256_4094>",
+    "cross": true,
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 0,
+    "goal_b": 1,
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ]
+   }
+  ],
+  "unpaired_a": [
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "sel",
+    "bin": "if0_if0",
+    "hits_a": 2051,
+    "goal_a": 1
+   },
+   {
+    "covergroup": "cg_xfer",
+    "coverpoint": "sel",
+    "bin": "if0_if1",
+    "hits_a": 1217,
+    "goal_a": 1
+   }
+  ],
+  "unpaired_b": []
+ },
+ "notes": [
+  "A has 161 runs and B has 6: that one side hits more does not make it the better way to test"
+ ],
+ "list_counts": {
+  "pairs": {
+   "shown": 2,
+   "matched": 2,
+   "total": 2
+  },
+  "unpaired_covergroups": {
+   "shown": 2,
+   "matched": 26,
+   "total": 26
+  },
+  "bins.both": {
+   "shown": 2,
+   "matched": 74,
+   "total": 74
+  },
+  "bins.only_a": {
+   "shown": 2,
+   "matched": 7,
+   "total": 7
+  },
+  "bins.only_b": {
+   "shown": 1,
+   "matched": 1,
+   "total": 1
+  },
+  "bins.neither": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  },
+  "bins.infeasible": {
+   "shown": 2,
+   "matched": 3,
+   "total": 3
+  },
+  "bins.unpaired_a": {
+   "shown": 2,
+   "matched": 170,
+   "total": 170
+  },
+  "bins.unpaired_b": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  },
+  "pss_space.not_in_databases": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  }
+ }
+}

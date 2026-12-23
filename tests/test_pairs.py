@@ -10,6 +10,7 @@ from covsight.analysis import queries
 from covsight.analysis.pair_names import load_pair_names
 from covsight.analysis.pss_space import load_pss_space
 from covsight.cli.format_detection import read_db
+from tests.test_show_snapshots import run_cli
 
 DATA = Path(__file__).parent / "data" / "pss_space"
 SPACE = DATA / "space.json"
@@ -107,10 +108,8 @@ def test_the_uvm_database_has_no_private_paths():
     assert not re.search(rb"/(packets|home|tmp)/|mballance", text)
 
 
-@pytest.mark.parametrize("a, b", [
-    ("uvm", "random"), ("targeted", "random")])
-def test_contradiction(a, b, compare, tmp_path):
-    """Whichever side hit the bin is named, also one that has no PSS names."""
+def contradicted(tmp_path):
+    """The export, with a bin that uvm and targeted hit marked as impossible."""
     space = json.loads(SPACE.read_text())
     for g in space["goals"]:
         if g["id"] == CONTRADICTED:
@@ -118,6 +117,14 @@ def test_contradiction(a, b, compare, tmp_path):
                      excluded_by=[{"file": "m.pss", "line": 5}])
     path = tmp_path / "space.json"
     path.write_text(json.dumps(space))
+    return path
+
+
+@pytest.mark.parametrize("a, b", [
+    ("uvm", "random"), ("targeted", "random")])
+def test_contradiction(a, b, compare, tmp_path):
+    """Whichever side hit the bin is named, also one that has no PSS names."""
+    path = contradicted(tmp_path)
     for pair in ((a, b), (b, a)):
         plain = compare(*pair, space=SPACE)
         result = compare(*pair, space=path)
@@ -247,3 +254,111 @@ def test_wrong_names_file(text, why, tmp_path):
     with pytest.raises(ValueError, match="names.yaml: not a names file") as e:
         load_pair_names(str(path))
     assert why in str(e.value)
+
+
+# --- the command -----------------------------------------------------------------
+
+UVM, TARGETED = str(DATA / "uvm.cdb"), str(DATA / "targeted.cdb")
+FULL = ["--names", str(DATA / "names.yaml"), "--pss-space", str(SPACE)]
+
+
+@pytest.fixture
+def show(capsys):
+    def run(*args):
+        run_cli("show", "pairs", *map(str, args))
+        return capsys.readouterr().out
+    return run
+
+
+def table(text):
+    """The rows of the table: covergroup -> the ten numbers."""
+    return {r[10]: r[:10] for r in map(str.split, text.splitlines())
+            if len(r) > 10 and r[0].isdigit() and r[2].isdigit() and r[10].startswith("cg_")}
+
+
+@pytest.mark.parametrize("case, a, options", [
+    ("random_vs_targeted", DATA / "random.cdb", FULL[2:]), ("uvm_vs_targeted", UVM, FULL)])
+def test_text_has_the_expected_numbers(case, a, options, show):
+    got = table(show(a, TARGETED, *options))
+    assert set(got) == set(EXPECTED[case])
+    for name, want in EXPECTED[case].items():
+        assert got[name] == [str(n) for n in (
+            want["paired"], want["hit_a"], want["hit_b"], want["both"], len(want["only_a"]),
+            len(want["only_b"]), len(want["neither_feasible"]), len(want["infeasible"]),
+            want["unpaired_a"], want["unpaired_b"])]
+
+
+def test_text_says_what_is_not_compared(show):
+    text = show(UVM, TARGETED, *FULL)
+    lines = text.splitlines()
+    assert lines[0] == f"A: {UVM}  161 runs, 28 covergroups, 1018 bins"
+    assert lines[1] == f"B: {TARGETED}  6 runs, 2 covergroups, 85 bins"
+    assert "  170 bins of A have no partner in the pairs above" in lines
+    assert "  26 covergroups of A have no partner, with 763 bins" in lines
+    assert "%" not in text.replace(str(DATA), "")
+    # Cutting the lists does not change what is said of the whole
+    cut = show(UVM, TARGETED, *FULL, "-l", "0")
+    assert "  170 bins of A have no partner in the pairs above" in cut
+    assert "2 pairs of covergroups, none shown" in cut
+
+
+def test_infeasible_bins_are_listed_unasked_and_unknown_without_an_export(show):
+    text = show(UVM, TARGETED, *FULL)
+    assert text.count("(ruled out by wb_dma_cov.pss:17)") == 3
+    plain = show(UVM, TARGETED)
+    assert {r[7] for r in table(plain).values()} == {"-"}
+    assert "\nInfeasible\n" not in plain
+    assert "not known without --pss-space" in show(UVM, TARGETED, "--list", "infeasible")
+
+
+def test_list_prints_the_bins_asked_for(show, compare):
+    result = compare("uvm", "targeted", RENAME, SPACE)
+    text = show(UVM, TARGETED, *FULL, "--list", "only_b", "--list", "unpaired_a", "-of", "text")
+    (row,) = result["bins"]["only_b"]
+    assert (f"cg_stop.target.{row['bin']}  (B: tgt.{row['bin']})") in text
+    for b in result["bins"]["unpaired_a"]:
+        assert f"  {b['covergroup']}.{b['coverpoint']}.{b['bin']}\n" in text
+    assert "Hit only in A" not in text and "Use --list" not in text
+    everything = show(UVM, TARGETED, *FULL, "--list", "all", "-of", "text")
+    for c in result["unpaired_covergroups"]:
+        assert f"  {c['covergroup']}\n" in everything
+    # Counts are for the lists that are there
+    short = show(UVM, TARGETED, *FULL, "--list", "unpaired_a")
+    assert "\nbins.unpaired_a: 20 of 170 shown\n" in short and "bins.both" not in short
+
+
+def test_match_finds_the_names_of_both_sides(show):
+    def found(pattern):
+        data = json.loads(show(UVM, TARGETED, *FULL, "-of", "json", "-m", pattern))
+        return data["bins"]["only_b"], [r["covergroup"] for r in data["pairs"]]
+    assert found("cg_stop.target")[0] == found("cg_stop.tgt")[0] != []
+    assert found("wb_dma_env_pkg")[1] == found("cg_*")[1] == ["cg_stop", "cg_xfer"]
+    assert found("xfer_a::*")[1] == ["cg_xfer"]
+
+
+def test_contradictions_come_first(show, tmp_path):
+    text = show(DATA / "random.cdb", TARGETED, "--pss-space", contradicted(tmp_path))
+    first, second = text.splitlines()[:2]
+    assert first.startswith("CONTRADICTIONS (1)")
+    assert "cg_xfer.tot_sz.zero" in second and "in B, although" in second and "m.pss:5" in second
+
+
+def test_text_of_ambiguous_names_unused_entries_and_no_pair(make, show, tmp_path):
+    a = make("a", {"p::cg": BINS, "q::cg": BINS})
+    b = make("b", {"r::cg": BINS})
+    names = tmp_path / "n.yaml"
+    names.write_text("covergroups: [{a: gone, b: cg}]")
+    text = show(a, b, "--names", names)
+    assert "No covergroup of A has a partner in B: nothing is compared." in text
+    assert "  cg\n    A: p::cg, q::cg\n    B: r::cg\n" in text
+    assert 'Warning: entry 1 of covergroups is not used: A has no "gone"' in text
+    assert "0 of its 1 entries used" in text
+    assert "  1 covergroup of B has no partner, with 2 bins" in text
+
+
+def test_each_database_has_its_own_format(show):
+    verilator = DATA.parent / "vltcov" / "labs_opts.dat"
+    for pair in ((TARGETED, verilator), (verilator, TARGETED)):
+        data = json.loads(show(*pair, "-of", "json"))
+        assert [data[s]["database"] for s in "ab"] == [str(p) for p in pair]
+        assert data["a" if pair[0] == TARGETED else "b"]["bins"] == 85

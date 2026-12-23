@@ -1,0 +1,120 @@
+{
+ "a": {
+  "database": "uvm.cdb",
+  "runs": 161,
+  "runs_not_passed": 0,
+  "covergroups": 28,
+  "bins": 1018,
+  "unpaired_covergroups": 26,
+  "unpaired_bins_in_pairs": 170,
+  "unpaired_bins": 933
+ },
+ "b": {
+  "database": "targeted.cdb",
+  "runs": 6,
+  "runs_not_passed": 0,
+  "covergroups": 2,
+  "bins": 85,
+  "unpaired_covergroups": 0,
+  "unpaired_bins_in_pairs": 0,
+  "unpaired_bins": 0
+ },
+ "names": {
+  "file": "names.yaml",
+  "entries": 1,
+  "used": 1,
+  "problems": []
+ },
+ "pairs": [],
+ "ambiguous": [],
+ "unpaired_covergroups": [
+  {
+   "side": "a",
+   "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
+   "bins": 42,
+   "hit": 42,
+   "reason": "no partner"
+  }
+ ],
+ "bins": {
+  "both": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "target",
+    "bin": "own",
+    "coverpoint_b": "tgt",
+    "hits_a": 341,
+    "goal_a": 1,
+    "hits_b": 9,
+    "goal_b": 1
+   }
+  ],
+  "only_a": [],
+  "only_b": [
+   {
+    "covergroup": "cg_stop",
+    "coverpoint": "target",
+    "bin": "target_other_running",
+    "coverpoint_b": "tgt",
+    "hits_a": 0,
+    "goal_a": 1,
+    "hits_b": 7,
+    "goal_b": 1
+   }
+  ],
+  "neither": [],
+  "infeasible": [],
+  "unpaired_a": [],
+  "unpaired_b": []
+ },
+ "notes": [
+  "A has 161 runs and B has 6: that one side hits more does not make it the better way to test"
+ ],
+ "list_counts": {
+  "pairs": {
+   "shown": 0,
+   "matched": 0,
+   "total": 2
+  },
+  "unpaired_covergroups": {
+   "shown": 1,
+   "matched": 1,
+   "total": 26
+  },
+  "bins.both": {
+   "shown": 1,
+   "matched": 1,
+   "total": 74
+  },
+  "bins.only_a": {
+   "shown": 0,
+   "matched": 0,
+   "total": 7
+  },
+  "bins.only_b": {
+   "shown": 1,
+   "matched": 1,
+   "total": 1
+  },
+  "bins.neither": {
+   "shown": 0,
+   "matched": 0,
+   "total": 3
+  },
+  "bins.infeasible": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  },
+  "bins.unpaired_a": {
+   "shown": 0,
+   "matched": 0,
+   "total": 170
+  },
+  "bins.unpaired_b": {
+   "shown": 0,
+   "matched": 0,
+   "total": 0
+  }
+ }
+}

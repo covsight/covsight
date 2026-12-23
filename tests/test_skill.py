@@ -64,6 +64,8 @@ def test_command_runs(command, tmp_path, monkeypatch, capsys):
         "t1.cdb": show / "pss1.cdb",
         "t2.cdb": show / "pss2.cdb",
         "plan.yaml": plan,
+        **{n: DATA / "pss_space" / n for n in ("uvm.cdb", "names.yaml", "space.json")},
+        "pss.cdb": DATA / "pss_space" / "targeted.cdb",
         "coverage.dat": DATA / "vltcov" / "labs_opts.dat",
     }
     args = shlex.split(command)[1:]
