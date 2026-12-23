@@ -6,16 +6,22 @@ from covsight.analysis.code_coverage import (
 )
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 from covsight.analysis.queries._method import CODE_ITEMS, COVERGROUP_MEAN
+from covsight.analysis.queries._verdicts import verdicts
 from covsight.core.api import HistoryNodeKind
 
 
-def summary(db) -> Dict[str, Any]:
+def summary(db, waivers=None) -> Dict[str, Any]:
     """Overall coverage, coverage by type, counts and the test list.
 
     Overall coverage is functional when the database has covergroups
     (``overall_basis``: functional), else code coverage.
     ``overall_method`` says how it is worked out; ``bin_coverage`` in the
     statistics is covered bins of all bins, the overall figure of ``gaps``.
+
+    "score" is the one of ``closure``: covergroup bins hit, without the hits of
+    failing runs, and again without waived and infeasible bins. ``waivers``
+    replaces the waivers stored in the database. Neither changes the figures
+    above.
     """
     # Build coverage report
     report = CoverageReportBuilder.build(db)
@@ -28,6 +34,8 @@ def summary(db) -> Dict[str, Any]:
         overall, basis = round(code.overall().coverage_pct, 2), "code"
         method = CODE_ITEMS
 
+    judged = verdicts(db, report, waivers)
+
     # Collect overall statistics
     summary = {
         "overall_coverage": overall,
@@ -36,6 +44,9 @@ def summary(db) -> Dict[str, Any]:
         "coverage_by_type": _get_coverage_by_type(report, code),
         "statistics": _get_statistics(report),
         "tests": _get_test_info(db),
+        "score": judged.score,
+        "waivers": judged.waivers,
+        "notes": judged.notes,
     }
 
     return summary

@@ -36,5 +36,5 @@
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 no source position recorded
 dma_cg.size.large
-$ covsight show gaps uvm.cdb
+$ covsight show gaps uvm.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

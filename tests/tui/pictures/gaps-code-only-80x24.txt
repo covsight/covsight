@@ -20,5 +20,5 @@ This database has no covergroup bins
 
 ────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
-$ covsight show gaps code_only.cdb
+$ covsight show gaps code_only.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

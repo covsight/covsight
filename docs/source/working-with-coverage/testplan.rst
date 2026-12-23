@@ -319,6 +319,8 @@ Extract the embedded testplan back to a file::
 
 -----------
 
+.. _waivers:
+
 **********************
 Waivers
 **********************

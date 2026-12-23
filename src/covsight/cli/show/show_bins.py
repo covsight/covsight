@@ -4,6 +4,7 @@ from typing import Any, Dict, TextIO
 from covsight.analysis import queries
 from covsight.cli.show.text_table import bin_name, name_last
 from covsight.cli.show_base import ShowBase
+from covsight.cli.waivers import bin_remark, option_waivers, write_waivers_and_notes
 
 #: Runs listed under each bin, unless there is only one bin
 _RUNS_PER_BIN = 5
@@ -16,15 +17,16 @@ class ShowBins(ShowBase):
             self.db, covergroup=self.args.covergroup,
             coverpoint=self.args.coverpoint, min_hits=self.args.min_hits,
             max_hits=self.args.max_hits, sort=self.args.sort,
-            tests=self.args.tests))
+            tests=self.args.tests, waivers=option_waivers(self.args)))
 
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         fp.write("Bins: %s\n%d bins\n\n" % (data["database"], data["total_bins"]))
+        write_waivers_and_notes(data, fp)
         if self.args.tests:
             self._write_tests(data, fp)
             return
         name_last(fp, ("Hits", "Goal", "Bin"), [
-            (b["count"], b["at_least"], bin_name(b)) for b in data["bins"]])
+            (b["count"], b["at_least"], bin_name(b) + bin_remark(b)) for b in data["bins"]])
 
     def _write_tests(self, data: Dict[str, Any], fp: TextIO):
         if "note" in data:
@@ -37,6 +39,7 @@ class ShowBins(ShowBase):
             fp.write("%s: %d hits, goal %d" % (bin_name(b), b["count"], b["at_least"]))
             if tests or not rest:
                 fp.write(", %d of %d runs" % (len(tests), data["total_runs"]))
+            fp.write(bin_remark(b))
             fp.write("\n")
             shown = tests[:most]
             width = len(str(max([t["hits"] for t in shown] + [rest])))

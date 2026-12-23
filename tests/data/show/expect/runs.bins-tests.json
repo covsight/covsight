@@ -8,6 +8,9 @@
    "count": 587,
    "at_least": 1,
    "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": "",
    "tests": [
     {
      "name": "stress_s13",
@@ -303,6 +306,9 @@
    "count": 582,
    "at_least": 1,
    "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": "",
    "tests": [
     {
      "name": "stress_s50",
@@ -596,6 +602,8 @@
   "max_hits=600"
  ],
  "total_bins": 800,
+ "waivers": [],
+ "notes": [],
  "total_runs": 60,
  "runs_without_hits": [],
  "list_counts": {

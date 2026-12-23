@@ -20,5 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
 no source position recorded
 cg.cp_99.b99996
-$ covsight show gaps many_bins.cdb
+$ covsight show gaps many_bins.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

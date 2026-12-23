@@ -47,6 +47,32 @@ coverpoints and crosses below a specific percentage, and ``--limit`` to cap the 
 
     covsight show gaps coverage.ncdb --threshold 80 --limit 20
 
+.. _waived-bins:
+
+.. rubric:: Waived bins and failing runs
+
+Bins that a waiver accepts as not hit, or says cannot be hit, are left out of the
+list. The lines above it say how many there are, and give each waiver with its
+reason. ``--waived`` lists these bins too:
+
+.. code-block:: bash
+
+    covsight show gaps coverage.ncdb --waived
+    covsight show gaps coverage.ncdb --waivers waivers.json
+
+``--waivers`` takes the waivers from a file instead of the database; ``show bins``
+and ``show summary`` have it too. See :ref:`waivers`.
+
+Hits of failing runs count in these lists, as in every coverage percentage, but not
+for closure (``covsight testplan closure``). ``show gaps`` therefore says how many
+more bins only failing runs brought to their goal, and ``show bins`` marks them. In
+JSON each bin has a ``status`` (``hit``, ``unhit``, ``waived``, ``infeasible`` or
+``excluded``), a ``reason`` and a ``waiver``.
+
+``show summary`` prints the figure for closure next to the overall coverage when the
+two count different bins, and once more without the waived and infeasible bins. In
+JSON it is ``score``. ``overall_coverage`` does not depend on waivers.
+
 .. _overall-percentages:
 
 .. rubric:: Why ``summary`` and ``gaps`` give different percentages

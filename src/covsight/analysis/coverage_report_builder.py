@@ -79,7 +79,7 @@ class CoverageReportBuilder(object):
         path = path or iscope.getScopeName()
 
         for cg_t in iscope.scopes(ScopeTypeT.COVERGROUP):
-            cg = self.build_covergroup(cg_t)
+            cg = self.build_covergroup(cg_t, path)
             if cg.weight > 0:
                 coverage += cg.coverage * cg.weight
             div += cg.weight
@@ -94,7 +94,8 @@ class CoverageReportBuilder(object):
 
         return coverage, div
 
-    def build_covergroup(self, cg_n)->CoverageReport.Covergroup:
+    def build_covergroup(self, cg_n, parent)->CoverageReport.Covergroup:
+        path = parent + "." + cg_n.getScopeName()
         cg_r = CoverageReport.Covergroup(
             cg_n.getScopeName(),
             cg_n.getScopeName())
@@ -102,13 +103,13 @@ class CoverageReportBuilder(object):
         cg_r.weight = cg_n.getWeight()
         
         for cp_in in cg_n.scopes(ScopeTypeT.COVERPOINT):
-            cg_r.coverpoints.append(self.build_coverpoint(cp_in))
+            cg_r.coverpoints.append(self.build_coverpoint(cp_in, path))
             
         for cr_in in cg_n.scopes(ScopeTypeT.CROSS):
-            cg_r.crosses.append(self.build_cross(cr_in))
+            cg_r.crosses.append(self.build_cross(cr_in, path))
 
         for cg_in in cg_n.scopes(ScopeTypeT.COVERINSTANCE):
-            cg_r.covergroups.append(self.build_covergroup(cg_in))
+            cg_r.covergroups.append(self.build_covergroup(cg_in, path))
             
         # Determine the covergroup coverage.
         # If the covergroup has type-level coverpoints/crosses (the aggregate
@@ -138,7 +139,8 @@ class CoverageReportBuilder(object):
         
         return cg_r
 
-    def build_coverpoint(self, cp_n : Coverpoint):
+    def build_coverpoint(self, cp_n : Coverpoint, parent):
+        path = parent + "." + cp_n.getScopeName()
         cp_r = CoverageReport.Coverpoint(cp_n.getScopeName())
         cp_r.weight = cp_n.getWeight()
         
@@ -167,10 +169,12 @@ class CoverageReportBuilder(object):
             sources.append(sub)
 
         for src in sources:
+            src_path = path if src is cp_n else path + "." + src.getScopeName()
             for ci_n, ct in _collect_items(src):
                 cvg_data = ci_n.getCoverData()
                 bin_obj = CoverageReport.CoverBin(
                     ci_n.getName(), cvg_data.at_least, cvg_data.data, ci_n)
+                bin_obj.path = src_path + "." + ci_n.getName()
                 if ct == CoverTypeT.CVGBIN:
                     cp_r.bins.append(bin_obj)
                     total += 1
@@ -189,7 +193,8 @@ class CoverageReportBuilder(object):
         return cp_r
         
 
-    def build_cross(self, cr_n : Cross):
+    def build_cross(self, cr_n : Cross, parent):
+        path = parent + "." + cr_n.getScopeName()
         cr_r = CoverageReport.Cross(cr_n.getScopeName())
         cr_r.weight = cr_n.getWeight()
         cr_r.coverpoints = [
@@ -210,6 +215,7 @@ class CoverageReportBuilder(object):
                     cvg_data.at_least,
                     cvg_data.data,
                     ci_n))
+            cr_r.bins[-1].path = path + "." + ci_n.getName()
 
             total += 1
 

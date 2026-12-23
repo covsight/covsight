@@ -366,6 +366,7 @@ class BinListView(ListView):
 class GapsView(BinListView):
     title = "Gaps"
     query_name = "gaps"
+    flags = ("waived",)  # the line above the list counts them
     list_name = "uncovered_bins"
     empty = "No gaps: there is no covergroup bin below its goal"
     columns = (Column("Hits", right=True), Column("Goal", right=True), Column("Kind"),

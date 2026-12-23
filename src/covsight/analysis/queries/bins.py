@@ -5,14 +5,21 @@ from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 from covsight.analysis.queries._covergroup import covergroup_id, is_covergroup
 from covsight.analysis.queries._run_hits import RunHits, missing_hits_note, run_hits
+from covsight.analysis.queries._verdicts import verdicts
 
 
 def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
          min_hits: Optional[int] = None, max_hits: Optional[int] = None,
-         sort: Optional[str] = None, tests: bool = False) -> Dict[str, Any]:
+         sort: Optional[str] = None, tests: bool = False,
+         waivers=None) -> Dict[str, Any]:
     """Bins of coverpoints and crosses, filtered by exact name and hit count.
 
     ``sort`` is "count" (highest first), "name" or None (database order).
+
+    "status" is what closure says about a bin: hit, unhit, waived, infeasible,
+    or excluded; "reason" says why and "waiver" names the waiver. Hits of
+    failing runs do not count there, so a bin can have "goal_met" and be unhit.
+    ``waivers`` replaces the waivers stored in the database.
 
     ``tests`` adds to each bin the runs that hit it, under "tests", most hits
     first. Hits that no run is recorded for are counted in "hits_without_run",
@@ -23,10 +30,12 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
     data = run_hits(db) if tests else None
     report = data.report if data else CoverageReportBuilder.build(db)
     by_bin = _tests_by_bin(data) if data else None
+    judged = verdicts(db, report, waivers)
 
     # Collect bin data
     result = {
-        "bins": _get_bins(report, covergroup, coverpoint, min_hits, max_hits, sort, by_bin),
+        "bins": _get_bins(report, covergroup, coverpoint, min_hits, max_hits, sort,
+                          judged.bins, by_bin),
     }
 
     # Add filter metadata
@@ -44,6 +53,8 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
         result["filters"] = filters
 
     result["total_bins"] = len(result["bins"])
+    result["waivers"] = judged.waivers
+    result["notes"] = judged.notes
 
     if data:
         missing = [r.info for r in data.runs if r.hits is None]
@@ -69,7 +80,7 @@ def _tests_by_bin(data: RunHits) -> Dict[int, List[Dict[str, Any]]]:
 
 
 def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by,
-              by_bin=None) -> List[Dict[str, Any]]:
+              verdict, by_bin=None) -> List[Dict[str, Any]]:
     """Get all bins with filtering."""
     bins = []
 
@@ -102,6 +113,7 @@ def _get_bins(report, cg_filter, cp_filter, min_hits, max_hits, sort_by,
                             "count": bin.count,
                             "at_least": getattr(bin, 'at_least', 1),
                             "goal_met": bin.covered,
+                            **verdict[id(bin)],
                         }
                         if isinstance(cp, CoverageReport.Cross):
                             entry["cross"] = True

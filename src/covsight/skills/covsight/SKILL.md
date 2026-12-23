@@ -18,6 +18,7 @@ entry, or `-of json` to process the result.
 | How good is coverage overall? | `covsight show summary cov.cdb -l 0` |
 | What are the top gaps? Where should I work next? | `covsight show hotspots cov.cdb` |
 | Which bins are not covered? | `covsight show gaps cov.cdb` |
+| Which bins are waived or infeasible, and why? | `covsight show gaps cov.cdb --waived` |
 | Which bins of one covergroup are not covered? | `covsight show gaps cov.cdb -m cg_fifo` |
 | How far is each coverpoint and cross of a covergroup? | `covsight show covergroups cov.cdb -m cg_fifo` |
 | How often was each bin hit? | `covsight show bins cov.cdb -m cg_fifo` |
@@ -87,6 +88,11 @@ Totals above a list always describe the whole database, not the rows shown.
   that path before its name in text. Covergroups of one name in different
   instances are separate: give the path when you name one.
 - Crosses are included, marked `"cross": true` in JSON and `cross` in text.
+- `show gaps` leaves out waived and infeasible bins, and says how many there are:
+  report that number and the reasons too. Bins have a `status` and `reason` in JSON.
+- Hits of failing runs count in `count` and `overall_coverage`, not for closure. A bin
+  with `goal_met` true and status `unhit` was hit only by failing runs: it is not in
+  `show gaps`, which counts such bins. `show summary` then prints a "Closure" line too.
 - `show runs`: a run adds a bin when it brings the hits of all runs so far to the
   goal, so the same run adds more or less in another order. Runs with "no recorded
   hits" are unknown, not useless: pass on the fix that the output gives.
@@ -114,7 +120,8 @@ Totals above a list always describe the whole database, not the rows shown.
 - `--stage V2` checks V1 and V2, and exits 1 when a testpoint blocks the gate
   (`stage_gate` in JSON, with all of them in `blocking`). That exit is a verdict, not a
   broken command.
-- Waivers stored in the database apply; `--waivers FILE` replaces them. Merging
+- Waivers stored in the database apply; `--waivers FILE` replaces them,
+  also in `show bins`, `show gaps` and `show summary`. Merging
   databases of different designs drops the stored ones, so pass the file then. When
   you report the second coverage number, add how many bins are waived or infeasible.
   Mention `stale` waivers (the bin is hit) and `unmatched` ones (no such bin).

@@ -122,6 +122,7 @@ class CoverageReport(object):
             self.at_least = goal
             self.count = count
             self.item = item  # the database's cover item, if built from one
+            self.path = None  # dotted, from the root of the database, if built from one
 
         @property            
         def hit(self):

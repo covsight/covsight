@@ -6,6 +6,7 @@ JSON form of ``covsight testplan closure``.
 from collections import Counter
 from typing import Any, Collection, Dict, Optional
 
+from covsight.analysis.queries._verdicts import stored_waivers
 from covsight.core.ncdb.closure import ClosureRow, RowState, evaluate_closure
 
 _CLOSED = (RowState.CLOSED, RowState.TESTS_ONLY)
@@ -23,6 +24,8 @@ def closure(db, plan, waivers=None, at: Optional[str] = None,
     "total", "total_closed", "total_na" and "by_stage" then count only those;
     "by_state", the score and the gates always describe the whole plan.
     """
+    if waivers is None:
+        waivers = stored_waivers(db)
     result = evaluate_closure(plan, db, waivers, at)
     rows = [r for r in result.rows if states is None or r.state.value in states]
     by_state = Counter(r.state for r in result.rows)

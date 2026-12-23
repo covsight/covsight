@@ -20,5 +20,5 @@
 
 ────────────────────────────────────────────────────────────────────────────────
 No gaps: there is no covergroup bin below its goal
-$ covsight show gaps fully_covered.cdb
+$ covsight show gaps fully_covered.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

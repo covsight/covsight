@@ -43,5 +43,18 @@
     "date": "20261208153305"
    }
   ]
- }
+ },
+ "score": {
+  "hit": 0,
+  "total": 575,
+  "percent": 0.0,
+  "waived": 0,
+  "infeasible": 0,
+  "adjusted_total": 575,
+  "adjusted_percent": 0.0
+ },
+ "waivers": [],
+ "notes": [
+  "hits of 1 failing run do not count for closure: pss_top::cov.1"
+ ]
 }

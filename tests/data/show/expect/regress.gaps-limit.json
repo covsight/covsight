@@ -9,7 +9,10 @@
   "total_coverpoints": 129,
   "partial_coverpoints": 33,
   "total_crosses": 44,
-  "partial_crosses": 28
+  "partial_crosses": 28,
+  "waived": 0,
+  "infeasible": 0,
+  "covered_only_with_failing_runs": 0
  },
  "uncovered_bins": [
   {
@@ -18,6 +21,9 @@
    "bin": "<between_chunks,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -25,16 +31,24 @@
    "coverpoint": "port",
    "bin": "if0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "port",
    "bin": "if1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   }
  ],
+ "waivers": [],
+ "notes": [],
  "list_counts": {
   "uncovered_bins": {
    "shown": 3,

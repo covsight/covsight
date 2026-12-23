@@ -752,6 +752,8 @@ def cmd_testplan_closure(args) -> None:
 
 def _render_closure(plan, data, status, show_coverage: bool, out) -> None:
     """Write the text form of *data*; as a goal tree when there is a *status*."""
+    from covsight.cli.waivers import adjusted_score, write_waivers
+
     rows = data["testpoints"]
     if status is not None:
         _render_closure_goals(plan, rows, status, show_coverage, out)
@@ -776,20 +778,11 @@ def _render_closure(plan, data, status, show_coverage: bool, out) -> None:
         out.write(f"Coverage:   {score['percent']:.1f}% "
                   f"({score['hit']} of {score['total']} bins hit)\n")
         if score["waived"] or score["infeasible"]:
-            adjusted = score["adjusted_percent"]
-            pct = "no bins" if adjusted is None else f"{adjusted:.1f}%"
-            out.write(f"            {pct} ({score['hit']} of {score['adjusted_total']}) "
-                      f"without {score['waived']} waived and "
-                      f"{score['infeasible']} infeasible bins\n")
+            out.write(f"            {adjusted_score(score)}\n")
 
     if data["waivers"]:
-        out.write(f"\nWaivers ({len(data['waivers'])}):\n")
-    for w in data["waivers"]:
-        bins = f"{len(w['bins'])} not hit"
-        if w["stale_bins"]:
-            bins += f", {len(w['stale_bins'])} hit without it"
-        out.write(f"  {w['id']}  {w['status']}, {w['kind']}, bins: {bins}  "
-                  f"{' '.join(w['rationale'].split()) or '(no reason given)'}\n")
+        out.write("\n")
+        write_waivers(data["waivers"], out)
     if data["notes"]:
         out.write("\n" + "".join(f"Note: {n}\n" for n in data["notes"]))
 

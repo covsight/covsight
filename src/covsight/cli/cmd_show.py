@@ -57,6 +57,8 @@ def _add_list_options(parser, limit=None):
 
 
 def register(subparsers):
+    from covsight.cli.waivers import add_waivers_option
+
     parser = subparsers.add_parser("show", help="Query and display coverage information")
     show_sub = parser.add_subparsers(dest="show_cmd", required=True)
 
@@ -65,6 +67,7 @@ def register(subparsers):
     summary.add_argument("--input-format", "-if", help="Input database format")
     _add_format_option(summary)
     _add_list_options(summary)
+    add_waivers_option(summary)
     summary.add_argument("db", help="Path to the coverage database")
 
     gaps = show_sub.add_parser("gaps", help="Display coverage gaps")
@@ -73,6 +76,9 @@ def register(subparsers):
     _add_format_option(gaps)
     gaps.add_argument("--threshold", "-t", type=float, default=None, help="Only show coverpoints below this threshold")
     _add_list_options(gaps)
+    add_waivers_option(gaps)
+    gaps.add_argument("--waived", action="store_true",
+                      help="List waived and infeasible bins too, with the reason")
     gaps.add_argument("db", help="Path to the coverage database")
 
     covergroups = show_sub.add_parser("covergroups", help="Display detailed covergroup information")
@@ -95,6 +101,7 @@ def register(subparsers):
     bins.add_argument("--tests", action="store_true",
                       help="List the runs that hit each bin, and how often")
     _add_list_options(bins)
+    add_waivers_option(bins)
     bins.add_argument("db", help="Path to the coverage database")
 
     tests = show_sub.add_parser("tests", help="Display test execution information")

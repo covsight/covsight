@@ -8,11 +8,16 @@
    "count": 587,
    "at_least": 1,
    "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": "",
    "tests": [],
    "hits_without_run": 587
   }
  ],
  "total_bins": 1018,
+ "waivers": [],
+ "notes": [],
  "total_runs": 60,
  "runs_without_hits": [
   {

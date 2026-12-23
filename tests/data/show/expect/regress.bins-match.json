@@ -7,7 +7,10 @@
    "bin": "p[0]",
    "count": 587,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
@@ -15,7 +18,10 @@
    "bin": "p[1]",
    "count": 800,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
@@ -23,7 +29,10 @@
    "bin": "p[2]",
    "count": 775,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_arb",
@@ -31,10 +40,15 @@
    "bin": "p[3]",
    "count": 582,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   }
  ],
  "total_bins": 1018,
+ "waivers": [],
+ "notes": [],
  "list_counts": {
   "bins": {
    "shown": 4,

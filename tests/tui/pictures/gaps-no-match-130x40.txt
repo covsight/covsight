@@ -36,5 +36,5 @@
 
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 No name matches the filter
-$ covsight show gaps regress.cdb --match nothing
+$ covsight show gaps regress.cdb --waived --match nothing
  q Quit  ? Help  / Filter  Enter Source

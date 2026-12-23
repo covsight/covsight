@@ -321,5 +321,16 @@
     "date": "1797954094"
    }
   ]
- }
+ },
+ "score": {
+  "hit": 688,
+  "total": 1018,
+  "percent": 67.58349705304519,
+  "waived": 0,
+  "infeasible": 0,
+  "adjusted_total": 1018,
+  "adjusted_percent": 67.58349705304519
+ },
+ "waivers": [],
+ "notes": []
 }

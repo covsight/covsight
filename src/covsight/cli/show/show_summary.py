@@ -4,21 +4,30 @@ from typing import Any, Dict, TextIO
 from covsight.analysis import queries
 from covsight.cli.show.text_table import METHODS, name_last, percent, stats_table, test_status
 from covsight.cli.show_base import ShowBase
+from covsight.cli.waivers import adjusted_score, option_waivers, write_waivers_and_notes
 
 
 class ShowSummary(ShowBase):
 
     def get_data(self) -> Dict[str, Any]:
-        return self.with_database(queries.summary(self.db))
+        return self.with_database(queries.summary(
+            self.db, waivers=option_waivers(self.args)))
 
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         st, by_type = data["statistics"], data["coverage_by_type"]
         fp.write("Summary: %s\n" % data["database"])
         fp.write("Overall: %s (%s)\n" % (
             percent(data["overall_coverage"]), METHODS[data["overall_method"]]))
+        score = data["score"]
+        if score["hit"] != st["covered_bins"]:
+            fp.write("Closure: %s (%d of %d bins hit, not counting failing runs)\n" % (
+                percent(score["percent"]), score["hit"], score["total"]))
+        if score["waived"] or score["infeasible"]:
+            fp.write("Closure: %s\n" % adjusted_score(score))
         fp.write("%d covergroups, %d coverpoints, %d crosses, %d tests\n\n" % (
             st["total_covergroups"], st["total_coverpoints"], st["total_crosses"],
             data["tests"]["total_tests"]))
+        write_waivers_and_notes(data, fp)
         rows = []
         if st["total_bins"]:
             rows.append(("covergroup bins", {"covered": st["covered_bins"], "total": st["total_bins"],

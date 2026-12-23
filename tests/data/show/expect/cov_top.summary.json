@@ -63,5 +63,16 @@
     "date": null
    }
   ]
- }
+ },
+ "score": {
+  "hit": 3,
+  "total": 4,
+  "percent": 75.0,
+  "waived": 0,
+  "infeasible": 0,
+  "adjusted_total": 4,
+  "adjusted_percent": 75.0
+ },
+ "waivers": [],
+ "notes": []
 }

@@ -9,7 +9,10 @@
   "total_coverpoints": 2,
   "partial_coverpoints": 1,
   "total_crosses": 0,
-  "partial_crosses": 0
+  "partial_crosses": 0,
+  "waived": 0,
+  "infeasible": 0,
+  "covered_only_with_failing_runs": 0
  },
  "uncovered_bins": [
   {
@@ -17,7 +20,12 @@
    "coverpoint": "cp_count",
    "bin": "never",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   }
- ]
+ ],
+ "waivers": [],
+ "notes": []
 }

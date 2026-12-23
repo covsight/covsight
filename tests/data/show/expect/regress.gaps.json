@@ -9,7 +9,10 @@
   "total_coverpoints": 129,
   "partial_coverpoints": 33,
   "total_crosses": 44,
-  "partial_crosses": 28
+  "partial_crosses": 28,
+  "waived": 0,
+  "infeasible": 0,
+  "covered_only_with_failing_runs": 0
  },
  "uncovered_bins": [
   {
@@ -18,6 +21,9 @@
    "bin": "<between_chunks,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -25,77 +31,110 @@
    "coverpoint": "port",
    "bin": "if0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "port",
    "bin": "if1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "dir",
    "bin": "read",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "dir",
    "bin": "write",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "point",
    "bin": "only_word",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "point",
    "bin": "first",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "point",
    "bin": "middle",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "point",
    "bin": "last",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "desc",
    "bin": "desc_fetch",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "desc",
    "bin": "desc_write_back",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
    "coverpoint": "rty",
    "bin": "in_write_back",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_bus_err",
@@ -103,6 +142,9 @@
    "bin": "<if0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -111,6 +153,9 @@
    "bin": "<if0,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -119,6 +164,9 @@
    "bin": "<if1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -127,6 +175,9 @@
    "bin": "<if1,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -135,6 +186,9 @@
    "bin": "<read,first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -143,6 +197,9 @@
    "bin": "<read,last>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -151,6 +208,9 @@
    "bin": "<read,middle>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -159,6 +219,9 @@
    "bin": "<read,only_word>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -167,6 +230,9 @@
    "bin": "<write,first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -175,6 +241,9 @@
    "bin": "<write,last>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -183,6 +252,9 @@
    "bin": "<write,middle>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -191,6 +263,9 @@
    "bin": "<write,only_word>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -198,56 +273,80 @@
    "coverpoint": "point",
    "bin": "paused",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "sz",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "a0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "a1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "am0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "am1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "register",
    "bin": "desc",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
    "coverpoint": "point",
    "bin": "before_first",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_busy_write",
@@ -255,6 +354,9 @@
    "bin": "<a0,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -263,6 +365,9 @@
    "bin": "<a0,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -271,6 +376,9 @@
    "bin": "<a0,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -279,6 +387,9 @@
    "bin": "<a0,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -287,6 +398,9 @@
    "bin": "<a1,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -295,6 +409,9 @@
    "bin": "<a1,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -303,6 +420,9 @@
    "bin": "<a1,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -311,6 +431,9 @@
    "bin": "<a1,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -319,6 +442,9 @@
    "bin": "<am0,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -327,6 +453,9 @@
    "bin": "<am0,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -335,6 +464,9 @@
    "bin": "<am0,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -343,6 +475,9 @@
    "bin": "<am0,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -351,6 +486,9 @@
    "bin": "<am1,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -359,6 +497,9 @@
    "bin": "<am1,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -367,6 +508,9 @@
    "bin": "<am1,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -375,6 +519,9 @@
    "bin": "<am1,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -383,6 +530,9 @@
    "bin": "<csr,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -391,6 +541,9 @@
    "bin": "<csr,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -399,6 +552,9 @@
    "bin": "<csr,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -407,6 +563,9 @@
    "bin": "<csr_off,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -415,6 +574,9 @@
    "bin": "<csr_off,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -423,6 +585,9 @@
    "bin": "<desc,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -431,6 +596,9 @@
    "bin": "<desc,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -439,6 +607,9 @@
    "bin": "<desc,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -447,6 +618,9 @@
    "bin": "<desc,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -455,6 +629,9 @@
    "bin": "<sz,before_first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -463,6 +640,9 @@
    "bin": "<sz,between>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -471,6 +651,9 @@
    "bin": "<sz,in_chunk>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -479,6 +662,9 @@
    "bin": "<sz,stopped>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -486,7 +672,10 @@
    "coverpoint": "mask",
    "bin": "with_holes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_cb",
@@ -494,6 +683,9 @@
    "bin": "<b512_up,many>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -501,7 +693,10 @@
    "coverpoint": "prev",
    "bin": "err",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq",
@@ -509,6 +704,9 @@
    "bin": "<c[0],err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -517,6 +715,9 @@
    "bin": "<c[1],err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -525,6 +726,9 @@
    "bin": "<c[2],err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -533,6 +737,9 @@
    "bin": "<c[3],err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -540,56 +747,80 @@
    "coverpoint": "updates",
    "bin": "idle",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "updates",
    "bin": "running",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "updates",
    "bin": "at_stall",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "updates",
    "bin": "off",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "stall",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "stall",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "sel",
    "bin": "a0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
    "coverpoint": "sel",
    "bin": "a1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_fifo",
@@ -597,6 +828,9 @@
    "bin": "<no,a0>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -605,6 +839,9 @@
    "bin": "<no,a1>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -613,6 +850,9 @@
    "bin": "<yes,a0>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -621,6 +861,9 @@
    "bin": "<yes,a1>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -628,21 +871,30 @@
    "coverpoint": "withdraw",
    "bin": "before_start",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
    "coverpoint": "stray",
    "bin": "ignored",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
    "coverpoint": "stray",
    "bin": "taken",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_hs",
@@ -650,6 +902,9 @@
    "bin": "<no_ack,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -658,6 +913,9 @@
    "bin": "<until_ack,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -665,21 +923,30 @@
    "coverpoint": "route",
    "bin": "both",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
    "coverpoint": "pending_count",
    "bin": "n[3]",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
    "coverpoint": "pending_count",
    "bin": "n[4]",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq",
@@ -687,6 +954,9 @@
    "bin": "<chk,both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -695,6 +965,9 @@
    "bin": "<done,both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -703,6 +976,9 @@
    "bin": "<err,both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -711,6 +987,9 @@
    "bin": "<c[0],both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -719,6 +998,9 @@
    "bin": "<c[1],both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -727,6 +1009,9 @@
    "bin": "<c[2],both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -735,6 +1020,9 @@
    "bin": "<c[3],both>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -742,7 +1030,10 @@
    "coverpoint": "change",
    "bin": "drops",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_irq_mask",
@@ -750,6 +1041,9 @@
    "bin": "<a,drops>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -758,6 +1052,9 @@
    "bin": "<b,drops>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -765,28 +1062,40 @@
    "coverpoint": "len",
    "bin": "more",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
    "coverpoint": "outcome",
    "bin": "err",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
    "coverpoint": "outcome",
    "bin": "cancel",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
    "coverpoint": "desc_tot_sz0",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll",
@@ -794,6 +1103,9 @@
    "bin": "<more,hs>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -802,6 +1114,9 @@
    "bin": "<more,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -810,6 +1125,9 @@
    "bin": "<sw,one>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -818,6 +1136,9 @@
    "bin": "<sw,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -826,6 +1147,9 @@
    "bin": "<hs,cancel>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -834,6 +1158,9 @@
    "bin": "<hs,err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -842,6 +1169,9 @@
    "bin": "<sw,cancel>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -850,6 +1180,9 @@
    "bin": "<sw,err>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -858,6 +1191,9 @@
    "bin": "<sw,nd>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -865,14 +1201,20 @@
    "coverpoint": "tot_sz",
    "bin": "zero",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
    "coverpoint": "tot_sz",
    "bin": "w65_up",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_ll_desc",
@@ -880,6 +1222,9 @@
    "bin": "<w65_up,eol>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -888,6 +1233,9 @@
    "bin": "<w65_up,first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -896,6 +1244,9 @@
    "bin": "<w65_up,middle>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -904,6 +1255,9 @@
    "bin": "<w65_up,only>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -912,6 +1266,9 @@
    "bin": "<zero,eol>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -920,6 +1277,9 @@
    "bin": "<zero,first>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -928,6 +1288,9 @@
    "bin": "<zero,middle>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -936,6 +1299,9 @@
    "bin": "<zero,only>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -943,42 +1309,60 @@
    "coverpoint": "sz_wb",
    "bin": "on",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
    "coverpoint": "outside",
    "bin": "hs_plain",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
    "coverpoint": "outside",
    "bin": "sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
    "coverpoint": "outside",
    "bin": "idle",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
    "coverpoint": "wback",
    "bin": "quiet",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
    "coverpoint": "wback",
    "bin": "req_in_wb",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_nd",
@@ -986,6 +1370,9 @@
    "bin": "<no,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -994,6 +1381,9 @@
    "bin": "<yes,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1002,6 +1392,9 @@
    "bin": "<alone,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1010,6 +1403,9 @@
    "bin": "<with_req,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1017,161 +1413,230 @@
    "coverpoint": "point",
    "bin": "idle",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "fetch_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "fetch_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "data_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "data_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "wb_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "point",
    "bin": "wb_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "read_running",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "read_running",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "read_paused",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "read_paused",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_sw",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_sw",
    "bin": "held",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_sw",
    "bin": "arrived",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_sw",
    "bin": "resume_selected_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_hs",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_hs",
    "bin": "held",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_hs",
    "bin": "arrived",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pause",
    "coverpoint": "wait_hs",
    "bin": "resume_selected_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
    "coverpoint": "dir",
    "bin": "if1_to_if0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
    "coverpoint": "resp_err",
    "bin": "di7_err",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
    "coverpoint": "same_port",
    "bin": "di7_same_port",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
    "coverpoint": "sel",
    "bin": "near_rf",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_pt",
@@ -1179,6 +1644,9 @@
    "bin": "<if1_to_if0,read,ack>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1187,6 +1655,9 @@
    "bin": "<if1_to_if0,read,rty>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1195,6 +1666,9 @@
    "bin": "<if1_to_if0,write,ack>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1203,6 +1677,9 @@
    "bin": "<if1_to_if0,write,rty>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1210,28 +1687,40 @@
    "coverpoint": "register",
    "bin": "csr",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
    "coverpoint": "register",
    "bin": "undecoded",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
    "coverpoint": "absent",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
    "coverpoint": "alias_",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_access",
@@ -1239,6 +1728,9 @@
    "bin": "<ch_am0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1247,6 +1739,9 @@
    "bin": "<ch_am1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1255,6 +1750,9 @@
    "bin": "<ch_swptr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1263,6 +1761,9 @@
    "bin": "<csr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1271,6 +1772,9 @@
    "bin": "<csr,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1279,6 +1783,9 @@
    "bin": "<int_src_a,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1287,6 +1794,9 @@
    "bin": "<int_src_b,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1295,6 +1805,9 @@
    "bin": "<undecoded,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1303,6 +1816,9 @@
    "bin": "<undecoded,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1311,6 +1827,9 @@
    "bin": "<c[0],am0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1319,6 +1838,9 @@
    "bin": "<c[0],am1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1327,6 +1849,9 @@
    "bin": "<c[0],swptr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1335,6 +1860,9 @@
    "bin": "<c[1],am0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1343,6 +1871,9 @@
    "bin": "<c[1],am1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1351,6 +1882,9 @@
    "bin": "<c[1],swptr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1359,6 +1893,9 @@
    "bin": "<c[2],am0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1367,6 +1904,9 @@
    "bin": "<c[2],am1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1375,6 +1915,9 @@
    "bin": "<c[2],swptr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1383,6 +1926,9 @@
    "bin": "<c[3],am0,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1391,6 +1937,9 @@
    "bin": "<c[3],am1,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1399,6 +1948,9 @@
    "bin": "<c[3],swptr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1407,6 +1959,9 @@
    "bin": "<yes,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1415,6 +1970,9 @@
    "bin": "<yes,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1422,35 +1980,50 @@
    "coverpoint": "register",
    "bin": "global_",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
    "coverpoint": "register",
    "bin": "ch_csr",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
    "coverpoint": "register",
    "bin": "ch_other",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
    "coverpoint": "we",
    "bin": "read",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
    "coverpoint": "we",
    "bin": "write",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reg_if1",
@@ -1458,6 +2031,9 @@
    "bin": "<ch_csr,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1466,6 +2042,9 @@
    "bin": "<ch_csr,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1474,6 +2053,9 @@
    "bin": "<ch_other,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1482,6 +2064,9 @@
    "bin": "<ch_other,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1490,6 +2075,9 @@
    "bin": "<global_,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1498,6 +2086,9 @@
    "bin": "<global_,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1505,189 +2096,270 @@
    "coverpoint": "point",
    "bin": "idle",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "fetch_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "fetch_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "data_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "data_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "wb_sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "point",
    "bin": "wb_hs",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "channels",
    "bin": "all",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "channels",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "channels",
    "bin": "one",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "channels",
    "bin": "several",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "list",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "list",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "req_up",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "req_up",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "irq_up",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "irq_up",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "paused",
    "bin": "no",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "paused",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "late",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "late",
    "bin": "late_write_if0",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "late",
    "bin": "late_write_if1",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_reset",
    "coverpoint": "late",
    "bin": "late_write_back",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
    "coverpoint": "after_chunks",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
    "coverpoint": "src",
    "bin": "sw",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
    "coverpoint": "rest_en",
    "bin": "off",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
    "coverpoint": "left",
    "bin": "none",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_rest",
@@ -1695,6 +2367,9 @@
    "bin": "<c2_3,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1703,6 +2378,9 @@
    "bin": "<c4_up,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1711,6 +2389,9 @@
    "bin": "<none,desc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1719,6 +2400,9 @@
    "bin": "<none,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1727,6 +2411,9 @@
    "bin": "<one,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1735,6 +2422,9 @@
    "bin": "<desc,off>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1743,6 +2433,9 @@
    "bin": "<sw,off>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1751,6 +2444,9 @@
    "bin": "<sw,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1758,21 +2454,30 @@
    "coverpoint": "point",
    "bin": "between",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
    "coverpoint": "point",
    "bin": "before_first",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
    "coverpoint": "target",
    "bin": "target_other_running",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_stop",
@@ -1780,6 +2485,9 @@
    "bin": "<before_first,hs>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1788,6 +2496,9 @@
    "bin": "<before_first,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1796,6 +2507,9 @@
    "bin": "<between,hs>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1804,6 +2518,9 @@
    "bin": "<between,sw>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1812,6 +2529,9 @@
    "bin": "<first_word,hs>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1820,6 +2540,9 @@
    "bin": "<last_word,hs>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1828,6 +2551,9 @@
    "bin": "<before_first,off>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1836,6 +2562,9 @@
    "bin": "<before_first,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1844,6 +2573,9 @@
    "bin": "<between,off>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1852,6 +2584,9 @@
    "bin": "<between,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1860,6 +2595,9 @@
    "bin": "<first_word,on>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1867,14 +2605,20 @@
    "coverpoint": "sel",
    "bin": "zero",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
    "coverpoint": "sel",
    "bin": "partial",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_slv",
@@ -1882,6 +2626,9 @@
    "bin": "<partial,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1890,6 +2637,9 @@
    "bin": "<partial,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1898,6 +2648,9 @@
    "bin": "<zero,read>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1906,6 +2659,9 @@
    "bin": "<zero,write>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1913,7 +2669,10 @@
    "coverpoint": "waits",
    "bin": "w4_up",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_wb_tgt",
@@ -1921,6 +2680,9 @@
    "bin": "<if0,read,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1929,6 +2691,9 @@
    "bin": "<if0,write,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1937,6 +2702,9 @@
    "bin": "<if1,read,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1945,6 +2713,9 @@
    "bin": "<if1,write,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1953,6 +2724,9 @@
    "bin": "<if0,one_channel,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1961,6 +2735,9 @@
    "bin": "<if0,several,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1969,6 +2746,9 @@
    "bin": "<if1,one_channel,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1977,6 +2757,9 @@
    "bin": "<if1,several,w4_up>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -1984,35 +2767,50 @@
    "coverpoint": "tot_sz",
    "bin": "zero",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
    "coverpoint": "tot_sz",
    "bin": "w256_4094",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
    "coverpoint": "tot_sz",
    "bin": "max",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
    "coverpoint": "sz_inf",
    "bin": "on",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
    "coverpoint": "overlap",
    "bin": "yes",
    "at_least": 1,
-   "count": 0
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   },
   {
    "covergroup": "wb_dma_env_pkg::wb_dma_coverage::cg_xfer",
@@ -2020,6 +2818,9 @@
    "bin": "<c[0],max,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2028,6 +2829,9 @@
    "bin": "<c[0],max,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2036,6 +2840,9 @@
    "bin": "<c[0],max,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2044,6 +2851,9 @@
    "bin": "<c[0],max,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2052,6 +2862,9 @@
    "bin": "<c[0],w256_4094,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2060,6 +2873,9 @@
    "bin": "<c[0],w256_4094,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2068,6 +2884,9 @@
    "bin": "<c[0],w256_4094,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2076,6 +2895,9 @@
    "bin": "<c[0],w256_4094,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2084,6 +2906,9 @@
    "bin": "<c[0],w65_255,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2092,6 +2917,9 @@
    "bin": "<c[0],w65_255,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2100,6 +2928,9 @@
    "bin": "<c[0],zero,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2108,6 +2939,9 @@
    "bin": "<c[0],zero,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2116,6 +2950,9 @@
    "bin": "<c[0],zero,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2124,6 +2961,9 @@
    "bin": "<c[0],zero,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2132,6 +2972,9 @@
    "bin": "<c[1],max,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2140,6 +2983,9 @@
    "bin": "<c[1],max,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2148,6 +2994,9 @@
    "bin": "<c[1],max,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2156,6 +3005,9 @@
    "bin": "<c[1],max,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2164,6 +3016,9 @@
    "bin": "<c[1],w256_4094,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2172,6 +3027,9 @@
    "bin": "<c[1],w256_4094,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2180,6 +3038,9 @@
    "bin": "<c[1],w256_4094,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2188,6 +3049,9 @@
    "bin": "<c[1],w256_4094,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2196,6 +3060,9 @@
    "bin": "<c[1],w65_255,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2204,6 +3071,9 @@
    "bin": "<c[1],w65_255,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2212,6 +3082,9 @@
    "bin": "<c[1],zero,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2220,6 +3093,9 @@
    "bin": "<c[1],zero,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2228,6 +3104,9 @@
    "bin": "<c[1],zero,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2236,6 +3115,9 @@
    "bin": "<c[1],zero,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2244,6 +3126,9 @@
    "bin": "<c[2],max,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2252,6 +3137,9 @@
    "bin": "<c[2],max,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2260,6 +3148,9 @@
    "bin": "<c[2],max,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2268,6 +3159,9 @@
    "bin": "<c[2],max,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2276,6 +3170,9 @@
    "bin": "<c[2],w256_4094,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2284,6 +3181,9 @@
    "bin": "<c[2],w256_4094,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2292,6 +3192,9 @@
    "bin": "<c[2],w256_4094,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2300,6 +3203,9 @@
    "bin": "<c[2],w256_4094,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2308,6 +3214,9 @@
    "bin": "<c[2],w65_255,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2316,6 +3225,9 @@
    "bin": "<c[2],w65_255,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2324,6 +3236,9 @@
    "bin": "<c[2],zero,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2332,6 +3247,9 @@
    "bin": "<c[2],zero,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2340,6 +3258,9 @@
    "bin": "<c[2],zero,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2348,6 +3269,9 @@
    "bin": "<c[2],zero,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2356,6 +3280,9 @@
    "bin": "<c[3],max,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2364,6 +3291,9 @@
    "bin": "<c[3],max,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2372,6 +3302,9 @@
    "bin": "<c[3],max,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2380,6 +3313,9 @@
    "bin": "<c[3],max,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2388,6 +3324,9 @@
    "bin": "<c[3],w256_4094,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2396,6 +3335,9 @@
    "bin": "<c[3],w256_4094,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2404,6 +3346,9 @@
    "bin": "<c[3],w256_4094,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2412,6 +3357,9 @@
    "bin": "<c[3],w256_4094,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2420,6 +3368,9 @@
    "bin": "<c[3],w65_255,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2428,6 +3379,9 @@
    "bin": "<c[3],w65_255,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2436,6 +3390,9 @@
    "bin": "<c[3],zero,fix_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2444,6 +3401,9 @@
    "bin": "<c[3],zero,fix_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2452,6 +3412,9 @@
    "bin": "<c[3],zero,inc_fix>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2460,6 +3423,9 @@
    "bin": "<c[3],zero,inc_inc>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2468,6 +3434,9 @@
    "bin": "<fix,max>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2476,6 +3445,9 @@
    "bin": "<fix,w256_4094>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2484,6 +3456,9 @@
    "bin": "<fix,w65_255>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2492,6 +3467,9 @@
    "bin": "<fix,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2500,6 +3478,9 @@
    "bin": "<inc,max>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2508,6 +3489,9 @@
    "bin": "<inc,w256_4094>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2516,6 +3500,9 @@
    "bin": "<inc,zero>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2524,6 +3511,9 @@
    "bin": "<sw,max>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   },
   {
@@ -2532,7 +3522,12 @@
    "bin": "<sw,one>",
    "at_least": 1,
    "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
    "cross": true
   }
- ]
+ ],
+ "waivers": [],
+ "notes": []
 }

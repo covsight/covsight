@@ -20,5 +20,5 @@
 ────────────────────────────────────────────────────────────────────────────────
 no source position recorded
 pss_cg.action.abort
-$ covsight show gaps uvm_and_pss.cdb
+$ covsight show gaps uvm_and_pss.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

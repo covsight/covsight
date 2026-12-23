@@ -20,5 +20,5 @@
 no source position recorded
 …bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 bbbbbbbbbbbbbbbbbbbbbbbb_2
-$ covsight show gaps long_names.cdb
+$ covsight show gaps long_names.cdb --waived
  q Quit  ? Help  / Filter  Enter Source

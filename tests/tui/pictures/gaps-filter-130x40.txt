@@ -36,5 +36,5 @@
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 /work/bench/bench/env/wb_dma_coverage.svh:150
 wb_dma_env_pkg::wb_dma_coverage::cg_stop.point.between
-$ covsight show gaps regress.cdb --match cg_stop
+$ covsight show gaps regress.cdb --waived --match cg_stop
  Ctrl+C Quit  Enter Keep  Escape Remove

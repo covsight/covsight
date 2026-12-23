@@ -7,7 +7,10 @@
    "bin": "hit_low",
    "count": 8,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "cg",
@@ -15,7 +18,10 @@
    "bin": "hit_high",
    "count": 2,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "cg",
@@ -23,7 +29,10 @@
    "bin": "lo",
    "count": 8,
    "at_least": 1,
-   "goal_met": true
+   "goal_met": true,
+   "status": "hit",
+   "reason": "",
+   "waiver": ""
   },
   {
    "covergroup": "cg",
@@ -31,8 +40,13 @@
    "bin": "never",
    "count": 0,
    "at_least": 1,
-   "goal_met": false
+   "goal_met": false,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
   }
  ],
- "total_bins": 4
+ "total_bins": 4,
+ "waivers": [],
+ "notes": []
 }
