@@ -133,8 +133,9 @@ Totals above a list always describe the whole database, not the rows shown.
   and `na` are skipped. It exits 0 whatever they are; use `--stage` for a gate.
 - `--limit`, `--match` and `--filter-status` shorten the list, never the gate.
 - `covsight report cov.cdb -of html -o report.html --testplan plan.yaml` writes one HTML
-  file for people without covsight: summary, gates, and testpoints with their reasons. It takes
-  `--waivers FILE` too. Do not read it yourself: `testplan closure` has the same data.
+  file for people without covsight: summary, gates, testpoints with their
+  reasons, gaps, waived bins and runs. It takes `--waivers FILE` too. Do not read it
+  yourself: `testplan closure` and `show bins` have the same data.
 
 ## JSON
 

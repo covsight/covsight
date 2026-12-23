@@ -2,6 +2,7 @@
 
 Nothing here works out a number or a verdict: they are the queries' own.
 """
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
 
 #: States that read badly as they are in the JSON
@@ -13,6 +14,20 @@ GATE_GROUPS = ("blocking", "deferred", "must_fail")
 
 def count(n: int, one: str) -> str:
     return "%d %s%s" % (n, one, "" if n == 1 else "s")
+
+
+def date_text(date) -> str:
+    """A test's date to read. Databases hold Unix seconds, or ``YYYYMMDDhhmmss``
+    in a time zone they do not record; anything else is shown as it is."""
+    try:
+        if isinstance(date, (int, float)):
+            when = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=date)
+            return when.strftime("%Y-%m-%d %H:%M:%S UTC")
+        if len(date or "") == 14:
+            return datetime.strptime(date, "%Y%m%d%H%M%S").strftime("%Y-%m-%d %H:%M:%S")
+    except (ValueError, OverflowError):
+        pass
+    return "-" if date is None else str(date)
 
 
 def state_name(state: str) -> str:

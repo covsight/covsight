@@ -6,7 +6,7 @@ from covsight.core.ncdb.testplan_yaml import load_testplan
 from covsight.tui.app import VIEWS, GatesScreen, TestpointScreen, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
-from covsight.tui.text import bar, date_text, fit_branch, fold
+from covsight.tui.text import bar, fit_branch, fold
 from tests.tui.support import DATABASES, PLAN, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
@@ -115,7 +115,7 @@ def test_the_pane_of_a_test(test, expect):
     ("20261399000000", "20261399000000"), ("8 Dec 2026", "8 Dec 2026"),
     (10 ** 18, "1" + "0" * 18), (None, "-")])
 def test_date_text(date, expect):
-    assert date_text(date) == expect
+    assert words.date_text(date) == expect
 
 
 @pytest.mark.parametrize("view", VIEWS)

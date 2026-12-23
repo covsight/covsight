@@ -1,5 +1,4 @@
 """Fitting names from a database into a terminal. Does not import Textual."""
-from datetime import datetime, timedelta, timezone
 from typing import List
 
 from rich.cells import cell_len, chop_cells, set_cell_size
@@ -16,20 +15,6 @@ def clean(text) -> str:
 def clean_lines(text: str) -> str:
     """``clean`` for text of several lines."""
     return "\n".join(clean(line) for line in text.split("\n"))
-
-
-def date_text(date) -> str:
-    """A test's date to read. Databases hold Unix seconds, or ``YYYYMMDDhhmmss``
-    in a time zone they do not record; anything else is shown as it is."""
-    try:
-        if isinstance(date, (int, float)):
-            when = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=date)
-            return when.strftime("%Y-%m-%d %H:%M:%S UTC")
-        if len(date or "") == 14:
-            return datetime.strptime(date, "%Y%m%d%H%M%S").strftime("%Y-%m-%d %H:%M:%S")
-    except (ValueError, OverflowError):
-        pass
-    return "-" if date is None else str(date)
 
 
 def fit(text: str, width: int, keep: str = "start") -> str:

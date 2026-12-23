@@ -12,7 +12,7 @@ JavaScript: attach it to an email, or keep it as an artifact of a CI job.
 
 Without ``--testplan`` it uses the testplan stored in the database, and without
 ``--waivers`` the waivers stored there, as ``covsight testplan closure`` does. Without
-any testplan the report says so, and shows the coverage only.
+any testplan the report says so, and leaves out the gates and testpoints.
 
 What It Shows
 =============
@@ -25,10 +25,20 @@ What It Shows
   they are listed with their reason even when it passed.
 * **Testpoints** — every testpoint of the plan with its stage, state and reason.
   :doc:`../working-with-coverage/testplan` explains the states.
+* **Gaps** — every covergroup bin that closure takes for not hit, with its hits, its goal
+  and the reason. Bins that only failing runs hit are among them. Gaps in code coverage and
+  cover directives are not listed.
+* **Waived bins** — every waiver with its reason and the bins it covers, also one that is
+  stale, matches no bin, or no longer applies. Bins excluded in the database follow.
+* **Runs** — every test run with its status, seed and date, failed runs first.
 
-The figures are those of ``covsight show summary`` and ``covsight testplan closure``. The
-page follows the light or dark setting of the browser. It names the files it was made
-from, without their folders.
+The figures are those of ``covsight show summary``, ``covsight show bins``, ``covsight
+show tests`` and ``covsight testplan closure``. No list is shortened. The page follows the
+light or dark setting of the browser. It names the files it was made from, without their
+folders.
+
+To get a PDF, print the page from the browser. On paper it is always light, the heads of
+the tables are repeated on each page, and rows are kept whole.
 
 .. seealso::
 

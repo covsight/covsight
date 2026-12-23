@@ -8,12 +8,12 @@ from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
 from covsight.analysis import words
-from covsight.analysis.words import count as _count
+from covsight.analysis.words import count as _count, date_text
 from covsight.cli.show.text_table import covergroup_name, percent, test_status
 from covsight.cli.waivers import adjusted_score
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
-from covsight.tui.text import clean, clean_lines, date_text, fit
+from covsight.tui.text import clean, clean_lines, fit
 from covsight.tui.widgets import Column, Folded, Hints, RowTable, Title, bindings
 
 

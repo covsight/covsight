@@ -6,6 +6,7 @@ from importlib.metadata import PackageNotFoundError, version
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 from covsight.analysis import queries, words
+from covsight.cli.show.text_table import bin_name, test_status
 from covsight.cli.waivers import adjusted_score
 from covsight.core.api import UCIS
 from covsight.core.ext import FormatDescRpt, FormatIfRpt, FormatRptOutFlags
@@ -28,15 +29,32 @@ table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
 th, td { text-align: left; vertical-align: top; padding: .25rem .6rem;
   border-bottom: 1px solid var(--line); }
 th { background: var(--soft); }
-td.n, th.n { text-align: right; width: 9%; } td.w { white-space: nowrap; width: 9%; }
+td.n, th.n { text-align: right; white-space: nowrap; width: 9%; } td.w { white-space: nowrap; width: 9%; }
 td.stage { width: 7%; min-width: 2.5rem; } td.name { width: 18%; min-width: 6rem; }
+td.id, td.state { width: 11%; } td.state { min-width: 4.5rem; } td.why { width: 24%; } td.bins { width: 36%; }
+td.seed { width: 18%; } td.date { width: 24%; }
 .good, .bad, .except { font-weight: 600; }
 .good { color: var(--good); } .bad { color: var(--bad); } .except { color: var(--except); }
+@media print {
+  :root { color-scheme: light; --fg: #000000; --bg: #ffffff; --soft: #f2f4f7;
+    --line: #b5bac2; --dim: #444a52; --good: #14692f; --bad: #b3141d; --except: #7d4e00; }
+  @page { margin: 1.5cm; }
+  body { font-size: 9.5pt; max-width: none; padding: 0; }
+  nav { display: none; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
 """
 
 #: Colour of a testpoint's state; those not here are not closed, and block a gate
 _COLOURS = {"closed": "good", "tests_only": "good", "deferred": "except",
             "must_fail": "except", "na": "except"}
+
+#: What a waiver did -> what that means; "applied" needs no words
+_WAIVER_USES = {"stale": "stale: its bins are hit, so it can go",
+                "unmatched": "unmatched: there is no such bin",
+                "expired": "expired: not applied", "revoked": "revoked: not applied"}
 
 #: List in a gate's JSON -> its heading
 _GROUPS = {"blocking": "Blocking the gate",
@@ -60,6 +78,10 @@ def _paragraphs(lines: Iterable[str], css: str = "") -> List[str]:
 
 def _cell(value, css: str = "", tag: str = "td") -> str:
     return "<%s%s>%s</%s>" % (tag, css and ' class="%s"' % css, _text(value), tag)
+
+
+def _lines_cell(lines: Iterable[str], css: str) -> str:
+    return '<td class="%s">%s</td>' % (css, "<br>".join(_text(line) for line in lines))
 
 
 def _table(heads: Sequence[str], rows: Iterable[Sequence[str]]) -> List[str]:
@@ -132,6 +154,67 @@ def _testpoints(testpoints) -> List[str]:
         for t in testpoints])
 
 
+def _gaps(bins, summary) -> List[str]:
+    """The bins that closure takes for not hit. The gaps query leaves out those
+    covered only by failing runs, so this takes the rows of the bins query."""
+    out = ['<h2 id="gaps">Gaps</h2>']
+    gaps = [b for b in bins["bins"] if b["status"] == "unhit"]
+    if gaps:
+        out += _paragraphs(["%s not hit often enough" % words.count(len(gaps), "covergroup bin")])
+        out += _table(
+            [_cell("Hits", "n", "th"), *_head("Bin", "Reason")],
+            [(_cell("%d of %d" % (b["count"], b["at_least"]), "n"), _cell(bin_name(b)),
+              _cell(b["reason"], "why")) for b in gaps])
+    elif bins["bins"]:
+        out += _paragraphs(["No covergroup bin is left to hit"])
+    else:
+        out += _paragraphs(["This database has no covergroup bins"])
+    others = [what for key, what in (("code", "code coverage"),
+                                     ("cover_directives", "cover directives"))
+              if key in summary["coverage_by_type"]]
+    if others:
+        out += _paragraphs(["Gaps in %s are not listed here" % " and ".join(others)])
+    return out
+
+
+def _waived(bins) -> List[str]:
+    """Every waiver with its reason, also one that did nothing, and the excluded bins."""
+    out = ['<h2 id="waived">Waived bins</h2>']
+    waivers = bins["waivers"]
+    excluded = [b for b in bins["bins"] if b["status"] == "excluded"]
+    if waivers:
+        out += _table(_head("Waiver", "State", "Reason", "Bins"), [
+            (_cell(w["id"], "id"),
+             _cell("%s, %s" % (w["kind"], _WAIVER_USES.get(w["status"], w["status"])),
+                   "state" + (" except" if w["status"] == "applied" else "")),
+             _cell(" ".join(w["rationale"].split()) or "no reason given"),
+             _lines_cell(w["bins"] + ["%s (hit without the waiver)" % b
+                                      for b in w["stale_bins"]] or ["none"], "bins"))
+            for w in waivers])
+    else:
+        out += _paragraphs(["There are no waivers"])
+    if excluded:
+        out += _paragraphs(["%s excluded in the database, and not in the score" % (
+            words.count(len(excluded), "bin"))])
+        out += _table(_head("Excluded bin"), [(_cell(bin_name(b)),) for b in excluded])
+    return out
+
+
+def _runs(tests) -> List[str]:
+    out = ['<h2 id="runs">Runs</h2>']
+    total = tests["summary"]
+    if not tests["tests"]:
+        return out + _paragraphs(["No run is recorded in this database"])
+    out += _paragraphs(["%s: %d passed, %d failed%s" % (
+        words.count(total["total_tests"], "run"), total["passed"], total["failed"],
+        ", listed first" if total["failed"] else "")])
+    return out + _table(_head("Status", "Run", "Seed", "Date"), [
+        (_cell(test_status(t["status"]), "w " + ("good" if t["passed"] else "bad")),
+         _cell(t["name"]), _cell(t.get("seed", "-"), "seed"),
+         _cell(words.date_text(t.get("date")), "date"))
+        for t in sorted(tests["tests"], key=lambda t: t["passed"])])
+
+
 def _version() -> str:
     try:
         return "covsight " + version("covsight")
@@ -166,6 +249,10 @@ def render(db, path: str, plan=None, plan_path: str = "", waivers=None,
             ("testpoints", "Testpoints", ['<h2 id="testpoints">Testpoints</h2>'] + (
                 _testpoints(closure["testpoints"]) if closure["testpoints"]
                 else _paragraphs(["This testplan has no testpoints"])))]
+    bins = queries.bins(db, waivers=waivers)
+    sections += [("gaps", "Gaps", _gaps(bins, summary)),
+                 ("waived", "Waived bins", _waived(bins)),
+                 ("runs", "Runs", _runs(queries.tests(db)))]
     title = "Coverage report: " + name
     return "\n".join([
         "<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',

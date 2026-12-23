@@ -37,6 +37,9 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.tags.append(tag)
+        if tag == "br":
+            self._open += "\n"
+            return
         self.attributes += attrs
         if tag != "meta":
             self._stack.append(tag)
@@ -134,6 +137,144 @@ def test_the_file_stands_alone(bench):
     assert str(PLAN) not in text and "bench-plan.json" in text
 
 
+def show(query, db, *options):
+    return json.loads(covsight("show", query, db, *options, "-of", "json", check=True).stdout)
+
+
+def test_gaps_are_the_bins_missing_from_the_score(bench):
+    _, page, closure = bench
+    bins = show("bins", PLAN / "bench.cdb", *OPTIONS[2:])["bins"]
+    rows = page.table("Gaps")
+    assert rows == [["%d of %d" % (b["count"], b["at_least"]),
+                     "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"]), b["reason"]]
+                    for b in bins if b["status"] == "unhit"]
+    score = closure["score"]
+    assert len(rows) == score["total"] - score["hit"] - score["waived"] - score["infeasible"]
+    assert "34 covergroup bins not hit often enough" in page.lines
+
+
+def test_waived_bins_are_listed_with_the_reason(bench):
+    _, page, closure = bench
+    rows = page.table("Waived bins")
+    assert rows == [[w["id"], "waived, applied", w["rationale"], "\n".join(w["bins"])]
+                    for w in closure["waivers"]]
+    assert sum(len(r[3].split("\n")) for r in rows) == closure["score"]["waived"] == 20
+
+
+def test_runs_have_verdict_seed_and_date_with_failed_ones_first(bench):
+    _, page, _ = bench
+    tests = show("tests", PLAN / "bench.cdb")["tests"]
+    rows = page.table("Runs")
+    assert "171 runs: 161 passed, 10 failed, listed first" in page.lines
+    assert [r[0] for r in rows] == ["ERROR"] * 10 + ["OK"] * 161
+    assert [r[1:] for r in rows] == [
+        [t["name"], t.get("seed", "-"), words.date_text(t["date"])]
+        for passed in (False, True) for t in tests if t["passed"] is passed]
+    assert {"-", "1"} <= {r[2] for r in rows}
+
+
+def test_paper_gets_light_colours_and_whole_rows(bench):
+    text, _, _ = bench
+    rules = text[text.index("@media print"):text.index("</style>")]
+    assert text.index("prefers-color-scheme: dark") < text.index("@media print")
+    for rule in ("color-scheme: light;", "nav { display: none; }",
+                 "thead { display: table-header-group; }", "tr { break-inside: avoid; }"):
+        assert rule in rules
+
+
+def _database(path, bins, runs):
+    """A database with coverpoint cg.cp. ``bins``: name to hits; ``runs``: name to
+    whether it passed."""
+    from covsight.core.api import (
+        FlagsT, HistoryNodeKind, ScopeTypeT, SourceInfo, SourceT, TestStatusT)
+    from covsight.core.mem.mem_ucis import MemUCIS
+    from covsight.core.ncdb.ncdb_writer import NcdbWriter
+
+    mem = MemUCIS()
+    for name, passed in runs.items():
+        mem.createHistoryNode(None, name, name, HistoryNodeKind.TEST).setTestStatus(
+            TestStatusT.OK if passed else TestStatusT.ERROR)
+    src = SourceInfo(mem.createFileHandle("dut.sv", "."), 1, 0)
+    du = mem.createScope("work.dut", src, 1, SourceT.SV, ScopeTypeT.DU_MODULE,
+                         FlagsT.INST_ONCE | FlagsT.SCOPE_UNDER_DU)
+    top = mem.createInstance("top", src, 1, SourceT.SV, ScopeTypeT.INSTANCE, du,
+                             FlagsT.INST_ONCE)
+    cp = top.createCovergroup("cg", src, 1, SourceT.SV).createCoverpoint(
+        "cp", src, 1, SourceT.SV)
+    for name, hits in bins.items():
+        cp.createBin(name, src, 1, hits, "0")
+    NcdbWriter().write(mem, str(path))
+    return path
+
+
+def _waivers(tmp_path, *waivers):
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps({"waivers": [
+        {"scope_pattern": "**cp", **w} for w in waivers]}), encoding="utf-8")
+    return path
+
+
+def test_waivers_that_did_nothing_are_listed_too(tmp_path):
+    db = _database(tmp_path / "a.cdb", {"hit": 1, "miss": 0}, {"t": True})
+    waivers = _waivers(
+        tmp_path, {"id": "same", "bin_pattern": "hit", "rationale": "one"},
+        {"id": "same", "bin_pattern": "miss", "rationale": "two"},
+        {"id": "all", "bin_pattern": "*", "rationale": ""},
+        {"id": "none", "bin_pattern": "nosuch", "rationale": "four"},
+        {"id": "gone", "bin_pattern": "miss", "rationale": "five", "status": "revoked"})
+    page = Page(make(tmp_path, db, "--waivers", waivers))
+    assert page.table("Waived bins") == [
+        ["same", "waived, stale: its bins are hit, so it can go", "one",
+         "cg.cp.hit (hit without the waiver)"],
+        ["same", "waived, applied", "two", "cg.cp.miss"],
+        ["all", "waived, applied", "no reason given",
+         "cg.cp.miss\ncg.cp.hit (hit without the waiver)"],
+        ["none", "waived, unmatched: there is no such bin", "four", "none"],
+        ["gone", "waived, revoked: not applied", "five", "none"]]
+    assert "No covergroup bin is left to hit" in page.lines
+
+
+def _render(bins, waivers=()):
+    from covsight.analysis import report_html
+    summary = {"coverage_by_type": {"functional": {}, "code": {}}}
+    data = {"bins": [{"covergroup": "cg", "coverpoint": "cp", "at_least": 1, "waiver": "", **b}
+                     for b in bins], "waivers": list(waivers)}
+    return Page("\n".join(report_html._gaps(data, summary) + report_html._waived(data)))
+
+
+def test_bins_hit_only_by_failing_runs_and_excluded_ones_are_not_hidden():
+    page = _render([
+        {"bin": "f", "count": 3, "goal_met": True, "status": "unhit",
+         "reason": "hit only by failing runs"},
+        {"bin": "x", "count": 0, "goal_met": False, "status": "excluded",
+         "reason": "excluded in the database"},
+        {"bin": "h", "count": 1, "goal_met": True, "status": "hit", "reason": ""}])
+    assert page.table("Gaps") == [["3 of 1", "cg.cp.f", "hit only by failing runs"]]
+    assert page.table("Waived bins") == [["cg.cp.x"]]
+    assert "1 bin excluded in the database, and not in the score" in page.lines
+    assert "Gaps in code coverage are not listed here" in page.lines
+
+
+def test_a_database_without_bins_or_runs_says_so(tmp_path):
+    lines = Page(make(tmp_path, _database(tmp_path / "a.cdb", {}, {}))).lines
+    assert "This database has no covergroup bins" in lines
+    assert "No run is recorded in this database" in lines
+    assert "No covergroup bin is left to hit" not in lines
+
+
+def test_markup_in_runs_bins_and_waivers_is_shown_as_text(tmp_path):
+    bad = "<script>x</script>&amp;\"'"
+    db = _database(tmp_path / "a.cdb", {"<b>" + bad: 0, "<i>w": 0}, {"<u>" + bad: True})
+    waivers = _waivers(tmp_path, {"id": "<s>" + bad, "bin_pattern": "<i>w",
+                                  "rationale": "<em>" + bad})
+    page = Page(make(tmp_path, db, "--waivers", waivers))
+    assert not {"script", "b", "i", "u", "s", "em"} & set(page.tags)
+    assert page.table("Gaps") == [["0 of 1", "cg.cp.<b>" + bad, "not hit"]]
+    assert page.table("Waived bins") == [
+        ["<s>" + bad, "waived, applied", "<em>" + bad, "cg.cp.<i>w"]]
+    assert page.table("Runs")[0][1] == "<u>" + bad
+
+
 def _plan(tmp_path, *testpoints):
     path = tmp_path / "plan.json"
     path.write_text(json.dumps({"format_version": 1, "testpoints": list(testpoints)}),
@@ -159,7 +300,8 @@ def test_markup_is_shown_as_text(tmp_path):
 def test_without_a_plan_nothing_is_said_to_be_checked(tmp_path):
     page = Page(make(tmp_path, PSS1))
     assert "No testplan was given, so no testpoint and no gate was checked" in page.lines
-    assert [h for h, _ in page.tables] == ["Summary"]
+    assert [h for h, _ in page.tables] == ["Summary", "Gaps", "Runs"]
+    assert "There are no waivers" in page.lines
 
 
 def test_a_plan_without_testpoints_passes_no_gate(tmp_path):
