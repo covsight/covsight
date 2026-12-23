@@ -177,33 +177,45 @@ class Folded(Widget):
 class Title(Widget):
     """The top line: what is shown, and at its right the keys of all views.
 
-    On a narrow screen the keys are left out; the help has them."""
+    On a narrow screen the keys are left out; the help has them. A view in ``without``
+    is not named, as it has nothing to show. When all the others are, there are too many
+    for 80 columns: then only the current one is named, the others are just a key."""
 
     DEFAULT_CSS = "Title { height: 1; background: $panel; }"
     MIN_TEXT = 20
 
-    def __init__(self, **kwargs):
+    def __init__(self, without: Sequence[str] = (), **kwargs):
         super().__init__(**kwargs)
         self.text = self.current = ""
+        self.without = without
 
     def show(self, text: str, view: str):
         self.text, self.current = clean(text), view
         self.refresh()
 
     def render_line(self, y: int) -> Strip:
-        width, style, keys = self.size.width, self.rich_style, []
-        for k in view_keys():
-            here = k.action == "view('%s')" % self.current
-            keys += [Segment(key_name(k.keys[0]), style + _BOLD),
-                     Segment(" ", style),
-                     Segment(k.hint, style + Style(bold=here, underline=here)),
-                     Segment(" ", style)]
-        keys.pop()  # the space after the last one
+        width, style = self.size.width, self.rich_style
+        keys = self._keys(style)
         space = width - sum(len(s.text) for s in keys)
+        if space < self.MIN_TEXT and not self.without:
+            keys = self._keys(style, short=True)
+            space = width - sum(len(s.text) for s in keys)
         if space < self.MIN_TEXT:
             keys, space = [], width
         text = fit(" " + self.text, space - 1).ljust(space)
         return Strip([Segment(text, style + _BOLD)] + keys, width)
+
+    def _keys(self, style, short: bool = False) -> List[Segment]:
+        keys = []
+        for k in view_keys():
+            here = k.action == "view('%s')" % self.current
+            if k.action in ["view('%s')" % name for name in self.without]:
+                continue
+            keys += [Segment(key_name(k.keys[0]), style + _BOLD), Segment(" ", style)]
+            if here or not short:
+                keys += [Segment(k.hint, style + Style(bold=here, underline=here)),
+                         Segment(" ", style)]
+        return keys[:-1]  # without the space after the last one
 
 
 class Hints(Widget):

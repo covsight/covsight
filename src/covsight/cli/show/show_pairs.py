@@ -1,23 +1,15 @@
 """covsight show pairs"""
 from typing import Any, Dict, TextIO
 
-from covsight.analysis import queries
+from covsight.analysis import queries, words
+from covsight.analysis.words import count as _count, pair_name as _pair_name
 from covsight.cli.format_detection import detect_format, read_db
 from covsight.cli.show.text_table import bin_name, covergroup_name, name_last
 from covsight.cli.show_base import ShowBase
 from covsight.cli.waivers import option_pss_space, write_contradictions
 
-#: What --list takes: the lists of "bins", then the covergroups -> their titles
-LISTED = {
-    "both": "Hit in both",
-    "only_a": "Hit only in A",
-    "only_b": "Hit only in B",
-    "neither": "Hit in neither",
-    "infeasible": "Infeasible",
-    "unpaired_a": "Bins of A without a partner, in the pairs above",
-    "unpaired_b": "Bins of B without a partner, in the pairs above",
-    "unpaired_covergroups": "Covergroups without a partner",
-}
+#: What --list takes -> their titles
+LISTED = words.PAIR_LISTS
 
 
 class ShowPairs(ShowBase):
@@ -67,9 +59,7 @@ class ShowPairs(ShowBase):
         write_contradictions(data, fp)
         for side in "ab":
             s = data[side]
-            failed = f" ({s['runs_not_passed']} did not pass)" if s["runs_not_passed"] else ""
-            fp.write(f"{side.upper()}: {s['database']}  {_count(s['runs'], 'run')}{failed}, "
-                     f"{_count(s['covergroups'], 'covergroup')}, {_count(s['bins'], 'bin')}\n")
+            fp.write(f"{side.upper()}: {s['database']}  {words.pair_side(s)}\n")
         self._write_names(data, fp)
         self._write_space(data, fp)
         for note in data["notes"]:
@@ -132,17 +122,7 @@ class ShowPairs(ShowBase):
             for side in "ab":
                 fp.write("    %s: %s\n" % (
                     side.upper(), ", ".join(covergroup_name(c) for c in entry[side])))
-        lines = []
-        for side in "ab":
-            s, name = data[side], side.upper()
-            inside = s["unpaired_bins_in_pairs"]
-            if inside:
-                lines.append(f"{_count(inside, 'bin')} of {name} {_have(inside)} no partner in "
-                             f"the pairs above")
-            if s["unpaired_covergroups"]:
-                n = s["unpaired_covergroups"]
-                lines.append(f"{_count(n, 'covergroup')} of {name} {_have(n)} no partner, with "
-                             f"{_count(s['unpaired_bins'] - inside, 'bin')}")
+        lines = words.pairs_left_out(data)
         if lines:
             fp.write("\nNot compared:\n" + "".join(f"  {line}\n" for line in lines))
 
@@ -163,22 +143,6 @@ class ShowPairs(ShowBase):
             name_last(fp, [h for s in sides for h in (f"Hits {s.upper()}", "Goal")] + ["Bin"], [
                 [r[k + s] for s in sides for k in ("hits_", "goal_")] + [_bin_text(r)]
                 for r in rows])
-
-
-def _count(n: int, what: str) -> str:
-    return f"{n} {what}" if n == 1 else f"{n} {what}s"
-
-
-def _have(n: int) -> str:
-    return "has" if n == 1 else "have"
-
-
-def _pair_name(row) -> str:
-    """The pair's name, then the names in A and B if they say more."""
-    a, b = covergroup_name(row["a"]), covergroup_name(row["b"])
-    if a == b == row["covergroup"]:
-        return a
-    return f"{row['covergroup']}  " + (f"({a} in both)" if a == b else f"(A: {a}, B: {b})")
 
 
 def _bin_text(row) -> str:

@@ -11,6 +11,18 @@ _STATES = {"must_fail": "must-fail", "na": "N/A"}
 #: The lists of testpoints in a gate's JSON
 GATE_GROUPS = ("blocking", "deferred", "must_fail")
 
+#: The lists of ``pairs``: those in its "bins", then the covergroups -> their titles
+PAIR_LISTS = {
+    "both": "Hit in both",
+    "only_a": "Hit only in A",
+    "only_b": "Hit only in B",
+    "neither": "Hit in neither",
+    "infeasible": "Infeasible",
+    "unpaired_a": "Bins of A without a partner, in the pairs above",
+    "unpaired_b": "Bins of B without a partner, in the pairs above",
+    "unpaired_covergroups": "Covergroups without a partner",
+}
+
 
 def count(n: int, one: str) -> str:
     return "%d %s%s" % (n, one, "" if n == 1 else "s")
@@ -135,3 +147,82 @@ def gates_summary(closure) -> List[str]:
         if n:
             text.append("%s %s" % (count(n, "testpoint"), what))
     return text
+
+
+def pair_side(side) -> str:
+    """The size of "a" or "b" in the result of ``pairs``."""
+    failed = f" ({side['runs_not_passed']} did not pass)" if side["runs_not_passed"] else ""
+    return (f"{count(side['runs'], 'run')}{failed}, "
+            f"{count(side['covergroups'], 'covergroup')}, {count(side['bins'], 'bin')}")
+
+
+def pair_name(row) -> str:
+    """The name of a row of "pairs", then the names in A and B if they say more."""
+    a, b = _covergroup(row["a"]), _covergroup(row["b"])
+    if a == b == row["covergroup"]:
+        return a
+    return f"{row['covergroup']}  " + (f"({a} in both)" if a == b else f"(A: {a}, B: {b})")
+
+
+def pairs_left_out(pairs, where: str = "above") -> List[str]:
+    """What the table of ``pairs``, which is ``where``, does not compare."""
+    def have(n):
+        return "has" if n == 1 else "have"
+    lines = []
+    for name in "AB":
+        side = pairs[name.lower()]
+        inside, groups = side["unpaired_bins_in_pairs"], side["unpaired_covergroups"]
+        if inside:
+            lines.append(f"{count(inside, 'bin')} of {name} {have(inside)} no partner in "
+                         f"the pairs {where}")
+        if groups:
+            lines.append(f"{count(groups, 'covergroup')} of {name} {have(groups)} no partner, "
+                         f"with {count(side['unpaired_bins'] - inside, 'bin')}")
+    return lines
+
+
+def pair_notes(pairs) -> List[Dict[str, str]]:
+    """What a reader of ``pairs`` must know besides its table, as rows: "kind", "name" and
+    "text". The most important come first."""
+    rows = []
+
+    def add(kind, name, text):
+        rows.append({"kind": kind, "name": name, "text": text})
+    space, names = pairs.get("pss_space"), pairs.get("names")
+    if space:
+        for b in space["contradictions"]:
+            add("contradiction", _bin(b), b["reason"])
+        for note in space["notes"]:
+            add("warning", space["file"], note)
+    for p in names["problems"] if names else ():
+        add("warning", names["file"],
+            f"entry {p['entry']} of {p['list']} is not used: {p['problem']}")
+    for entry in pairs["ambiguous"]:
+        add("ambiguous", entry["covergroup"], "not paired; a names file (--names) can settle it. "
+            + "; ".join("%s: %s" % (s.upper(), ", ".join(map(_covergroup, entry[s])))
+                        for s in "ab"))
+    for note in pairs["notes"]:
+        add("note", "runs", note)
+    for b in pairs["bins"]["infeasible"]:
+        add("infeasible", _bin(b), b["reason"])
+    if space:
+        for name in space["not_in_databases"]:
+            add("infeasible", name, "in neither database")
+        add("file", space["file"], f"{space['goals_in_databases']} of its {space['goals']} goals "
+            f"are in the databases; it calls {space['infeasible']} infeasible")
+    if names:
+        add("file", names["file"], f"{names['used']} of its {names['entries']} entries used")
+    for c in pairs["unpaired_covergroups"]:
+        add("only in " + c["side"].upper() if c["reason"] == "no partner" else "ambiguous",
+            _covergroup(c), f"{c['reason']} for this covergroup of {c['side'].upper()}, "
+            f"{c['hit']} of its {count(c['bins'], 'bin')} hit")
+    return rows
+
+
+def _covergroup(entry) -> str:
+    name = entry["covergroup"]
+    return f"{entry['instance']}.{name}" if entry.get("instance") else name
+
+
+def _bin(b) -> str:
+    return "%s.%s.%s" % (_covergroup(b), b["coverpoint"], b["bin"])

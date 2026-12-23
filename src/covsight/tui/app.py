@@ -1,4 +1,5 @@
 """The application: one main screen that holds the views, plus source and help."""
+import os
 from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from rich.text import Text
@@ -725,6 +726,100 @@ class TestplanView(ListView):
             self.load()
 
 
+class PairsView(ListView):
+    """What this database and another one, A and B, each hit, covergroup by covergroup."""
+
+    # Room for the two databases and what is not compared
+    DEFAULT_CSS = """
+    PairsView > .summary { height: auto; max-height: 35%; }
+    PairsView > .detail { max-height: 25%; }
+    """
+    BINDINGS = bindings("pairs")
+
+    title = "Pairs"
+    query_name = "pairs"
+    list_name = "pairs"
+    hints = "pairs"
+    detail_keep = "start"
+    #: Title, field of a row; the covergroup comes last
+    COUNTS = (("Paired", "paired"), ("Hit in A", "hit_a"), ("Hit in B", "hit_b"), ("Both", "both"),
+              ("Only A", "only_a"), ("Only B", "only_b"), ("Neither", "neither"),
+              ("Infeasible", "infeasible"), ("Unpaired A", "unpaired_a"),
+              ("Unpaired B", "unpaired_b"))
+    #: Screen width -> the first of COUNTS shown and the one after the last. A count that has
+    #: no room is not cut but left out: the pane has all of them.
+    FIT = ((100, 0, 10), (76, 3, 10), (0, 4, 7))
+    shown = COUNTS
+    columns = tuple(Column(t, right=True) for t, _ in COUNTS) + (Column("Covergroup", keep="end"),)
+
+    def on_resize(self, event):
+        first, end = next((a, b) for width, a, b in self.FIT if event.size.width >= width)
+        if self.shown != self.COUNTS[first:end]:
+            self.shown = self.COUNTS[first:end]
+            table = self.table
+            table.columns = [Column(t, right=True) for t, _ in self.shown] + [self.columns[-1]]
+            table.set_rows([self.cells(i) for i in self.items], cursor=table.cursor)
+
+    def load(self):
+        if self.data.pair is not None:
+            super().load()
+            return
+        self.load_nothing(
+            "No second database to compare with",
+            "To see what each of two regressions hits, start the viewer with --pair and the "
+            "other database")
+
+    def _count(self, row, field) -> str:
+        # Without an export nobody has looked for impossible bins, so 0 would be wrong
+        return "-" if field == "infeasible" and self.data.pss_space is None else str(row[field])
+
+    def cells(self, r):
+        return tuple(self._count(r, field) for _, field in self.shown) + (r["covergroup"],)
+
+    def name_of(self, r) -> str:
+        return words.pair_name(r)
+
+    def summary(self, result) -> str:
+        self.empty = "No covergroup of A has a partner in B: nothing is compared"
+        # The filter is for covergroups: all this is about the whole databases
+        everything = self.data.query(self.query_name)
+        found = everything.get("pss_space", {}).get("contradictions")
+        text = ["CONTRADICTIONS (%d): hit, but impossible according to %s; press v" % (
+            len(found), everything["pss_space"]["file"])] if found else []
+        if "list_counts" in result:
+            text.append(self.filtered("Pairs", result))
+        left_out = words.pairs_left_out(everything, "below")
+        if left_out:
+            text.append("Not compared (v): " + "; ".join(left_out))
+        for side, path in (("a", self.data.path), ("b", self.data.pair_path)):
+            text.append("%s: %s  %s" % (
+                side.upper(), os.path.basename(path), words.pair_side(everything[side])))
+        kinds = [n["kind"] for n in words.pair_notes(everything)]
+        more = [_count(kinds.count(kind), kind) for kind in ("warning", "note") if kind in kinds]
+        if more:
+            text.append("Press v for " + " and ".join(more))
+        return "\n".join(text)
+
+    def detail(self, r) -> str:
+        n = {field: self._count(r, field) for _, field in self.COUNTS}
+        text = ("{paired} paired: {hit_a} hit in A, {hit_b} in B; {both} in both, {only_a} only "
+                "in A, {only_b} only in B, {neither} in neither, ").format(**n)
+        text += ("infeasible not known without --pss-space" if n["infeasible"] == "-"
+                 else n["infeasible"] + " infeasible")
+        return text + "\nUnpaired: {unpaired_a} of A, {unpaired_b} of B".format(**n)
+
+    def on_row_table_opened(self):
+        self.action_open()
+
+    def action_open(self):
+        if self.selected is not None:
+            self.app.push_screen(PairScreen(self.selected, self.data.query(self.query_name)))
+
+    def action_notes(self):
+        if self.data.pair is not None:
+            self.app.push_screen(PairNotesScreen(self.data.query(self.query_name)))
+
+
 def _next(value: Optional[str], values: Iterable[str]) -> Optional[str]:
     """The one after ``value``; None stands before the first and after the last."""
     ring = [None, *values]
@@ -734,7 +829,7 @@ def _next(value: Optional[str], values: Iterable[str]) -> Optional[str]:
 #: In key order. The number keys are in the key table.
 VIEWS = {"dashboard": DashboardView, "hierarchy": HierarchyView, "gaps": GapsView, "tests": TestsView,
          "bins": BinsView, "growth": GrowthView, "diff": DiffView,
-         "testplan": TestplanView}
+         "testplan": TestplanView, "pairs": PairsView}
 FIRST_VIEW = "dashboard"
 
 
@@ -748,7 +843,7 @@ class MainScreen(Screen):
         self.data = data
 
     def compose(self) -> ComposeResult:
-        yield Title()
+        yield Title(without=() if self.data.pair is not None else ("pairs",))
         with ContentSwitcher(initial=FIRST_VIEW):
             for name, cls in VIEWS.items():
                 yield cls(self.data, id=name)
@@ -1079,6 +1174,134 @@ class GatesScreen(Screen):
         if i is not None and i["testpoint"] is not None:
             self.plan.select(i["testpoint"])  # so that key 8 comes back to it
             self.plan.open_testpoint(i["testpoint"])
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class PairScreen(Screen):
+    """The bins of a pair of covergroups, by what A and B each hit."""
+
+    BINDINGS = bindings("pair")
+    CSS = """
+    PairScreen > .title { max-height: 25%; background: $panel; text-style: bold; }
+    PairScreen > .counts { max-height: 25%; }
+    PairScreen > .detail { max-height: 35%; border-top: solid $primary; }
+    """
+    COLUMNS = (Column("State"), Column("Hits A", right=True), Column("Hits B", right=True),
+               Column("Bin", keep="end"))
+    #: In the order of the list: what needs a look comes first
+    STATES = {"only_a": "only A", "only_b": "only B", "neither": "neither",
+              "infeasible": "infeasible", "unpaired_a": "unpaired A", "unpaired_b": "unpaired B",
+              "both": "both"}
+
+    def __init__(self, pair: Dict[str, Any], result: Dict[str, Any]):
+        super().__init__()
+        self.pair = pair
+        self.known = "pss_space" in result
+        self.bins = {state: [b for b in result["bins"][state]
+                             if b["covergroup"] == pair["covergroup"]] for state in self.STATES}
+        self.state: Optional[str] = None  # only bins in this state
+        self.items: List[Tuple[str, Dict[str, Any]]] = []
+
+    def compose(self) -> ComposeResult:
+        yield Folded(words.pair_name(self.pair), classes="title")
+        yield Folded(classes="counts")
+        yield RowTable(self.COLUMNS)
+        yield Folded(classes="detail")
+        yield Hints("pair")
+
+    def on_mount(self):
+        self.show_bins()
+        self.query_one(RowTable).focus()
+
+    def show_bins(self):
+        self.items = [(state, b) for state, bins in self.bins.items()
+                      if self.state in (None, state) for b in bins]
+        self.query_one(".counts", Folded).update(self.counts())
+        self.query_one(RowTable).set_rows([self.cells(*i) for i in self.items])
+        self.on_row_table_moved()
+
+    def counts(self) -> str:
+        text = ", ".join("%s %s" % (name, self.pair[state] if state != "infeasible" or self.known
+                                    else "not known") for state, name in self.STATES.items())
+        return text if self.state is None else "Only shown: %s. All: %s" % (
+            self.STATES[self.state], text)
+
+    def cells(self, state, b):
+        # "-": that database does not have the bin
+        return (self.STATES[state], str(b.get("hits_a", "-")), str(b.get("hits_b", "-")),
+                "%s.%s" % (b["coverpoint"], b["bin"]))
+
+    @property
+    def selected(self) -> Optional[Tuple[str, Dict[str, Any]]]:
+        return self.items[self.query_one(RowTable).cursor] if self.items else None
+
+    def on_row_table_moved(self):
+        text = "These two covergroups have no bins"
+        if self.selected is not None:
+            text = self.detail(*self.selected)
+        self.query_one(".detail", Folded).update(text)
+
+    def detail(self, state, b) -> str:
+        text = ["%s.%s" % (b["coverpoint"], b["bin"])]
+        if "coverpoint_b" in b or "bin_b" in b:
+            text[0] += "  (B: %s.%s)" % (b.get("coverpoint_b", b["coverpoint"]),
+                                         b.get("bin_b", b["bin"]))
+        title = ("Without a partner in " + ("B" if state == "unpaired_a" else "A")
+                 if state.startswith("unpaired") else words.PAIR_LISTS[state])
+        sides = [s for s in "ab" if "hits_" + s in b]
+        text.append(title + ": " + ", ".join("%s of %s in %s" % (
+            _count(b["hits_" + s], "hit"), b["goal_" + s], s.upper()) for s in sides))
+        if "reason" in b:
+            hit = any(b["hits_" + s] for s in sides)
+            text.append(("Contradiction: hit, although " if hit else "") + b["reason"])
+        return "\n".join(text)
+
+    def action_next_state(self):
+        self.state = _next(self.state, [state for state, bins in self.bins.items() if bins])
+        self.show_bins()
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class PairNotesScreen(Screen):
+    """What the table of pairs does not say: what it leaves out, contradictions, notes."""
+
+    BINDINGS = bindings("pair_notes")
+    CSS = """
+    PairNotesScreen > .title { max-height: 10%; background: $panel; text-style: bold; }
+    PairNotesScreen > .counts { max-height: 25%; }
+    PairNotesScreen > .detail { max-height: 45%; border-top: solid $primary; }
+    """
+    COLUMNS = (Column("Kind"), Column("Name", keep="end"))
+
+    def __init__(self, result: Dict[str, Any]):
+        super().__init__()
+        self.items = words.pair_notes(result)
+        self.left_out = words.pairs_left_out(result, "listed")
+
+    def compose(self) -> ComposeResult:
+        yield Folded("Not in the table of pairs", classes="title")
+        yield Folded("\n".join(self.left_out) or "Every bin of A and B has a partner",
+                     classes="counts")
+        yield RowTable(self.COLUMNS)
+        yield Folded(classes="detail")
+        yield Hints("pair_notes")
+
+    def on_mount(self):
+        table = self.query_one(RowTable)
+        table.set_rows([(i["kind"], i["name"]) for i in self.items])
+        table.focus()
+        self.on_row_table_moved()
+
+    def on_row_table_moved(self):
+        text = "There is nothing to note"
+        if self.items:
+            i = self.items[self.query_one(RowTable).cursor]
+            text = "%s\n%s" % (i["name"], i["text"])
+        self.query_one(".detail", Folded).update(text)
 
     def action_close(self):
         self.app.pop_screen()

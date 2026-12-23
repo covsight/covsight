@@ -23,7 +23,8 @@ class Database:
 
     def __init__(self, db, path: str, input_format: Optional[str] = None,
                  source_root: Optional[str] = None, baseline=None, baseline_path: str = "",
-                 plan=None, plan_path: str = "", waivers=None, waivers_path: str = ""):
+                 plan=None, plan_path: str = "", waivers=None, waivers_path: str = "",
+                 pair=None, pair_path: str = "", names=None, pss_space=None):
         self.db = db
         self.baseline = baseline  # an older database that ``compare`` starts from, or None
         self.baseline_path = baseline_path
@@ -34,6 +35,10 @@ class Database:
         self.plan_path = plan_path  # "": the plan is the one stored in the database
         self.waivers = waivers  # None: those stored in the database
         self.waivers_path = waivers_path
+        self.pair = pair  # the database B that ``pairs`` puts beside this one, or None
+        self.pair_path = pair_path
+        self.names = names  # the names file for ``pairs``, or None
+        self.pss_space = pss_space  # the PSS export for ``pairs``, or None
         self._results: Dict[Tuple[str, ...], Dict[str, Any]] = {}
         self._places: Optional[Dict[Tuple[str, str], List[Place]]] = None
         self._bins: Optional[Dict[str, Dict[str, Any]]] = None
@@ -53,10 +58,13 @@ class Database:
         if key not in self._results:
             query = getattr(queries, name.replace("-", "_"))
             args = {"compare": (self.baseline, self.db),
+                    "pairs": (self.db, self.pair),
                     "closure": (self.db, self.plan)}.get(name, (self.db,))
             options = {f: True for f in flags}
             if name in _WITH_WAIVERS:
                 options["waivers"] = self.waivers
+            if name == "pairs":
+                options.update(names=self.names, pss_space=self.pss_space)
             if states:
                 options["states"] = states
             self._results[key] = query(*args, **options)
@@ -68,6 +76,8 @@ class Database:
         paths = [self.path]
         if name == "compare":
             paths.insert(0, self.baseline_path or "BASELINE")
+        if name == "pairs":
+            paths.append(self.pair_path or "B")
         words = ["covsight", "testplan" if name == "closure" else "show", name, *paths]
         words += ["--" + f for f in flags]
         if name == "closure":  # it has no --input-format
@@ -76,6 +86,9 @@ class Database:
             words += ["--input-format", self.input_format]
         if name in _WITH_WAIVERS:
             words += _option("--waivers", self.waivers_path)
+        if name == "pairs":
+            words += _option("--names", self.names.path if self.names else "")
+            words += _option("--pss-space", self.pss_space.path if self.pss_space else "")
         for s in states:
             words += ["--filter-status", s]
         if match is not None:

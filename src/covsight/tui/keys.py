@@ -26,6 +26,9 @@ PLACES: Dict[str, str] = {
     "tree": "In the hierarchy",
     "bins": "In a list of bins",
     "testplan": "In the testplan",
+    "pairs": "In the pairs",
+    "pair": "In an open pair",
+    "pair_notes": "In what the pairs leave out",
     "gates": "In the stage gates",
     "testpoint": "In an open testpoint",
     "filter": "While typing a filter",
@@ -34,7 +37,7 @@ PLACES: Dict[str, str] = {
 }
 
 #: Place -> the place whose keys work there too.
-WITHIN = {"bins": "list", "tree": "list", "testplan": "list"}
+WITHIN = {"bins": "list", "tree": "list", "testplan": "list", "pairs": "list"}
 
 KEYS: List[Key] = [
     Key("everywhere", ("q",), "quit", "Quit (while typing a filter, press Escape first)", "Quit"),
@@ -54,6 +57,8 @@ KEYS: List[Key] = [
         "Diff"),
     Key("everywhere", ("8",), "view('testplan')",
         "Testplan: which testpoints are closed, and why the others are not", "Plan"),
+    Key("everywhere", ("9",), "view('pairs')",
+        "Pairs: what this database and the --pair one each hit", "Pairs"),
 
     Key("list", ("slash",), "filter", "Filter by name, as --match does", "Filter"),
     Key("list", ("escape",), "clear_filter", "Remove the filter"),
@@ -84,6 +89,16 @@ KEYS: List[Key] = [
 
     Key("testpoint", ("escape",), "close", "Back to the testplan, or to the gates", "Back"),
     Key("testpoint", ("enter",), "go", "Go to the selected test in Tests, or bin in Bins", "Go to"),
+
+    Key("pairs", ("enter",), "open", "Show the bins of the selected covergroup", "Open"),
+    Key("pairs", ("v",), "notes", "Show what is not compared, contradictions and notes",
+        "Left out"),
+
+    Key("pair", ("escape",), "close", "Back to the pairs", "Back"),
+    Key("pair", ("s",), "next_state", "Only bins in the next state; after the last, all",
+        "State"),
+
+    Key("pair_notes", ("escape",), "close", "Back to the pairs", "Back"),
 
     Key("filter", ("enter",), "accept", "Keep the filter and go back to the list", "Keep"),
     Key("filter", ("escape",), "cancel", "Remove the filter and go back to the list", "Remove"),
