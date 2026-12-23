@@ -18,13 +18,13 @@ from covsight.core.ncdb.ncdb_writer import NcdbWriter
 OK, ERROR, MISSING = TestStatusT.OK, TestStatusT.ERROR, TestStatusT.MISSING
 
 
-def build(form, runs):
+def build(form, runs, design="dut"):
     """``runs`` is (name, how it ended, {bin: hits} or None if not recorded)."""
     db = MemFactory.create()
     src = SourceInfo(db.createFileHandle("dut.sv", "."), 1, 0)
-    du = db.createScope("work.dut", src, 1, SourceT.SV, ScopeTypeT.DU_MODULE,
+    du = db.createScope("work." + design, src, 1, SourceT.SV, ScopeTypeT.DU_MODULE,
                         FlagsT.INST_ONCE | FlagsT.SCOPE_UNDER_DU)
-    top = db.createInstance("top", src, 1, SourceT.SV, ScopeTypeT.INSTANCE, du,
+    top = db.createInstance("top" if design == "dut" else design, src, 1, SourceT.SV, ScopeTypeT.INSTANCE, du,
                             FlagsT.INST_ONCE)
     cp = top.createCovergroup("cg", src, 1, SourceT.SV).createCoverpoint(
         "cp", src, 1, SourceT.SV)
