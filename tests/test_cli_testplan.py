@@ -867,6 +867,17 @@ class TestExportJunit:
         assert cases["waivable"][0] == "pass"
         assert "11 testpoints, 5 failed" in r.stdout
 
+    def test_stale_waiver_changes_no_verdict(self, covered, tmp_path):
+        _, _, without = self.export(covered, tmp_path)
+        stale = [waiver("W-hit", "hit")]
+        assert "W-hit  stale" in covered(waivers=stale).stdout  # it does match the hit bin
+        r, _, cases = self.export(
+            covered, tmp_path, "--waivers", str(tmp_path / "waivers.json"))
+        assert cases == without
+        assert cases["closed"][0] == "pass"
+        assert cases["waivable"][0] == "failure"
+        assert "11 testpoints, 6 failed, 3 skipped" in r.stdout
+
 
 # ── smoke extension ───────────────────────────────────────────────────────────
 
