@@ -148,6 +148,8 @@ def _make_files(cwd):
         "coverage.dat": dat,
         "test1/coverage.dat": dat, "test2/coverage.dat": dat, "test3/coverage.dat": dat,
         "tests/a/coverage.dat": dat, "tests/b/coverage.dat": dat,
+        "pss.cdb": DATA / "pss_space" / "targeted.cdb",
+        "space.json": DATA / "pss_space" / "space.json",
         "coverage.xml": DATA / "docs" / "coverage.xml",
     }
     for name, source in files.items():

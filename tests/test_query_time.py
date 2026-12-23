@@ -12,6 +12,7 @@ from covsight.cli.main import build_parser
 REGRESS = str(Path(__file__).parent / "data" / "show" / "regress.cdb")
 RUNS = str(Path(__file__).parent / "data" / "show" / "runs.cdb")
 PLAN = Path(__file__).parent / "data" / "plan"
+PSS = Path(__file__).parent / "data" / "pss_space"
 # A query takes less than 0.1 s on a desktop. CI runners are slower and shared.
 BUDGET = 0.3 * (2 if os.environ.get("CI") else 1)
 TRIES = 5  # the best one counts: the others tell how busy the machine is
@@ -29,6 +30,13 @@ def test_query_time(view):
     databases = [database] * (2 if view == "compare" else 1)
     command = [sys.executable, "-m", "covsight.cli", "show", *view.split(), *databases]
     _check(f"show {view}", command)
+
+
+@pytest.mark.parametrize("view", ["summary", "gaps", "bins"])
+def test_pss_space_time(view):
+    _check(f"show {view} --pss-space", [
+        sys.executable, "-m", "covsight.cli", "show", view, str(PSS / "targeted.cdb"),
+        "--pss-space", str(PSS / "space.json")])
 
 
 def test_closure_time():

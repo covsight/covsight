@@ -1,0 +1,130 @@
+{
+ "database": "targeted.cdb",
+ "pss_space": {
+  "file": "space.json",
+  "plan_hash": "a23d7d21666a51a6d39ff25ae53bc10714ea227a9871263edf354279c83e27ea",
+  "contradictions": [],
+  "notes": [],
+  "goals": 85,
+  "goals_in_database": 85,
+  "infeasible": 3,
+  "infeasible_in_database": 3,
+  "infeasible_bins": [
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w65_255>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   },
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w256_4094>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   },
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,max>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   }
+  ],
+  "not_in_database": []
+ },
+ "overall_coverage": 94.2687074829932,
+ "overall_basis": "functional",
+ "overall_method": "covergroup_mean",
+ "coverage_by_type": {
+  "functional": {
+   "coverage": 94.2687074829932,
+   "covergroups": 2
+  }
+ },
+ "statistics": {
+  "total_covergroups": 2,
+  "total_coverpoints": 9,
+  "total_crosses": 4,
+  "total_bins": 85,
+  "covered_bins": 75,
+  "bin_coverage": 88.23529411764706
+ },
+ "tests": {
+  "total_tests": 6,
+  "tests": [
+   {
+    "name": "pss_top::t_xfers[0]",
+    "status": 1,
+    "date": "20261223060042"
+   },
+   {
+    "name": "pss_top::t_xfers[1]",
+    "status": 1,
+    "date": "20261223060042"
+   },
+   {
+    "name": "pss_top::t_stops[0]",
+    "status": 1,
+    "date": "20261223060042"
+   },
+   {
+    "name": "pss_top::t_stops[1]",
+    "status": 1,
+    "date": "20261223060042"
+   },
+   {
+    "name": "pss_top::t_stops[2]",
+    "status": 1,
+    "date": "20261223060042"
+   },
+   {
+    "name": "pss_top::t_stops[3]",
+    "status": 1,
+    "date": "20261223060042"
+   }
+  ]
+ },
+ "score": {
+  "hit": 75,
+  "total": 85,
+  "percent": 88.23529411764706,
+  "waived": 0,
+  "infeasible": 3,
+  "adjusted_total": 82,
+  "adjusted_percent": 91.46341463414635
+ },
+ "waivers": [],
+ "notes": []
+}

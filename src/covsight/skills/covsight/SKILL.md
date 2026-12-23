@@ -38,6 +38,17 @@ entry, or `-of json` to process the result.
 | Which testpoints of the plan are closed, and why are the others not? | `covsight testplan closure cov.cdb --testplan plan.yaml` |
 | Is stage V1 of the plan done? | `covsight testplan closure cov.cdb --testplan plan.yaml --stage V1` |
 
+## Bins that a PSS model rules out
+
+`--pss-space space.json` on `show summary`, `show gaps` and `show bins` reads the output
+of `pssc cov space model.pss --json` (not in a released pssc yet). Bins that the model's
+constraints make impossible get the status `infeasible` and the constraint's line.
+
+- Report every `pss_space.contradictions` entry first: the bin was hit although the model
+  says it cannot be. The model and the export disagree, or the bench broke a constraint.
+- Pass on `pss_space.notes`: the export may be of another model or another version.
+- `testplan closure`, `view` and `report` do not have the option and ignore the export.
+
 ## The interactive viewer is for people
 
 `covsight view cov.cdb` opens a full-screen viewer that needs a terminal and a

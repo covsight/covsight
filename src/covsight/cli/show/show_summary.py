@@ -4,17 +4,20 @@ from typing import Any, Dict, TextIO
 from covsight.analysis import queries
 from covsight.cli.show.text_table import METHODS, name_last, percent, stats_table, test_status
 from covsight.cli.show_base import ShowBase
-from covsight.cli.waivers import adjusted_score, option_waivers, write_waivers_and_notes
+from covsight.cli.waivers import (
+    adjusted_score, option_pss_space, option_waivers, write_contradictions, write_waivers_and_notes)
 
 
 class ShowSummary(ShowBase):
 
     def get_data(self) -> Dict[str, Any]:
         return self.with_database(queries.summary(
-            self.db, waivers=option_waivers(self.args)))
+            self.db, waivers=option_waivers(self.args),
+            pss_space=option_pss_space(self.args)))
 
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         st, by_type = data["statistics"], data["coverage_by_type"]
+        write_contradictions(data, fp)
         fp.write("Summary: %s\n" % data["database"])
         fp.write("Overall: %s (%s)\n" % (
             percent(data["overall_coverage"]), METHODS[data["overall_method"]]))

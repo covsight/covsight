@@ -11,7 +11,7 @@ from covsight.analysis.queries._verdicts import verdicts
 def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
          min_hits: Optional[int] = None, max_hits: Optional[int] = None,
          sort: Optional[str] = None, tests: bool = False,
-         waivers=None) -> Dict[str, Any]:
+         waivers=None, pss_space=None) -> Dict[str, Any]:
     """Bins of coverpoints and crosses, filtered by exact name and hit count.
 
     ``sort`` is "count" (highest first), "name" or None (database order).
@@ -19,7 +19,8 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
     "status" is what closure says about a bin: hit, unhit, waived, infeasible,
     or excluded; "reason" says why and "waiver" names the waiver. Hits of
     failing runs do not count there, so a bin can have "goal_met" and be unhit.
-    ``waivers`` replaces the waivers stored in the database.
+    ``waivers`` replaces the waivers stored in the database. ``pss_space`` is as
+    for ``gaps``; it adds the status "contradiction".
 
     ``tests`` adds to each bin the runs that hit it, under "tests", most hits
     first. Hits that no run is recorded for are counted in "hits_without_run",
@@ -30,10 +31,11 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
     data = run_hits(db) if tests else None
     report = data.report if data else CoverageReportBuilder.build(db)
     by_bin = _tests_by_bin(data) if data else None
-    judged = verdicts(db, report, waivers)
+    judged = verdicts(db, report, waivers, pss_space)
 
     # Collect bin data
     result = {
+        **judged.extra(),
         "bins": _get_bins(report, covergroup, coverpoint, min_hits, max_hits, sort,
                           judged.bins, by_bin),
     }

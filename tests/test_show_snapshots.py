@@ -16,6 +16,7 @@ from covsight.cli.main import main
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "show")
+PSS = os.path.join(HERE, "data", "pss_space")
 VLTCOV = os.path.join(HERE, "data", "vltcov")
 UPDATE = bool(os.environ.get("COVSIGHT_UPDATE_SNAPSHOTS"))
 
@@ -49,6 +50,8 @@ CASES.update({
     "runs.bins-tests": ("bins", ["--tests", "--match", "cg_arb.*", "--max-hits", "600",
                                  "--limit", "2"], ["runs"]),
     "regress.bins-tests": ("bins", ["--tests", "--limit", "1"], ["regress"]),
+    **{f"{db}.{cmd}-pss-space": (cmd, ["--pss-space", os.path.join(PSS, "space.json")], [db])
+       for db in ("targeted", "random") for cmd in ("summary", "gaps", "bins")},
     "cov_top.hierarchy-match": ("hierarchy", ["--match", "cp_*", "--limit", "1"], ["cov_top"]),
 })
 
@@ -67,6 +70,7 @@ def databases(tmp_path_factory):
     cov_top = str(tmp_path_factory.mktemp("show") / "cov_top.cdb")
     run_cli("convert", "--out", cov_top, os.path.join(VLTCOV, "cov_top.dat"))
     dbs = {n: os.path.join(DATA, n + ".cdb") for n in ("regress", "pss1", "pss2", "runs")}
+    dbs.update((n, os.path.join(PSS, n + ".cdb")) for n in ("targeted", "random"))
     dbs["cov_top"] = cov_top
     return dbs
 
@@ -100,7 +104,7 @@ def test_show_json(case, databases, tmp_path):
     paths = [databases[n] for n in names]
     out = tmp_path / "out.json"
     run_cli("show", command, "-of", "json", "-o", str(out), *options, *paths)
-    got = normalize(command, json.loads(out.read_text()), paths,
+    got = normalize(command, json.loads(out.read_text()), paths + options,
                     "cov_top" in names)
 
     expect_file = os.path.join(DATA, "expect", case + ".json")

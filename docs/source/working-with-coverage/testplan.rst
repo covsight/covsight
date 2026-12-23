@@ -128,7 +128,8 @@ A plan can say that something is not expected yet, or is expected to fail::
   is ``failing``: the bug may be fixed, so move the test to ``tests``.
 * ``na`` says that the testpoint does not apply to this design.
 
-To accept a single bin that is not hit, use a waiver (see :ref:`waivers`).
+To accept a single bin that is not hit, use a waiver (see :ref:`waivers`). The export of a
+PSS model that ``show gaps --pss-space`` reads has no effect here (see :ref:`pss-space`).
 
 -----------
 

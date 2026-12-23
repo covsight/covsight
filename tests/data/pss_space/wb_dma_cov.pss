@@ -1,0 +1,58 @@
+// cg_xfer and cg_stop of the WB DMA bench (bench/env/wb_dma_coverage.svh),
+// copied by hand to PSS. Left out of cg_xfer: sel, inc, tot_rel, ars, use_ed,
+// prio, sz_inf, overlap, loops and the crosses on them. The coverpoint
+// `target` of cg_stop is `tgt` here: `target` is a keyword in PSS.
+import pssunit_pkg::*;
+component pss_top {
+    enum stop_pt_e { FIRST_WORD, MID_CHUNK, LAST_WORD, BETWEEN, IN_FETCH, BEFORE_FIRST, IDLE }
+
+    action xfer_a {
+        rand bit[3] c;
+        rand bit    hs;
+        rand bit    src_inc;
+        rand bit[12] tot;
+        rand bit[9]  chk;
+        constraint c < 4;
+        // As in the bench (xfer.c_fifo): a fixed source has at most 64 words.
+        constraint src_inc == 0 -> tot <= 64;
+        covergroup {
+            ch      : coverpoint c { bins c[] = [0..3]; }
+            mode    : coverpoint hs { bins sw = [0]; bins hs = [1]; }
+            inc_src : coverpoint src_inc { bins fix = [0]; bins inc = [1]; }
+            tot_sz  : coverpoint tot {
+                bins zero = [0]; bins one = [1]; bins w2_15 = [2..15];
+                bins w16_64 = [16..64]; bins w65_255 = [65..255];
+                bins w256_4094 = [256..4094]; bins max = [4095];
+            }
+            chk_sz  : coverpoint chk {
+                bins zero = [0]; bins one = [1]; bins w2_15 = [2..15];
+                bins w16_510 = [16..510]; bins max = [511];
+            }
+            inc_src_x_tot : cross inc_src, tot_sz;
+            mode_x_chk    : cross mode, chk_sz;
+        } cg_xfer;
+    }
+
+    action stop_a {
+        rand stop_pt_e pt;
+        rand bit hs;
+        rand bit ars;
+        rand bit other;
+        covergroup {
+            point : coverpoint pt {
+                bins first_word = [stop_pt_e::FIRST_WORD]; bins mid_chunk = [stop_pt_e::MID_CHUNK];
+                bins last_word = [stop_pt_e::LAST_WORD]; bins between = [stop_pt_e::BETWEEN];
+                bins in_fetch = [stop_pt_e::IN_FETCH]; bins before_first = [stop_pt_e::BEFORE_FIRST];
+                bins idle = [stop_pt_e::IDLE];
+            }
+            mode   : coverpoint hs { bins sw = [0]; bins hs = [1]; }
+            ars_cp : coverpoint ars { bins off = [0]; bins on = [1]; }
+            tgt    : coverpoint other { bins own = [0]; bins target_other_running = [1]; }
+            point_x_mode : cross point, mode;
+            point_x_ars  : cross point, ars_cp;
+        } cg_stop;
+    }
+
+    action t_xfers : test_a { activity { repeat (8) { do xfer_a; } } }
+    action t_stops : test_a { activity { repeat (4) { do stop_a; } } }
+}

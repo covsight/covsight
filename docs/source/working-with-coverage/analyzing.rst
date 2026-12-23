@@ -73,6 +73,47 @@ JSON each bin has a ``status`` (``hit``, ``unhit``, ``waived``, ``infeasible`` o
 two count different bins, and once more without the waived and infeasible bins. In
 JSON it is ``score``. ``overall_coverage`` does not depend on waivers.
 
+.. _pss-space:
+
+.. rubric:: Bins that a PSS model rules out
+
+The constraints of a PSS model can make a bin impossible to hit. The PSS compiler
+``pssc`` finds these bins, and the constraints that rule them out::
+
+    pssc cov space wb_dma_cov.pss --json > space.json
+
+.. note::
+
+   ``pssc cov space`` is not in a released pssc yet.
+
+Pass the file to ``show summary``, ``show gaps`` or ``show bins``:
+
+.. code-block:: bash
+
+    covsight show summary pss.cdb --pss-space space.json
+    covsight show gaps pss.cdb --pss-space space.json
+
+The bins become ``infeasible``, with the line of the constraint as the reason, such as
+``ruled out by wb_dma_cov.pss:17``. This adds to the waivers. A bin that also has a
+waiver is counted once, as infeasible, and its reason names both.
+
+A bin that the file calls impossible but that **was hit**, even once or by a failing
+run, is a contradiction: the model and the file disagree, or the bench broke a
+constraint. All of them are at the top of the output, whatever ``--limit`` and
+``--match`` say. Their status is ``contradiction``; their hits still count.
+
+Bins are matched by their exact names. The output says which infeasible bins the
+database does not have, and warns when the file does not belong to the database, or when
+the runs name another plan (their attribute ``pssunit.plan``) than the file does.
+
+In JSON all this is in ``pss_space``: ``contradictions``, ``infeasible_bins``,
+``not_in_database``, ``notes`` and the counts. Bins that the file rules out have
+``excluded_by``, a list of ``file`` and ``line``.
+
+``covsight testplan closure`` with its gates and JUnit file, ``covsight view`` and
+``covsight report`` do not read the file: there such a bin counts as not hit, and a
+contradiction as an ordinary hit.
+
 .. _overall-percentages:
 
 .. rubric:: Why ``summary`` and ``gaps`` give different percentages

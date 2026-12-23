@@ -1,0 +1,419 @@
+{
+ "database": "random.cdb",
+ "pss_space": {
+  "file": "space.json",
+  "plan_hash": "a23d7d21666a51a6d39ff25ae53bc10714ea227a9871263edf354279c83e27ea",
+  "contradictions": [],
+  "notes": [],
+  "goals": 85,
+  "goals_in_database": 85,
+  "infeasible": 3,
+  "infeasible_in_database": 3,
+  "infeasible_bins": [
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w65_255>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   },
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,w256_4094>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   },
+   {
+    "covergroup": "xfer_a::cg_xfer",
+    "coverpoint": "inc_src_x_tot",
+    "bin": "<fix,max>",
+    "count": 0,
+    "at_least": 1,
+    "status": "infeasible",
+    "reason": "ruled out by wb_dma_cov.pss:17",
+    "waiver": "",
+    "excluded_by": [
+     {
+      "file": "wb_dma_cov.pss",
+      "line": 17
+     }
+    ],
+    "cross": true
+   }
+  ],
+  "not_in_database": []
+ },
+ "summary": {
+  "overall_coverage": 60.0,
+  "overall_method": "bins",
+  "total_bins": 85,
+  "covered_bins": 51,
+  "uncovered_bins": 34,
+  "total_coverpoints": 9,
+  "partial_coverpoints": 2,
+  "total_crosses": 4,
+  "partial_crosses": 4,
+  "waived": 0,
+  "infeasible": 3,
+  "covered_only_with_failing_runs": 0
+ },
+ "uncovered_bins": [
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<last_word,hs>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<between,hs>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<in_fetch,sw>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_mode",
+   "bin": "<before_first,sw>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<last_word,off>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<between,on>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<in_fetch,on>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<before_first,off>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "stop_a::cg_stop",
+   "coverpoint": "point_x_ars",
+   "bin": "<idle,off>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "one",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "w65_255",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "tot_sz",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "chk_sz",
+   "bin": "zero",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "chk_sz",
+   "bin": "one",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "chk_sz",
+   "bin": "max",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": ""
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,zero>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<fix,one>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,zero>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,one>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,w2_15>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,w16_64>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,w65_255>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "inc_src_x_tot",
+   "bin": "<inc,max>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,zero>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,one>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,w2_15>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<sw,max>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<hs,zero>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<hs,one>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  },
+  {
+   "covergroup": "xfer_a::cg_xfer",
+   "coverpoint": "mode_x_chk",
+   "bin": "<hs,max>",
+   "at_least": 1,
+   "count": 0,
+   "status": "unhit",
+   "reason": "not hit",
+   "waiver": "",
+   "cross": true
+  }
+ ],
+ "waivers": [],
+ "notes": []
+}

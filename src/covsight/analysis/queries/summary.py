@@ -10,7 +10,7 @@ from covsight.analysis.queries._verdicts import verdicts
 from covsight.core.api import HistoryNodeKind
 
 
-def summary(db, waivers=None) -> Dict[str, Any]:
+def summary(db, waivers=None, pss_space=None) -> Dict[str, Any]:
     """Overall coverage, coverage by type, counts and the test list.
 
     Overall coverage is functional when the database has covergroups
@@ -21,7 +21,7 @@ def summary(db, waivers=None) -> Dict[str, Any]:
     "score" is the one of ``closure``: covergroup bins hit, without the hits of
     failing runs, and again without waived and infeasible bins. ``waivers``
     replaces the waivers stored in the database. Neither changes the figures
-    above.
+    above. ``pss_space`` is as for ``gaps``, and changes only "score".
     """
     # Build coverage report
     report = CoverageReportBuilder.build(db)
@@ -34,10 +34,11 @@ def summary(db, waivers=None) -> Dict[str, Any]:
         overall, basis = round(code.overall().coverage_pct, 2), "code"
         method = CODE_ITEMS
 
-    judged = verdicts(db, report, waivers)
+    judged = verdicts(db, report, waivers, pss_space)
 
     # Collect overall statistics
     summary = {
+        **judged.extra(),
         "overall_coverage": overall,
         "overall_basis": basis,
         "overall_method": method,

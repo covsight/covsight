@@ -11,7 +11,7 @@ _ACCEPTED = ("waived", "infeasible")
 
 
 def gaps(db, threshold: Optional[float] = None, waivers=None,
-         waived: bool = False) -> Dict[str, Any]:
+         waived: bool = False, pss_space=None) -> Dict[str, Any]:
     """Uncovered bins (count below at_least) of coverpoints and crosses.
 
     ``threshold`` keeps only those of items covered less than that percentage.
@@ -21,15 +21,20 @@ def gaps(db, threshold: Optional[float] = None, waivers=None,
     summary counts them, and "waivers" gives the reasons. ``waivers`` replaces
     the waivers stored in the database. The summary also counts the bins that
     are covered only thanks to failing runs, which closure takes for not hit.
+
+    ``pss_space``, from ``load_pss_space``, adds the bins that a PSS model rules
+    out, and the field "pss_space". A bin that it rules out and that was hit has
+    the status "contradiction".
     """
     # Build coverage report
     report = CoverageReportBuilder.build(db)
 
-    judged = verdicts(db, report, waivers)
+    judged = verdicts(db, report, waivers, pss_space)
 
     # Collect gaps
     gaps = {
-        "summary": _get_gap_summary(report, judged.bins),
+        **judged.extra(),
+        "summary": _get_gap_summary(report, judged.bins, judged.unhit),
         "uncovered_bins": _get_uncovered_bins(report, threshold, judged.bins, waived),
         "waivers": judged.waivers,
         "notes": judged.notes,
@@ -45,7 +50,7 @@ def gaps(db, threshold: Optional[float] = None, waivers=None,
     return gaps
 
 
-def _get_gap_summary(report, verdict) -> Dict[str, Any]:
+def _get_gap_summary(report, verdict, unhit) -> Dict[str, Any]:
     """Calculate gap summary statistics."""
     total_bins = 0
     uncovered_bins = 0
@@ -76,7 +81,7 @@ def _get_gap_summary(report, verdict) -> Dict[str, Any]:
                                 status = verdict[id(bin)]["status"]
                                 if status in accepted:
                                     accepted[status] += 1
-                            elif verdict[id(bin)]["status"] == "unhit":
+                            elif verdict[id(bin)]["status"] == "unhit" or id(bin) in unhit:
                                 only_failing += 1
 
                         if cp_has_gap and cp.coverage > 0:

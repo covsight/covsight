@@ -1,6 +1,8 @@
 """The --waivers option, and what the reports say about waivers."""
 import json
 
+from covsight.cli.show.text_table import bin_name
+
 
 def load_waivers(path):
     """The waivers in the file at ``path``.
@@ -40,6 +42,48 @@ def option_waivers(args):
     return None if args.waivers is None else load_waivers(args.waivers)
 
 
+def add_pss_space_option(parser):
+    parser.add_argument("--pss-space", default=None, metavar="FILE",
+                        help="JSON of `pssc cov space`: its infeasible bins are not gaps, "
+                             "and those that were hit are reported as contradictions")
+
+
+def option_pss_space(args):
+    """The export of --pss-space, or None."""
+    if args.pss_space is None:
+        return None
+    from covsight.analysis.pss_space import load_pss_space
+    return load_pss_space(args.pss_space)
+
+
+def write_contradictions(data, out):
+    """The very top of a show command: hit bins that the PSS export calls impossible."""
+    found = data.get("pss_space", {}).get("contradictions")
+    if found:
+        out.write(f"CONTRADICTIONS ({len(found)}): hit, but impossible according to "
+                  f"{data['pss_space']['file']}\n")
+        for b in found:
+            out.write(f"  {bin_name(b)}  {b['reason']}\n")
+        out.write("The model and the export disagree, or the bench broke a constraint.\n\n")
+
+
+def _write_pss_space(space, out):
+    out.write(f"PSS space: {space['file']}\n")
+    for note in space["notes"]:
+        out.write(f"Warning: {note}\n")
+    out.write(f"{space['goals_in_database']} of its {space['goals']} goals are in the database; "
+              f"it calls {space['infeasible']} infeasible\n")
+    for b in space["infeasible_bins"]:
+        out.write(f"  {bin_name(b)}  {b['reason']}\n")
+    missing = space["infeasible"] - space["infeasible_in_database"]
+    if missing:
+        out.write(f"{missing} of its {space['infeasible']} infeasible bins are not in the "
+                  f"database:\n")
+        for name in space["not_in_database"]:
+            out.write(f"  {name}\n")
+    out.write("\n")
+
+
 def adjusted_score(score) -> str:
     """The score of the bins that are neither waived nor infeasible."""
     adjusted = score["adjusted_percent"]
@@ -62,6 +106,8 @@ def write_waivers(waivers, out):
 
 def write_waivers_and_notes(data, out):
     """The end of the header of a show command, before its table."""
+    if "pss_space" in data:
+        _write_pss_space(data["pss_space"], out)
     write_waivers(data["waivers"], out)
     for note in data["notes"]:
         out.write(f"Note: {note}\n")
@@ -71,6 +117,8 @@ def write_waivers_and_notes(data, out):
 
 def bin_remark(entry) -> str:
     """What the hits and the goal of a bin do not say about it, after its name."""
+    if "excluded_by" in entry:
+        return f"  ({entry['status']}: {entry['reason']})"
     if entry["status"] in ("waived", "infeasible"):
         return f"  ({entry['status']} by {entry['waiver']}: {entry['reason']})"
     if entry["waiver"]:

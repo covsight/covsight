@@ -4,7 +4,8 @@ from typing import Any, Dict, TextIO
 from covsight.analysis import queries
 from covsight.cli.show.text_table import bin_name, item_kind, name_last, percent
 from covsight.cli.show_base import ShowBase
-from covsight.cli.waivers import bin_remark, option_waivers, write_waivers_and_notes
+from covsight.cli.waivers import (
+    bin_remark, option_pss_space, option_waivers, write_contradictions, write_waivers_and_notes)
 
 
 class ShowGaps(ShowBase):
@@ -12,10 +13,12 @@ class ShowGaps(ShowBase):
     def get_data(self) -> Dict[str, Any]:
         return self.with_database(queries.gaps(
             self.db, threshold=self.args.threshold,
-            waivers=option_waivers(self.args), waived=self.args.waived))
+            waivers=option_waivers(self.args), waived=self.args.waived,
+            pss_space=option_pss_space(self.args)))
 
     def _write_text(self, data: Dict[str, Any], fp: TextIO):
         s = data["summary"]
+        write_contradictions(data, fp)
         fp.write("Gaps: %s\n" % data["database"])
         fp.write("%d of %d bins uncovered (%s covered)\n" % (
             s["uncovered_bins"], s["total_bins"], percent(s["overall_coverage"])))

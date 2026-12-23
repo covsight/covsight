@@ -8,6 +8,10 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 _ITEM = ("covergroup", "coverpoint", "bin")
 
+# The lists that a query has besides with a PSS export. Its contradictions are not here:
+# they are always listed, every one.
+_PSS_SPACE = {"pss_space.infeasible_bins": _ITEM, "pss_space.not_in_database": ()}
+
 # query -> {list, as a dotted path: the fields that make up a row's name}.
 # No fields: the row is a plain string, and is its own name.
 LISTS: Dict[str, Dict[str, Tuple[str, ...]]] = {
@@ -54,7 +58,8 @@ def select(query: str, data: Dict[str, Any], limit: Optional[int] = None,
     ok = name_matcher(match)
     data = dict(data)
     counts = {}
-    for path, fields in LISTS[query].items():
+    lists = {**LISTS[query], **(_PSS_SPACE if "pss_space" in data else {})}
+    for path, fields in lists.items():
         *parents, key = path.split(".")
         holder = data
         for p in parents:
