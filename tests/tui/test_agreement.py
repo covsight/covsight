@@ -191,7 +191,7 @@ def test_only_the_contradictions_line_is_red(tmp_path):
         shown = lines(app)
         assert "[bold]space[.json" in shown[1]
         (red, green, blue), = colours(app, 1)
-        assert red > 1.3 * max(green, blue)
+        assert red > 2 * max(green, blue)
         assert "A: random.cdb" in "".join(shown[2:5])
         for y in range(2, 5):
             assert (red, green, blue) not in colours(app, y)

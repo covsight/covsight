@@ -810,7 +810,7 @@ class PairsView(ListView):
     def coloured(self, summary: str) -> Union[str, Content]:
         if not summary.startswith("CONTRADICTIONS"):
             return summary
-        return Content(summary).stylize("$text-error", 0, len(summary.split("\n")[0]))
+        return Content(summary).stylize("#ff5f5f", 0, len(summary.split("\n")[0]))
 
     def detail(self, r) -> str:
         n = {field: self._count(r, field) for _, field in self.COUNTS}
