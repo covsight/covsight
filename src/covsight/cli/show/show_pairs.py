@@ -4,7 +4,7 @@ from typing import Any, Dict, TextIO
 from covsight.analysis import queries, words
 from covsight.analysis.words import count as _count, pair_name as _pair_name
 from covsight.cli.format_detection import detect_format, read_db
-from covsight.cli.show.text_table import bin_name, covergroup_name, name_last
+from covsight.cli.show.text_table import covergroup_name, name_last
 from covsight.cli.show_base import ShowBase
 from covsight.cli.waivers import option_pss_space, write_contradictions
 
@@ -146,8 +146,4 @@ class ShowPairs(ShowBase):
 
 
 def _bin_text(row) -> str:
-    text = bin_name(row)
-    if "coverpoint_b" in row or "bin_b" in row:
-        text += "  (B: %s.%s)" % (row.get("coverpoint_b", row["coverpoint"]),
-                                  row.get("bin_b", row["bin"]))
-    return text + (f"  ({row['reason']})" if "reason" in row else "")
+    return words.pair_bin(row) + (f"  ({row['reason']})" if "reason" in row else "")

@@ -37,6 +37,31 @@ show tests`` and ``covsight testplan closure``. No list is shortened. The page f
 light or dark setting of the browser. It names the files it was made from, without their
 folders.
 
+Two Regressions in One Report
+=============================
+
+``--pair`` adds what two regressions each hit, such as a random and a targeted one:
+
+.. code-block:: bash
+
+   covsight report uvm.cdb -of html -o report.html --pair pss.cdb --names names.yaml --pss-space space.json
+
+The first database is A, the ``--pair`` one is B. ``--names`` pairs what the two name
+differently, and ``--pss-space`` tells the bins that are impossible from those that neither
+hits; both are optional. :ref:`show-pairs` explains the columns and the files. The page gets
+two more sections:
+
+* **Comparison**, at the top — bins that are hit although the PSS model rules them out, what
+  is not compared, and the table of covergroups. Its notes list the infeasible bins with
+  the reason, and the covergroups without a partner. Without ``--pss-space`` the
+  Infeasible column shows ``-``, as nobody has looked for such bins.
+* **Compared bins**, at the end — the bins behind each number, with the hits and the goal in
+  A and in B.
+
+The sections in between are about A only, and do not use the ``--pss-space`` file: a bin that
+it rules out is still among the gaps there. The figures of the comparison are those of
+``covsight show pairs``. Without ``--pair`` the report has none of this.
+
 To get a PDF, print the page from the browser. On paper it is always light, the heads of
 the tables are repeated on each page, and rows are kept whole.
 

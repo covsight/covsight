@@ -47,6 +47,21 @@ td.seed { width: 18%; } td.date { width: 24%; }
 }
 """
 
+#: Only in a page with a comparison: one without it stays as it was
+_PAIR_CSS = """
+table.pairs td.n, table.pairs th.n { width: 5%; white-space: normal; padding: .25rem .4rem; }
+td.kind { width: 14%; } td.about { width: 38%; }
+"""
+
+#: Column of the pairs -> field of a row; the covergroup comes first
+_PAIR_COUNTS = (("Paired", "paired"), ("Hit in A", "hit_a"), ("Hit in B", "hit_b"),
+                ("Both", "both"), ("Only A", "only_a"), ("Only B", "only_b"),
+                ("Neither", "neither"), ("Infeasible", "infeasible"),
+                ("Unpaired A", "unpaired_a"), ("Unpaired B", "unpaired_b"))
+
+#: The lists of bins in their order: what needs a look comes first
+_PAIR_STATES = ("only_a", "only_b", "neither", "infeasible", "unpaired_a", "unpaired_b", "both")
+
 #: Colour of a testpoint's state; those not here are not closed, and block a gate
 _COLOURS = {"closed": "good", "tests_only": "good", "deferred": "except",
             "must_fail": "except", "na": "except"}
@@ -84,9 +99,9 @@ def _lines_cell(lines: Iterable[str], css: str) -> str:
     return '<td class="%s">%s</td>' % (css, "<br>".join(_text(line) for line in lines))
 
 
-def _table(heads: Sequence[str], rows: Iterable[Sequence[str]]) -> List[str]:
+def _table(heads: Sequence[str], rows: Iterable[Sequence[str]], css: str = "") -> List[str]:
     """``heads`` and ``rows`` are cells: HTML from ``_cell``."""
-    return ["<table>", "<thead><tr>%s</tr></thead>" % "".join(heads), "<tbody>",
+    return ["<table%s>" % (css and ' class="%s"' % css), "<thead><tr>%s</tr></thead>" % "".join(heads), "<tbody>",
             *("<tr>%s</tr>" % "".join(r) for r in rows), "</tbody>", "</table>"]
 
 
@@ -215,6 +230,81 @@ def _runs(tests) -> List[str]:
         for t in sorted(tests["tests"], key=lambda t: t["passed"])])
 
 
+def _pairs(pairs) -> List[str]:
+    """What A and B each hit. Contradictions come first, then what is not compared."""
+    out = ['<h2 id="pairs">Comparison of two regressions</h2>']
+    space = pairs.get("pss_space")
+    if space and space["contradictions"]:
+        found = space["contradictions"]
+        out += _paragraphs(["CONTRADICTIONS (%d): hit, but impossible according to %s" % (
+            len(found), space["file"])], "bad")
+        out += _table(_head("Contradiction", "Reason"), [
+            (_cell(words.pair_bin(b)), _cell(b["reason"], "about")) for b in found])
+    left_out = words.pairs_left_out(pairs, "below")
+    out += _paragraphs(["Not compared: " + "; ".join(left_out)] if left_out else [], "except")
+    out += _paragraphs("%s: %s, %s" % (s.upper(), pairs[s]["database"], words.pair_side(pairs[s]))
+                       for s in "ab")
+    if pairs["pairs"]:
+        # Without an export nobody has looked for impossible bins, so 0 would be wrong
+        out += _table(
+            _head("Covergroup") + [_cell(title, "n", "th") for title, _ in _PAIR_COUNTS],
+            [[_cell(words.pair_name(r))]
+             + [_cell("-" if field == "infeasible" and not space else r[field], "n")
+                for _, field in _PAIR_COUNTS] for r in pairs["pairs"]], "pairs")
+    else:
+        out += _paragraphs(["No covergroup of A has a partner in B: nothing is compared"])
+    if not space:
+        out += _paragraphs(["Infeasible bins are not known: no export of pssc cov space "
+                            "(--pss-space) was given"])
+    out += _paragraphs(["The bins behind these numbers are at the end of this page. The sections "
+                        "in between are about A only" + (
+                            ", and do not use %s" % space["file"] if space else "")])
+    notes = [n for n in words.pair_notes(pairs) if n["kind"] != "contradiction"]
+    if notes:
+        out.append("<h3>Notes on the comparison</h3>")
+        out += _table(_head("Kind", "Name", "Note"), [
+            (_cell(n["kind"], "kind"), _cell(n["name"]), _cell(n["text"], "about"))
+            for n in notes])
+    return out
+
+
+def _pair_bins(pairs) -> List[str]:
+    """Every bin of the pairs, by what A and B each hit."""
+    out = ['<h2 id="pair-bins">Compared bins</h2>']
+    for state in _PAIR_STATES:
+        bins = pairs["bins"][state]
+        out.append("<h3>%s</h3>" % _text(words.PAIR_LISTS[state]))
+        if not bins:
+            out += _paragraphs(["Not known without --pss-space"
+                                if state == "infeasible" and "pss_space" not in pairs else "None"])
+            continue
+        sides = [s for s in "ab" if "hits_" + s in bins[0]]
+        why = any("reason" in b for b in bins)
+        out += _table(
+            [_cell("Hits in " + s.upper(), "n", "th") for s in sides]
+            + _head("Bin", *["Reason"] * why),
+            [[_cell("%d of %d" % (b["hits_" + s], b["goal_" + s]), "n") for s in sides]
+             + [_cell(words.pair_bin(b))]
+             + [_cell(_pair_reason(b, sides), "about")] * why for b in bins])
+    return out
+
+
+def _pair_reason(b, sides) -> str:
+    hit = "reason" in b and any(b["hits_" + s] for s in sides)
+    return ("Contradiction: hit, although " if hit else "") + b.get("reason", "")
+
+
+def _file_names(pairs, path_a: str, path_b: str) -> Dict[str, Any]:
+    """``pairs`` with the names of its files, and no folders."""
+    ret = dict(pairs)
+    for side, path in (("a", path_a), ("b", path_b)):
+        ret[side] = {**pairs[side], "database": os.path.basename(path) or path}
+    for key in ("names", "pss_space"):
+        if key in pairs:
+            ret[key] = {**pairs[key], "file": os.path.basename(pairs[key]["file"])}
+    return ret
+
+
 def _version() -> str:
     try:
         return "covsight " + version("covsight")
@@ -223,10 +313,13 @@ def _version() -> str:
 
 
 def render(db, path: str, plan=None, plan_path: str = "", waivers=None,
-           waivers_path: str = "") -> str:
+           waivers_path: str = "", pair=None, pair_path: str = "", names=None,
+           pss_space=None) -> str:
     """The report on ``db`` as one HTML page.
 
     ``plan``: a testplan, or None. ``waivers``: None for those stored in the database.
+    ``pair``: another database to compare with, as ``queries.pairs`` does with ``names`` and
+    ``pss_space``, or None.
     Of the paths only the file names are shown, as the report is made to be sent on.
     """
     summary = queries.summary(db, waivers=waivers)
@@ -239,6 +332,13 @@ def render(db, path: str, plan=None, plan_path: str = "", waivers=None,
         sources.append("Waivers: " + os.path.basename(waivers_path))
     elif summary["waivers"]:
         sources.append("Waivers: stored in the database")
+    pairs = None
+    if pair is not None:
+        pairs = _file_names(queries.pairs(db, pair, names=names, pss_space=pss_space),
+                            path, pair_path)
+        sources.append("Compared with: " + pairs["b"]["database"])
+        sources += [title + pairs[key]["file"] for title, key in (
+            ("Names file: ", "names"), ("PSS space: ", "pss_space")) if key in pairs]
     sources.append("Made by %s on %s" % (
         _version(), datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")))
 
@@ -253,11 +353,15 @@ def render(db, path: str, plan=None, plan_path: str = "", waivers=None,
     sections += [("gaps", "Gaps", _gaps(bins, summary)),
                  ("waived", "Waived bins", _waived(bins)),
                  ("runs", "Runs", _runs(queries.tests(db)))]
+    if pairs is not None:
+        sections = [("pairs", "Comparison", _pairs(pairs)), *sections,
+                    ("pair-bins", "Compared bins", _pair_bins(pairs))]
     title = "Coverage report: " + name
+    css = _CSS if pairs is None else _CSS + _PAIR_CSS
     return "\n".join([
         "<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        "<title>%s</title>" % _text(title), "<style>%s</style>" % _CSS, "</head>", "<body>",
+        "<title>%s</title>" % _text(title), "<style>%s</style>" % css, "</head>", "<body>",
         "<header>", "<h1>%s</h1>" % _text(title), *_paragraphs(sources, "dim"), "</header>",
         "<nav>%s</nav>" % " ".join('<a href="#%s">%s</a>' % s[:2] for s in sections),
         "<main>", *(line for s in sections for line in s[2]), "</main>",
@@ -276,7 +380,8 @@ class HtmlReportPlugin(FormatIfRpt):
 
     def report(self, db: UCIS, out, args):
         page = render(db, args.db, args.plan, args.testplan or "", args.waiver_set,
-                      args.waivers or "")
+                      args.waivers or "", args.pair_db, args.pair or "", args.pair_names,
+                      args.space)
         if (out.encoding or "").lower().replace("-", "") != "utf8":
             # A terminal or pipe in another encoding: ASCII is the same in all of them
             page = page.encode("ascii", "xmlcharrefreplace").decode("ascii")

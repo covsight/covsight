@@ -164,6 +164,15 @@ def pair_name(row) -> str:
     return f"{row['covergroup']}  " + (f"({a} in both)" if a == b else f"(A: {a}, B: {b})")
 
 
+def pair_bin(row) -> str:
+    """The name of a row of the "bins" of ``pairs``, then the names in B that differ."""
+    text = _bin(row)
+    if "coverpoint_b" in row or "bin_b" in row:
+        text += "  (B: %s.%s)" % (row.get("coverpoint_b", row["coverpoint"]),
+                                  row.get("bin_b", row["bin"]))
+    return text
+
+
 def pairs_left_out(pairs, where: str = "above") -> List[str]:
     """What the table of ``pairs``, which is ``where``, does not compare."""
     def have(n):

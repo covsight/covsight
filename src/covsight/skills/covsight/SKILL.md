@@ -48,8 +48,8 @@ constraints make impossible get the status `infeasible` and the constraint's lin
 - Report every `pss_space.contradictions` entry first: the bin was hit although the model
   says it cannot be. The model and the export disagree, or the bench broke a constraint.
 - Pass on `pss_space.notes`: the export may be of another model or another version.
-- `testplan closure` and `report` do not have the option. `view` has it only with `--pair`,
-  for its Pairs view; its other views ignore the export.
+- `testplan closure` does not have the option. `view` and `report -of html` have it only with
+  `--pair`, for the comparison of two databases; the rest of what they show ignores the export.
 
 ## Two regressions side by side
 
@@ -165,7 +165,8 @@ Totals above a list always describe the whole database, not the rows shown.
 - `--limit`, `--match` and `--filter-status` shorten the list, never the gate.
 - `covsight report cov.cdb -of html -o report.html --testplan plan.yaml` writes one HTML
   file for people without covsight: summary, gates, testpoints with their
-  reasons, gaps, waived bins and runs. It takes `--waivers FILE` too. Do not read it
+  reasons, gaps, waived bins and runs. It takes `--waivers FILE` too. `--pair pss.cdb` adds
+  the comparison of `show pairs`, with the same `--names` and `--pss-space`. Do not read it
   yourself: `testplan closure` and `show bins` have the same data.
 
 ## JSON

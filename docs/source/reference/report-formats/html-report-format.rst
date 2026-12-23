@@ -17,7 +17,7 @@ describes what it shows.
   Characters that cannot be seen are replaced by U+FFFD.
 * **Sections** — ``summary``, with a testplan ``gates`` and ``testpoints``, then ``gaps``,
   ``waived`` and ``runs``. These are the ``id`` of their headings, so ``report.html#gates``
-  opens the gates.
+  opens the gates. With ``--pair``, ``pairs`` comes before them and ``pair-bins`` after.
 
 The layout of the page may change from version to version. For a script, use
 ``covsight testplan closure -of json`` and ``covsight show summary -of json``.
