@@ -1,5 +1,7 @@
 """Every output gives the same verdict on a testpoint whose test was skipped: not run.
 
+This includes a test that must fail, also beside ordinary tests that passed.
+
 From real files, for both ways a file marks a skip, and again after ``covsight merge``.
 """
 import json
@@ -25,9 +27,18 @@ ROWS = [
     ("seeds", "V2", ["s_*"], None, "not_run", "not run: s_* (skipped: s_2)"),
     ("absent", "V2", ["nope"], None, "not_run", "not run: nope"),
     ("hits", "V2", ["a"], "top.cg.cp.b1", "open", "1 of 1 bin not hit: cg.cp.b1"),
+    ("bug_skipped", "V2", ["a"], None, "not_run", "must-fail test not run: b (skipped)"),
+    ("bug_absent", "V2", ["a"], None, "not_run", "must-fail test not run: nope"),
+    ("bug_only", "V2", [], None, "not_run", "must-fail test not run: b (skipped)"),
+    ("bug_some", "V2", ["a"], None, "not_run", "must-fail test not run: b (skipped)"),
+    ("bug_hits", "V2", ["a"], "top.cg.cp.b0", "not_run", "must-fail test not run: b (skipped)"),
     ("failed", "V3", ["b", "c"], None, "failing", "failed: c"),
+    ("bug_failed", "V3", ["c"], None, "failing", "failed: c"),
 ]
-BLOCKING = ["one", "some", "seeds", "absent", "hits"]
+#: testpoint -> its tests that must fail
+MUST_FAIL = {"bug_skipped": ["b"], "bug_absent": ["nope"], "bug_only": ["b"],
+             "bug_some": ["c", "b"], "bug_hits": ["b"], "bug_failed": ["b"]}
+BLOCKING = [name for name, stage, *_ in ROWS if stage == "V2"]
 
 
 def covsight(*args):
@@ -78,7 +89,8 @@ def db(origin, two_designs, form, tmp_path):
 def plan(tmp_path):
     path = tmp_path / "plan.json"
     path.write_text(json.dumps({"format_version": 1, "testpoints": [
-        dict(name=name, stage=stage, tests=tests,
+        dict(name=name, stage=stage, **({"tests": tests} if tests else {}),
+             **({"must_fail_tests": MUST_FAIL[name]} if name in MUST_FAIL else {}),
              **({"coverage": [{"type": "functional", "path": bins}]} if bins else {}))
         for name, stage, tests, bins, _, _ in ROWS]}))
     return path
@@ -95,7 +107,7 @@ def verdicts(two_designs):
 def test_closure_and_its_gate(db, plan, verdicts, capsys):
     assert covsight("testplan", "closure", db, "--testplan", plan, "--stage", "V2") == 1
     out, err = capsys.readouterr()
-    assert "Stage V2 gate BLOCKED by 5 of 6 rows: " + ", ".join(BLOCKING) in err
+    assert "Stage V2 gate BLOCKED by 10 of 11 rows: " + ", ".join(BLOCKING[:5]) in err
     for name, (state, reason) in verdicts.items():
         assert re.search(r"^V\d +%s +%s +%s$" % (name, state, re.escape(reason)), out, re.M)
     assert covsight("testplan", "closure", db, "--testplan", plan, "--stage", "V1") == 0
@@ -118,7 +130,7 @@ def test_junit(db, plan, verdicts, tmp_path):
     out = tmp_path / "r.xml"
     assert covsight("testplan", "export-junit", db, "--testplan", plan, "-o", out) == 0
     suite = ElementTree.parse(out).getroot()
-    assert (suite.get("failures"), suite.get("skipped")) == ("6", "0")
+    assert (suite.get("failures"), suite.get("skipped")) == (str(len(ROWS) - 1), "0")
     failures = {c.get("name"): c.find("failure") for c in suite.iter("testcase")}
     assert failures.pop("ran") is None
     assert {n: (f.get("type"), f.text.splitlines()[0]) for n, f in failures.items()} == {
@@ -133,7 +145,7 @@ def test_report(db, plan, verdicts, tmp_path):
     assert gates == [("V1", "PASSED"), ("V2", "BLOCKED"), ("V3", "BLOCKED")]
     rows = re.findall(r'<td class="w (\w+)">([\w ]+)</td><td class="name">(\w+)</td>'
                       r'<td>([^<]*)</td>', text)
-    for name in ("one", "some", "seeds"):
+    for name in [n for n, (state, _) in verdicts.items() if state == "not_run"]:
         shown = {row for row in rows if row[2] == name}
         assert shown == {("bad", "not run", name, verdicts[name][1])}
 
@@ -144,6 +156,9 @@ PANES = {
     "some": "This test was skipped, so it did not run",
     "seeds": "1 run passed, 0 failed, 1 skipped; a test that was skipped did not run",
     "absent": "No run of this test is in the database",
+    "bug_skipped": "This test was skipped, so it did not run",
+    "bug_absent": "No run of this test is in the database",
+    "bug_some": "This test was skipped, so it did not run",
 }
 
 

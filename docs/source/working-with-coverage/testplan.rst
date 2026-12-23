@@ -125,7 +125,8 @@ A plan can say that something is not expected yet, or is expected to fail::
   only some coverage is deferred is judged on the rest, and its reason names what was
   left out.
 * ``must_fail_tests`` are tests that show a known bug. When one passes, the testpoint
-  is ``failing``: the bug may be fixed, so move the test to ``tests``.
+  is ``failing``: the bug may be fixed, so move the test to ``tests``. When one did not
+  run, the testpoint is ``not_run``.
 * ``na`` says that the testpoint does not apply to this design.
 
 To accept a single bin that is not hit, use a waiver (see :ref:`waivers`). The export of a
@@ -268,7 +269,8 @@ bins it names and the waivers, and says why::
      - The plan says that it is not expected yet, and why
      - passes, listed
    * - ``not_run``
-     - A mapped test has no run in the database, or was :ref:`skipped <skipped-tests>`
+     - A test of the testpoint, ordinary or one that must fail, has no run in the
+       database or was :ref:`skipped <skipped-tests>`
      - blocks
    * - ``open``
      - The tests passed, but a bin it names is not hit and not waived
@@ -358,8 +360,9 @@ A test that was skipped did not run, so it never closes a testpoint. The testpoi
 * A test that was skipped in one regression and ran in another has run, once the two
   databases are merged.
 * A failed test comes first: the testpoint is then ``failing``.
-* A test that must fail and was skipped has not run either. If the testpoint also has
-  ordinary tests that passed, this does not block it, but the reason says so.
+* A test that must fail and was skipped, or is not in the database, has not run either. The
+  testpoint is ``not_run``, also when its ordinary tests passed:
+  ``must-fail test not run: t_bug (skipped)``.
 
 To pass the gate, run the test, take it out of the plan, or defer the testpoint in the
 plan with a reason. ``testplan export-junit``, the HTML report and the viewer give the same
@@ -367,6 +370,15 @@ verdict.
 
 A database marks a skipped test with the test status ``MISSING``, or with the status ``OK``
 and the attribute ``pssunit.status`` set to ``skip``, as ``pssc test`` up to 0.8.0 does.
+
+.. _closure-0-9-2:
+
+Gates that changed in 0.9.2
+===========================
+
+Up to covsight 0.9.1 a testpoint whose ordinary tests passed did not block its gate when one
+of its ``must_fail_tests`` was skipped or absent from the database; only the reason said so.
+It is now ``not_run`` and blocks. Run the test, or take it out of the plan.
 
 .. _closure-0-9-1:
 
