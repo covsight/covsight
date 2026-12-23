@@ -9,7 +9,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -20,7 +20,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -31,7 +31,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -42,7 +42,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -53,7 +53,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -64,7 +64,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -86,7 +86,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -97,7 +97,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -108,7 +108,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -119,7 +119,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -142,7 +142,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": "",
    "cross": true
   },
@@ -154,7 +154,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": "",
    "cross": true
   },
@@ -166,7 +166,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": "",
    "cross": true
   },
@@ -189,7 +189,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -200,7 +200,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -222,7 +222,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -244,7 +244,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -255,7 +255,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -266,7 +266,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -277,7 +277,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -288,7 +288,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -299,7 +299,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -310,7 +310,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -321,7 +321,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -332,7 +332,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -343,7 +343,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -354,7 +354,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -365,7 +365,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -376,7 +376,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -387,7 +387,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -398,7 +398,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -409,7 +409,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -420,7 +420,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -431,7 +431,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -442,7 +442,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -453,7 +453,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -464,7 +464,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -475,7 +475,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -486,7 +486,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -497,7 +497,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -508,7 +508,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -519,7 +519,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -530,7 +530,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -552,7 +552,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -574,7 +574,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -596,7 +596,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -618,7 +618,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -640,7 +640,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -662,7 +662,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -684,7 +684,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -706,7 +706,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -728,7 +728,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -750,7 +750,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -772,7 +772,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -794,7 +794,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -816,7 +816,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -838,7 +838,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -860,7 +860,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -882,7 +882,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1674,7 +1674,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1685,7 +1685,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1696,7 +1696,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1707,7 +1707,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1718,7 +1718,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1729,7 +1729,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1740,7 +1740,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1751,7 +1751,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1762,7 +1762,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1773,7 +1773,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1784,7 +1784,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1795,7 +1795,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1806,7 +1806,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1817,7 +1817,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1839,7 +1839,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1861,7 +1861,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1883,7 +1883,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1905,7 +1905,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1916,7 +1916,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1938,7 +1938,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1960,7 +1960,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -1982,7 +1982,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2004,7 +2004,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2026,7 +2026,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2048,7 +2048,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2070,7 +2070,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2092,7 +2092,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2114,7 +2114,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2136,7 +2136,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2158,7 +2158,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2180,7 +2180,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2191,7 +2191,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2202,7 +2202,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2213,7 +2213,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2224,7 +2224,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2246,7 +2246,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2268,7 +2268,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2290,7 +2290,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2312,7 +2312,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2334,7 +2334,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2356,7 +2356,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2378,7 +2378,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2411,7 +2411,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2433,7 +2433,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2455,7 +2455,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2477,7 +2477,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2488,7 +2488,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2510,7 +2510,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2532,7 +2532,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2554,7 +2554,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2576,7 +2576,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2587,7 +2587,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2598,7 +2598,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2609,7 +2609,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2620,7 +2620,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2631,7 +2631,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2642,7 +2642,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -2653,7 +2653,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4193,7 +4193,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4204,7 +4204,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4215,7 +4215,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4226,7 +4226,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4237,7 +4237,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4248,7 +4248,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4259,7 +4259,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4270,7 +4270,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4281,7 +4281,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4292,7 +4292,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4314,7 +4314,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4336,7 +4336,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4358,7 +4358,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4380,7 +4380,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4402,7 +4402,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4424,7 +4424,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4446,7 +4446,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4490,7 +4490,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4512,7 +4512,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4534,7 +4534,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4556,7 +4556,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4578,7 +4578,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4600,7 +4600,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4622,7 +4622,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4644,7 +4644,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4666,7 +4666,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4688,7 +4688,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4710,7 +4710,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4732,7 +4732,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4754,7 +4754,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4776,7 +4776,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4798,7 +4798,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4897,7 +4897,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4919,7 +4919,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4941,7 +4941,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4963,7 +4963,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4985,7 +4985,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -4996,7 +4996,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5018,7 +5018,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5040,7 +5040,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5062,7 +5062,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5084,7 +5084,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5106,7 +5106,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5128,7 +5128,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5150,7 +5150,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5172,7 +5172,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5194,7 +5194,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5216,7 +5216,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5238,7 +5238,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5260,7 +5260,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5282,7 +5282,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5304,7 +5304,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5326,7 +5326,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5348,7 +5348,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5370,7 +5370,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5392,7 +5392,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5414,7 +5414,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5436,7 +5436,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5458,7 +5458,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5480,7 +5480,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5502,7 +5502,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5524,7 +5524,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5546,7 +5546,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5568,7 +5568,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5612,7 +5612,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5634,7 +5634,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5645,7 +5645,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5656,7 +5656,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5667,7 +5667,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5678,7 +5678,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5689,7 +5689,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5700,7 +5700,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5722,7 +5722,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5744,7 +5744,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5766,7 +5766,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5788,7 +5788,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5810,7 +5810,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5832,7 +5832,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5854,7 +5854,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5876,7 +5876,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5898,7 +5898,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5920,7 +5920,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5942,7 +5942,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5964,7 +5964,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -5986,7 +5986,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6008,7 +6008,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6030,7 +6030,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6052,7 +6052,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6074,7 +6074,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6096,7 +6096,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6118,7 +6118,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6140,7 +6140,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6162,7 +6162,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6184,7 +6184,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6206,7 +6206,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6228,7 +6228,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6250,7 +6250,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6272,7 +6272,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6294,7 +6294,7 @@
    "at_least": 1,
    "goal_met": true,
    "status": "unhit",
-   "reason": "hit only by failing runs",
+   "reason": "hit only by skipped runs",
    "waiver": ""
   },
   {
@@ -6334,6 +6334,6 @@
  "total_bins": 575,
  "waivers": [],
  "notes": [
-  "hits of 1 failing run do not count for closure: pss_top::cov.1"
+  "hits recorded for 1 skipped test do not count for closure: pss_top::cov.1"
  ]
 }

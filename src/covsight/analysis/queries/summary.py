@@ -7,7 +7,9 @@ from covsight.analysis.code_coverage import (
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 from covsight.analysis.queries._method import CODE_ITEMS, COVERGROUP_MEAN
 from covsight.analysis.queries._verdicts import verdicts
-from covsight.core.api import HistoryNodeKind
+from covsight.analysis.queries.tests import count_tests
+from covsight.core.api import HistoryNodeKind, TestStatusT
+from covsight.core.conversion import is_skipped_test
 
 
 def summary(db, waivers=None, pss_space=None) -> Dict[str, Any]:
@@ -125,9 +127,12 @@ def _get_test_info(db) -> Dict[str, Any]:
     # wrapper; MemHistoryNode and SqliteHistoryNode use per-field accessors.
     try:
         for node in db.historyNodes(HistoryNodeKind.TEST):
-            entry = {'name': node.getLogicalName()}
+            entry = {'name': node.getLogicalName(), 'passed': True, 'skipped': False}
             if hasattr(node, 'getTestStatus'):
                 entry['status'] = node.getTestStatus()
+                entry['skipped'] = is_skipped_test(node)
+                entry['passed'] = (entry['status'] == TestStatusT.OK
+                                   and not entry['skipped'])
             if hasattr(node, 'getDate'):
                 d = node.getDate()
                 if d is not None:
@@ -138,5 +143,6 @@ def _get_test_info(db) -> Dict[str, Any]:
 
     return {
         'total_tests': len(tests),
+        **count_tests(tests),
         'tests': tests
     }

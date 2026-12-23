@@ -5,6 +5,7 @@
   {
    "name": "pss_top::cov.1",
    "seed": "1",
+   "skipped": true,
    "passed": false,
    "bins_hit": 216,
    "bins_added": 216,

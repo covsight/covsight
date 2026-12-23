@@ -18,7 +18,7 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
 
     "status" is what closure says about a bin: hit, unhit, waived, infeasible,
     or excluded; "reason" says why and "waiver" names the waiver. Hits of
-    failing runs do not count there, so a bin can have "goal_met" and be unhit.
+    failing or skipped runs do not count there, so a bin can have "goal_met" and be unhit.
     ``waivers`` replaces the waivers stored in the database. ``pss_space`` is as
     for ``gaps``; it adds the status "contradiction".
 
@@ -62,7 +62,7 @@ def bins(db, covergroup: Optional[str] = None, coverpoint: Optional[str] = None,
         missing = [r.info for r in data.runs if r.hits is None]
         result["total_runs"] = len(data.runs)
         result["runs_without_hits"] = missing
-        note = missing_hits_note(len(missing), len(data.runs))
+        note = missing_hits_note(data.runs)
         if note:
             result["note"] = note
 

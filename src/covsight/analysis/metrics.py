@@ -129,7 +129,7 @@ class TestInfo:
     """Identity and contribution metadata for one test run."""
     history_id: int        # internal DB id (-1 for non-SQLite backends)
     name: str
-    status: str            # "PASSED" | "FAILED" | "UNKNOWN"
+    status: str            # "PASSED" | "FAILED" | "SKIPPED" | "UNKNOWN"
     date: str
     total_items: int = 0   # bins hit by this test  (SQLite only, else 0)
     unique_items: int = 0  # bins *only* hit by this test (SQLite only, else 0)
@@ -641,6 +641,12 @@ class CoverageMetrics:
 
     def _compute_tests(self) -> List[TestInfo]:
         from covsight.core.api import HistoryNodeKind, TestStatusT
+        from covsight.core.conversion import is_skipped_test
+
+        def status_of(node):
+            if is_skipped_test(node):
+                return 'SKIPPED'
+            return 'PASSED' if node.getTestStatus() == TestStatusT.OK else 'FAILED'
 
         result: List[TestInfo] = []
 
@@ -658,8 +664,7 @@ class CoverageMetrics:
 
                     status = 'UNKNOWN'
                     try:
-                        raw = node.getTestStatus()
-                        status = 'PASSED' if raw == TestStatusT.OK else 'FAILED'
+                        status = status_of(node)
                     except Exception:
                         pass
 
@@ -690,8 +695,7 @@ class CoverageMetrics:
 
                 status = 'UNKNOWN'
                 try:
-                    raw = node.getTestStatus()
-                    status = 'PASSED' if raw == TestStatusT.OK else 'FAILED'
+                    status = status_of(node)
                 except Exception:
                     pass
 

@@ -27,8 +27,8 @@ class ShowGaps(ShowBase):
                 s["waived"], s["infeasible"],
                 "are listed too" if self.args.waived else "are not listed; --waived lists them"))
         if s["covered_only_with_failing_runs"]:
-            fp.write("%d more bins are covered only with the hits of failing runs, and are not "
-                     "listed; show bins says which\n" % s["covered_only_with_failing_runs"])
+            fp.write("%d more bins are covered only with the hits of runs that failed or "
+                     "were skipped, and are not listed; show bins says which\n" % s["covered_only_with_failing_runs"])
         fp.write("\n")
         write_waivers_and_notes(data, fp)
         name_last(fp, ("Hits", "Goal", "Kind", "Uncovered bin"), [

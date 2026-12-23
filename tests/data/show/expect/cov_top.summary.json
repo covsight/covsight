@@ -56,9 +56,14 @@
  },
  "tests": {
   "total_tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
   "tests": [
    {
     "name": "verilator",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": null
    }

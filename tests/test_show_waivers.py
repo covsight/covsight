@@ -112,15 +112,15 @@ def test_summary_adds_the_score_and_keeps_the_overall_figure(show):
     assert "why W1" in out
 
 
-def test_bin_hit_only_by_a_failing_run():
-    """pss1.cdb has one run, which failed, and knows what it hit."""
+def test_bin_hit_only_by_a_run_that_does_not_count():
+    """pss1.cdb has one run, of status MISSING, and knows what it hit."""
     import os
     from covsight.analysis import queries
     from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
 
     db = NcdbUCIS(os.path.join(os.path.dirname(__file__), "data", "show", "pss1.cdb"))
     hit = [b for b in queries.bins(db)["bins"] if b["goal_met"]]
-    assert {(b["status"], b["reason"]) for b in hit} == {("unhit", "hit only by failing runs")}
+    assert {(b["status"], b["reason"]) for b in hit} == {("unhit", "hit only by skipped runs")}
     assert queries.gaps(db)["summary"]["covered_only_with_failing_runs"] == len(hit) == 216
     assert queries.summary(db)["score"]["hit"] == 0
 

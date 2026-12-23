@@ -4,10 +4,11 @@ from typing import Any, Dict, List, NamedTuple, Optional
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 from covsight.core.api import CoverTypeT, HistoryNodeKind, TestStatusT
+from covsight.core.conversion import is_skipped_test
 
 
 class Run(NamedTuple):
-    #: "name", "passed", and "seed" when the run recorded one
+    #: "name", "passed", "skipped", and "seed" when the run recorded one
     info: Dict[str, Any]
     #: position in ``RunHits.bins`` -> hits, for the bins this run hit.
     #: None: the database does not say what this run hit.
@@ -47,8 +48,13 @@ def run_hits(db) -> RunHits:
     return RunHits(report, bins, goals, runs)
 
 
-def missing_hits_note(missing: int, total: int) -> Optional[str]:
-    """One line on the runs without recorded hits, with the fix; None if none."""
+def missing_hits_note(runs: List[Run]) -> Optional[str]:
+    """One line on the runs without recorded hits, with the fix; None if none.
+
+    A skipped test did not run, so there is nothing to record for it.
+    """
+    ran = [r for r in runs if not r.info["skipped"]]
+    missing, total = sum(r.hits is None for r in ran), len(ran)
     if not missing:
         return None
     return ("%d of %d runs have no recorded hits, so what they covered is unknown. "
@@ -61,7 +67,8 @@ def _run_info(node) -> Dict[str, Any]:
     seed = node.getSeed()
     if seed not in (None, ""):
         info["seed"] = seed
-    info["passed"] = node.getTestStatus() == TestStatusT.OK
+    info["skipped"] = is_skipped_test(node)
+    info["passed"] = node.getTestStatus() == TestStatusT.OK and not info["skipped"]
     return info
 
 

@@ -19,304 +19,427 @@
  },
  "tests": {
   "total_tests": 60,
+  "passed": 60,
+  "failed": 0,
+  "skipped": 0,
   "tests": [
    {
     "name": "stress_s1",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s2",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s3",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s4",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s5",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s6",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s7",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s8",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s9",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s10",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s11",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s12",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s13",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s14",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s15",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s16",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s17",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s18",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s19",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s20",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s21",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s22",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s23",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s24",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s25",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s26",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s27",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s28",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s29",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s30",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s31",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s32",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s33",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s34",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s35",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s36",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s37",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s38",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s39",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s40",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s41",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s42",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s43",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s44",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s45",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s46",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s47",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s48",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s49",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s50",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s51",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s52",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s53",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s54",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s55",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s56",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s57",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s58",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s59",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    },
    {
     "name": "stress_s60",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954094"
    }

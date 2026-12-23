@@ -79,6 +79,14 @@ def bin_name(entry: Dict[str, Any]) -> str:
     return "%s.%s.%s" % (covergroup_name(entry), entry["coverpoint"], entry["bin"])
 
 
+def run_status(test) -> str:
+    """How a test of ``queries.tests`` or ``queries.summary`` ended.
+
+    A skipped test may have the status OK or MISSING in the database.
+    """
+    return "SKIPPED" if test["skipped"] else test_status(test.get("status"))
+
+
 def test_status(status) -> str:
     """A UCIS test status by name, such as OK or ERROR."""
     from covsight.core.api import TestStatusT

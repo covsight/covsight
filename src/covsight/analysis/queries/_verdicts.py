@@ -1,7 +1,7 @@
 """What closure says about each covergroup bin.
 
 covsight-core decides (``evaluate_closure``), as for ``testplan closure``: a
-waiver can cover a bin, and hits of failing runs do not count.
+waiver can cover a bin, and hits of failing or skipped runs do not count.
 """
 from collections import defaultdict
 from typing import Any, Dict, NamedTuple, Optional
@@ -9,6 +9,8 @@ from typing import Any, Dict, NamedTuple, Optional
 from covsight.analysis.coverage_report import CoverageReport
 from covsight.analysis.pss_space import plan_note, report_key, ruled_out
 from covsight.analysis.queries._covergroup import covergroup_id
+from covsight.core.api import HistoryNodeKind, TestStatusT
+from covsight.core.conversion import is_skipped_test
 from covsight.core.ncdb.closure import evaluate_closure
 from covsight.core.ncdb.testplan import CoverageBinding, Testplan, Testpoint
 
@@ -20,7 +22,7 @@ class Verdicts(NamedTuple):
     score: Dict[str, Any]
     #: What each waiver did, with its rationale
     waivers: list
-    #: What to know about the counts, such as failing runs that are left out
+    #: What to know about the counts, such as failing or skipped runs that are left out
     notes: list
     #: With a PSS export: what it says about this database
     pss_space: Optional[Dict[str, Any]] = None
@@ -53,6 +55,7 @@ def verdicts(db, report, waivers=None, pss_space=None) -> Verdicts:
     result = evaluate_closure(
         plan, db, stored_waivers(db) if waivers is None else waivers)
     whole = result.to_dict()
+    left_out = _left_out(db)
     why = {w["id"]: " ".join(w["rationale"].split()) for w in whole["waivers"]}
 
     # Bins of the same path come in the same order in the report and in core
@@ -64,7 +67,7 @@ def verdicts(db, report, waivers=None, pss_space=None) -> Verdicts:
         for item in cg.items:
             for b in item.bins:
                 same = by_path.get(b.path)
-                bins[id(b)] = _verdict(b, same.pop() if same else None, why)
+                bins[id(b)] = _verdict(b, same.pop() if same else None, why, left_out)
     judged = Verdicts(bins, whole["score"], whole["waivers"], whole["notes"])
     return judged if pss_space is None else _apply_space(judged, db, report, pss_space, why)
 
@@ -77,6 +80,7 @@ def _apply_space(judged, db, report, space, why) -> Verdicts:
     """
     bins, score = dict(judged.bins), dict(judged.score)
     contradictions, infeasible, found, unhit = [], [], set(), set()
+    left_out = _left_out(db)
     for cg in report.covergroups:
         for item in cg.items:
             for b in item.bins:
@@ -97,7 +101,7 @@ def _apply_space(judged, db, report, space, why) -> Verdicts:
                     if was not in ("hit", "excluded"):
                         unhit.add(id(b))
                         if b.covered:
-                            reason += "; closure does not count hits of failing runs"
+                            reason += f"; closure does not count hits of {left_out}"
                 elif was == "excluded":
                     status = was
                     reason = f"{old['reason']}; {reason}"
@@ -141,7 +145,18 @@ def _apply_space(judged, db, report, space, why) -> Verdicts:
     })
 
 
-def _verdict(b, v, why) -> Dict[str, str]:
+def _left_out(db) -> str:
+    """The runs whose hits closure does not count, for the reason of a verdict."""
+    tests = list(db.historyNodes(HistoryNodeKind.TEST))
+    skipped = [is_skipped_test(n) for n in tests]
+    if not any(skipped):
+        return "failing runs"
+    if any(not s and n.getTestStatus() != TestStatusT.OK for n, s in zip(tests, skipped)):
+        return "failing or skipped runs"
+    return "skipped runs"
+
+
+def _verdict(b, v, why, left_out) -> Dict[str, str]:
     if v is None:
         return {"status": "excluded", "reason": "excluded in the database",
                 "waiver": ""}
@@ -154,7 +169,7 @@ def _verdict(b, v, why) -> Dict[str, str]:
     elif not b.covered:
         reason = "hit %d of %d times" % (b.count, v.at_least) if b.count else "not hit"
     elif v.count:
-        reason = "hit %d of %d times without the failing runs" % (v.count, v.at_least)
+        reason = "hit %d of %d times without the %s" % (v.count, v.at_least, left_out)
     else:
-        reason = "hit only by failing runs"
+        reason = "hit only by " + left_out
     return {"status": v.status, "reason": reason, "waiver": v.waiver}

@@ -19,14 +19,21 @@
  },
  "tests": {
   "total_tests": 60,
+  "passed": 60,
+  "failed": 0,
+  "skipped": 0,
   "tests": [
    {
     "name": "stress_s1",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    },
    {
     "name": "stress_s2",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "1797954093"
    }

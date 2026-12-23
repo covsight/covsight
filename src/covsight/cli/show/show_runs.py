@@ -42,4 +42,4 @@ class ShowRuns(ShowBase):
         if s["runs_with_hits"] and data["runs_without_hits"]:
             fp.write("\nRuns without recorded hits:\n")
             for r in data["runs_without_hits"]:
-                fp.write("  %s\n" % r["name"])
+                fp.write("  %s%s\n" % (r["name"], " (skipped)" if r["skipped"] else ""))

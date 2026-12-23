@@ -2,10 +2,15 @@
 from typing import Any, Dict
 
 from covsight.core.api import HistoryNodeKind, TestStatusT
+from covsight.core.conversion import is_skipped_test
 
 
 def tests(db) -> Dict[str, Any]:
-    """Every test recorded in the database, with pass and fail totals."""
+    """Every test recorded in the database, with totals.
+
+    A test that was skipped did not run: it has "skipped" true and "passed"
+    false, and counts under "skipped" in the summary, not under "failed".
+    """
     tests = []
 
     # Get all test history nodes
@@ -20,14 +25,17 @@ def tests(db) -> Dict[str, Any]:
 
     result = {
         "tests": tests,
-        "summary": {
-            "total_tests": len(tests),
-            "passed": sum(1 for t in tests if t.get('passed', False)),
-            "failed": sum(1 for t in tests if not t.get('passed', True)),
-        }
+        "summary": {"total_tests": len(tests), **count_tests(tests)},
     }
 
     return result
+
+
+def count_tests(tests) -> Dict[str, int]:
+    """How many of ``tests`` passed, failed and were skipped."""
+    skipped = sum(t["skipped"] for t in tests)
+    passed = sum(t["passed"] for t in tests)
+    return {"passed": passed, "failed": len(tests) - passed - skipped, "skipped": skipped}
 
 
 def _get_test_info(node) -> Dict[str, Any]:
@@ -39,13 +47,15 @@ def _get_test_info(node) -> Dict[str, Any]:
             "physical_name": node.getPhysicalName() if hasattr(node, 'getPhysicalName') else None,
             "status": node.getTestStatus() if hasattr(node, 'getTestStatus') else 0,
             "passed": True,  # Default to True if we don't have status info
+            "skipped": False,
         }
 
         # Get status
         if hasattr(node, 'getTestStatus'):
             test_status = node.getTestStatus()
             info["status"] = test_status
-            info["passed"] = test_status == TestStatusT.OK
+            info["skipped"] = is_skipped_test(node)
+            info["passed"] = test_status == TestStatusT.OK and not info["skipped"]
 
         # Add optional fields if available
         if hasattr(node, 'getDate'):

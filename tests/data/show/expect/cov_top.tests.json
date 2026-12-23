@@ -6,6 +6,7 @@
    "physical_name": null,
    "status": 1,
    "passed": true,
+   "skipped": false,
    "date": null,
    "tool": "simulator",
    "simtime": -1.0
@@ -14,6 +15,7 @@
  "summary": {
   "total_tests": 1,
   "passed": 1,
-  "failed": 0
+  "failed": 0,
+  "skipped": 0
  }
 }

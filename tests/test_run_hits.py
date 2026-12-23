@@ -129,7 +129,8 @@ def test_keep_text(capsys, monkeypatch):
 def test_runs_without_hits_are_never_said_to_add_nothing():
     data = queries.runs(build([("old", "1", None), ("new", "2", {0: 1})]))
     assert rows(data) == [("new", 1, 1, 1)]
-    assert data["runs_without_hits"] == [{"name": "old", "seed": "1", "passed": True}]
+    assert data["runs_without_hits"] == [{"name": "old", "seed": "1", "passed": True,
+                                          "skipped": False}]
     assert data["note"].startswith("1 of 2 runs have no recorded hits")
 
 

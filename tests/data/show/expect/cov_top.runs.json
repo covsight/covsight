@@ -4,6 +4,7 @@
  "runs": [
   {
    "name": "verilator",
+   "skipped": false,
    "passed": true,
    "bins_hit": 3,
    "bins_added": 3,

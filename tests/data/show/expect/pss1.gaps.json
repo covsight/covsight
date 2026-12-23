@@ -3609,6 +3609,6 @@
  ],
  "waivers": [],
  "notes": [
-  "hits of 1 failing run do not count for closure: pss_top::cov.1"
+  "hits recorded for 1 skipped test do not count for closure: pss_top::cov.1"
  ]
 }

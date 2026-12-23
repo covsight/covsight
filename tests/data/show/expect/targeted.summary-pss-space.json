@@ -83,34 +83,49 @@
  },
  "tests": {
   "total_tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
   "tests": [
    {
     "name": "pss_top::t_xfers[0]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    },
    {
     "name": "pss_top::t_xfers[1]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    },
    {
     "name": "pss_top::t_stops[0]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    },
    {
     "name": "pss_top::t_stops[1]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    },
    {
     "name": "pss_top::t_stops[2]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    },
    {
     "name": "pss_top::t_stops[3]",
+    "passed": true,
+    "skipped": false,
     "status": 1,
     "date": "20261223060042"
    }

@@ -18,7 +18,8 @@ def runs(db, order: Optional[str] = None, keep: bool = False) -> Dict[str, Any]:
     smaller set may exist.
 
     Runs whose hits the database did not record are under "runs_without_hits"
-    instead, and "note" says what to do about them.
+    instead, and "note" says what to do about them. Skipped tests are there too,
+    with "skipped" true; they did not run, so the note leaves them out.
     """
     if order not in (None, "seed", "best"):
         raise ValueError("order must be seed or best")
@@ -62,7 +63,7 @@ def runs(db, order: Optional[str] = None, keep: bool = False) -> Dict[str, Any]:
     }
     if keep:
         result["summary"]["kept_runs"] = len(known)
-    note = missing_hits_note(len(data.runs) - with_hits, len(data.runs))
+    note = missing_hits_note(data.runs)
     if note:
         if keep:
             note += " Until then, do not drop them: they may cover bins no other run does."

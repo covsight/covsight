@@ -6,6 +6,7 @@
    "physical_name": "pssc cov from-trace",
    "status": 5,
    "passed": false,
+   "skipped": true,
    "date": "20261208153305",
    "seed": "1",
    "tool": "pssc",
@@ -16,6 +17,7 @@
  "summary": {
   "total_tests": 1,
   "passed": 0,
-  "failed": 1
+  "failed": 0,
+  "skipped": 1
  }
 }

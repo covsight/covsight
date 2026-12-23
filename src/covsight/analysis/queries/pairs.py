@@ -7,6 +7,7 @@ from covsight.analysis.coverage_report_builder import CoverageReportBuilder
 from covsight.analysis.pss_space import plan_note, report_key, ruled_out
 from covsight.analysis.queries._covergroup import covergroup_id
 from covsight.core.api import HistoryNodeKind, TestStatusT
+from covsight.core.conversion import is_skipped_test
 
 #: The lists of bins in "bins"; a bin is in exactly one of them
 STATES = ("both", "only_a", "only_b", "neither", "infeasible", "unpaired_a", "unpaired_b")
@@ -118,10 +119,14 @@ def _last_part(name: str) -> str:
 
 
 def _side(db, report) -> Dict[str, Any]:
-    status = [n.getTestStatus() for n in db.historyNodes(HistoryNodeKind.TEST)]
+    tests = list(db.historyNodes(HistoryNodeKind.TEST))
+    skipped = [is_skipped_test(n) for n in tests]
     return {
-        "runs": len(status),
-        "runs_not_passed": sum(s != TestStatusT.OK for s in status),
+        "runs": len(tests),
+        # The skipped ones are among those that did not pass
+        "runs_not_passed": sum(s or n.getTestStatus() != TestStatusT.OK
+                               for n, s in zip(tests, skipped)),
+        "runs_skipped": sum(skipped),
         "covergroups": len(report.covergroups),
         "bins": sum(len(item.bins) for cg in report.covergroups for item in cg.items),
     }
@@ -133,9 +138,14 @@ def _notes(sides) -> List[str]:
         notes.append(f"A has {sides[0]['runs']} runs and B has {sides[1]['runs']}: that one "
                      f"side hits more does not make it the better way to test")
     for name, side in zip("AB", sides):
-        if side["runs_not_passed"]:
-            notes.append(f"{side['runs_not_passed']} of the {side['runs']} runs of {name} did "
+        failed = side["runs_not_passed"] - side["runs_skipped"]
+        if failed:
+            notes.append(f"{failed} of the {side['runs']} runs of {name} did "
                          f"not pass; their hits count here")
+        if side["runs_skipped"]:
+            was = "was" if side["runs_skipped"] == 1 else "were"
+            notes.append(f"{side['runs_skipped']} of the {side['runs']} runs of {name} {was} "
+                         f"skipped; any hits recorded for them count here")
     return notes
 
 

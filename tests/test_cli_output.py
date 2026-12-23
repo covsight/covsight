@@ -140,7 +140,7 @@ def test_summary_metrics_and_hotspots_text(capsys):
     assert text[1] == "Overall: 36.87% (mean over covergroups)"
     assert any(r.split() == ["covergroup", "bins", "216", "575", "37.57%"] for r in text)
     assert any(r.split() == ["line", "38", "92", "41.30%"] for r in text)
-    assert any(r.split() == ["MISSING", "20261208153305", "pss_top::cov.1"] for r in text)
+    assert any(r.split() == ["SKIPPED", "20261208153305", "pss_top::cov.1"] for r in text)
     _, text = both(capsys, "metrics", PSS1)
     assert "Bins: 216 of 575 covered (37.57%), 359 uncovered" in text
     assert "Coverpoints: 45; 10 full (22.22%), 26 partial, 9 empty" in text

@@ -149,9 +149,18 @@ def gates_summary(closure) -> List[str]:
     return text
 
 
+def test_counts(summary) -> str:
+    """How the tests of a "summary" ended; skipped ones only if there are any."""
+    skipped = f"{summary['skipped']} skipped, " if summary["skipped"] else ""
+    return f"{summary['passed']} passed, {skipped}{summary['failed']} failed"
+
+
 def pair_side(side) -> str:
     """The size of "a" or "b" in the result of ``pairs``."""
-    failed = f" ({side['runs_not_passed']} did not pass)" if side["runs_not_passed"] else ""
+    skipped = side["runs_skipped"]
+    bad = [f"{n} {what}" for n, what in (
+        (side["runs_not_passed"] - skipped, "did not pass"), (skipped, "skipped")) if n]
+    failed = f" ({', '.join(bad)})" if bad else ""
     return (f"{count(side['runs'], 'run')}{failed}, "
             f"{count(side['covergroups'], 'covergroup')}, {count(side['bins'], 'bin')}")
 
