@@ -8,15 +8,16 @@ import time
 
 import pytest
 
-from tests.tui.support import DATABASES, database, drive, lines, path_of
+from tests.tui.support import DATABASES, PLANS, database, drive, lines, path_of
 from covsight.tui.app import VIEWS, ListView
+from covsight.tui.database import Database
 
 #: The hierarchy is a tree and the diff needs two databases; they have tests of their own
 LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)
          and n not in ("hierarchy", "diff")]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
-           "runs": "cg_arb"}
+           "runs": "cg_arb", "bench": "cg_stop"}
 #: Filters for the names of tests
 TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing",
                 "runs": "s1"}
@@ -27,6 +28,7 @@ def cli_json(command, *names):
     words = shlex.split(command)
     assert words[0] == "covsight"
     paths = {name + ".cdb": path_of(name) for name in names}
+    paths.update((p.name, str(p)) for name in names for p in PLANS.get(name, ()))
     words = [paths.get(w, w) for w in words[1:]]
     out = subprocess.run([sys.executable, "-m", "covsight.cli", *words, "--output-format", "json"],
                          capture_output=True, text=True, check=True).stdout
@@ -49,7 +51,7 @@ def cells_of(view, item, total_bins=None):
         date = item["date"]
         day = (time.strftime("%Y-%m-%d", time.gmtime(date)) if isinstance(date, int)
                else "-".join((date[:4], date[4:6], date[6:8])))
-        return [status, item["seed"], day, item["name"]]
+        return [status, item.get("seed", "-"), day, item["name"]]
     if view == "growth":
         return [str(item["bins_added"]), str(item["covered_bins"]),
                 str(100.0 * item["covered_bins"] / total_bins), item["name"]]
@@ -184,3 +186,43 @@ def test_command_quotes_the_filter_for_the_shell(match):
     with database("pss1") as data:
         shown = cli_json(data.command("gaps", match), "pss1")["uncovered_bins"]
         assert shown == data.query("gaps", match)["uncovered_bins"]
+
+
+@pytest.mark.parametrize("name, flags", [
+    ("closure", ()), ("summary", ()), ("gaps", ()), ("gaps", ("waived",)), ("bins", ("tests",))])
+def test_the_waiver_file_reaches_the_query_and_the_command(name, flags):
+    with database("bench") as data:
+        for match in (None, "stop"):
+            command = data.command(name, match, flags)
+            assert "--waivers bench-waivers.json" in command
+            assert ("--testplan bench-plan.json" in command) == (name == "closure")
+            shown = data.query(name, match, flags)
+            printed = cli_json(command, "bench")
+            printed.pop("database", None)  # the path, which only the CLI knows
+            assert shown == printed
+            assert {w["id"] for w in shown["waivers"]} >= {"DI-1", "DI-3"}
+
+
+def test_options_that_look_like_flags_stay_values():
+    data = Database(None, "a.cdb", plan_path="-p.json", waivers_path="-w x.json")
+    assert data.command("closure") == (
+        "covsight testplan closure a.cdb --testplan=-p.json '--waivers=-w x.json'")
+
+
+@pytest.mark.parametrize("view", ["gaps", "bins"])
+def test_a_waived_bin_shows_its_waiver_and_reason(view):
+    """R-002: an accepted exception is not shown without its reason."""
+    async def script(app, pilot):
+        view = app.main.view
+        seen = set()
+        for i, b in enumerate(view.items):
+            shown = view.detail(b)
+            assert (b["waiver"] in shown and " ".join(b["reason"].split()) in shown
+                    if b["waiver"] else "aived" not in shown and "Waiver" not in shown)
+            if b["status"] == "waived" and b["waiver"] not in seen:
+                seen.add(b["waiver"])
+                view.table.move_to(i)
+                await pilot.pause()
+                assert "Waived by %s: " % b["waiver"] in "\n".join(lines(app))
+        assert seen
+    drive("bench", script, view=view)

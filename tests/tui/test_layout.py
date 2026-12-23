@@ -180,7 +180,7 @@ def _run(name, hits, **more):
 def test_the_runs_of_a_bin(item, runs, expect):
     view = VIEWS["bins"](None)
     view.note = "import them again"
-    assert view.detail(item) == expect
+    assert view.detail({"waiver": "", **item}) == expect
     assert view.cells({"covergroup": "g", "coverpoint": "p", "bin": "b", "at_least": 1,
                        **item})[2] == runs
 

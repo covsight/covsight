@@ -42,7 +42,8 @@ entry, or `-of json` to process the result.
 
 `covsight view cov.cdb` opens a full-screen viewer that needs a terminal and a
 person at the keyboard. Do not run it yourself: the `show` commands print the same
-data. Suggest it to someone who wants to look around in a database.
+data. Suggest it to someone who wants to look around in a database. With
+`--waivers waivers.json` it shows which waiver covers a bin, and why.
 
 ## Listing the top gaps
 

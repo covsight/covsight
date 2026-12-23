@@ -22,7 +22,7 @@ fcntl = pytest.importorskip("fcntl", reason="needs a Unix terminal")
 termios = pytest.importorskip("termios", reason="needs a Unix terminal")
 import pyte  # noqa: E402
 
-from tests.tui.support import path_of  # noqa: E402
+from tests.tui.support import PLANS, path_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 REGRESS = path_of("regress")
@@ -301,6 +301,16 @@ def test_baseline_shows_what_changed(installed):
     assert "$ covsight show compare %s %s" % (old, new) in done.stdout.replace("\n", "")
 
 
+def test_testplan_and_waivers(installed):
+    """--input-format is the database's, not the plan's."""
+    db, (plan, waivers) = path_of("bench"), PLANS["bench"]
+    done = _view(installed, db, "--input-format", "ncdb", "--testplan", plan, "--waivers", waivers,
+                 "--screen", "--keys", "3", "--size", "200x40")
+    assert (done.returncode, done.stderr) == (0, "")
+    assert "Waived by DI-1: " in done.stdout
+    assert "--waivers %s" % waivers in done.stdout.replace("\n", "")
+
+
 @pytest.mark.parametrize("size, message", [
     ("80", "must be WIDTHxHEIGHT, such as 80x24"),
     ("80xhigh", "must be WIDTHxHEIGHT, such as 80x24"),
@@ -316,6 +326,11 @@ def test_wrong_size(installed, size, message):
 @pytest.mark.parametrize("args, message", [
     (["--screen", "--keys", "ctrl+nokey"], "--keys: unknown key 'ctrl+nokey'"),
     (["--screen", "--baseline", "no.cdb"], "no.cdb"),
+    (["--screen", "--testplan", "no.json"], "testplan file not found: no.json"),
+    (["--screen", "--testplan", REGRESS], "Error loading testplan"),
+    (["--screen", "--waivers", "no.json"], "no.json: No such file or directory"),
+    (["--screen", "--waivers", REGRESS], "not a waiver file"),
+    (["--screen", "--waivers", str(PLANS["bench"][0])], 'it has no "waivers" list'),
     ([], "covsight view needs a terminal; --screen prints the screen as text"),
 ])
 def test_errors_are_one_line(installed, args, message):

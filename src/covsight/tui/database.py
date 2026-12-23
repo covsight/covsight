@@ -14,17 +14,26 @@ class Place(NamedTuple):
     line: int
 
 
+#: The queries that judge bins, and so take waivers
+_WITH_WAIVERS = ("summary", "gaps", "bins", "closure")
+
+
 class Database:
     """``db`` with the path the user gave, so views can show the CLI command."""
 
     def __init__(self, db, path: str, input_format: Optional[str] = None,
-                 source_root: Optional[str] = None, baseline=None, baseline_path: str = ""):
+                 source_root: Optional[str] = None, baseline=None, baseline_path: str = "",
+                 plan=None, plan_path: str = "", waivers=None, waivers_path: str = ""):
         self.db = db
         self.baseline = baseline  # an older database that ``compare`` starts from, or None
         self.baseline_path = baseline_path
         self.path = path
         self.input_format = input_format  # None: detected
         self.source_root = source_root
+        self.plan = plan  # the testplan of ``closure``, or None
+        self.plan_path = plan_path  # "": the plan is the one stored in the database
+        self.waivers = waivers  # None: those stored in the database
+        self.waivers_path = waivers_path
         self._results: Dict[Tuple[str, ...], Dict[str, Any]] = {}
         self._places: Optional[Dict[Tuple[str, str], List[Place]]] = None
 
@@ -34,12 +43,19 @@ class Database:
 
     def query(self, name: str, match: Optional[str] = None,
               flags: Sequence[str] = ()) -> Dict[str, Any]:
-        """What ``covsight show <name> --<flag> --match <match>`` prints as JSON."""
+        """What ``covsight show <name> --<flag> --match <match>`` prints as JSON.
+
+        "closure" is ``covsight testplan closure``, and needs a plan.
+        """
         key = (name, *flags)
         if key not in self._results:
             query = getattr(queries, name.replace("-", "_"))
-            dbs = (self.baseline, self.db) if name == "compare" else (self.db,)
-            self._results[key] = query(*dbs, **{f: True for f in flags})
+            args = {"compare": (self.baseline, self.db),
+                    "closure": (self.db, self.plan)}.get(name, (self.db,))
+            options = {f: True for f in flags}
+            if name in _WITH_WAIVERS:
+                options["waivers"] = self.waivers
+            self._results[key] = query(*args, **options)
         return queries.select(name, self._results[key], match=match)
 
     def command(self, name: str, match: Optional[str] = None,
@@ -48,12 +64,16 @@ class Database:
         paths = [self.path]
         if name == "compare":
             paths.insert(0, self.baseline_path or "BASELINE")
-        words = ["covsight", "show", name, *paths] + ["--" + f for f in flags]
-        if self.input_format:
+        words = ["covsight", "testplan" if name == "closure" else "show", name, *paths]
+        words += ["--" + f for f in flags]
+        if name == "closure":  # it has no --input-format
+            words += _option("--testplan", self.plan_path)
+        elif self.input_format:
             words += ["--input-format", self.input_format]
+        if name in _WITH_WAIVERS:
+            words += _option("--waivers", self.waivers_path)
         if match is not None:
-            words += ["--match=" + match if match.startswith("-") else "--match"]
-            words += [] if match.startswith("-") else [match]
+            words += _option("--match", match) or ["--match", ""]
         return shlex.join(words)
 
     def places(self, covergroup: str, coverpoint: str) -> List[Place]:
@@ -79,6 +99,13 @@ class Database:
     def source_lines(self, place: Place) -> Optional[List[str]]:
         """The text of the file, or None when it can't be read here."""
         return _read(_find(place.file, self.source_root))
+
+
+def _option(name: str, value: str) -> List[str]:
+    """The words of an option on the command line; none without a value."""
+    if value.startswith("-"):
+        return [name + "=" + value]
+    return [name, value] if value else []
 
 
 def _place(scope) -> Optional[Place]:

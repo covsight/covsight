@@ -90,6 +90,22 @@ A relative path in the database is looked up below that directory. A file that
 is not found under its recorded path is looked for by its name alone, directly
 in that directory.
 
+Seeing Why a Bin Is Waived
+==========================
+
+A waiver accepts that a bin is not hit. When one covers the selected bin, Gaps and
+Bins show which waiver it is and its reason. The waivers are those stored in the
+database, or those in a file:
+
+.. code-block:: bash
+
+    covsight view coverage.cdb --waivers waivers.json
+
+Gaps lists waived bins too. See :ref:`waivers` for the file.
+
+``--testplan`` takes a testplan file, as ``covsight testplan closure`` does. No view
+shows the testplan yet; use that command to see its closure.
+
 Comparing Two Databases
 =======================
 

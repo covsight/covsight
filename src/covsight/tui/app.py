@@ -353,6 +353,15 @@ class BinListView(ListView):
     def name_of(self, b) -> str:
         return "%s.%s.%s" % (b["covergroup"], b["coverpoint"], b["bin"])
 
+    def waiver_of(self, b) -> List[str]:
+        """The waiver that covers a bin, with its reason, as lines of the pane."""
+        if not b["waiver"]:
+            return []
+        if b["status"] in ("waived", "infeasible"):
+            return ["%s by %s: %s" % (b["status"].capitalize(), b["waiver"],
+                                      " ".join(b["reason"].split()))]
+        return ["Waiver %s is stale: %s" % (b["waiver"], b["reason"])]
+
     def on_row_table_opened(self):
         self.action_open()
 
@@ -364,6 +373,10 @@ class BinListView(ListView):
 
 
 class GapsView(BinListView):
+    # Room for the reason of a waiver
+    DEFAULT_CSS = "GapsView > .detail { max-height: 35%; }"
+    detail_keep = "start"
+
     title = "Gaps"
     query_name = "gaps"
     flags = ("waived",)  # the line above the list counts them
@@ -388,7 +401,7 @@ class GapsView(BinListView):
         where = "%s:%d" % places[0] if places else "no source position recorded"
         if len(places) > 1:
             where += " and %d more" % (len(places) - 1)
-        return where
+        return "\n".join([where] + self.waiver_of(b))
 
 
 class BinsView(BinListView):
@@ -423,6 +436,9 @@ class BinsView(BinListView):
         return self.filtered(text, result)
 
     def detail(self, b) -> str:
+        return "\n".join(self.waiver_of(b) + [self._runs_of(b)])
+
+    def _runs_of(self, b) -> str:
         tests, rest = b["tests"], b.get("hits_without_run", 0)
         if not tests:
             if not rest:
