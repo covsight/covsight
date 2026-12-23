@@ -13,6 +13,7 @@ import sys
 import textwrap
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 import yaml
@@ -780,6 +781,52 @@ def test_export_junit_plan_formats(closure_db, closure_plan, tmp_path):
     assert r.returncode == 0, r.stderr
     text = out.read_text()
     assert all(name in text for name in ("top", "good", "bad"))
+
+
+class TestExportJunit:
+    """The verdicts of testplan closure, as test results."""
+
+    def export(self, covered, tmp_path, *args, embedded=()):
+        covered(embedded=embedded)  # also writes the database and the plan
+        out = tmp_path / "r.xml"
+        r = run("export-junit", str(tmp_path / "covered.cdb"), "--testplan",
+                str(tmp_path / "covered.json"), "-o", str(out), *args)
+        assert r.returncode == 0, r.stderr
+        suite = ElementTree.parse(out).getroot()
+        return r, suite, {
+            tc.get("name"): next(
+                ((e.tag, e.get("message")) for e in tc
+                 if e.tag in ("failure", "error", "skipped")), ("pass", ""))
+            for tc in suite.iter("testcase")}
+
+    def test_open_rows_fail_and_known_exceptions_are_skipped(self, covered, tmp_path):
+        r, suite, cases = self.export(covered, tmp_path)
+        assert {n: tag for n, (tag, _) in cases.items()} == {
+            "closed": "pass", "tests_only": "pass",
+            "must_fail": "skipped", "deferred": "skipped", "na": "skipped",
+            "waivable": "failure", "failing": "failure", "fixed": "failure",
+            "not_run": "failure", "no_test": "failure", "unknown": "error"}
+        for name, why in [
+                ("must_fail", "failed as expected: t_fail"), ("deferred", "next year"),
+                ("waivable", "cg.cp.miss"), ("failing", "t_fail"), ("fixed", "t_pass"),
+                ("not_run", "t_absent"), ("unknown", "cg_typo")]:
+            assert why in cases[name][1], name
+        assert (suite.get("tests"), suite.get("failures"), suite.get("errors"),
+                suite.get("skipped")) == ("11", "5", "1", "3")
+        assert "11 testpoints, 6 failed, 3 skipped" in r.stdout
+
+    def test_waivers_file(self, covered, tmp_path):
+        path = tmp_path / "w.json"
+        path.write_text(json.dumps({"waivers": [waiver("W1", "miss")]}))
+        _, suite, cases = self.export(covered, tmp_path, "--waivers", str(path))
+        assert cases["waivable"][0] == "pass"
+        row = next(tc for tc in suite if tc.get("name") == "waivable")
+        assert "waived" in row.findtext("system-out")
+
+    def test_stored_waivers_apply(self, covered, tmp_path):
+        r, _, cases = self.export(covered, tmp_path, embedded=[waiver("W1", "miss")])
+        assert cases["waivable"][0] == "pass"
+        assert "11 testpoints, 5 failed" in r.stdout
 
 
 # ── smoke extension ───────────────────────────────────────────────────────────

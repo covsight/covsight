@@ -846,20 +846,27 @@ def _render_closure_goals(plan, rows, status, show_coverage: bool, out) -> None:
         _render(goal, "")
 
 
-# ── export-junit (existing) ───────────────────────────────────────────────────
+# ── export-junit ───────────────────────────────────────────────────
 
 def cmd_testplan_export_junit(args) -> None:
-    from covsight.core.ncdb.testplan_closure import compute_closure
+    from covsight.analysis.queries._verdicts import stored_waivers
+    from covsight.cli.waivers import option_waivers
+    from covsight.core.ncdb.closure import RowState, evaluate_closure
     from covsight.core.ncdb.testplan_export import export_junit_xml
 
+    waivers = option_waivers(args)
     db = _open_existing_ncdb(args.db)
     plan = _closure_plan(args, db)
 
-    results = compute_closure(plan, db)
+    result = evaluate_closure(plan, db, stored_waivers(db) if waivers is None else waivers)
     output_path = getattr(args, "out", None) or "closure_results.xml"
     suite_name = getattr(args, "suite_name", None) or "testplan_closure"
-    export_junit_xml(results, output_path, suite_name=suite_name)
-    print(f"JUnit XML written to '{output_path}'")
+    export_junit_xml(result, output_path, suite_name=suite_name)
+    failed = sum(r.state.blocks for r in result.rows)
+    skipped = sum(r.state in (RowState.DEFERRED, RowState.MUST_FAIL, RowState.NA)
+                  for r in result.rows)
+    print(f"JUnit XML written to '{output_path}': {len(result.rows)} testpoints, "
+          f"{failed} failed, {skipped} skipped")
 
 
 # ── registration ──────────────────────────────────────────────────────────────
@@ -989,15 +996,19 @@ def register(subparsers):
     _add_list_options(closure)
     closure.set_defaults(func=cmd_testplan_closure)
 
-    # ── export-junit (unchanged) ──────────────────────────────────────────────
+    from covsight.cli.waivers import add_waivers_option
+
+    # ── export-junit ──────────────────────────────────────────────
     junit = tp.add_parser(
         "export-junit",
-        help="Export testpoint closure results as JUnit XML",
+        help="Write the closure verdict of each testpoint as JUnit XML",
     )
     junit.add_argument("db", help="Path to the NCDB .cdb file")
     junit.add_argument("--testplan", default=None, metavar="PATH",
                        help="External testplan file: YAML, JSON or Hjson")
-    junit.add_argument("--out", "-o", default=None, help="Output XML file")
+    add_waivers_option(junit)
+    junit.add_argument("--out", "-o", default=None,
+                       help="Output XML file (default: closure_results.xml)")
     junit.add_argument("--suite-name", default=None, metavar="NAME",
                        help="JUnit testsuite name attribute")
     junit.set_defaults(func=cmd_testplan_export_junit)

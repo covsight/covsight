@@ -121,10 +121,13 @@ Totals above a list always describe the whole database, not the rows shown.
   (`stage_gate` in JSON, with all of them in `blocking`). That exit is a verdict, not a
   broken command.
 - Waivers stored in the database apply; `--waivers FILE` replaces them,
-  also in `show bins`, `show gaps` and `show summary`. Merging
+  also in `testplan export-junit`, `show bins`, `show gaps` and `show summary`. Merging
   databases of different designs drops the stored ones, so pass the file then. When
   you report the second coverage number, add how many bins are waived or infeasible.
   Mention `stale` waivers (the bin is hit) and `unmatched` ones (no such bin).
+- `testplan export-junit cov.cdb --testplan plan.yaml -o closure.xml` writes the same
+  verdicts for a CI system: testpoints that block are failures, `deferred`, `must_fail`
+  and `na` are skipped. It exits 0 whatever they are; use `--stage` for a gate.
 - `--limit`, `--match` and `--filter-status` shorten the list, never the gate.
 
 ## JSON

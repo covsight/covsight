@@ -83,20 +83,39 @@ Compare two closure result sets to find testpoints that changed status::
 JUnit XML export
 **********************
 
-Export closure results as a JUnit XML file for CI dashboards::
-
-    from covsight.core.ncdb.testplan_export import export_junit_xml
-
-    export_junit_xml(results, "closure_results.xml")
-
-Or via the CLI, once the testplan is in the database::
+Write the verdict of ``testplan closure`` on each testpoint as a JUnit XML file
+for CI dashboards, once the testplan is in the database::
 
     covsight testplan import coverage.cdb uart.yaml
     covsight testplan export-junit coverage.cdb --out closure_results.xml
 
-The XML maps each testpoint to a ``<testcase>`` element. FAILING and
-PARTIAL testpoints become ``<failure>`` elements; NOT_RUN becomes
-``<skipped>``.
+Each testpoint is a ``<testcase>``, with its reason in the message:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 40
+
+   * - Testpoint
+     - JUnit
+   * - ``closed``, ``tests_only``
+     - pass
+   * - ``failing``, ``not_run``, ``open``, ``no_test``
+     - ``<failure>``
+   * - ``error``: the plan names coverage that is not in the database
+     - ``<error>``
+   * - ``deferred``, ``must_fail``, ``na``
+     - ``<skipped>``: it does not block, but it is not done either
+
+Waivers stored in the database apply; ``--waivers FILE`` takes them from a file
+instead. The command exits 0 also when testpoints fail: the CI system reads that
+from the file. Use ``testplan closure --stage`` for a gate.
+
+From Python::
+
+    from covsight.core.ncdb.closure import evaluate_closure
+    from covsight.core.ncdb.testplan_export import export_junit_xml
+
+    export_junit_xml(evaluate_closure(plan, db), "closure_results.xml")
 
 -----------
 
