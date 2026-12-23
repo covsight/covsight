@@ -106,9 +106,12 @@ def test_fit_branch(text, width, expect):
      "WARNING (counted as failed), 1970-01-01 00:00:00 UTC, simulated 1234567.5 ns\na.cdb"),
     ({"status": 1, "passed": True, "simtime": -1.0, "tool": "sim"}, "OK, sim\na.cdb"),
     ({"status": 9, "passed": False, "simtime": 5}, "9 (counted as failed), simulated 5\na.cdb"),
+    ({"status": 1, "passed": False, "skipped": True, "tool": "pssc"},
+     "SKIPPED (did not run), pssc\na.cdb"),
 ])
 def test_the_pane_of_a_test(test, expect):
-    assert VIEWS["tests"].detail(None, {"name": "t", "physical_name": "a.cdb", **test}) == expect
+    assert VIEWS["tests"].detail(None, {"name": "t", "physical_name": "a.cdb",
+                                         "skipped": False, **test}) == expect
 
 
 @pytest.mark.parametrize("date,expect", [
@@ -221,13 +224,16 @@ def test_the_growth_is_never_squeezed(name, size):
     (8, "import again", {"bins_hit": 3, "bins_added": 2, "covered_bins": 8, "passed": False,
                          "seed": "7"},
      "Hit 3 bins (seed 7), added 2: 8 of 8 covered so far (100.00%); the run failed\nimport again"),
+    (8, "", {"bins_hit": 1, "bins_added": 0, "covered_bins": 4, "passed": False,
+             "skipped": True},
+     "Hit 1 bin, added 0: 4 of 8 covered so far (50.00%); the test was skipped"),
     (0, "", {"bins_hit": 0, "bins_added": 0, "covered_bins": 0, "passed": True},
      "Hit 0 bins, added 0: 0 of 0 covered so far (0.00%)"),
 ])
 def test_what_a_run_added(total, note, run, expect):
     view = VIEWS["growth"](None)
     view.total, view.note = total, note
-    assert view.detail(run) == expect
+    assert view.detail({"skipped": False, **run}) == expect
 
 
 @pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
@@ -471,10 +477,10 @@ def _bin(status, **more):
             "at_least": 1, "waiver": "", "stale": False, **more}
 
 
-def _test(status, runs=("t",), must_fail=False):
+def _test(status, runs=("t",), must_fail=False, **more):
     failed = len(runs) if status == "failed" else 0
     return {"name": "t", "status": status, "must_fail": must_fail, "runs": list(runs),
-            "passed": len(runs) - failed, "failed": failed}
+            "passed": len(runs) - failed, "failed": failed, "skipped": 0, "never_ran": [], **more}
 
 
 WAIVERS = [{"id": "W1", "rationale": "", "bins": ["cg.cp.b"]},
@@ -486,6 +492,13 @@ WAIVERS = [{"id": "W1", "rationale": "", "bins": ["cg.cp.b"]},
     ({"errors": ["no covergroup cg_x"]}, ["1 error", "error  error", "no covergroup cg_x"]),
     ({"tests": [_test("not_run", ())]},
      ["1 test: 1 not run", "No run of this test is in the database"]),
+    ({"tests": [_test("not_run", passed=0, skipped=1, never_ran=["t"])]},
+     ["1 test: 1 not run", "This test was skipped, so it did not run"]),
+    ({"tests": [_test("not_run", ["t_a", "t_b"], passed=0, skipped=2, never_ran=["t_a", "t_b"])]},
+     ["All 2 tests of this name were skipped, so none ran", "Skipped: t_a, t_b"]),
+    ({"tests": [_test("not_run", ["t_a", "t_b"], passed=1, skipped=1, never_ran=["t_b"])]},
+     ["1 run passed, 0 failed, 1 skipped; a test that was skipped did not run",
+      "Runs: t_a", "Skipped: t_b"]),
     ({"tests": [_test("passed", must_fail=True)]},
      ["1 must-fail test: 1 passed", "it must fail, but passed"]),
     ({"tests": [_test("failed", ["t_s%d" % n for n in range(7)])]},

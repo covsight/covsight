@@ -6,7 +6,7 @@ from importlib.metadata import PackageNotFoundError, version
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 from covsight.analysis import queries, words
-from covsight.cli.show.text_table import bin_name, test_status
+from covsight.cli.show.text_table import bin_name, run_status
 from covsight.cli.waivers import adjusted_score
 from covsight.core.api import UCIS
 from covsight.core.ext import FormatDescRpt, FormatIfRpt, FormatRptOutFlags
@@ -117,6 +117,8 @@ def _state(testpoint) -> str:
 def _summary(summary, closure: Optional[Dict[str, Any]]) -> List[str]:
     out = ['<h2 id="summary">Summary</h2>']
     tests = words.count(summary["tests"]["total_tests"], "test")
+    if summary["tests"]["skipped"]:
+        tests += " (%s)" % words.test_counts(summary["tests"])
     out += _paragraphs([words.overall(summary) + "; " + tests])
     score = summary["score"]
     if score["total"]:
@@ -215,19 +217,26 @@ def _waived(bins) -> List[str]:
     return out
 
 
+def _run_colour(test) -> str:
+    return "good" if test["passed"] else "except" if test["skipped"] else "bad"
+
+
 def _runs(tests) -> List[str]:
     out = ['<h2 id="runs">Runs</h2>']
     total = tests["summary"]
     if not tests["tests"]:
         return out + _paragraphs(["No run is recorded in this database"])
-    out += _paragraphs(["%s: %d passed, %d failed%s" % (
-        words.count(total["total_tests"], "run"), total["passed"], total["failed"],
-        ", listed first" if total["failed"] else "")])
+    first = ", listed first" if total["failed"] else ""
+    if total["skipped"]:
+        first = "; %sskipped ones%s" % (
+            ("failed ones first, then ", "") if total["failed"] else ("", " first"))
+    out += _paragraphs(["%s: %s%s" % (
+        words.count(total["total_tests"], "run"), words.test_counts(total), first)])
     return out + _table(_head("Status", "Run", "Seed", "Date"), [
-        (_cell(test_status(t["status"]), "w " + ("good" if t["passed"] else "bad")),
+        (_cell(run_status(t), "w " + _run_colour(t)),
          _cell(t["name"]), _cell(t.get("seed", "-"), "seed"),
          _cell(words.date_text(t.get("date")), "date"))
-        for t in sorted(tests["tests"], key=lambda t: t["passed"])])
+        for t in sorted(tests["tests"], key=lambda t: (t["passed"], t["skipped"]))])
 
 
 def _pairs(pairs) -> List[str]:

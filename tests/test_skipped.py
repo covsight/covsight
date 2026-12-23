@@ -4,10 +4,11 @@ A file says so in one of two ways: the status MISSING, or, as ``pssc test`` up
 to 0.8.0 writes it, the status OK and the attribute ``pssunit.status`` = skip.
 """
 import json
+import re
 
 import pytest
 
-from covsight.analysis import queries, words
+from covsight.analysis import queries, report_html, words
 from covsight.analysis.metrics import CoverageMetrics
 from covsight.cli.main import main
 from covsight.core.api import FlagsT, HistoryNodeKind, ScopeTypeT, SourceInfo, SourceT, TestStatusT
@@ -135,3 +136,13 @@ def test_pairs_tell_skipped_from_not_passed(form):
         "1 of the 4 runs of A did not pass; their hits count here",
         "2 of the 4 runs of A were skipped; any hits recorded for them count here",
         "1 of the 1 runs of B was skipped; any hits recorded for them count here"]
+
+
+def test_the_report_lists_them_after_the_failed_ones(form):
+    text = report_html.render(build(form, RUNS), "x.cdb")
+    assert "4 tests (1 passed, 2 skipped, 1 failed)" in text
+    assert "4 runs: 1 passed, 2 skipped, 1 failed; failed ones first, then skipped ones" in text
+    runs = text[text.index('id="runs"'):]
+    assert re.findall(r'<td class="w (\w+)">(\w+)</td><td>(\w)</td>', runs) == [
+        ("bad", "ERROR", "c"), ("except", "SKIPPED", "b"), ("except", "SKIPPED", "d"),
+        ("good", "OK", "a")]

@@ -51,7 +51,7 @@ def cells_of(view, item, total_bins=None):
                 str(runs) if not unknown else "%d+" % runs if runs else "?",
                 "%s.%s.%s" % (item["covergroup"], item["coverpoint"], item["bin"])]
     if view == "tests":
-        status = {1: "OK", 3: "ERROR", 5: "MISSING"}[item["status"]]
+        status = "SKIPPED" if item["skipped"] else {1: "OK", 3: "ERROR"}[item["status"]]
         date = item["date"]
         day = (time.strftime("%Y-%m-%d", time.gmtime(date)) if isinstance(date, int)
                else "-".join((date[:4], date[4:6], date[6:8])))
@@ -421,8 +421,9 @@ def test_tests_totals_equal_the_json(name):
     async def script(app, pilot):
         s = cli_json(app.main.view.data.command("tests"), name)["summary"]
         n = s["total_tests"]
-        assert lines(app)[1] == "%d test%s: %d passed, %d failed" % (
-            n, "" if n == 1 else "s", s["passed"], s["failed"])
+        skipped = "%d skipped, " % s["skipped"] if s["skipped"] else ""
+        assert lines(app)[1] == "%d test%s: %d passed, %s%d failed" % (
+            n, "" if n == 1 else "s", s["passed"], skipped, s["failed"])
     drive(name, script, view="tests")
 
 

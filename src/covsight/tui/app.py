@@ -11,7 +11,7 @@ from textual.widgets import ContentSwitcher, Input, Static
 
 from covsight.analysis import words
 from covsight.analysis.words import count as _count, date_text
-from covsight.cli.show.text_table import covergroup_name, percent, test_status
+from covsight.cli.show.text_table import covergroup_name, percent, run_status
 from covsight.cli.waivers import adjusted_score
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import help_sections
@@ -227,7 +227,10 @@ class DashboardView(View):
                 k["name"], str(k["coverage"]))
 
     def summary(self, result) -> str:
-        return "%s; %s" % (words.overall(result), _count(result["tests"]["total_tests"], "test"))
+        tests = result["tests"]
+        return "%s; %s%s" % (
+            words.overall(result), _count(tests["total_tests"], "test"),
+            " (%s)" % words.test_counts(tests) if tests["skipped"] else "")
 
     def detail(self, k) -> str:
         return k["meaning"]
@@ -425,10 +428,16 @@ class BinsView(BinListView):
     def summary(self, result) -> str:
         self.note = result.get("note", "")
         text = "%s, %s" % (_count(result["total_bins"], "bin"), _count(result["total_runs"], "run"))
-        missing = len(result["runs_without_hits"])
+        without = result["runs_without_hits"]
+        skipped = sum(r["skipped"] for r in without)  # nothing to record for these
+        missing, about = len(without) - skipped, []
         if missing:
-            text += " (%s without recorded hits)" % (
-                "all" if missing == result["total_runs"] else missing)
+            about.append("%s without recorded hits" % (
+                "all" if missing == result["total_runs"] else missing))
+        if skipped:
+            about.append("%d skipped" % skipped)
+        if about:
+            text += " (%s)" % ", ".join(about)
         return self.filtered(text, result)
 
     def detail(self, b) -> str:
@@ -460,7 +469,7 @@ class TestsView(ListView):
                Column("Test", keep="end"))
 
     def cells(self, t):
-        return (test_status(t["status"]), str(t.get("seed", "-")),
+        return (run_status(t), str(t.get("seed", "-")),
                 date_text(t.get("date"))[:10], self.name_of(t))  # the pane has the time
 
     def name_of(self, t) -> str:
@@ -468,13 +477,14 @@ class TestsView(ListView):
 
     def summary(self, result) -> str:
         s = result["summary"]
-        return self.filtered("%s: %d passed, %d failed" % (
-            _count(s["total_tests"], "test"), s["passed"], s["failed"]), result)
+        return self.filtered("%s: %s" % (
+            _count(s["total_tests"], "test"), words.test_counts(s)), result)
 
     def detail(self, t) -> str:
-        status = test_status(t["status"])
+        status = run_status(t)
         # Only OK is a pass, which is not obvious for a WARNING
-        facts = [status if t["passed"] else status + " (counted as failed)"]
+        facts = [status if t["passed"] else
+                 status + (" (did not run)" if t["skipped"] else " (counted as failed)")]
         if "date" in t:
             facts.append(date_text(t["date"]))
         if "tool" in t:
@@ -509,7 +519,9 @@ class GrowthView(ListView):
     def summary(self, result) -> str:
         s = result["summary"]
         self.total, self.note = s["total_bins"], result.get("note", "")
-        self.empty = self.note or "No run is recorded in this database"
+        self.empty = self.note or (
+            "Every test in this database was skipped" if s["total_runs"] else
+            "No run is recorded in this database")
         if not self.total:
             return self.filtered("This database has no covergroup bins", result)
         text = "%s, %d of %d bins covered" % (
@@ -523,7 +535,7 @@ class GrowthView(ListView):
             _count(r["bins_hit"], "bin"), " (seed %s)" % r["seed"] if "seed" in r else "",
             r["bins_added"], r["covered_bins"], self.total, self._percent(r))
         if not r["passed"]:
-            text += "; the run failed"
+            text += "; the test was skipped" if r["skipped"] else "; the run failed"
         return text + ("\n" + self.note if self.note else "")
 
 
@@ -1045,17 +1057,32 @@ class TestpointScreen(Screen):
         return "Deferred, so it was not checked: " + (i["why"] or "no reason given")
 
     def _test(self, i) -> str:
-        if i["status"] == "not_run":
-            return "No run of this test is in the database"
+        never = i["never_ran"]
+        if i["status"] == "not_run" and not i["passed"] and not i["failed"]:
+            if not never:
+                return "No run of this test is in the database"
+            if len(never) == 1:
+                return "This test was skipped, so it did not run" + self._names("Skipped", never, i)
+            return ("All %d tests of this name were skipped, so none ran" % len(never)
+                    + self._names("Skipped", never, i))
         text = "%s passed, %d failed" % (_count(i["passed"], "run"), i["failed"])
-        if i["must_fail"]:
+        if i["skipped"]:
+            text += ", %d skipped" % i["skipped"]
+        if i["status"] == "not_run":
+            text += "; a test that was skipped did not run, so this is not complete"
+        elif i["must_fail"]:
             text += ("; it must fail, and did" if i["status"] == "failed" else
                      "; it must fail, but passed")
-        if i["runs"] != [i["name"]]:
-            more = len(i["runs"]) - self.MOST_RUNS
-            text += "\nRuns: " + ", ".join(i["runs"][:self.MOST_RUNS])
-            text += " and %d more" % more if more > 0 else ""
-        return text
+        ran = [n for n in i["runs"] if n not in never]
+        return text + self._names("Runs", ran, i) + self._names("Skipped", never, i)
+
+    def _names(self, title, names, i) -> str:
+        """A line with the first of ``names``; none if it only repeats the test's name."""
+        if not names or names == [i["name"]]:
+            return ""
+        more = len(names) - self.MOST_RUNS
+        return "\n%s: %s%s" % (title, ", ".join(names[:self.MOST_RUNS]),
+                               " and %d more" % more if more > 0 else "")
 
     def _bin(self, i) -> str:
         text = []
@@ -1074,7 +1101,7 @@ class TestpointScreen(Screen):
         if row is None:
             text.append("It is not in the Bins view, which has the bins of covergroups only")
         elif row["count"] != i["count"]:
-            text.append("Bins shows %d hits; those of failing runs do not count here"
+            text.append("Bins shows %d hits; those of failing or skipped runs do not count here"
                         % row["count"])
         return "\n".join(text)
 
