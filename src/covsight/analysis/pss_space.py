@@ -34,6 +34,11 @@ def bin_key(covergroup: str, item: str, name: str) -> Key:
     return covergroup.replace("::", "."), item, name
 
 
+def report_key(item, b) -> Key:
+    """The key of bin ``b`` of the coverpoint or cross ``item``, from a coverage report."""
+    return bin_key(b.path[:-len(f".{item.name}.{b.name}")], item.name, b.name)
+
+
 def load_pss_space(path: str) -> PssSpace:
     """The export at ``path``; ValueError, saying why, when it is not one."""
     def wrong(what):

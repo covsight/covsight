@@ -7,7 +7,7 @@ from collections import defaultdict
 from typing import Any, Dict, NamedTuple, Optional
 
 from covsight.analysis.coverage_report import CoverageReport
-from covsight.analysis.pss_space import bin_key, plan_note, ruled_out
+from covsight.analysis.pss_space import plan_note, report_key, ruled_out
 from covsight.analysis.queries._covergroup import covergroup_id
 from covsight.core.ncdb.closure import evaluate_closure
 from covsight.core.ncdb.testplan import CoverageBinding, Testplan, Testpoint
@@ -80,8 +80,7 @@ def _apply_space(judged, db, report, space, why) -> Verdicts:
     for cg in report.covergroups:
         for item in cg.items:
             for b in item.bins:
-                group = b.path[:-len(f".{item.name}.{b.name}")]
-                key = bin_key(group, item.name, b.name)
+                key = report_key(item, b)
                 goal = space.goals.get(key)
                 if goal is None:
                     continue

@@ -1,0 +1,124 @@
+{
+ "infeasible": [
+  "cg_xfer/inc_src_x_tot/<fix,max>",
+  "cg_xfer/inc_src_x_tot/<fix,w256_4094>",
+  "cg_xfer/inc_src_x_tot/<fix,w65_255>"
+ ],
+ "pairs": {
+  "random_vs_targeted": {
+   "cg_xfer": {
+    "paired": 44,
+    "hit_a": 19,
+    "hit_b": 39,
+    "both": 19,
+    "only_a": [],
+    "only_b": [
+     "cg_xfer/chk_sz/max",
+     "cg_xfer/chk_sz/one",
+     "cg_xfer/chk_sz/zero",
+     "cg_xfer/inc_src_x_tot/<fix,one>",
+     "cg_xfer/inc_src_x_tot/<fix,zero>",
+     "cg_xfer/inc_src_x_tot/<inc,max>",
+     "cg_xfer/inc_src_x_tot/<inc,one>",
+     "cg_xfer/inc_src_x_tot/<inc,w16_64>",
+     "cg_xfer/inc_src_x_tot/<inc,w65_255>",
+     "cg_xfer/inc_src_x_tot/<inc,zero>",
+     "cg_xfer/mode_x_chk/<hs,one>",
+     "cg_xfer/mode_x_chk/<hs,zero>",
+     "cg_xfer/mode_x_chk/<sw,max>",
+     "cg_xfer/mode_x_chk/<sw,one>",
+     "cg_xfer/mode_x_chk/<sw,w2_15>",
+     "cg_xfer/mode_x_chk/<sw,zero>",
+     "cg_xfer/tot_sz/max",
+     "cg_xfer/tot_sz/one",
+     "cg_xfer/tot_sz/w65_255",
+     "cg_xfer/tot_sz/zero"
+    ],
+    "neither_feasible": [
+     "cg_xfer/inc_src_x_tot/<inc,w2_15>",
+     "cg_xfer/mode_x_chk/<hs,max>"
+    ],
+    "infeasible": [
+     "cg_xfer/inc_src_x_tot/<fix,max>",
+     "cg_xfer/inc_src_x_tot/<fix,w256_4094>",
+     "cg_xfer/inc_src_x_tot/<fix,w65_255>"
+    ],
+    "hit_but_infeasible": [],
+    "unpaired_a": 0,
+    "unpaired_b": 0
+   },
+   "cg_stop": {
+    "paired": 41,
+    "hit_a": 32,
+    "hit_b": 36,
+    "both": 27,
+    "only_a": [
+     "cg_stop/point_x_ars/<last_word,on>",
+     "cg_stop/point_x_ars/<mid_chunk,off>",
+     "cg_stop/point_x_mode/<between,sw>",
+     "cg_stop/point_x_mode/<last_word,sw>",
+     "cg_stop/point_x_mode/<mid_chunk,sw>"
+    ],
+    "only_b": [
+     "cg_stop/point_x_ars/<before_first,off>",
+     "cg_stop/point_x_ars/<between,on>",
+     "cg_stop/point_x_ars/<idle,off>",
+     "cg_stop/point_x_ars/<in_fetch,on>",
+     "cg_stop/point_x_ars/<last_word,off>",
+     "cg_stop/point_x_mode/<before_first,sw>",
+     "cg_stop/point_x_mode/<between,hs>",
+     "cg_stop/point_x_mode/<in_fetch,sw>",
+     "cg_stop/point_x_mode/<last_word,hs>"
+    ],
+    "neither_feasible": [],
+    "infeasible": [],
+    "hit_but_infeasible": [],
+    "unpaired_a": 0,
+    "unpaired_b": 0
+   }
+  },
+  "uvm_vs_targeted": {
+   "cg_xfer": {
+    "paired": 44,
+    "hit_a": 41,
+    "hit_b": 39,
+    "both": 39,
+    "only_a": [
+     "cg_xfer/inc_src_x_tot/<inc,w2_15>",
+     "cg_xfer/mode_x_chk/<hs,max>"
+    ],
+    "only_b": [],
+    "neither_feasible": [],
+    "infeasible": [
+     "cg_xfer/inc_src_x_tot/<fix,max>",
+     "cg_xfer/inc_src_x_tot/<fix,w256_4094>",
+     "cg_xfer/inc_src_x_tot/<fix,w65_255>"
+    ],
+    "hit_but_infeasible": [],
+    "unpaired_a": 170,
+    "unpaired_b": 0
+   },
+   "cg_stop": {
+    "paired": 41,
+    "hit_a": 40,
+    "hit_b": 36,
+    "both": 35,
+    "only_a": [
+     "cg_stop/point_x_ars/<last_word,on>",
+     "cg_stop/point_x_ars/<mid_chunk,off>",
+     "cg_stop/point_x_mode/<between,sw>",
+     "cg_stop/point_x_mode/<last_word,sw>",
+     "cg_stop/point_x_mode/<mid_chunk,sw>"
+    ],
+    "only_b": [
+     "cg_stop/tgt/target_other_running"
+    ],
+    "neither_feasible": [],
+    "infeasible": [],
+    "hit_but_infeasible": [],
+    "unpaired_a": 0,
+    "unpaired_b": 0
+   }
+  }
+ }
+}
