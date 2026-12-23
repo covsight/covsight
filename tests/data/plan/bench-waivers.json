@@ -1,0 +1,65 @@
+{
+ "format_version": 1,
+ "waivers": [
+  {
+   "id": "DI-3",
+   "scope_pattern": "**cg_stop",
+   "bin_pattern": "target_other_running",
+   "rationale": "DI-3 (docs/rtl-notes.md): STOP is global in the RTL; writing STOP on any channel aborts whichever channel is running. Testplan STOP-2 (STOP on an idle channel leaves a running one alone) cannot pass; wb_dma_stop_global_test checks the spec and fails as expected, so it is not in the cases matrix.",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  },
+  {
+   "id": "DI-18",
+   "scope_pattern": "**cg_nd",
+   "bin_pattern": "req_in_wb*",
+   "rationale": "DI-18 (docs/rtl-notes.md): a request on the same channel during the SZ_WB write-back is lost (hang) or redirects the write to another channel's descriptor, when the memory has wait states. Testplan ND-4 cannot pass for this overlap; wb_dma_nd_wb_test checks the spec and fails as expected, so it is not in the cases matrix. wb_dma_nd_test keeps requests out of the write-back.",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  },
+  {
+   "id": "DI-1",
+   "scope_pattern": "**cg_fifo",
+   "bin_pattern": "*",
+   "rationale": "DI-1 (docs/rtl-notes.md): CHn_SWPTR loses its enable bit when written, so the channel never stops at the software pointer. Testplan FIFO-1 cannot pass and FIFO-2 is not written; wb_dma_swptr_test +N_STALL=<n> checks the spec and fails as expected (live_di1_s2 in bench/scripts/variants.txt), so that phase is not in the cases matrix. Of the cg_fifo bins, updates.at_stall needs that stall, and updates.running belongs to FIFO-2's producer and consumer, deferred until the RTL is fixed (testplan section 7).",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  },
+  {
+   "id": "DI-5",
+   "scope_pattern": "**cg_pause",
+   "bin_pattern": "resume_selected*",
+   "rationale": "DI-5 (docs/rtl-notes.md): a start that falls into a pause is lost, so a transfer that waits at the resume on the channel the engine selected last hangs. Testplan PAUSE-2 and PAUSE-3 cannot pass for that channel; wb_dma_pause_probe_test checks the spec and fails as expected (live_di5_sw_s2, live_di5_hs_s2 in bench/scripts/variants.txt), so it is not in the cases matrix. wb_dma_pause_test covers the other channels and the workaround.",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  },
+  {
+   "id": "DI-11",
+   "scope_pattern": "**cg_bus_err",
+   "bin_pattern": "desc_*",
+   "rationale": "DI-11 (docs/rtl-notes.md): a bus error on a descriptor fetch or on the SZ_WB write-back sets ERR, but the engine repeats the access until it gets an ack, so an address that always errs blocks every channel. Testplan BERR-3 cannot pass; wb_dma_berr_desc_test checks the spec and fails as expected (live_di11_f_s2, live_di11_w_s2 in bench/scripts/variants.txt), so it is not in the cases matrix.",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  },
+  {
+   "id": "DI-7",
+   "scope_pattern": "**cg_pt",
+   "bin_pattern": "di7_*",
+   "rationale": "DI-7 (docs/rtl-notes.md): a pass-through access has no arbitration with the DMA engine. Its err sets ERR/INT_ERR on an idle channel, and on a port the engine is using it takes the port and the engine counts its ack, so words are copied wrong. The error part of testplan PT-3 and PT-4 cannot pass; wb_dma_pt_di7_test checks the spec and fails as expected (live_di7_e_s2, live_di7_c_s2 in bench/scripts/variants.txt), so these cases are not in the cases matrix.",
+   "approver": "",
+   "approved_at": "",
+   "expires_at": "",
+   "status": "active"
+  }
+ ]
+}
