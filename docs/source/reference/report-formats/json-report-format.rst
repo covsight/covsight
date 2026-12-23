@@ -91,5 +91,5 @@ present only when they have entries:
 
 .. seealso::
 
-   * :doc:`html-report-format` — The planned HTML report
+   * :doc:`html-report-format` — HTML report format
    * :doc:`../formats/ncdb-format` — Primary storage format

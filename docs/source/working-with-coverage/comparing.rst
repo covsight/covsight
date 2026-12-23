@@ -71,5 +71,5 @@ For a full CI/CD example see :doc:`../cicd/github-actions`.
 Next Steps
 ==========
 
-* :doc:`../reporting/html-report` — the planned HTML report
+* :doc:`../reporting/html-report` — one HTML file to share the result
 * :doc:`../cicd/index` — automate comparison in your pipeline

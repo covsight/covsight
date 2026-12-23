@@ -132,6 +132,9 @@ Totals above a list always describe the whole database, not the rows shown.
   verdicts for a CI system: testpoints that block are failures, `deferred`, `must_fail`
   and `na` are skipped. It exits 0 whatever they are; use `--stage` for a gate.
 - `--limit`, `--match` and `--filter-status` shorten the list, never the gate.
+- `covsight report cov.cdb -of html -o report.html --testplan plan.yaml` writes one HTML
+  file for people without covsight: summary, gates, and testpoints with their reasons. It takes
+  `--waivers FILE` too. Do not read it yourself: `testplan closure` has the same data.
 
 ## JSON
 

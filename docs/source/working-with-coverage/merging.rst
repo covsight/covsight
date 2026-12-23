@@ -87,4 +87,4 @@ Next Steps
 ==========
 
 * :doc:`analyzing` — summarize, find gaps, identify hotspots
-* :doc:`../reporting/html-report` — the planned HTML report
+* :doc:`../reporting/html-report` — one HTML file to share the result

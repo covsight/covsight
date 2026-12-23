@@ -7,6 +7,8 @@ from textual.containers import Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
+from covsight.analysis import words
+from covsight.analysis.words import count as _count
 from covsight.cli.show.text_table import covergroup_name, percent, test_status
 from covsight.cli.waivers import adjusted_score
 from covsight.tui.database import Database, Place
@@ -202,10 +204,6 @@ class ListView(View):
         return text
 
 
-def _count(n: int, one: str) -> str:
-    return "%d %s%s" % (n, one, "" if n == 1 else "s")
-
-
 class DashboardView(View):
     title = "Dashboard"
     query_name = "summary"
@@ -214,35 +212,7 @@ class DashboardView(View):
                Column("Total", right=True), Column("Kind"), Column("", bar=True))
 
     def items_of(self, result):
-        """A row for each kind of coverage the database has: name, coverage,
-        covered and total (None for a mean), and what it means."""
-        kinds, stats = result["coverage_by_type"], result["statistics"]
-        rows = []
-
-        def add(name, coverage, covered, total, meaning):
-            rows.append(dict(name=name, coverage=coverage, covered=covered, total=total,
-                             meaning=meaning))
-
-        def add_counted(name, s, what):
-            add(name, s["coverage"], s["covered"], s["total"],
-                "%d of %s covered" % (s["covered"], _count(s["total"], what)))
-
-        if kinds["functional"]["covergroups"]:
-            add("Covergroups", kinds["functional"]["coverage"], None, None,
-                "The mean of %s, whatever their number of bins" % _count(kinds["functional"]["covergroups"], "covergroup"))
-            add("Covergroup bins", stats["bin_coverage"], stats["covered_bins"],
-                stats["total_bins"], "%d of %s covered, in %s and %s" % (
-                    stats["covered_bins"], _count(stats["total_bins"], "bin"),
-                    _count(stats["total_coverpoints"], "coverpoint"),
-                    "1 cross" if stats["total_crosses"] == 1
-                    else "%d crosses" % stats["total_crosses"]))
-        if "code" in kinds:
-            add_counted("Code", kinds["code"], "code item")
-            for kind, s in kinds["code"]["by_kind"].items():
-                add_counted("  " + kind, s, kind + " item")
-        if "cover_directives" in kinds:
-            add_counted("Cover directives", kinds["cover_directives"], "cover directive")
-        return rows
+        return words.coverage_rows(result)
 
     def cells(self, k):
         return ("%.2f%%" % k["coverage"],
@@ -250,15 +220,7 @@ class DashboardView(View):
                 k["name"], str(k["coverage"]))
 
     def summary(self, result) -> str:
-        kinds = result["coverage_by_type"]
-        tests = _count(result["tests"]["total_tests"], "test")
-        if kinds["functional"]["covergroups"]:
-            basis = "the mean of the covergroups"
-        elif "code" in kinds:
-            basis = "from code coverage"
-        else:
-            return "No covergroups and no code coverage; " + tests
-        return "Overall %.2f%%, %s; %s" % (result["overall_coverage"], basis, tests)
+        return "%s; %s" % (words.overall(result), _count(result["tests"]["total_tests"], "test"))
 
     def detail(self, k) -> str:
         return k["meaning"]
@@ -643,8 +605,6 @@ class TestplanView(ListView):
     hints = "testplan"
     detail_keep = "start"
     columns = (Column("Stage"), Column("State"), Column("Testpoint"), Column("Reason"))
-    #: States that read badly as they are in the JSON
-    STATES = {"must_fail": "must-fail", "na": "N/A"}
     MAX_NAME = 24  # cells in the list, so that the reason is seen; the pane has all of it
 
     def __init__(self, data: Database, **kwargs):
@@ -673,12 +633,9 @@ class TestplanView(ListView):
         rows = super().items_of(result)
         return rows if self.stage is None else [t for t in rows if t["stage"] == self.stage]
 
-    def state_name(self, state: str) -> str:
-        return self.STATES.get(state, state.replace("_", " "))
-
     def cells(self, t):
         name = clean(self.name_of(t))
-        return (t["stage"] or "-", self.state_name(t["status"]),
+        return (t["stage"] or "-", words.state_name(t["status"]),
                 fit(name, self.MAX_NAME) if len(name) > self.MAX_NAME else name, t["reason"])
 
     def name_of(self, t) -> str:
@@ -692,15 +649,13 @@ class TestplanView(ListView):
             self.empty = "Nothing is checked: is this file a testplan?"
             return "This testplan has no testpoints"
         self.empty = "No testpoint matches the filter"
-        only = [self.state_name(self.state)] if self.state else []
+        only = [words.state_name(self.state)] if self.state else []
         if self.stage is not None:
             only.append("stage " + self.stage if self.stage else "without a stage")
         if self.match is not None:
             only.append("name " + self.match)
         text = ["Filter shows %d: %s" % (len(self.items), ", ".join(only))] if only else []
-        # Each state by its name: "closed" alone would hide those without coverage
-        text.append("%s: %s" % (_count(total, "testpoint"), ", ".join(
-            "%d %s" % (n, self.state_name(s)) for s, n in states.items())))
+        text.append(words.testpoint_states(result))
         if score["total"]:
             text.append("%d of %d bins hit, %.1f%%" % (
                 score["hit"], score["total"], score["percent"]))
@@ -709,7 +664,7 @@ class TestplanView(ListView):
         return "\n".join(text)
 
     def detail(self, t) -> str:
-        text = [self.state_name(t["status"]) + ": " + t["reason"]]
+        text = [words.state_name(t["status"]) + ": " + t["reason"]]
         if t["stage"] in self.gates:
             text.append(self.gates[t["stage"]]["message"])
         return "\n".join(text)
@@ -731,7 +686,7 @@ class TestplanView(ListView):
 
     def open_testpoint(self, t):
         self.app.push_screen(TestpointScreen(
-            self.data, t, self.state_name(t["status"]),
+            self.data, t, words.state_name(t["status"]),
             self.data.query(self.query_name)["waivers"]))
 
     def action_gates(self):
@@ -1068,27 +1023,7 @@ class GatesScreen(Screen):
         super().__init__()
         self.plan = plan
         self.result = result
-        self.items = self.items_of(result)
-
-    @classmethod
-    def items_of(cls, result) -> List[Dict[str, Any]]:
-        """Each gate, then the testpoints in its lists: {"gate", "group", "testpoint"}.
-        The item of the gate itself has neither group nor testpoint."""
-        items, stages = [], []
-        for stage, gate in result["gates"].items():
-            stages.append(stage)
-            items.append({"gate": gate, "group": None, "testpoint": None})
-            for group in cls.GROUPS:
-                # The gate has only names, and nothing keeps a plan from using one twice
-                rows: Dict[str, List[Dict[str, Any]]] = {}
-                for t in result["testpoints"]:
-                    if t["stage"] in stages and group == (
-                            t["status"] if t["status"] in cls.GROUPS else "blocking"
-                            if t["status"] not in ("closed", "tests_only", "na") else None):
-                        rows.setdefault(t["name"], []).append(t)
-                items += [{"gate": gate, "group": group, "testpoint": rows[name].pop(0)}
-                          for name in gate[group]]
-        return items
+        self.items = words.gate_rows(result)
 
     def compose(self) -> ComposeResult:
         yield Folded("Stage gates: " + clean(self.plan.data.name), classes="title")
@@ -1106,40 +1041,15 @@ class GatesScreen(Screen):
     def cells(self, i):
         gate, t = i["gate"], i["testpoint"]
         if t is None:
-            return gate["stage"], self.verdict(gate), "", self.counts(gate)
+            return gate["stage"], words.gate_verdict(gate), "", words.gate_counts(gate)
         name = clean(self.plan.name_of(t))
-        return (gate["stage"], self.plan.state_name(t["status"]),
+        return (gate["stage"], words.state_name(t["status"]),
                 fit(name, self.plan.MAX_NAME) if len(name) > self.plan.MAX_NAME else name,
                 t["reason"])
 
-    @staticmethod
-    def verdict(gate) -> str:
-        return "PASSED" if gate["passed"] else "BLOCKED"
-
-    @staticmethod
-    def counts(gate) -> str:
-        text = "%d of %s blocking" % (len(gate["blocking"]), _count(gate["covered"], "row"))
-        # A narrow screen cuts the end: the deferred and must-fail rows are listed below
-        for n, what in ((gate["not_covered"], "not covered"), (len(gate["deferred"]), "deferred"),
-                        (len(gate["must_fail"]), "must-fail")):
-            text += ", %d %s" % (n, what) if n else ""
-        return text
-
     def totals(self) -> str:
-        gates, rows = self.result["gates"], self.result["testpoints"]
-        text = []
-        if gates:
-            text.append("%d of %s passed" % (
-                sum(g["passed"] for g in gates.values()), _count(len(gates), "gate")))
-            # No gate lists these, so a passed one would hide them
-            for n, what in ((sum(not t["stage"] for t in rows), "without a stage: in no gate"),
-                            (sum(t["status"] == "na" for t in rows),
-                             "marked as not applicable: not checked")):
-                if n:
-                    text.append("%s %s" % (_count(n, "testpoint"), what))
-        else:
-            text.append("No gate was checked")
-        return "\n".join(text + ["Note: " + n for n in self.result["notes"]])
+        return "\n".join(words.gates_summary(self.result)
+                         + ["Note: " + n for n in self.result["notes"]])
 
     @property
     def selected(self) -> Optional[Dict[str, Any]]:
@@ -1157,7 +1067,7 @@ class GatesScreen(Screen):
         else:
             t = i["testpoint"]
             text = "%s, %s: %s\n%s" % (
-                clean(self.plan.name_of(t)), self.plan.state_name(t["status"]), t["reason"],
+                clean(self.plan.name_of(t)), words.state_name(t["status"]), t["reason"],
                 self.GROUPS[i["group"]] % i["gate"]["stage"])
         self.query_one(".detail", Folded).update(text)
 

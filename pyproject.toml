@@ -22,6 +22,7 @@ covsight = "covsight.cli.main:main"
 [project.entry-points."covsight.formats.rpt"]
 text = "covsight.analysis.report_text:TextReportPlugin"
 json = "covsight.analysis.report_json:JsonReportPlugin"
+html = "covsight.analysis.report_html:HtmlReportPlugin"
 
 # dv-flow package 'covsight' (tasks covsight.Import / covsight.Merge).
 # __ext__ only returns file paths, so this is inert without dv-flow-mgr.

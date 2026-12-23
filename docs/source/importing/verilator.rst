@@ -66,4 +66,4 @@ Next Steps
 
 * :doc:`../working-with-coverage/merging` — combine runs into a single database
 * :doc:`../working-with-coverage/analyzing` — analyze gaps and hotspots
-* :doc:`../reporting/html-report` — the planned HTML report
+* :doc:`../reporting/html-report` — one HTML file to share the result

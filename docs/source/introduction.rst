@@ -80,9 +80,9 @@ The ``covsight`` command provides several sub-commands for coverage analysis:
        - Signal toggle coverage
 
 **Report**
-  Generate a coverage report in JSON or text format (an HTML report is
-  planned)::
+  Generate a coverage report in HTML, JSON or text format::
 
+      covsight report coverage.ncdb -of html -o report.html
       covsight report coverage.ncdb -of json -o report.json
 
 **History**

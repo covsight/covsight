@@ -1,45 +1,37 @@
-#######################
-Interactive HTML Report
-#######################
+###########
+HTML Report
+###########
 
-.. warning::
+``covsight report -of html`` writes the state of a project to **one HTML file**, for
+people who do not have covsight. The file needs no web server, no network and no
+JavaScript: attach it to an email, or keep it as an artifact of a CI job.
 
-   **Planned, not yet available.** ``covsight report`` does not have an
-   ``html`` output format yet; this page describes the intended report. It is
-   being built as a JavaScript-free single file (and a multi-page variant)
-   rather than the JavaScript-based design below; this page will be
-   rewritten when it ships.
+.. code-block:: bash
 
-The report will be a **single self-contained HTML file** with expandable
-hierarchy and bin-level details. It can be opened in any modern browser and
-shared via email or file hosting — no web server required.
+   covsight report coverage.cdb -of html -o report.html --testplan uart.yaml --waivers waivers.json
 
-Until then, use the tables of ``covsight show code-coverage -of text``, or an
-export that another tool can display (:doc:`exporting`).
+Without ``--testplan`` it uses the testplan stored in the database, and without
+``--waivers`` the waivers stored there, as ``covsight testplan closure`` does. Without
+any testplan the report says so, and shows the coverage only.
 
-Report Features
-===============
+What It Shows
+=============
 
-* **Coverage summary** — overall percentage with a pie/bar chart breakdown by type
-* **Expandable hierarchy** — tree view of design units and instances; click to expand
-* **Coverpoint bin details** — hit counts, goal, and hit/miss status per bin
-* **Search and filter** — filter the hierarchy by name or coverage level
-* **Self-contained** — all JavaScript and styles are embedded in the single file
+* **Summary** — the overall coverage, each kind of coverage, how many testpoints are in
+  each state, and the score for closure: covergroup bins hit of all bins. If bins are
+  waived or infeasible, the adjusted score stands below it, with their number.
+* **Stage gates** — whether the gate of each stage passed, and each testpoint that blocks
+  it. Deferred and must-fail testpoints do not block a gate, but are not done either, so
+  they are listed with their reason even when it passed.
+* **Testpoints** — every testpoint of the plan with its stage, state and reason.
+  :doc:`../working-with-coverage/testplan` explains the states.
 
-Sharing
-=======
+The figures are those of ``covsight show summary`` and ``covsight testplan closure``. The
+page follows the light or dark setting of the browser. It names the files it was made
+from, without their folders.
 
-Because the report is a single file it will be easy to:
+.. seealso::
 
-* Attach to a pull request or email
-* Publish as a CI/CD artifact (e.g. GitHub Actions ``upload-artifact``)
-* Archive alongside the test results
-
-See :doc:`../reference/report-formats/html-report-format` for the full technical
-specification of the HTML report format.
-
-Next Steps
-==========
-
-* :doc:`exporting` — export to CI/CD tool formats
-* :doc:`../cicd/github-actions` — publish coverage in GitHub Actions
+   * :doc:`../reference/report-formats/html-report-format` — how the file is built
+   * :doc:`exporting` — export to CI/CD tool formats
+   * :doc:`../cicd/github-actions` — publish coverage in GitHub Actions

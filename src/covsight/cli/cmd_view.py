@@ -13,25 +13,17 @@ def _size(text):
     return width, height
 
 
-def _plan(path):
-    """The testplan in the file at ``path``; None without one."""
-    if path is None:
-        return None
-    from covsight.cli.cmd_testplan import _load_plan
-    # Not the options of `view`: its --input-format is that of the database
-    return _load_plan(argparse.Namespace(testplan=path))
-
-
 def view(args):
     if not args.screen and not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError("covsight view needs a terminal; --screen prints the screen as text")
 
+    from covsight.cli.cmd_testplan import plan_file
     from covsight.cli.format_detection import detect_format, read_db
 
     from covsight.cli.waivers import option_waivers
 
     # Before the database, which can take longer to read
-    plan, waivers = _plan(args.testplan), option_waivers(args)
+    plan, waivers = plan_file(args.testplan), option_waivers(args)
 
     def read(path):
         return read_db(path, args.input_format or detect_format(path))

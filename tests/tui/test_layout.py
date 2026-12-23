@@ -1,6 +1,7 @@
 """What must be readable on every screen, whatever the pictures show."""
 import pytest
 
+from covsight.analysis import words
 from covsight.core.ncdb.testplan_yaml import load_testplan
 from covsight.tui.app import VIEWS, GatesScreen, TestpointScreen, _by_covergroup
 from covsight.tui.database import Database, Place
@@ -385,7 +386,7 @@ def test_the_gates_hide_nothing_that_was_not_checked(rows, expect):
 def test_two_testpoints_of_one_name_each_show_their_own_reason():
     result = _gates(("A", "V2", "open"), ("A", "V1", "failing"), ("A", "V1", "deferred"))
     assert [(i["gate"]["stage"], i["testpoint"]["reason"], i["group"])
-            for i in GatesScreen.items_of(result) if i["testpoint"]] == [
+            for i in words.gate_rows(result) if i["testpoint"]] == [
         ("V1", "why AV1", "blocking"), ("V1", "why AV1", "deferred"),
         ("V2", "why AV2", "blocking"), ("V2", "why AV1", "blocking"),
         ("V2", "why AV1", "deferred")]

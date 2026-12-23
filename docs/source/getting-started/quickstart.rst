@@ -55,8 +55,8 @@ Step 3 — Look at Code Coverage
     covsight show code-coverage coverage.ncdb
 
 This prints tables of line, branch, expression and toggle coverage: totals,
-then per instance, then per file. A single-file HTML report
-(``covsight report -of html``) is planned; see :doc:`../reporting/html-report`.
+then per instance, then per file. To send the result to someone, write a
+single-file HTML report; see :doc:`../reporting/html-report`.
 
 Step 4 — Merge Multiple Runs (optional)
 ========================================

@@ -76,6 +76,14 @@ def _parse_subs(args) -> dict:
     return {k: (v[0] if len(v) == 1 else v) for k, v in subs.items()}
 
 
+def plan_file(path):
+    """The testplan in the file at ``path``; None without one.
+
+    For commands whose --input-format is that of the database, not of the plan.
+    """
+    return None if path is None else _load_plan(argparse.Namespace(testplan=path))
+
+
 def _load_plan(args):
     """Load a testplan from args.testplan using args.input_format and args.subs.
 

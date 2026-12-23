@@ -5,8 +5,8 @@ covsight is a Python toolkit for **importing, merging, analyzing, and reporting
 functional verification coverage data** in the
 `Unified Coverage Interoperability Standard (UCIS) <https://www.accellera.org/activities/committees/ucis>`_
 format. It works with coverage from Verilator and UCIS XML files, and provides a
-command-line interface, JSON and text reports, and CI/CD format export. Import
-from cocotb-coverage and AVL is planned, and so is an HTML report.
+command-line interface, HTML, JSON and text reports, and CI/CD format export. Import
+from cocotb-coverage and AVL is planned.
 
 .. rubric:: Where do you want to start?
 
