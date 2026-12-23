@@ -1,10 +1,11 @@
 """The application: one main screen that holds the views, plus source and help."""
 import os
-from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple, Union
 
 from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.containers import Vertical, VerticalScroll
+from textual.content import Content
 from textual.screen import Screen
 from textual.widgets import ContentSwitcher, Input, Static
 
@@ -64,6 +65,10 @@ class View(Vertical):
     def summary(self, result) -> str:
         raise NotImplementedError
 
+    def coloured(self, summary: str) -> Union[str, Content]:
+        """The summary as it is shown. Never markup: it has names from the database."""
+        return summary
+
     def detail(self, item) -> str:
         """What the pane below the rows says about the selected item."""
         raise NotImplementedError
@@ -101,7 +106,8 @@ class View(Vertical):
         self.loaded = True
         result = self.data.query(self.query_name, **self.arguments())
         self.items = self.items_of(result)
-        self.query_one(".summary", Static).update(clean_lines(self.summary(result)))
+        self.query_one(".summary", Static).update(
+            self.coloured(clean_lines(self.summary(result))))
         self.query_one(".command", Folded).update("$ " + clean(self.command()))
         self.table.set_rows([self.cells(i) for i in self.items])
         self._show_detail()
@@ -800,6 +806,11 @@ class PairsView(ListView):
         if more:
             text.append("Press v for " + " and ".join(more))
         return "\n".join(text)
+
+    def coloured(self, summary: str) -> Union[str, Content]:
+        if not summary.startswith("CONTRADICTIONS"):
+            return summary
+        return Content(summary).stylize("$text-error", 0, len(summary.split("\n")[0]))
 
     def detail(self, r) -> str:
         n = {field: self._count(r, field) for _, field in self.COUNTS}

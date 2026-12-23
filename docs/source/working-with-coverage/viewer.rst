@@ -193,8 +193,8 @@ two files. A narrow screen shows fewer columns.
 
 A row is a pair of covergroups. What has no partner is in no row: the lines above the
 rows count it after ``Not compared``. Bins that were hit although the model rules them
-out come before that, as ``CONTRADICTIONS``. :kbd:`v` lists both by name, with the
-infeasible bins and the notes.
+out come before that, in red, as ``CONTRADICTIONS``. :kbd:`v` lists both by name, with
+the infeasible bins and the notes.
 
 :kbd:`Enter` opens a pair and lists its bins with the hits in A and in B. The bins that
 only one side hits come first, and :kbd:`s` shows one kind at a time:

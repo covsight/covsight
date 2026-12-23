@@ -179,6 +179,26 @@ def test_a_contradiction_is_the_first_thing_the_pairs_say(tmp_path):
     drive(DATA / "random.cdb", script, view="pairs", **options)
 
 
+def test_only_the_contradictions_line_is_red(tmp_path):
+    space = contradicted(tmp_path).rename(tmp_path / "[bold]space[.json")
+
+    def colours(app, y):
+        """The colours of the text in line ``y`` of the screen."""
+        return {tuple(s.style.color.triplet) for s in app.screen._compositor.render_strips()[y]
+                if s.text.strip() and s.style and s.style.color}
+
+    async def script(app, pilot):
+        shown = lines(app)
+        assert "[bold]space[.json" in shown[1]
+        (red, green, blue), = colours(app, 1)
+        assert red > 1.3 * max(green, blue)
+        assert "A: random.cdb" in "".join(shown[2:5])
+        for y in range(2, 5):
+            assert (red, green, blue) not in colours(app, y)
+    drive(DATA / "random.cdb", script, view="pairs", size=(130, 40),
+          pair=DATA / "targeted.cdb", pss_space=space)
+
+
 def test_an_ambiguous_name_is_not_compared_and_said(tmp_path):
     bins = {"cp": {"x": 2, "y": 0}}
     make = maker(tmp_path)
