@@ -4,10 +4,9 @@
 Reports and CI/CD Integration
 #############################
 
-The :mod:`covsight.core.ncdb.reports` and :mod:`covsight.core.ncdb.testplan_export`
-modules provide structured reports for testplan closure, regression delta, and
-CI/CD export. Every report function returns a typed dataclass with a ``to_json()``
-method; companion ``format_*()`` functions render the dataclass to human-readable text.
+These reports say which testpoints of a testplan are closed, for a CI system or a
+script. They all start from one result, so they agree with each other and with
+``covsight testplan closure``. :ref:`testplan` explains the states and the gate.
 
 .. contents:: On this page
    :local:
@@ -19,47 +18,45 @@ method; companion ``format_*()`` functions render the dataclass to human-readabl
 Closure and gate reports
 ************************
 
+On the command line, with the verdicts as text or as JSON::
+
+    covsight testplan import coverage.cdb uart.yaml
+    covsight testplan closure coverage.cdb
+    covsight testplan closure coverage.cdb -of json
+
+The same in Python:
+
 .. code-block:: python
 
+    import json
+
+    from covsight.core.ncdb.closure import evaluate_closure
     from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
     from covsight.core.ncdb.testplan import get_testplan
-    from covsight.core.ncdb.testplan_closure import compute_closure
-    from covsight.core.ncdb.reports import (
-        report_testpoint_closure,
-        format_testpoint_closure,
-        report_stage_gate,
-        format_stage_gate,
-    )
 
     db = NcdbUCIS("coverage.cdb")
     plan = get_testplan(db)
-    results = compute_closure(plan, db)
+    result = evaluate_closure(plan, db)
 
-    # Print the closure table
-    summary = report_testpoint_closure(results)
-    print(format_testpoint_closure(summary))
+    for row in result.rows:
+        print(row.stage, row.name, row.state.value, row.reason)
 
     # Evaluate a stage gate
-    gate = report_stage_gate(results, "V2", plan)
-    print(format_stage_gate(gate))
+    gate = result.gate("V2")
+    print(gate.message)
 
     # Machine-readable JSON
-    import json
-    data = json.loads(summary.to_json())
+    print(json.dumps(result.to_dict(), indent=2))
 
-Stage-rollup output example::
+``evaluate_closure`` applies the waivers stored in the database. Pass others with
+``waivers=WaiverSet.load("waivers.json")``.
 
-    Testpoint                          Stage  Status     Pass   Fail
-    ----------------------------------------------------------------
-    uart_reset                         V1     ✓ CLOSED      5      0
-    uart_loopback                      V2     ✗ FAILING     0      3
-    ----------------------------------------------------------------
+.. note::
 
-    Stage roll-up:
-      V1     [████████████████████] 1/1 (100.0%)
-      V2     [░░░░░░░░░░░░░░░░░░░░] 0/1 (0.0%)
-
-    Total: 1/2 closed  (0 N/A)
+   ``compute_closure`` and ``stage_gate_status`` in
+   ``covsight.core.ncdb.testplan_closure`` are deprecated: they close a testpoint when
+   its tests pass, also if the bins it names are not hit. The closure, stage gate and
+   regression delta functions of ``covsight.core.ncdb.reports`` take only their results.
 
 -----------
 
@@ -67,15 +64,18 @@ Stage-rollup output example::
 Regression delta
 **********************
 
-Compare two closure result sets to find testpoints that changed status::
+Find the testpoints that changed state between two databases, with the ``plan`` from
+above:
 
-    from covsight.core.ncdb.reports import report_regression_delta, format_regression_delta
+.. code-block:: python
 
-    results_baseline = compute_closure(plan, db_baseline)
-    results_current  = compute_closure(plan, db_current)
+    before = evaluate_closure(plan, NcdbUCIS("baseline.cdb"))
+    after = evaluate_closure(plan, NcdbUCIS("coverage.cdb"))
 
-    delta = report_regression_delta(results_current, results_baseline)
-    print(format_regression_delta(delta))
+    old = {row.name: row.state for row in before.rows}
+    for row in after.rows:
+        if row.state != old[row.name]:
+            print(f"{row.name}: {old[row.name].value} -> {row.state.value} ({row.reason})")
 
 -----------
 
@@ -86,7 +86,6 @@ JUnit XML export
 Write the verdict of ``testplan closure`` on each testpoint as a JUnit XML file
 for CI dashboards, once the testplan is in the database::
 
-    covsight testplan import coverage.cdb uart.yaml
     covsight testplan export-junit coverage.cdb --out closure_results.xml
 
 Each testpoint is a ``<testcase>``, with its reason in the message:
@@ -112,10 +111,9 @@ from the file. Use ``testplan closure --stage`` for a gate.
 
 From Python::
 
-    from covsight.core.ncdb.closure import evaluate_closure
     from covsight.core.ncdb.testplan_export import export_junit_xml
 
-    export_junit_xml(evaluate_closure(plan, db), "closure_results.xml")
+    export_junit_xml(result, "closure_results.xml")
 
 -----------
 
@@ -127,7 +125,10 @@ Emit GitHub Actions workflow commands for inline PR annotations::
 
     from covsight.core.ncdb.testplan_export import export_github_annotations
 
-    export_github_annotations(results)  # writes to stdout
+    export_github_annotations(result)  # writes to stdout
+
+Testpoints that are ``failing`` or ``error`` are errors, and the others that block a
+gate are warnings. A waiver on a bin that is hit gives a notice.
 
 In a GitHub Actions workflow::
 
@@ -136,12 +137,11 @@ In a GitHub Actions workflow::
         python -c "
         from covsight.core.ncdb.ncdb_ucis import NcdbUCIS
         from covsight.core.ncdb.testplan import get_testplan
-        from covsight.core.ncdb.testplan_closure import compute_closure
+        from covsight.core.ncdb.closure import evaluate_closure
         from covsight.core.ncdb.testplan_export import export_github_annotations
         db = NcdbUCIS('coverage.cdb')
         plan = get_testplan(db)
-        results = compute_closure(plan, db)
-        export_github_annotations(results)
+        export_github_annotations(evaluate_closure(plan, db))
         "
 
 -----------
@@ -155,9 +155,12 @@ Write a markdown table to ``$GITHUB_STEP_SUMMARY``::
     import os
     from covsight.core.ncdb.testplan_export import export_summary_markdown
 
-    md = export_summary_markdown(results, stage_gate=gate)
+    md = export_summary_markdown(result, stage_gate="V2")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
         f.write(md)
+
+It has the gate, the blocking testpoints with their reasons, and lists the deferred,
+must-fail and waived ones apart. Without ``stage_gate`` it reports every gate.
 
 .. seealso::
 

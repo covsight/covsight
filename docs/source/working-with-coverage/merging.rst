@@ -51,6 +51,23 @@ When all input files share the same scope-tree structure, NCDB uses a
 addition over a flat array — no SQL overhead, no scope-tree parsing.
 See :doc:`../reference/formats/ncdb-format` for technical details.
 
+Waivers After a Merge
+=====================
+
+Waivers stored in the databases survive a merge only when all inputs have the same
+design. When the designs differ, also when one design changed between two runs, the
+merged database has no waivers, and ``merge`` does not say so. The waived bins then
+count as not hit, and a stage gate that passed can fail.
+
+Keep the waivers in a file, and pass it to the commands that use them:
+
+.. code-block:: bash
+
+    covsight show gaps merged.ncdb --waivers waivers.json
+
+``show bins``, ``show summary``, ``testplan closure`` and ``testplan export-junit``
+have the same option. See :ref:`waivers`.
+
 Typical Regression Workflow
 ============================
 

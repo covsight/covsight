@@ -149,6 +149,8 @@ unless `-l` or `-m` is given. The main lists:
 - From Verilator:
   `covsight convert -if vltcov coverage.dat -o t1.cdb --test-name t1 --seed 1 --status pass`
 - From several runs: `covsight merge t1.cdb t2.cdb -o all.cdb`
+  When the designs differ, the merged file loses its waivers without a message: pass
+  them with `--waivers FILE` afterwards.
 
 ## When a command fails
 

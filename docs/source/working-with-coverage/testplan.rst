@@ -9,7 +9,7 @@ A testplan describes the verification tasks (testpoints) and functional
 coverage groups expected for a design. Together with the binary test
 history (see :ref:`test-history`) it enables:
 
-* **Closure reporting** — did every testpoint's tests actually pass?
+* **Closure reporting** — did every testpoint's tests pass, and hit the bins it names?
 * **Stage gate evaluation** — are all V1/V2/V3 testpoints closed?
 * **Merge propagation** — the testplan travels with the database so
   reports always use the correct plan.
@@ -92,6 +92,43 @@ A minimal example::
 
 Stages follow the V1 → V2 → V2S → V3 hierarchy; custom strings are also
 accepted and sort after V3 in gate evaluation.
+
+.. _testplan-exceptions:
+
+Exceptions
+==========
+
+A plan can say that something is not expected yet, or is expected to fail::
+
+    testpoints:
+      - name: uart_baud
+        stage: V1
+        tests: [uart_smoke]
+        coverage:
+          - type: coverpoint
+            path: cg_uart.cp_baud
+          - type: coverpoint
+            path: cg_uart.cp_parity
+            deferred: parity is added in the next release
+      - name: uart_dma
+        stage: V2
+        deferred: DMA is planned for the next chip
+      - name: uart_break
+        stage: V2
+        must_fail_tests: [uart_break_bug_test]
+      - name: uart_irda
+        stage: V2
+        na: true
+
+* ``deferred`` gives the reason why a testpoint, or one of the things it covers, is
+  not expected yet. A deferred name need not be in the database. A testpoint of which
+  only some coverage is deferred is judged on the rest, and its reason names what was
+  left out.
+* ``must_fail_tests`` are tests that show a known bug. When one passes, the testpoint
+  is ``failing``: the bug may be fixed, so move the test to ``tests``.
+* ``na`` says that the testpoint does not apply to this design.
+
+To accept a single bin that is not hit, use a waiver (see :ref:`waivers`).
 
 -----------
 
@@ -248,7 +285,7 @@ bins it names and the waivers, and says why::
      - No test is mapped to it, or none of the coverage it names was seen
      - blocks
    * - ``na``
-     - The testpoint has ``na = True``
+     - The plan says that it does not apply (``na: true``)
      - passes
 
 The first state in this table that fits is the one reported. Seeds of one test count
@@ -304,6 +341,34 @@ The same check in Python::
     print(gate.message)
     for row in gate.blocking:
         print(f"  BLOCKING: {row.name}: {row.reason}")
+
+.. _closure-0-6:
+
+Gates that changed in 0.6.0
+===========================
+
+Up to covsight 0.5.0 a testpoint was closed when its tests passed, and the coverage it
+names was not looked at. The same database and plan can therefore pass a gate in 0.5.0
+and fail it in 0.6.0:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - The gate now fails because
+     - What to do
+   * - a bin that the plan names is not hit (``open``)
+     - hit it, waive it with a reason, or defer that coverage in the plan
+   * - some tests of a testpoint passed, but another has no run (``not_run``)
+     - run it, or take it out of the plan
+   * - the plan names coverage that is not in the database (``error``)
+     - correct the name, or defer it if it is not written yet
+   * - a testpoint has no test (``no_test``)
+     - map a test to it, defer it, or mark it ``na``
+
+The states have new names, also in JSON and for ``--filter-status``: ``PARTIAL`` and
+``UNIMPLEMENTED`` are gone. ``testplan export-junit`` follows the same verdicts, and
+``testplan validate --strict`` fails for keys that the format does not have.
 
 -----------
 
