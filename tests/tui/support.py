@@ -76,12 +76,36 @@ def database(name, source_root=None, baseline=None):
             db.close()
 
 
+def _wait_until_settled(app, pilot):
+    """Make ``pilot`` wait until the screen no longer changes.
+
+    Textual's own wait handles the messages queued now, not those that these cause: a
+    longer text resizes the table, which then scrolls. After it, Textual takes a process
+    that uses no CPU for idle, but on a busy machine it may just not have got its turn.
+    """
+    handled = pilot._wait_for_screen
+
+    async def wait(*args, **kwargs):
+        same, before = 0, None
+        for _ in range(100):  # an animation would never settle
+            if not await handled(*args, **kwargs):
+                return False
+            app.screen._on_timer_update()  # draws now what waits for the next frame
+            now = (app.screen, screen_text(app))
+            same = same + 1 if now == before else 0
+            if same == 3:
+                break
+            before = now
+        return True
+    pilot._wait_for_screen = wait
+
+
 def drive(name, script, size=(80, 24), source_root=None, view="gaps",
           baseline=None):
     """Run ``await script(app, pilot)`` against the viewer on a real database,
     starting in ``view`` (None: the one the viewer starts in).
 
-    ``pilot.pause()`` and ``pilot.press()`` return when all messages are handled.
+    ``pilot.pause()`` and ``pilot.press()`` return when the screen has settled.
     """
     import asyncio
 
@@ -89,6 +113,7 @@ def drive(name, script, size=(80, 24), source_root=None, view="gaps",
         with database(name, source_root, baseline) as data:
             app = ViewApp(data)
             async with app.run_test(size=size) as pilot:
+                _wait_until_settled(app, pilot)
                 await pilot.pause()
                 if view:
                     app.action_view(view)
