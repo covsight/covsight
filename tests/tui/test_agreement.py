@@ -227,6 +227,34 @@ def test_an_open_testpoint_shows_everything_the_json_has():
     drive("bench", script, view="testplan")
 
 
+def test_the_gates_equal_the_json_and_show_every_reason():
+    """R-002: a passed gate lists its exceptions too, each with its reason."""
+    async def script(app, pilot):
+        expect = cli_json(app.main.view.command(), "bench")
+        rows = {t["name"]: t for t in expect["testpoints"]}
+        await pilot.press("v")
+        table, want, details = app.screen.query_one("RowTable"), [], []
+        for stage, gate in expect["gates"].items():
+            verdict = "PASSED" if gate["passed"] else "BLOCKED"
+            want.append([stage, verdict, ""])
+            details.append(gate["message"])
+            for group in ("blocking", "deferred", "must_fail"):
+                for name in gate[group]:
+                    t = rows[name]
+                    state = STATE_NAMES.get(t["status"], t["status"])
+                    want.append([stage, state, name])
+                    details.append("%s, %s: %s" % (name, state, t["reason"]))
+        assert [list(r)[:3] for r in table.rows] == want and len(want) == 35
+        assert [r[1] for r in table.rows if not r[2]] == ["PASSED", "BLOCKED", "BLOCKED"]
+        for i, detail in enumerate(details):
+            table.move_to(i)
+            await pilot.pause()
+            text = "".join(lines(app)).replace(" ", "")
+            for part in [detail, *expect["notes"]]:
+                assert part.replace(" ", "") in text
+    drive("bench", script, view="testplan")
+
+
 def test_every_bin_and_test_of_the_plan_is_found_in_its_view():
     async def script(app, pilot):
         plan = app.main.view

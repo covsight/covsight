@@ -26,6 +26,7 @@ PLACES: Dict[str, str] = {
     "tree": "In the hierarchy",
     "bins": "In a list of bins",
     "testplan": "In the testplan",
+    "gates": "In the stage gates",
     "testpoint": "In an open testpoint",
     "filter": "While typing a filter",
     "source": "In the source window",
@@ -76,8 +77,12 @@ KEYS: List[Key] = [
         "State"),
     Key("testplan", ("t",), "next_stage", "Only testpoints of the next stage; after the last, all",
         "Stage"),
+    Key("testplan", ("v",), "gates", "Show the gate of each stage, and what blocks it", "Gates"),
 
-    Key("testpoint", ("escape",), "close", "Back to the testplan", "Back"),
+    Key("gates", ("escape",), "close", "Back to the testplan", "Back"),
+    Key("gates", ("enter",), "open", "Show the tests and bins of the selected testpoint", "Open"),
+
+    Key("testpoint", ("escape",), "close", "Back to the testplan, or to the gates", "Back"),
     Key("testpoint", ("enter",), "go", "Go to the selected test in Tests, or bin in Bins", "Go to"),
 
     Key("filter", ("enter",), "accept", "Keep the filter and go back to the list", "Keep"),

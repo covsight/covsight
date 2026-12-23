@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from covsight.tui.app import VIEWS, HelpScreen, SourceScreen, TestpointScreen
+from covsight.tui.app import VIEWS, GatesScreen, HelpScreen, SourceScreen, TestpointScreen
 from covsight.tui.keys import KEYS, PLACES, help_sections, key_name
 from covsight.tui.script import parse_keys
 from tests.tui.support import drive, lines
@@ -39,10 +39,13 @@ def test_key(entry, key):
         elif entry.place == "testpoint":
             app.action_view("testplan")
             await pilot.press("enter")
+        elif entry.place == "gates":
+            app.action_view("testplan")
+            await pilot.press("v")
         await CHECKS[entry.place, entry.action](app, pilot, key)
     # Small, so that the list, the source and the help all scroll
-    drive("bench" if entry.place in ("testplan", "testpoint") else "regress", script, size=(80, 15),
-          source_root=SOURCE)
+    drive("bench" if entry.place in ("testplan", "testpoint", "gates") else "regress", script,
+          size=(80, 15), source_root=SOURCE)
 
 
 @pytest.fixture(autouse=True, scope="module")
@@ -229,6 +232,30 @@ async def _(app, pilot, key):
     assert app.screen.testpoint is app.main.view.items[1]
 
 
+@checks("testplan", "gates")
+async def _(app, pilot, key):
+    await pilot.press(key)
+    assert isinstance(app.screen, GatesScreen)
+    assert "1 of 3 gates passed" in "\n".join(lines(app))
+
+
+@checks("gates", "close")
+async def _(app, pilot, key):
+    assert isinstance(app.screen, GatesScreen)
+    await pilot.press(key)
+    assert app.screen is app.main and app.main.view.id == "testplan"
+
+
+@checks("gates", "open")
+async def _(app, pilot, key):
+    gates = app.screen
+    await pilot.press(key)  # a gate itself has nothing to open
+    assert app.screen is gates
+    await pilot.press("down", "down", key)
+    assert isinstance(app.screen, TestpointScreen)
+    assert app.screen.testpoint["name"] == "PAUSE-1"
+
+
 @checks("testpoint", "close")
 async def _(app, pilot, key):
     assert isinstance(app.screen, TestpointScreen)
@@ -283,6 +310,24 @@ def test_a_second_click_opens_a_testpoint_and_goes_to_its_test():
         assert isinstance(app.screen, TestpointScreen)
         await pilot.click("TestpointScreen RowTable", offset=(10, 1))
         assert app.screen is app.main and app.main.view.id == "tests"
+    drive("bench", script, view="testplan")
+
+
+@pytest.mark.parametrize("keys,left", [([], ""), (["s"], ""), (["t"], ""),
+                                       (["slash", *"RF-", "enter"], ""),
+                                       (["slash", *"pause", "enter"], "pause")])
+def test_a_testpoint_opened_from_a_gate_is_selected_in_the_testplan(keys, left):
+    async def script(app, pilot):
+        view = app.main.view
+        await pilot.press(*keys, "v", "down", "down", "enter", "escape")
+        assert isinstance(app.screen, GatesScreen)  # for the next one
+        assert app.screen.selected["testpoint"]["name"] == "PAUSE-1"
+        await pilot.press("escape")
+        assert app.screen is app.main and view.selected["name"] == "PAUSE-1"
+        # Only a filter that hides the testpoint is removed
+        assert view.query_one("FilterInput").value == left and (view.match or "") == left
+        assert view.state is None and view.stage is None
+        assert len(view.items) == (3 if left else 122)
     drive("bench", script, view="testplan")
 
 

@@ -727,9 +727,27 @@ class TestplanView(ListView):
 
     def action_open(self):
         if self.selected is not None:
-            self.app.push_screen(TestpointScreen(
-                self.data, self.selected, self.state_name(self.selected["status"]),
-                self.data.query(self.query_name)["waivers"]))
+            self.open_testpoint(self.selected)
+
+    def open_testpoint(self, t):
+        self.app.push_screen(TestpointScreen(
+            self.data, t, self.state_name(t["status"]),
+            self.data.query(self.query_name)["waivers"]))
+
+    def action_gates(self):
+        if self.data.plan is not None:
+            self.app.push_screen(GatesScreen(self, self.data.query(self.query_name)))
+
+    def select(self, t):
+        """Move to the testpoint ``t``. Filters that hide it are removed."""
+        if t not in self.items:
+            self.state = self.stage = self.match = None
+            box = self.query_one(FilterInput)
+            with box.prevent(Input.Changed):  # it would load again, and lose the row
+                box.value = ""
+            box.display = False
+            self.load()
+        self.table.move_to(self.items.index(t))
 
     def action_next_state(self):
         if self.data.plan is not None:
@@ -1023,6 +1041,134 @@ class TestpointScreen(Screen):
             # The plan's name of several runs is the start of theirs, or has a * for the rest
             view = self.app.main.query_one(TestsView)
             view.show_item(i["runs"][0] if len(i["runs"]) == 1 else i["name"], i["runs"][0])
+
+    def action_close(self):
+        self.app.pop_screen()
+
+
+class GatesScreen(Screen):
+    """The gate of each stage, with every testpoint that blocks it or is an exception."""
+
+    BINDINGS = bindings("gates")
+    VERTICAL_BREAKPOINTS = [(0, "-short"), (24, "-tall")]
+    CSS = """
+    GatesScreen > .title { max-height: 10%; background: $panel; text-style: bold; }
+    GatesScreen > .totals { max-height: 25%; }
+    GatesScreen > .detail { max-height: 30%; border-top: solid $primary; }
+    GatesScreen.-short > .totals { max-height: 17%; }
+    GatesScreen.-short > .detail { max-height: 34%; }
+    """
+    COLUMNS = (Column("Gate"), Column("State"), Column("Testpoint"), Column("Reason"))
+    #: List in a gate's JSON -> what being in it means for the gate
+    GROUPS = {"blocking": "It blocks the gate of stage %s",
+              "deferred": "It was put off, so it does not block the gate of stage %s",
+              "must_fail": "Its test must fail, and did, so it does not block the gate of stage %s"}
+
+    def __init__(self, plan: TestplanView, result: Dict[str, Any]):
+        super().__init__()
+        self.plan = plan
+        self.result = result
+        self.items = self.items_of(result)
+
+    @classmethod
+    def items_of(cls, result) -> List[Dict[str, Any]]:
+        """Each gate, then the testpoints in its lists: {"gate", "group", "testpoint"}.
+        The item of the gate itself has neither group nor testpoint."""
+        items, stages = [], []
+        for stage, gate in result["gates"].items():
+            stages.append(stage)
+            items.append({"gate": gate, "group": None, "testpoint": None})
+            for group in cls.GROUPS:
+                # The gate has only names, and nothing keeps a plan from using one twice
+                rows: Dict[str, List[Dict[str, Any]]] = {}
+                for t in result["testpoints"]:
+                    if t["stage"] in stages and group == (
+                            t["status"] if t["status"] in cls.GROUPS else "blocking"
+                            if t["status"] not in ("closed", "tests_only", "na") else None):
+                        rows.setdefault(t["name"], []).append(t)
+                items += [{"gate": gate, "group": group, "testpoint": rows[name].pop(0)}
+                          for name in gate[group]]
+        return items
+
+    def compose(self) -> ComposeResult:
+        yield Folded("Stage gates: " + clean(self.plan.data.name), classes="title")
+        yield Folded(self.totals(), classes="totals")
+        yield RowTable(self.COLUMNS)
+        yield Folded(classes="detail")
+        yield Hints("gates")
+
+    def on_mount(self):
+        table = self.query_one(RowTable)
+        table.set_rows([self.cells(i) for i in self.items])
+        table.focus()
+        self.on_row_table_moved()
+
+    def cells(self, i):
+        gate, t = i["gate"], i["testpoint"]
+        if t is None:
+            return gate["stage"], self.verdict(gate), "", self.counts(gate)
+        name = clean(self.plan.name_of(t))
+        return (gate["stage"], self.plan.state_name(t["status"]),
+                fit(name, self.plan.MAX_NAME) if len(name) > self.plan.MAX_NAME else name,
+                t["reason"])
+
+    @staticmethod
+    def verdict(gate) -> str:
+        return "PASSED" if gate["passed"] else "BLOCKED"
+
+    @staticmethod
+    def counts(gate) -> str:
+        text = "%d of %s blocking" % (len(gate["blocking"]), _count(gate["covered"], "row"))
+        # A narrow screen cuts the end: the deferred and must-fail rows are listed below
+        for n, what in ((gate["not_covered"], "not covered"), (len(gate["deferred"]), "deferred"),
+                        (len(gate["must_fail"]), "must-fail")):
+            text += ", %d %s" % (n, what) if n else ""
+        return text
+
+    def totals(self) -> str:
+        gates, rows = self.result["gates"], self.result["testpoints"]
+        text = []
+        if gates:
+            text.append("%d of %s passed" % (
+                sum(g["passed"] for g in gates.values()), _count(len(gates), "gate")))
+            # No gate lists these, so a passed one would hide them
+            for n, what in ((sum(not t["stage"] for t in rows), "without a stage: in no gate"),
+                            (sum(t["status"] == "na" for t in rows),
+                             "marked as not applicable: not checked")):
+                if n:
+                    text.append("%s %s" % (_count(n, "testpoint"), what))
+        else:
+            text.append("No gate was checked")
+        return "\n".join(text + ["Note: " + n for n in self.result["notes"]])
+
+    @property
+    def selected(self) -> Optional[Dict[str, Any]]:
+        return self.items[self.query_one(RowTable).cursor] if self.items else None
+
+    def on_row_table_moved(self):
+        i = self.selected
+        if i is None:
+            text = ("No testpoint of this plan has a stage" if self.result["testpoints"] else
+                    "This testplan has no testpoints")
+        elif i["testpoint"] is None:
+            text = i["gate"]["message"]
+            if i is not self.items[0]:
+                text += "\nIt covers the stages before it too"
+        else:
+            t = i["testpoint"]
+            text = "%s, %s: %s\n%s" % (
+                clean(self.plan.name_of(t)), self.plan.state_name(t["status"]), t["reason"],
+                self.GROUPS[i["group"]] % i["gate"]["stage"])
+        self.query_one(".detail", Folded).update(text)
+
+    def on_row_table_opened(self):
+        self.action_open()
+
+    def action_open(self):
+        i = self.selected
+        if i is not None and i["testpoint"] is not None:
+            self.plan.select(i["testpoint"])  # so that key 8 comes back to it
+            self.plan.open_testpoint(i["testpoint"])
 
     def action_close(self):
         self.app.pop_screen()

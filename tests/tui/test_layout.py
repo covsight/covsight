@@ -2,7 +2,7 @@
 import pytest
 
 from covsight.core.ncdb.testplan_yaml import load_testplan
-from covsight.tui.app import VIEWS, TestpointScreen, _by_covergroup
+from covsight.tui.app import VIEWS, GatesScreen, TestpointScreen, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, date_text, fit_branch, fold
@@ -266,7 +266,7 @@ def test_the_diff_without_a_baseline_says_how_to_give_one():
 
 def test_the_testplan_view_without_a_plan_says_how_to_give_one():
     async def script(app, pilot):
-        for keys in ([], ["s", "t"], ["slash", "x", "enter"], ["down", "escape"]):
+        for keys in ([], ["s", "t"], ["v"], ["slash", "x", "enter"], ["down", "escape"]):
             await pilot.press(*keys)
             text = "".join(lines(app))
             assert "No testplan to check" in text and "closed:" not in text
@@ -278,10 +278,11 @@ def test_a_plan_without_testpoints_does_not_look_closed():
     """R-001: any JSON object loads as a plan, and then nothing was checked."""
     async def script(app, pilot):
         app.main.view.data.plan = load_testplan(str(PLAN / "bench-expect.json"))
-        for keys in ("8", "s", "t", "escape"):
+        for keys in ("8", "s", "t", "escape", "v"):
             await pilot.press(keys)
             text = "\n".join(lines(app))
-            assert "This testplan has no testpoints" in text and "Nothing is checked" in text
+            assert "This testplan has no testpoints" in text
+            assert ("No gate was checked" if keys == "v" else "Nothing is checked") in text
             assert "PASSED" not in text and "100" not in text and " closed" not in text
     drive("bench", script)
 
@@ -318,6 +319,76 @@ def test_an_open_testpoint_leaves_room_for_its_rows(size):
             assert "Quit" in lines(app)[-1]
             await pilot.press("escape")
     drive("bench", script, size=size, view="testplan")
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+def test_the_gates_leave_room_for_their_rows(size):
+    async def script(app, pilot):
+        await pilot.press("v")
+        table = app.screen.query_one("RowTable")
+        for i, row in enumerate(table.rows):
+            table.move_to(i)
+            await pilot.pause()
+            want = [w for cell in row[:3] for w in cell.split()]
+            assert any(line.split()[:len(want)] == want for line in lines(app))
+        assert "1 of 3 gates passed" in "\n".join(lines(app)) and "Quit" in lines(app)[-1]
+    drive("bench", script, size=size, view="testplan")
+
+
+def _gates(*rows):
+    """The closure result of a plan with these (name, stage, status), as core gives it."""
+    points = [{"name": n, "stage": stage, "status": status, "reason": "why " + n + stage,
+               "tests": [], "bins": [], "errors": [], "deferred_coverage": {}, "priority": ""}
+              for n, stage, status in rows]
+    gates = {}
+    for stage in sorted({t["stage"] for t in points} - {""}):
+        mine = [t for t in points if t["stage"] and t["stage"] <= stage]
+        lists = {"blocking": [], "deferred": [], "must_fail": []}
+        for t in mine:
+            if t["status"] in lists:
+                lists[t["status"]].append(t["name"])
+            elif t["status"] not in ("closed", "tests_only", "na"):
+                lists["blocking"].append(t["name"])
+        gates[stage] = {"stage": stage, "passed": not lists["blocking"], "covered": len(mine),
+                        "not_covered": len(points) - len(mine), "message": "gate " + stage,
+                        **lists}
+    return {"testpoints": points, "gates": gates, "notes": []}
+
+
+@pytest.mark.parametrize("rows, expect", [
+    ([], ["No gate was checked", "This testplan has no testpoints"]),
+    ([("A", "", "closed")], ["No gate was checked", "No testpoint of this plan has a stage"]),
+    ([("A", "V1", "closed"), ("B", "", "open")],
+     ["1 of 1 gate passed", "1 testpoint without a stage: in no gate",
+      "0 of 1 row blocking, 1 not covered"]),
+    ([("A", "V1", "na")],
+     ["1 of 1 gate passed", "1 testpoint marked as not applicable: not checked"]),
+    ([("A", "V1", "deferred")], ["PASSED", "0 of 1 row blocking, 1 deferred", "why AV1"]),
+    ([("A", "V1", "must_fail")], ["PASSED", "0 of 1 row blocking, 1 must-fail", "why AV1"]),
+] + [([("A", "V1", state)], ["0 of 1 gate passed", "BLOCKED", "1 of 1 row blocking", "why AV1"])
+     for state in ("error", "failing", "not_run", "open", "no_test")])
+def test_the_gates_hide_nothing_that_was_not_checked(rows, expect):
+    """R-001, R-002."""
+    async def script(app, pilot):
+        app.push_screen(GatesScreen(app.main.view, _gates(*rows)))
+        await pilot.pause()
+        text = "\n".join(lines(app))
+        for part in expect:
+            assert part in text
+        assert ("PASSED" in text) == ("1 of 1 gate passed" in text)
+        if not rows or not rows[0][1]:
+            await pilot.press("enter", "down")  # nothing to open
+            assert isinstance(app.screen, GatesScreen)
+    drive("bench", script, view="testplan")
+
+
+def test_two_testpoints_of_one_name_each_show_their_own_reason():
+    result = _gates(("A", "V2", "open"), ("A", "V1", "failing"), ("A", "V1", "deferred"))
+    assert [(i["gate"]["stage"], i["testpoint"]["reason"], i["group"])
+            for i in GatesScreen.items_of(result) if i["testpoint"]] == [
+        ("V1", "why AV1", "blocking"), ("V1", "why AV1", "deferred"),
+        ("V2", "why AV2", "blocking"), ("V2", "why AV1", "blocking"),
+        ("V2", "why AV1", "deferred")]
 
 
 def _bin(status, **more):

@@ -61,6 +61,7 @@ SCENES = {
     "testplan": ("bench", ["end"]),
     "testplan-filter": ("bench", ["s", "s", "t", "t"]),
     "testplan-open": ("bench", ["slash", *"STOP-2", "enter", "enter", "down"]),
+    "testplan-gates": ("bench", ["v", "down", "down"]),
     "testplan-no-plan": ("regress", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),

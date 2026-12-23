@@ -25,16 +25,16 @@ In the hierarchy
   ←          Close the scope; when it is closed, go to the one it is in
   Enter      Open or close the scope
 In a list of bins
-  Enter      Show where the selected bin is declared
+  Enter      Show where the selected bin is declared                                                                            ▅▅
 In the testplan
-  Enter      Show the tests and bins of the selected testpoint                                                                  ▅▅
+  Enter      Show the tests and bins of the selected testpoint
   s          Only testpoints in the next state; after the last, all
   t          Only testpoints of the next stage; after the last, all
-In an open testpoint
+  v          Show the gate of each stage, and what blocks it
+In the stage gates
   Escape     Back to the testplan
+  Enter      Show the tests and bins of the selected testpoint
+In an open testpoint
+  Escape     Back to the testplan, or to the gates
   Enter      Go to the selected test in Tests, or bin in Bins
-While typing a filter
-  Enter      Keep the filter and go back to the list
-  Escape     Remove the filter and go back to the list
-In the source window
  q Quit  ? Help  Escape Back

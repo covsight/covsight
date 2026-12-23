@@ -21,4 +21,4 @@ Stage V2 gate BLOCKED by 1 of 97 rows: PAUSE-1 (8 deferred, 2 must-fail, 25 rows
  not covered by this gate)
 $ covsight testplan closure bench.cdb --testplan bench-plan.json --waivers bench
 -waivers.json
- q Quit  ? Help  / Filter  Enter Open  s State  t Stage
+ q Quit  ? Help  / Filter  Enter Open  s State  t Stage  v Gates

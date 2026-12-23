@@ -21,4 +21,4 @@ To see which testpoints are closed, start the viewer with --testplan PLAN, or st
 ore the plan in the database with: covsight testplan import
 
 $ covsight testplan closure regress.cdb --testplan PLAN
- q Quit  ? Help  / Filter  Enter Open  s State  t Stage
+ q Quit  ? Help  / Filter  Enter Open  s State  t Stage  v Gates

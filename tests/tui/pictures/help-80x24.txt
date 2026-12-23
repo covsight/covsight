@@ -7,8 +7,8 @@ Everywhere
   2          Hierarchy: the coverage of each scope, as a tree
   3          Gaps: the bins that were not hit often enough
   4          Tests: the runs in the database
-  5          Bins: every bin, and the runs that hit it
-  6          Growth: how coverage grew from run to run                        ▄▄
+  5          Bins: every bin, and the runs that hit it                        ▁▁
+  6          Growth: how coverage grew from run to run
   7          Diff: what changed since the --baseline database
   8          Testplan: which testpoints are closed, and why the others are not
 In a list

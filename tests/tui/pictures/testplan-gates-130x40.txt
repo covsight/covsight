@@ -1,0 +1,40 @@
+Stage gates: bench.cdb
+1 of 3 gates passed
+Note: hits of 10 failing runs do not count for closure: live_di18_s1, live_di1_s2, live_di3_s1, live_di5_sw_s2, live_di5_hs_s2 (+5
+ more)
+ Gate  State      Testpoint  Reason
+ V1    PASSED                0 of 47 rows blocking, 75 not covered
+ V2    BLOCKED               1 of 97 rows blocking, 25 not covered, 8 deferred, 2 must-fail
+ V2    open       PAUSE-1    1 of 7 bins not hit: cg_pause.point.wb_sw
+ V2    deferred   RF-7       cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   RF-8       cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   ARS-3      cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   LL-9       cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   CB-4       cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   ARB-3      cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   ARB-7      cg_cfg: configurations CFG-B..D (M8)
+ V2    deferred   CFG-1      cg_cfg: configurations CFG-B..D (M8)
+ V2    must-fail  STOP-2     failed as expected: live_di3_s1; 1 bin waived or infeasible (DI-3)
+ V2    must-fail  FIFO-1     failed as expected: live_di1_s2; 2 bins waived or infeasible (DI-1)
+ V3    BLOCKED               8 of 122 rows blocking, 9 deferred, 4 must-fail
+ V3    no test    SW-13      no test is mapped to it
+ V3    no test    LL-11      no test is mapped to it
+ V3    no test    ND-5       no test is mapped to it
+ V3    no test    ND-6       no test is mapped to it
+ V3    no test    FIFO-2     no test is mapped to it; 4 bins waived or infeasible (DI-1)
+ V3    no test    ARB-6      no test is mapped to it
+ V3    open       PAUSE-1    1 of 7 bins not hit: cg_pause.point.wb_sw
+ V3    open       RST-1      1 of 23 bins not hit: cg_reset.point.wb_sw
+ V3    deferred   RF-7       cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   RF-8       cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   ARS-3      cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   LL-9       cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   CB-4       cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   ARB-3      cg_cfg: configurations CFG-B..D (M8)                                                                ▄
+ V3    deferred   ARB-5      cg_bw: bandwidth measurement
+ V3    deferred   ARB-7      cg_cfg: configurations CFG-B..D (M8)
+ V3    deferred   CFG-1      cg_cfg: configurations CFG-B..D (M8)
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+PAUSE-1, open: 1 of 7 bins not hit: cg_pause.point.wb_sw
+It blocks the gate of stage V2
+ q Quit  ? Help  Escape Back  Enter Open
