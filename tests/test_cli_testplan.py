@@ -271,6 +271,45 @@ class TestValidate:
         assert r.returncode == 1
         assert "fg" in r.stdout or "fg" in r.stderr
 
+    def test_validate_needs_no_extra_package(self, bad_binding_yaml, tmp_path):
+        """The schema check runs without jsonschema, and is never skipped."""
+        block = "import sys; sys.modules['jsonschema'] = None; "
+        main = "from covsight.cli.__main__ import main; sys.exit(main())"
+        r = subprocess.run([sys.executable, "-c", block + main, "testplan",
+                            "validate", str(bad_binding_yaml)],
+                           capture_output=True, text=True)
+        assert r.returncode == 1, r.stderr
+        assert "ERROR" in r.stdout and "fg" in r.stdout
+        assert "skipped" not in r.stdout
+
+    @pytest.mark.parametrize("row, named", [
+        ("{name: a, stage: V1, tests: [t], coverge: []}", "coverge"),
+        ("{name: a, tests: [t]}", "stage"),
+    ])
+    @pytest.mark.parametrize("imported", [False, True])
+    def test_validate_strict_checks_the_file_as_written(
+            self, tmp_path, row, named, imported):
+        plan = tmp_path / "plan.yaml"
+        plan.write_text(f"name: p\ntestpoints:\n  - {row}\n")
+        if imported:
+            plan = tmp_path / "top.yaml"
+            plan.write_text("name: top\nimports: [{path: plan.yaml}]\n")
+        r = run("validate", str(plan))
+        assert r.returncode == 0, r.stdout
+        assert "WARNING" in r.stdout and named in r.stdout
+        assert ("import 'plan.yaml'" in r.stdout) == imported
+        assert run("validate", str(plan), "--strict").returncode == 1
+
+    def test_validate_strict_accepts_what_the_loader_does(self, tmp_path):
+        (tmp_path / "sub.yaml").write_text(
+            "name: sub\ntestpoints:\n"
+            "  - {name: a, stage: V1, deferred: true}\n"
+            "  - {name: b, stage: V1, tests: [t], deferred: false}\n")
+        top = tmp_path / "top.yaml"
+        top.write_text("name: top\nimport_testplans: [sub.yaml]\n")
+        r = run("validate", str(top), "--strict")
+        assert r.returncode == 0, r.stdout
+
     def test_validate_missing_file(self, tmp_path):
         r = run("validate", str(tmp_path / "no_such.yaml"))
         assert r.returncode == 1

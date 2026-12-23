@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from typing import List, Optional
 
@@ -317,6 +318,51 @@ def _strip_key_recursive(obj, key: str) -> None:
 
 # ── validate ──────────────────────────────────────────────────────────────────
 
+def _source_schema_errors(path: str):
+    """Yield ``(file, message)`` for each schema error in a plan as written.
+
+    *file* is None for *path* itself, else the imported file.  The plan must
+    have loaded, so every import exists and none is circular.
+    """
+    from covsight.core.ncdb.testplan_imports import _parse_file
+    from covsight.core.ncdb.testplan_yaml import validate_testplan
+
+    top = os.path.abspath(path)
+    todo, seen = [top], set()
+    while todo:
+        file = os.path.normpath(todo.pop(0))
+        if file in seen:
+            continue
+        seen.add(file)
+        raw = _parse_file(file)
+        # Two spellings that the loader accepts and the schema does not have
+        if "import_testplans" in raw:
+            names = raw.pop("import_testplans")
+            raw.setdefault("imports", [{"path": p} for p in names])
+        _accept_bare_deferred(raw)
+        for msg in validate_testplan(raw):
+            yield (None if file == os.path.normpath(top)
+                   else os.path.relpath(file, os.path.dirname(top))), msg
+        todo += [os.path.join(os.path.dirname(file), entry["path"])
+                 for entry in raw.get("imports", []) if entry.get("path")]
+
+
+def _accept_bare_deferred(obj) -> None:
+    """Rewrite ``deferred: true`` or an empty one as the loader reads it."""
+    if isinstance(obj, dict):
+        if "deferred" in obj:
+            if obj["deferred"] is True:
+                obj["deferred"] = "no reason given"
+            elif not obj["deferred"]:
+                del obj["deferred"]
+        for key, value in obj.items():
+            if key != "custom":
+                _accept_bare_deferred(value)
+    elif isinstance(obj, list):
+        for item in obj:
+            _accept_bare_deferred(item)
+
+
 def cmd_testplan_validate(args) -> None:
     """Validate one or more testplan files."""
     from covsight.core.ncdb.testplan_yaml import load_testplan, validate_testplan
@@ -356,15 +402,18 @@ def cmd_testplan_validate(args) -> None:
                 continue
 
             # 2. JSON Schema validation
-            try:
-                d = {k: v for k, v in plan.to_dict().items()
-                     if k not in {"source_file", "import_timestamp"}}
-                schema_errors = validate_testplan(d)
-                for msg in schema_errors:
-                    errors.append({"path": path, "loc": "", "msg": msg})
-            except ImportError:
-                warnings.append({"path": path, "loc": "",
-                                  "msg": "jsonschema not installed; schema validation skipped"})
+            d = {k: v for k, v in plan.to_dict().items()
+                 if k not in {"source_file", "import_timestamp"}}
+            schema_errors = validate_testplan(d)
+            for msg in schema_errors:
+                errors.append({"path": path, "loc": "", "msg": msg})
+            # Loading drops unknown keys and fills in missing ones, so the
+            # files are checked as written too.
+            for file, msg in _source_schema_errors(path):
+                if file is not None:
+                    warnings.append({"path": path, "loc": f"import '{file}'", "msg": msg})
+                elif msg not in schema_errors:
+                    warnings.append({"path": path, "loc": "", "msg": msg})
 
             # 3. Semantic checks
             for tp in _iter_all_testpoints_from_plan(plan):

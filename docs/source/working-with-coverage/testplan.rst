@@ -70,11 +70,9 @@ Testplan format
 The preferred format is **YAML** (``$schema`` field enables editor validation).
 JSON and Hjson are also accepted by all commands.
 
-Reading Hjson and checking a plan against the JSON Schema each need a package
-that ``pip install covsight`` does not bring. Without the second one,
-``testplan validate`` skips the schema check and says so in a warning::
+Reading Hjson needs a package that ``pip install covsight`` does not bring::
 
-    pip install "covsight-core[hjson,validate]"
+    pip install "covsight-core[hjson]"
 
 A minimal example::
 
@@ -132,7 +130,12 @@ Multiple files can be validated in one invocation::
 
     covsight testplan validate plan_v1.yaml plan_v2.yaml
 
-Use ``--strict`` to promote semantic warnings to errors::
+The schema check needs no extra package and always runs. A key the format does
+not have (``coverge:`` for ``coverage:``) or a required one that is missing is a
+warning, because the plan still loads without it; imported files are checked too.
+
+Use ``--strict`` to fail on warnings as well, so that a mistyped key cannot drop
+a requirement unnoticed::
 
     covsight testplan validate uart.yaml --strict
 
