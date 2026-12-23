@@ -104,7 +104,8 @@ without a partner. No percentage is given, as it would not say what was left out
 
 The bins behind a number are listed with ``--list``, which may be repeated: ``both``,
 ``only_a``, ``only_b``, ``neither``, ``infeasible``, ``unpaired_a``, ``unpaired_b``,
-``unpaired_covergroups`` or ``all``. ``--match`` finds an item by its name in A or in B:
+``unpaired_covergroups`` or ``all``. ``--match`` finds an item by its name in A or in B, and
+a covergroup that is found brings all its bins:
 
 .. code-block:: bash
 

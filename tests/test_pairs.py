@@ -299,6 +299,18 @@ def test_match_finds_the_names_of_both_sides(show):
     assert found("xfer_a::*")[1] == ["cg_xfer"]
 
 
+def test_match_lists_the_bins_of_a_pair_found_by_its_name_in_one_database(show):
+    def found(*match):
+        return json.loads(show(DATA / "random.cdb", TARGETED, "-of", "json", *match))
+    everything, data = found(), found("-m", "xfer_a")
+    (pair,) = data["pairs"]
+    assert "xfer_a" not in pair["covergroup"]
+    for state, bins in data["bins"].items():
+        assert bins == [b for b in everything["bins"][state]
+                        if b["covergroup"] == pair["covergroup"]]
+        assert len(bins) == pair[state] == data["list_counts"]["bins." + state]["matched"]
+
+
 def test_contradictions_come_first(show, tmp_path):
     text = show(DATA / "random.cdb", TARGETED, "--pss-space", contradicted(tmp_path))
     first, second = text.splitlines()[:2]

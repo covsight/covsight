@@ -65,6 +65,9 @@ def select(query: str, data: Dict[str, Any], limit: Optional[int] = None,
     ok = name_matcher(match)
     data = dict(data)
     counts = {}
+    # The bins of a pair have its name only, which may be the name in neither database
+    found = {r["covergroup"] for r in data["pairs"] if any(map(ok, _names(r, _ITEM[:1])))
+             } if query == "pairs" else ()
     lists = {**LISTS[query], **(_PSS_SPACE_OF.get(query, _PSS_SPACE) if "pss_space" in data else {})}
     for path, fields in lists.items():
         *parents, key = path.split(".")
@@ -76,7 +79,8 @@ def select(query: str, data: Dict[str, Any], limit: Optional[int] = None,
         if query == "hierarchy":
             holder[key], counts[path] = _prune(rows, ok, limit)
             continue
-        kept = [r for r in rows if any(map(ok, _names(r, fields)))]
+        kept = [r for r in rows if any(map(ok, _names(r, fields)))
+                or path.startswith("bins.") and r["covergroup"] in found]
         holder[key] = kept[:limit]
         counts[path] = _counts(len(holder[key]), len(kept), len(rows))
     data["list_counts"] = counts
