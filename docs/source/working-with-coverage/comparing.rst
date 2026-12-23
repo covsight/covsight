@@ -96,7 +96,7 @@ the name is reported as ambiguous, with the candidates, and is not paired.
 **What the columns count.** ``Paired`` bins are in both databases. Each is in one of
 ``Both``, ``Only A``, ``Only B``, ``Neither`` and ``Infeasible``. A bin is hit when its
 hits reach its goal (``at_least``) in that database. Hits of runs that did not pass
-count, and a note says so. Waivers are not applied.
+or were skipped count, and a note says so. Waivers are not applied.
 
 **What is left out.** ``Unpaired`` bins are in one database only and are in none of the
 other columns. Below the table, ``Not compared`` counts them, and the covergroups

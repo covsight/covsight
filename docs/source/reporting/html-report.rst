@@ -26,11 +26,12 @@ What It Shows
 * **Testpoints** — every testpoint of the plan with its stage, state and reason.
   :doc:`../working-with-coverage/testplan` explains the states.
 * **Gaps** — every covergroup bin that closure takes for not hit, with its hits, its goal
-  and the reason. Bins that only failing runs hit are among them. Gaps in code coverage and
-  cover directives are not listed.
+  and the reason. Bins that only failing or skipped runs hit are among them. Gaps in code
+  coverage and cover directives are not listed.
 * **Waived bins** — every waiver with its reason and the bins it covers, also one that is
   stale, matches no bin, or no longer applies. Bins excluded in the database follow.
-* **Runs** — every test run with its status, seed and date, failed runs first.
+* **Runs** — every test run with its status, seed and date, failed runs first, then
+  skipped ones. The line above them counts the passed, skipped and failed ones apart.
 
 The figures are those of ``covsight show summary``, ``covsight show bins``, ``covsight
 show tests`` and ``covsight testplan closure``. No list is shortened. The page follows the

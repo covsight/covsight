@@ -155,7 +155,7 @@ A gate covers its own stage and the stages before it. Below each gate are the te
 that block it, then those that do not although they are exceptions: deferred ones, and
 those whose test must fail. A gate that passed lists its exceptions too, and says how many
 testpoints it does not cover. The notes at the top say what was left out of the result, such
-as the hits of failing runs. :kbd:`Enter` opens the selected testpoint, and
+as the hits of failing or skipped runs. :kbd:`Enter` opens the selected testpoint, and
 :kbd:`Escape` comes back to the gates.
 
 Comparing Two Databases

@@ -268,7 +268,7 @@ bins it names and the waivers, and says why::
      - The plan says that it is not expected yet, and why
      - passes, listed
    * - ``not_run``
-     - A mapped test has no run in the database
+     - A mapped test has no run in the database, or was :ref:`skipped <skipped-tests>`
      - blocks
    * - ``open``
      - The tests passed, but a bin it names is not hit and not waived
@@ -290,8 +290,8 @@ bins it names and the waivers, and says why::
      - passes
 
 The first state in this table that fits is the one reported. Seeds of one test count
-as one test, which fails if any of its runs failed. Hits of failing runs do not count;
-when they cannot be told apart, a note below the table says so.
+as one test, which fails if any of its runs failed. Hits of failing or skipped runs do
+not count; when they cannot be told apart, a note below the table says so.
 
 Below the table are the number of testpoints in each state, the coverage score, and
 every waiver with its reason. The score counts all bins. When there are waivers, a
@@ -342,6 +342,44 @@ The same check in Python::
     print(gate.message)
     for row in gate.blocking:
         print(f"  BLOCKING: {row.name}: {row.reason}")
+
+.. _skipped-tests:
+
+Skipped tests
+=============
+
+A test that was skipped did not run, so it never closes a testpoint. The testpoint is
+``not_run`` and the reason names the test, which tells it from one that is absent::
+
+    V1     XFERS  not_run     not run: pss_top::t_xfers (skipped)
+
+* When a name in the plan stands for several tests or seeds, each of them must have run:
+  ``not run: t_* (skipped: t_b)``.
+* A test that was skipped in one regression and ran in another has run, once the two
+  databases are merged.
+* A failed test comes first: the testpoint is then ``failing``.
+* A test that must fail and was skipped has not run either. If the testpoint also has
+  ordinary tests that passed, this does not block it, but the reason says so.
+
+To pass the gate, run the test, take it out of the plan, or defer the testpoint in the
+plan with a reason. ``testplan export-junit``, the HTML report and the viewer give the same
+verdict.
+
+A database marks a skipped test with the test status ``MISSING``, or with the status ``OK``
+and the attribute ``pssunit.status`` set to ``skip``, as ``pssc test`` up to 0.8.0 does.
+
+.. _closure-0-9-1:
+
+Gates that changed in 0.9.1
+===========================
+
+Up to covsight 0.9.0 a skipped test marked with ``pssunit.status`` counted as passed, so a
+gate could pass although a test in the plan had not run. The same database and plan can
+pass a gate in 0.9.0 and fail it in 0.9.1; the reason then says ``skipped``.
+
+``merge`` in covsight 0.9.0 with covsight-core 0.3.2 or older could lose the mark, or put it
+on another test, when the databases had the same design. A file merged that way cannot be
+repaired: merge its sources again.
 
 .. _closure-0-6:
 

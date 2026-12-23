@@ -49,7 +49,7 @@ coverpoints and crosses below a specific percentage, and ``--limit`` to cap the 
 
 .. _waived-bins:
 
-.. rubric:: Waived bins and failing runs
+.. rubric:: Waived bins, and failing or skipped runs
 
 Bins that a waiver accepts as not hit, or says cannot be hit, are left out of the
 list. The lines above it say how many there are, and give each waiver with its
@@ -63,9 +63,10 @@ reason. ``--waived`` lists these bins too:
 ``--waivers`` takes the waivers from a file instead of the database; ``show bins``
 and ``show summary`` have it too. See :ref:`waivers`.
 
-Hits of failing runs count in these lists, as in every coverage percentage, but not
-for closure (``covsight testplan closure``). ``show gaps`` therefore says how many
-more bins only failing runs brought to their goal, and ``show bins`` marks them. In
+Hits of failing runs, and any recorded for a skipped test, count in these lists, as in
+every coverage percentage, but not for closure (``covsight testplan closure``).
+``show gaps`` therefore says how many more bins only such runs brought to their goal, and
+``show bins`` marks them. In
 JSON each bin has a ``status`` (``hit``, ``unhit``, ``waived``, ``infeasible`` or
 ``excluded``), a ``reason`` and a ``waiver``.
 
@@ -203,7 +204,13 @@ listed.
     covsight show tests coverage.ncdb
 
 Shows whether each test passed, its date, and the random seed of each test that
-recorded one (``covsight convert --seed``).
+recorded one (``covsight convert --seed``). A skipped test is listed as ``SKIPPED`` and
+counted apart, here and in ``show summary``::
+
+    6 tests: 4 passed, 2 skipped, 0 failed
+
+In JSON its ``passed`` is false and its ``skipped`` is true, and the totals have a
+``skipped`` count. See :ref:`skipped-tests` for what it means for a testplan.
 
 .. _What each run added:
 

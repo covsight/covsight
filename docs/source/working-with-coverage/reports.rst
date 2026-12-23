@@ -99,7 +99,7 @@ Each testpoint is a ``<testcase>``, with its reason in the message:
    * - ``closed``, ``tests_only``
      - pass
    * - ``failing``, ``not_run``, ``open``, ``no_test``
-     - ``<failure>``
+     - ``<failure>``, also when the test was skipped (``not_run``)
    * - ``error``: the plan names coverage that is not in the database
      - ``<error>``
    * - ``deferred``, ``must_fail``, ``na``
