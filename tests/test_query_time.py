@@ -1,4 +1,4 @@
-"""Each `covsight show` query answers within 0.3 s, start of Python included."""
+"""Each `covsight show` query, and the testplan closure, answers within 0.3 s, start of Python included."""
 import os
 import subprocess
 import sys
@@ -11,6 +11,7 @@ from covsight.cli.main import build_parser
 
 REGRESS = str(Path(__file__).parent / "data" / "show" / "regress.cdb")
 RUNS = str(Path(__file__).parent / "data" / "show" / "runs.cdb")
+PLAN = Path(__file__).parent / "data" / "plan"
 # A query takes less than 0.1 s on a desktop. CI runners are slower and shared.
 BUDGET = 0.3 * (2 if os.environ.get("CI") else 1)
 TRIES = 5  # the best one counts: the others tell how busy the machine is
@@ -27,6 +28,18 @@ def test_query_time(view):
     database = RUNS if view in ("runs", "bins --tests") else REGRESS
     databases = [database] * (2 if view == "compare" else 1)
     command = [sys.executable, "-m", "covsight.cli", "show", *view.split(), *databases]
+    _check(f"show {view}", command)
+
+
+def test_closure_time():
+    """A plan of 122 rows, with its waivers."""
+    _check("testplan closure", [
+        sys.executable, "-m", "covsight.cli", "testplan", "closure", str(PLAN / "bench.cdb"),
+        "--testplan", str(PLAN / "bench-plan.json"),
+        "--waivers", str(PLAN / "bench-waivers.json")])
+
+
+def _check(name, command):
     best = float("inf")
     for _ in range(TRIES):
         start = time.perf_counter()
@@ -34,4 +47,4 @@ def test_query_time(view):
         best = min(best, time.perf_counter() - start)
         if best <= BUDGET:
             return
-    pytest.fail(f"show {view} took {best:.2f} s at best; the budget is {BUDGET:.1f} s")
+    pytest.fail(f"{name} took {best:.2f} s at best; the budget is {BUDGET:.1f} s")

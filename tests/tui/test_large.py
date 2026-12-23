@@ -1,8 +1,10 @@
-"""A regression with 100,000 bins, 25,000 of them uncovered, stays quick."""
+"""A regression with 100,000 bins, 25,000 of them uncovered, stays quick; so does a plan
+with thousands of testpoints."""
+import json
 import time
 
 from covsight.tui.widgets import RowTable
-from tests.tui.support import drive, lines
+from tests.tui.support import PLANS, drive, lines
 
 
 def test_a_key_draws_only_the_rows_on_the_screen(monkeypatch):
@@ -46,4 +48,25 @@ def test_every_bin_with_its_runs_takes_seconds_at_most():
         await pilot.press("end", "slash", *"b9999", "enter")
         assert "filter shows" in lines(app)[1]
     drive("many_bins", script, view="bins")
+    assert time.monotonic() - start < 20
+
+
+def test_a_plan_with_5000_testpoints_takes_seconds_at_most(tmp_path, monkeypatch):
+    """About 2 s; the limit only catches work that grows with rows squared."""
+    plan, waivers = PLANS["bench"]
+    content = json.loads(plan.read_text())
+    content["testpoints"] = [dict(t, name="%s-%d" % (t["name"], n))
+                             for n in range(41) for t in content["testpoints"]]
+    large = tmp_path / "plan.json"
+    large.write_text(json.dumps(content))
+    monkeypatch.setitem(PLANS, "bench", (large, waivers))
+    start = time.monotonic()
+
+    async def script(app, pilot):
+        assert len(app.main.view.items) == 41 * 122
+        await pilot.press("end", "v", "end", "enter")
+        assert type(app.screen).__name__ == "TestpointScreen"
+        await pilot.press("escape", "escape")
+        assert app.screen is app.main
+    drive("bench", script, view="testplan")
     assert time.monotonic() - start < 20

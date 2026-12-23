@@ -246,6 +246,26 @@ def test_keys_are_pressed_first(terminal):
         term.assert_restored()
 
 
+def test_testplan_gates_and_testpoint(terminal):
+    plan, waivers = PLANS["bench"]
+    with terminal(path_of("bench"), "--testplan", plan, "--waivers", waivers) as term:
+        term.wait_for(lambda lines: "Dashboard: " in lines[0])
+        term.send("8")
+        term.wait_for(lambda lines: "Testplan: " in lines[0])
+        term.send("v")
+        term.wait_for(lambda lines: "Stage gates: " in lines[0]
+                      and any("V2" in line and "BLOCKED" in line for line in lines))
+        term.send("\x1b[B" * 2)  # V1 has no testpoints listed: to the one that blocks V2
+        term.wait_for(lambda lines: any("It blocks the gate of stage V2" in line for line in lines))
+        term.send("\r")
+        term.wait_for(lambda lines: "PAUSE-1" in lines[0])
+        term.send("\x1b")
+        term.wait_for(lambda lines: "Stage gates: " in lines[0])
+        term.send("q")
+        assert term.finish() == 0
+        term.assert_restored()
+
+
 @pytest.mark.parametrize("method, key", [
     ("GapsView.action_open", "\r"),
     ("MainScreen.compose", None),
