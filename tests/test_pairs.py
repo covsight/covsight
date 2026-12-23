@@ -2,7 +2,6 @@
 import json
 import re
 import zipfile
-from pathlib import Path
 
 import pytest
 
@@ -10,13 +9,12 @@ from covsight.analysis import queries
 from covsight.analysis.pair_names import load_pair_names
 from covsight.analysis.pss_space import load_pss_space
 from covsight.cli.format_detection import read_db
+from tests import pair_data
+from tests.pair_data import DATA, SPACE, contradicted
 from tests.test_show_snapshots import run_cli
 
-DATA = Path(__file__).parent / "data" / "pss_space"
-SPACE = DATA / "space.json"
 EXPECTED = json.loads((DATA / "expected-pairs.json").read_text())["pairs"]
 RENAME = "coverpoints: [{covergroup: cg_stop, a: target, b: tgt}]"
-CONTRADICTED = "pss_top::xfer_a::cg_xfer/tot_sz/zero"
 
 
 @pytest.fixture
@@ -108,18 +106,6 @@ def test_the_uvm_database_has_no_private_paths():
     assert not re.search(rb"/(packets|home|tmp)/|mballance", text)
 
 
-def contradicted(tmp_path):
-    """The export, with a bin that uvm and targeted hit marked as impossible."""
-    space = json.loads(SPACE.read_text())
-    for g in space["goals"]:
-        if g["id"] == CONTRADICTED:
-            g.update(infeasible=True, status="infeasible",
-                     excluded_by=[{"file": "m.pss", "line": 5}])
-    path = tmp_path / "space.json"
-    path.write_text(json.dumps(space))
-    return path
-
-
 @pytest.mark.parametrize("a, b", [
     ("uvm", "random"), ("targeted", "random")])
 def test_contradiction(a, b, compare, tmp_path):
@@ -140,30 +126,7 @@ def test_contradiction(a, b, compare, tmp_path):
 
 @pytest.fixture
 def make(tmp_path):
-    """A database with {covergroup: {coverpoint: {bin: hits}}}, each bin's goal 2."""
-    from covsight.core.api import (
-        FlagsT, HistoryNodeKind, ScopeTypeT, SourceInfo, SourceT, TestStatusT)
-    from covsight.core.mem.mem_ucis import MemUCIS
-    from covsight.core.ncdb.ncdb_writer import NcdbWriter
-
-    def run(name, covergroups, status=TestStatusT.OK):
-        db = MemUCIS()
-        db.createHistoryNode(None, "t", "t.cdb", HistoryNodeKind.TEST).setTestStatus(status)
-        src = SourceInfo(db.createFileHandle("t.sv", "/rtl"), 1, 0)
-        du = db.createScope("work.top", src, 1, SourceT.SV, ScopeTypeT.DU_MODULE,
-                            FlagsT.INST_ONCE | FlagsT.SCOPE_UNDER_DU)
-        top = db.createInstance("top", src, 1, SourceT.SV, ScopeTypeT.INSTANCE, du,
-                                FlagsT.INST_ONCE)
-        for cg, points in covergroups.items():
-            scope = top.createCovergroup(cg, src, 1, SourceT.SV)
-            for cp, bins in points.items():
-                point = scope.createCoverpoint(cp, src, 1, SourceT.SV)
-                for b, hits in bins.items():
-                    point.createBin(b, src, 2, hits, b)
-        path = tmp_path / f"{name}.cdb"
-        NcdbWriter().write(db, str(path))
-        return path
-    return run
+    return pair_data.maker(tmp_path)
 
 
 BINS = {"cp": {"x": 2, "y": 0}}

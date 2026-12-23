@@ -6,6 +6,8 @@ import tempfile
 import warnings
 from pathlib import Path
 
+from covsight.analysis.pair_names import load_pair_names
+from covsight.analysis.pss_space import load_pss_space
 from covsight.cli.format_detection import detect_format, read_db
 from covsight.cli.waivers import load_waivers
 from covsight.core import testdata
@@ -14,6 +16,7 @@ from covsight.core.ncdb.ncdb_writer import NcdbWriter
 from covsight.core.ncdb.testplan_yaml import load_testplan
 from covsight.tui.app import ViewApp, screen_text
 from covsight.tui.database import Database
+from tests import pair_data
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "show"
 PLAN = DATA.parent / "plan"
@@ -43,11 +46,20 @@ DATABASES = {
 }
 #: name -> the testplan and the waivers that the viewer gets with that database
 PLANS = {"bench": (PLAN / "bench-plan.json", PLAN / "bench-waivers.json")}
+#: The regressions to compare: options of ``drive``, on top of the first database, A.
+#: Only the UVM one needs a names file. They are not in DATABASES, which has another "uvm".
+PAIRS = {
+    a: dict(pair=pair_data.DATA / "targeted.cdb", pss_space=pair_data.SPACE,
+            names=pair_data.DATA / "names.yaml" if a == "uvm" else None)
+    for a in ("random", "uvm")}
 _made = tempfile.TemporaryDirectory(prefix="covsight-tui-")
 
 
 @functools.lru_cache(maxsize=None)
 def path_of(name) -> str:
+    """The path of a database in DATABASES; a Path is one already."""
+    if isinstance(name, Path):
+        return str(name)
     source = DATABASES[name]
     if not callable(source):
         return str(source)
@@ -57,23 +69,34 @@ def path_of(name) -> str:
 
 
 @contextlib.contextmanager
-def database(name, source_root=None, baseline=None):
+def database(name, source_root=None, baseline=None, pair=None, names=None, pss_space=None):
     """The database ``name``, with its files in PLANS; ``baseline`` names the older
-    one, if any."""
-    paths = [path_of(n) for n in (name, baseline) if n]
+    one, if any, and ``pair`` the one to put beside it, with those two files."""
+    paths = [path_of(n) for n in (name, baseline, pair) if n]
     dbs = [read_db(path, detect_format(path)) for path in paths]
     more = {}
     if name in PLANS:
         plan, waivers = PLANS[name]
         more = dict(plan=load_testplan(str(plan)), plan_path=plan.name,
                     waivers=load_waivers(waivers), waivers_path=waivers.name)
+    if baseline:
+        more.update(baseline=dbs[1], baseline_path=os.path.basename(paths[1]))
+    if pair:
+        more.update(pair=dbs[-1], pair_path=os.path.basename(paths[-1]))
+    # The views show the paths, and must not show those of this machine
+    if names:
+        more["names"] = _without_folder(load_pair_names(str(names)))
+    if pss_space:
+        more["pss_space"] = _without_folder(load_pss_space(str(pss_space)))
     try:
-        yield Database(dbs[0], os.path.basename(paths[0]), source_root=source_root, **more,
-                       **({"baseline": dbs[1], "baseline_path": os.path.basename(paths[1])}
-                          if baseline else {}))
+        yield Database(dbs[0], os.path.basename(paths[0]), source_root=source_root, **more)
     finally:
         for db in dbs:
             db.close()
+
+
+def _without_folder(loaded):
+    return loaded._replace(path=os.path.basename(loaded.path))
 
 
 def _wait_until_settled(app, pilot):
@@ -101,16 +124,16 @@ def _wait_until_settled(app, pilot):
 
 
 def drive(name, script, size=(80, 24), source_root=None, view="gaps",
-          baseline=None):
+          baseline=None, **pairing):
     """Run ``await script(app, pilot)`` against the viewer on a real database,
-    starting in ``view`` (None: the one the viewer starts in).
+    starting in ``view`` (None: the one the viewer starts in). ``pairing``: as in PAIRS.
 
     ``pilot.pause()`` and ``pilot.press()`` return when the screen has settled.
     """
     import asyncio
 
     async def go():
-        with database(name, source_root, baseline) as data:
+        with database(name, source_root, baseline, **pairing) as data:
             app = ViewApp(data)
             async with app.run_test(size=size) as pilot:
                 _wait_until_settled(app, pilot)

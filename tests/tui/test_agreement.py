@@ -8,14 +8,15 @@ import time
 
 import pytest
 
-from tests.tui.support import DATABASES, PLAN, PLANS, database, drive, lines, path_of
+from tests.pair_data import DATA, contradicted, maker
+from tests.tui.support import DATABASES, PAIRS, PLAN, PLANS, database, drive, lines, path_of
 from covsight.tui.app import VIEWS, ListView, TestpointScreen
 from covsight.tui.database import Database
 
-#: The hierarchy is a tree, the diff needs two databases and the testplan a plan;
-#: they have tests of their own
+#: The hierarchy is a tree, the diff and the pairs need two databases and the testplan
+#: a plan; they have tests of their own
 LISTS = [n for n, cls in VIEWS.items() if issubclass(cls, ListView)
-         and n not in ("hierarchy", "diff", "testplan")]
+         and n not in ("hierarchy", "diff", "testplan", "pairs")]
 
 FILTERS = {"many_bins": "b77", "regress": "cg_arb", "pss1": "ch[3]", "uvm": "*x*",
            "runs": "cg_arb", "bench": "cg_stop"}
@@ -24,12 +25,14 @@ TEST_FILTERS = {"regress": "s1", "uvm": "random*", "many_bins": "nothing",
                 "runs": "s1"}
 
 
-def cli_json(command, *names):
-    """Run the command as the view shows it, on the databases' real paths."""
+def cli_json(command, *names, files=()):
+    """Run the command as the view shows it, on the databases' real paths. ``files``: more
+    that it names."""
     words = shlex.split(command, comments=True)
     assert words[0] == "covsight"
     paths = {name + ".cdb": path_of(name) for name in names}
     paths.update((p.name, str(p)) for name in names for p in PLANS.get(name, ()))
+    paths.update((f.name, str(f)) for f in files)
     words = [paths.get(w, w) for w in words[1:]]
     out = subprocess.run([sys.executable, "-m", "covsight.cli", *words, "--output-format", "json"],
                          capture_output=True, text=True, check=True).stdout
@@ -108,6 +111,91 @@ def test_the_diff_equals_the_json_of_the_command_shown(old, new, match):
             assert "%d gained, %d lost, %d new" % tuple(changes[k + "_count"] for k in (
                 "newly_covered", "lost_coverage", "new_bins")) in lines(app)[1]
     drive(new, script, view="diff", baseline=old)
+
+
+PAIR_COUNTS = ("paired", "hit_a", "hit_b", "both", "only_a", "only_b", "neither", "infeasible",
+               "unpaired_a", "unpaired_b")
+
+
+def pairs_json(view, a, options):
+    return cli_json(view.data.command("pairs", view.match),
+                    files=[a, *(f for f in options.values() if f)])
+
+
+@pytest.mark.parametrize("a, match", [("uvm", "stop"), ("random", "xfer_a")])
+def test_the_pairs_equal_the_json_of_the_command_shown(a, match):
+    """The table, all bins of each pair, and what is left out. 200 columns have room for all."""
+    async def script(app, pilot):
+        view = app.main.view
+        everything = pairs_json(view, DATA / (a + ".cdb"), PAIRS[a])
+        for text in (None, match):
+            if text:
+                await pilot.press("slash", *text, "enter")
+            expect = pairs_json(view, DATA / (a + ".cdb"), PAIRS[a])
+            assert view.items == expect["pairs"] and len(view.items) == (1 if text else 2)
+            assert [list(r) for r in view.table.rows] == [
+                [str(p[c]) for c in PAIR_COUNTS] + [p["covergroup"]] for p in expect["pairs"]]
+            assert view.table.columns[0].title == "Paired" and len(view.table.columns) == 11
+            for i, pair in enumerate(expect["pairs"]):
+                view.table.move_to(i)
+                await pilot.press("enter")
+                shown = [list(r) for r in app.screen.query_one("RowTable").rows]
+                assert sorted(shown) == sorted(
+                    [state.replace("_a", " A").replace("_b", " B"), str(b.get("hits_a", "-")),
+                     str(b.get("hits_b", "-")), "%s.%s" % (b["coverpoint"], b["bin"])]
+                    for state, bins in everything["bins"].items() for b in bins
+                    if b["covergroup"] == pair["covergroup"])
+                for state in PAIR_COUNTS[3:]:
+                    name = state.replace("_a", " A").replace("_b", " B")
+                    assert sum(r[0] == name for r in shown) == pair[state]
+                await pilot.press("escape")
+        await pilot.press("escape", "v")
+        rows = [list(r) for r in app.screen.query_one("RowTable").rows]
+        assert sum(kind == "infeasible" for kind, _ in rows) == len(everything["bins"]["infeasible"])
+        text = "\n".join(lines(app))
+        for side in "ab":
+            groups = [c for c in everything["unpaired_covergroups"] if c["side"] == side]
+            assert ("%d covergroups of %s have no partner, with %d bins" % (
+                len(groups), side.upper(), sum(c["bins"] for c in groups)) in text) == bool(groups)
+            for c in groups:
+                assert any(c["covergroup"] in name for _, name in rows)
+    drive(DATA / (a + ".cdb"), script, view="pairs", size=(200, 50), **PAIRS[a])
+
+
+def test_a_contradiction_is_the_first_thing_the_pairs_say(tmp_path):
+    options = dict(pair=DATA / "targeted.cdb", pss_space=contradicted(tmp_path))
+
+    async def script(app, pilot):
+        assert pairs_json(app.main.view, DATA / "random.cdb", options)["pss_space"]["contradictions"]
+        for size in ((130, 40), (80, 24), (60, 15), (40, 12)):
+            await pilot.resize_terminal(*size)
+            await pilot.pause()
+            text = " ".join(l.strip() for l in lines(app)[1:3])
+            assert text.startswith("CONTRADICTIONS (1): hit, but impossible according to space.json")
+            assert " cg_stop" in "\n".join(lines(app))
+        await pilot.press("v")
+        assert app.screen.query_one("RowTable").rows[0][0] == "contradiction"
+        assert "m.pss:5" in "".join(lines(app))
+    drive(DATA / "random.cdb", script, view="pairs", **options)
+
+
+def test_an_ambiguous_name_is_not_compared_and_said(tmp_path):
+    bins = {"cp": {"x": 2, "y": 0}}
+    make = maker(tmp_path)
+    a = make("a", {"p::cg": bins, "q::cg": bins, "p::other": bins})
+    b = make("b", {"r::cg": bins, "r::other": bins})
+
+    async def script(app, pilot):
+        view = app.main.view
+        assert pairs_json(view, a, {"b": b})["ambiguous"]
+        assert [i["covergroup"] for i in view.items] == ["other"]
+        assert "Not compared (v): 2 covergroups of A have no partner, with 4 bins; 1 cover" in "\n".join(
+            lines(app))
+        await pilot.press("v")
+        assert app.screen.query_one("RowTable").rows[0][0] == "ambiguous"
+        text = "\n".join(lines(app))
+        assert "p::cg" in text and "q::cg" in text and "r::cg" in text
+    drive(a, script, view="pairs", pair=b)
 
 
 STATE_NAMES = {"tests_only": "tests only", "must_fail": "must-fail", "not_run": "not run",

@@ -6,11 +6,12 @@ Everywhere
   1          Dashboard: overall coverage at a glance
   2          Hierarchy: the coverage of each scope, as a tree
   3          Gaps: the bins that were not hit often enough
-  4          Tests: the runs in the database
-  5          Bins: every bin, and the runs that hit it                        ▁▁
+  4          Tests: the runs in the database                                  ▃▃
+  5          Bins: every bin, and the runs that hit it
   6          Growth: how coverage grew from run to run
   7          Diff: what changed since the --baseline database
   8          Testplan: which testpoints are closed, and why the others are not
+  9          Pairs: what this database and the --pair one each hit
 In a list
   /          Filter by name, as --match does
   Escape     Remove the filter
@@ -20,5 +21,4 @@ In a list
   PgUp       One page up
   Home g     First row
   End G      Last row
-In the hierarchy
  q Quit  ? Help  Escape Back

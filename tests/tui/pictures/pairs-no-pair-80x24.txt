@@ -1,0 +1,24 @@
+ Pairs: regress.cdb     1 Home 2 Tree 3 Gaps 4 Tests 5 Bins 6 Grow 7 Diff 8 Plan
+No second database to compare with
+ Both  Only A  Only B  Neither  Infeasible  Unpaired A  Unpaired B  Covergroup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+To see what each of two regressions hits, start the viewer with --pair and the o
+ther database
+$ covsight show pairs regress.cdb B
+ q Quit  ? Help  / Filter  Enter Open  v Left out

@@ -12,7 +12,8 @@ import pytest
 
 from covsight.tui.app import SourceScreen
 from covsight.tui.keys import KEYS
-from tests.tui.support import DATABASES, drive, lines
+from tests.pair_data import DATA
+from tests.tui.support import DATABASES, PAIRS, drive, lines
 
 
 def _seeds(default="0-17"):
@@ -29,6 +30,9 @@ PRESSES = sorted({k for e in KEYS for k in e.keys} - QUIT) + [
 #: Half of the keys of a run that starts in the testplan: any key soon leaves it
 IN_TESTPLAN = sorted({k for e in KEYS if e.place in ("testplan", "testpoint", "gates")
                       for k in e.keys} | {"8", "up", "down", "end"})
+#: The same for the pairs
+IN_PAIRS = sorted({k for e in KEYS if e.place in ("pairs", "pair", "pair_notes")
+                   for k in e.keys} | {"9", "up", "down", "end"})
 
 
 def check(app):
@@ -58,7 +62,14 @@ def test_random_keys_in_the_testplan(seed):
     run(seed, "bench", view="testplan", first=first, often=IN_TESTPLAN)
 
 
-def run(seed, name, view=None, first=(), often=None):
+@pytest.mark.parametrize("seed", _seeds("0-5"))
+def test_random_keys_in_the_pairs(seed):
+    a = ["uvm", "random"][seed % 2]
+    first = [[], ["enter"], ["v"]][seed % 3]
+    run(seed, DATA / (a + ".cdb"), view="pairs", first=first, often=IN_PAIRS, **PAIRS[a])
+
+
+def run(seed, name, view=None, first=(), often=None, **pairing):
     """Press ``first``, then random keys: half of them from ``often``, if given."""
     rng = random.Random(seed)
     baseline = rng.choice([None, "pss1", name])
@@ -81,7 +92,7 @@ def run(seed, name, view=None, first=(), often=None):
         assert app._exit, "q did not quit"
 
     try:
-        drive(name, script, view=view, baseline=baseline)
+        drive(name, script, view=view, baseline=baseline, **pairing)
     except BaseException as e:
         pytest.fail("seed %d on %s, baseline %s, failed after: %s\n%s: %s" % (
             seed, name, baseline, " ".join(done), type(e).__name__, e))

@@ -1,0 +1,24 @@
+ Pairs: uvm.cdb                                          1 2 3 4 5 6 7 8 9 Pairs
+Not compared (v): 170 bins of A have no partner in the pairs below; 26
+covergroups of A have no partner, with 763 bins
+A: uvm.cdb  161 runs, 28 covergroups, 1018 bins
+B: targeted.cdb  6 runs, 2 covergroups, 85 bins
+Press v for 1 note
+ Both  Only A  Only B  Neither  Infeasible  Unpaired A  Unpaired B  Covergroup
+   35       5       1        0           0           0           0  cg_stop
+   39       2       0        0           3         170           0  cg_xfer
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+44 paired: 41 hit in A, 39 in B; 39 in both, 2 only in A, 0 only in B, 0 in neit
+her, 3 infeasible
+Unpaired: 170 of A, 0 of B
+cg_xfer  (A: wb_dma_env_pkg::wb_dma_coverage::cg_xfer, B: xfer_a::cg_xfer)
+$ covsight show pairs uvm.cdb targeted.cdb --names names.yaml --pss-space space.
+json
+ q Quit  ? Help  / Filter  Enter Open  v Left out

@@ -1,0 +1,24 @@
+Not in the table of pairs
+170 bins of A have no partner in the pairs listed
+26 covergroups of A have no partner, with 763 bins
+ Kind        Name
+ note        runs
+ infeasible  cg_xfer.inc_src_x_tot.<fix,max>
+ infeasible  cg_xfer.inc_src_x_tot.<fix,w256_4094>
+ infeasible  cg_xfer.inc_src_x_tot.<fix,w65_255>
+ file        space.json
+ file        names.yaml
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_arb
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_arb_modes                     ▁
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_bus_err
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_busy
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_busy_write
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_cb
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_chan_seq
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_fifo
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_hs
+ only in A   wb_dma_env_pkg::wb_dma_coverage::cg_hs_xfer
+────────────────────────────────────────────────────────────────────────────────
+cg_xfer.inc_src_x_tot.<fix,max>
+ruled out by wb_dma_cov.pss:17
+ q Quit  ? Help  Escape Back

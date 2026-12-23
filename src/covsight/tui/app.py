@@ -786,11 +786,12 @@ class PairsView(ListView):
         found = everything.get("pss_space", {}).get("contradictions")
         text = ["CONTRADICTIONS (%d): hit, but impossible according to %s; press v" % (
             len(found), everything["pss_space"]["file"])] if found else []
-        if "list_counts" in result:
-            text.append(self.filtered("Pairs", result))
+        # Before what a small screen may cut
         left_out = words.pairs_left_out(everything, "below")
         if left_out:
             text.append("Not compared (v): " + "; ".join(left_out))
+        if "list_counts" in result:
+            text.append(self.filtered("Pairs", result))
         for side, path in (("a", self.data.path), ("b", self.data.pair_path)):
             text.append("%s: %s  %s" % (
                 side.upper(), os.path.basename(path), words.pair_side(everything[side])))
@@ -836,7 +837,12 @@ FIRST_VIEW = "dashboard"
 class MainScreen(Screen):
     CSS = """
     MainScreen > ContentSwitcher { height: 1fr; }
+    MainScreen.-short PairsView > .detail, MainScreen.-tiny PairsView > .detail { max-height: 2; }
+    MainScreen.-short PairsView > .name, MainScreen.-tiny PairsView > .name { max-height: 1; }
+    MainScreen.-tiny PairsView > .command { max-height: 1; }
     """
+    # The Pairs view says so much above and below its list that few rows would be left
+    VERTICAL_BREAKPOINTS = [(0, "-tiny"), (15, "-short"), (20, "-tall")]
 
     def __init__(self, data: Database):
         super().__init__()

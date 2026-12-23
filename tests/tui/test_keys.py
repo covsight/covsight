@@ -3,10 +3,12 @@ import re
 
 import pytest
 
-from covsight.tui.app import VIEWS, GatesScreen, HelpScreen, SourceScreen, TestpointScreen
+from covsight.tui.app import (
+    VIEWS, GatesScreen, HelpScreen, PairNotesScreen, PairScreen, SourceScreen, TestpointScreen)
 from covsight.tui.keys import KEYS, PLACES, help_sections, key_name
 from covsight.tui.script import parse_keys
-from tests.tui.support import drive, lines
+from tests.pair_data import DATA
+from tests.tui.support import PAIRS, drive, lines
 
 CHECKS = {}
 
@@ -17,6 +19,10 @@ def checks(place, action):
         CHECKS[place, action] = fn
         return fn
     return add
+
+
+#: place -> the keys that lead there from the Pairs view
+PAIR_PLACES = {"pairs": [], "pair": ["enter"], "pair_notes": ["v"]}
 
 
 def test_every_entry_of_the_table_has_a_check():
@@ -42,10 +48,17 @@ def test_key(entry, key):
         elif entry.place == "gates":
             app.action_view("testplan")
             await pilot.press("v")
+        elif entry.place in PAIR_PLACES:
+            app.action_view("pairs")
+            await pilot.press(*PAIR_PLACES[entry.place])
         await CHECKS[entry.place, entry.action](app, pilot, key)
     # Small, so that the list, the source and the help all scroll
-    drive("bench" if entry.place in ("testplan", "testpoint", "gates") else "regress", script,
-          size=(80, 15), source_root=SOURCE)
+    name, pairing = "regress", {}
+    if entry.place in ("testplan", "testpoint", "gates"):
+        name = "bench"
+    elif entry.place in PAIR_PLACES:
+        name, pairing = DATA / "uvm.cdb", PAIRS["uvm"]
+    drive(name, script, size=(80, 15), source_root=SOURCE, **pairing)
 
 
 @pytest.fixture(autouse=True, scope="module")
@@ -331,6 +344,57 @@ def test_a_testpoint_opened_from_a_gate_is_selected_in_the_testplan(keys, left):
     drive("bench", script, view="testplan")
 
 
+@checks("pairs", "open")
+async def _(app, pilot, key):
+    await pilot.press("down", key)
+    assert isinstance(app.screen, PairScreen)
+    assert app.screen.pair is app.main.view.items[1]
+
+
+@checks("pairs", "notes")
+async def _(app, pilot, key):
+    await pilot.press(key)
+    assert isinstance(app.screen, PairNotesScreen)
+    assert "26 covergroups of A have no partner" in "\n".join(lines(app))
+
+
+@checks("pair", "next_state")
+async def _(app, pilot, key):
+    everything = app.screen.items
+    seen = []
+    for state in ("only_a", "only_b", "both"):  # the others have no bins here
+        await pilot.press(key)
+        assert {s for s, _ in app.screen.items} == {state}
+        seen += app.screen.items
+    assert seen == everything
+    await pilot.press(key)
+    assert app.screen.items == everything
+
+
+@checks("pair", "close")
+@checks("pair_notes", "close")
+async def _(app, pilot, key):
+    assert isinstance(app.screen, (PairScreen, PairNotesScreen))
+    await pilot.press(key)
+    assert app.screen is app.main and app.main.view.id == "pairs"
+
+
+def test_a_second_click_opens_a_pair():
+    async def script(app, pilot):
+        await pilot.click(app.main.view.table, offset=(2, 2))
+        assert app.screen is app.main and app.main.view.table.cursor == 1
+        await pilot.click(app.main.view.table, offset=(2, 2))
+        assert isinstance(app.screen, PairScreen)
+    drive(DATA / "random.cdb", script, view="pairs", **PAIRS["random"])
+
+
+def test_without_a_pair_its_keys_open_nothing():
+    async def script(app, pilot):
+        await pilot.press("9", "enter", "v")
+        assert app.screen is app.main and app.main.view.id == "pairs"
+    drive("regress", script)
+
+
 @checks("filter", "accept")
 async def _(app, pilot, key):
     await pilot.press(key, "down")
@@ -410,7 +474,7 @@ def test_help_shows_the_whole_table():
             assert title in text
             for names, what in keys:
                 assert re.search(re.escape(names) + " +" + re.escape(what), text)
-    drive("empty", script, size=(80, 60))
+    drive("empty", script, size=(80, 80))
 
 
 def test_letters_typed_in_the_filter_do_not_act_as_keys():

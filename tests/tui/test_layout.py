@@ -7,7 +7,8 @@ from covsight.tui.app import VIEWS, GatesScreen, TestpointScreen, _by_covergroup
 from covsight.tui.database import Database, Place
 from covsight.tui.keys import view_keys
 from covsight.tui.text import bar, fit_branch, fold
-from tests.tui.support import DATABASES, PLAN, drive, lines
+from tests.pair_data import DATA
+from tests.tui.support import DATABASES, PAIRS, PLAN, drive, lines
 
 WIDTHS = [(80, 24), (130, 40), (60, 15), (40, 12)]
 
@@ -123,21 +124,27 @@ def test_date_text(date, expect):
 def test_command_is_shown_whole_at_80x24(name, view):
     async def script(app, pilot):
         old = "pss1.cdb " if view == "diff" else ""
-        assert "$ covsight %s %s %s%s.cdb" % (
-            "testplan" if view == "testplan" else "show", VIEWS[view].query_name, old, name) in "\n".join(lines(app))
-    drive(name, script, view=view, baseline="pss1")
+        other = " targeted.cdb" if view == "pairs" else ""
+        assert "$ covsight %s %s %s%s.cdb%s" % (
+            "testplan" if view == "testplan" else "show", VIEWS[view].query_name, old, name,
+            other) in "\n".join(lines(app))
+    drive(name, script, view=view, baseline="pss1", pair=DATA / "targeted.cdb")
 
 
 def test_the_title_line_names_the_database_and_every_view_at_80x24():
     async def script(app, pilot):
+        paired = app.main.data.pair is not None
         for name, view in VIEWS.items():
             app.action_view(name)
             await pilot.pause()
             assert lines(app)[0].startswith(" %s: regress.cdb " % view.title)
-            assert lines(app)[0].endswith(" ".join("%s %s" % (k.keys[0], k.hint)
-                                                   for k in view_keys()))
+            # Without --pair, Pairs has nothing to show; with it, not every name fits
+            assert lines(app)[0].endswith(" ".join(
+                k.keys[0] if paired and k.action != "view('%s')" % name else "%s %s" % (k.keys[0], k.hint)
+                for k in view_keys() if paired or k.hint != "Pairs"))
     assert len(view_keys()) == len(VIEWS)
     drive("regress", script)
+    drive("regress", script, pair=DATA / "targeted.cdb")
 
 
 @pytest.mark.parametrize("size", [(60, 15), (40, 12)])
@@ -263,6 +270,73 @@ def test_the_diff_without_a_baseline_says_how_to_give_one():
             await pilot.press(*keys)
             assert "start the viewer with --baseline" in "\n".join(lines(app))
     drive("pss2", script, view="diff")
+
+
+def test_the_pairs_view_without_a_pair_says_how_to_give_one():
+    async def script(app, pilot):
+        for keys in ([], ["v"], ["slash", "x", "enter"], ["down", "escape"]):
+            await pilot.press(*keys)
+            text = "".join(lines(app))
+            assert "No second database to compare with" in text and "with --pair" in text
+    drive("regress", script, view="pairs")
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("a", PAIRS)
+def test_the_pairs_are_never_squeezed(a, size):
+    """Counts without room are left out, never cut; the pane has them on a full screen."""
+    async def script(app, pilot):
+        view = app.main.view
+        for keys in ([], ["slash", "c", "g", "enter"]):
+            await pilot.press(*keys)
+            for i, r in enumerate(view.items):
+                view.table.move_to(i)
+                await pilot.pause()
+                want = [str(r[field]) for _, field in view.shown] + [r["covergroup"]]
+                assert any(line.split()[:len(want)] == want for line in lines(app))
+                assert {"only_a", "only_b", "neither"} <= {field for _, field in view.shown}
+                text = " ".join(lines(app))
+                assert ("Not compared (v): 170 bins of A have no" in text) == (a == "uvm")
+                if size[1] >= 24:
+                    text = "".join(line.ljust(size[0]) for line in lines(app))
+                    for part in ("%(paired)d paired: %(hit_a)d hit in A, %(hit_b)d in B" % r,
+                                 "%(infeasible)d infeasible" % r,
+                                 "Unpaired: %(unpaired_a)d of A, %(unpaired_b)d of B" % r):
+                        assert part in text
+        assert "Quit" in lines(app)[-1]
+    drive(DATA / (a + ".cdb"), script, size=size, view="pairs", **PAIRS[a])
+
+
+@pytest.mark.parametrize("size", WIDTHS, ids="{0[0]}x{0[1]}".format)
+@pytest.mark.parametrize("key", ["enter", "v"])
+def test_an_open_pair_and_what_is_left_out_have_room_for_their_rows(key, size):
+    async def script(app, pilot):
+        view = app.main.view
+        for i in range(len(view.items)):
+            view.table.move_to(i)
+            await pilot.press(key)
+            table = app.screen.query_one("RowTable")
+            assert table.rows
+            for row in {0, len(table.rows) // 2, len(table.rows) - 1}:
+                table.move_to(row)
+                await pilot.pause()
+                want = [w for cell in table.rows[row][:3 if key == "enter" else 1]
+                        for w in cell.split()]
+                assert any(line.split()[:len(want)] == want for line in lines(app))
+            assert "Quit" in lines(app)[-1]
+            await pilot.press("escape")
+    drive(DATA / "uvm.cdb", script, size=size, view="pairs", **PAIRS["uvm"])
+
+
+def test_without_an_export_infeasible_is_unknown_not_0():
+    """R-001: nobody has looked for bins that cannot be hit."""
+    async def script(app, pilot):
+        at = [field for _, field in app.main.view.shown].index("infeasible")
+        assert {row[at] for row in app.main.view.table.rows} == {"-"}
+        assert "infeasible not known without --pss-space" in "".join(lines(app))
+        await pilot.press("enter")
+        assert "infeasible not known" in "".join(lines(app))
+    drive(DATA / "random.cdb", script, size=(130, 40), view="pairs", pair=DATA / "targeted.cdb")
 
 
 def test_the_testplan_view_without_a_plan_says_how_to_give_one():

@@ -22,6 +22,7 @@ fcntl = pytest.importorskip("fcntl", reason="needs a Unix terminal")
 termios = pytest.importorskip("termios", reason="needs a Unix terminal")
 import pyte  # noqa: E402
 
+from tests import pair_data
 from tests.tui.support import PLANS, path_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -331,6 +332,17 @@ def test_testplan_and_waivers(installed):
     assert "--waivers %s" % waivers in done.stdout.replace("\n", "")
 
 
+def test_pair_shows_what_each_of_two_regressions_hits(installed):
+    data = pair_data.DATA
+    files = [str(data / n) for n in ("targeted.cdb", "names.yaml", "space.json")]
+    done = _view(installed, str(data / "uvm.cdb"), "--pair", files[0], "--names", files[1],
+                 "--pss-space", files[2], "--screen", "--keys", "9", "--size", "200x30")
+    assert (done.returncode, done.stderr) == (0, "")
+    assert "Not compared (v): 170 bins of A have no partner" in done.stdout
+    assert "$ covsight show pairs %s %s --names %s --pss-space %s" % (
+        data / "uvm.cdb", *files) in done.stdout.replace("\n", "")
+
+
 @pytest.mark.parametrize("size, message", [
     ("80", "must be WIDTHxHEIGHT, such as 80x24"),
     ("80xhigh", "must be WIDTHxHEIGHT, such as 80x24"),
@@ -346,6 +358,13 @@ def test_wrong_size(installed, size, message):
 @pytest.mark.parametrize("args, message", [
     (["--screen", "--keys", "ctrl+nokey"], "--keys: unknown key 'ctrl+nokey'"),
     (["--screen", "--baseline", "no.cdb"], "no.cdb"),
+    (["--screen", "--pair", "no.cdb"], "no.cdb"),
+    (["--screen", "--names", "n.yaml"],
+     "--names is for the Pairs view: give the other database with --pair"),
+    (["--screen", "--pss-space", "s.json"],
+     "--pss-space is for the Pairs view: give the other database with --pair"),
+    (["--screen", "--pair", REGRESS, "--names", "no.yaml"], "no.yaml"),
+    (["--screen", "--pair", REGRESS, "--pss-space", "no.json"], "no.json"),
     (["--screen", "--testplan", "no.json"], "testplan file not found: no.json"),
     (["--screen", "--testplan", REGRESS], "Error loading testplan"),
     (["--screen", "--waivers", "no.json"], "no.json: No such file or directory"),

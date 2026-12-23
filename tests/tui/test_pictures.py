@@ -14,12 +14,13 @@ from pathlib import Path
 import pytest
 
 from covsight.tui.app import VIEWS, screen_text
-from tests.tui.support import SIZES, drive
+from tests.pair_data import DATA
+from tests.tui.support import PAIRS, SIZES, drive
 
 PICTURES = Path(__file__).parent / "pictures"
 UPDATE = "COVSIGHT_UPDATE_PICTURES"
 
-#: picture -> (database, keys); they start in the view the name starts with, else gaps
+#: picture -> (database, keys); "pair_uvm" is that one of PAIRS. They start in the view the name starts with, else gaps
 SCENES = {
     "dashboard": ("regress", []),
     "dashboard-uvm-and-pss": ("uvm_and_pss", ["down"]),
@@ -63,6 +64,10 @@ SCENES = {
     "testplan-open": ("bench", ["slash", *"STOP-2", "enter", "enter", "down"]),
     "testplan-gates": ("bench", ["v", "down", "down"]),
     "testplan-no-plan": ("regress", []),
+    "pairs": ("pair_uvm", ["down"]),
+    "pairs-open": ("pair_random", ["down", "enter", "end"]),
+    "pairs-left-out": ("pair_uvm", ["v", "down"]),
+    "pairs-no-pair": ("regress", []),
     "source": ("regress", ["enter"]),
     "help": ("regress", ["question_mark"]),
 }
@@ -81,9 +86,11 @@ def test_picture(scene, size, tmp_path):
         check("%s-%dx%d" % (scene, *size),
               app.export_screenshot(title="covsight view"), screen_text(app))
     view = scene.split("-")[0]
-    drive(name, script, size=size, source_root=str(tmp_path),
+    a = name[len("pair_"):] if name.startswith("pair_") else None
+    drive(DATA / (a + ".cdb") if a else name, script, size=size, source_root=str(tmp_path),
           view=view if view in VIEWS else "gaps",
-          baseline="pss1" if view == "diff" and scene != "diff-no-baseline" else None)
+          baseline="pss1" if view == "diff" and scene != "diff-no-baseline" else None,
+          **PAIRS.get(a, {}))
 
 
 def check(name, svg, text):

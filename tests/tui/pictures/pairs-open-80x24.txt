@@ -1,0 +1,24 @@
+cg_xfer  (xfer_a::cg_xfer in both)
+only A 0, only B 20, neither 2, infeasible 3, unpaired A 0, unpaired B 0, both 1
+9
+ State       Hits A  Hits B  Bin
+ both             8       5  ch.c[3]
+ both            12       8  mode.sw
+ both            12       8  mode.hs
+ both            15       6  inc_src.fix
+ both             9      10  inc_src.inc
+ both             1       2  tot_sz.w2_15
+ both            14       2  tot_sz.w16_64
+ both             9       5  tot_sz.w256_4094
+ both             1       2  chk_sz.w2_15
+ both            23       9  chk_sz.w16_510                                    ▄
+ both             1       2  inc_src_x_tot.<fix,w2_15>
+ both            14       1  inc_src_x_tot.<fix,w16_64>
+ both             9       5  inc_src_x_tot.<inc,w256_4094>
+ both            12       4  mode_x_chk.<sw,w16_510>
+ both             1       1  mode_x_chk.<hs,w2_15>
+ both            11       5  mode_x_chk.<hs,w16_510>
+────────────────────────────────────────────────────────────────────────────────
+mode_x_chk.<hs,w16_510>
+Hit in both: 11 hits of 1 in A, 5 hits of 1 in B
+ q Quit  ? Help  Escape Back  s State
