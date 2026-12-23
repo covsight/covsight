@@ -9,7 +9,7 @@ the keyboard:
 
     covsight view coverage.cdb
 
-It starts with the overall coverage. Press :kbd:`1` to :kbd:`8` to change the
+It starts with the overall coverage. Press :kbd:`1` to :kbd:`9` to change the
 view, :kbd:`?` for the list of keys and :kbd:`q` to quit. The viewer never
 changes the database.
 
@@ -67,6 +67,10 @@ The Views
      - Testplan
      - Which testpoints are closed, and why are the others not?
      - ``testplan closure``
+   * - :kbd:`9`
+     - Pairs
+     - What does each of two regressions hit that the other does not?
+     - ``show pairs``
 
 Bins and Growth need to know which run hit which bin. When a database does not
 record that, they say so, and how to record it.
@@ -168,6 +172,37 @@ of the selected covergroup that are no longer covered, newly covered, or new.
 A covered bin that the older database does not have is in both of the last two lists.
 The other views show the newer database. :doc:`comparing` has the same
 comparison for scripts.
+
+Two Regressions Side by Side
+============================
+
+To see what a random and a targeted regression each hit, give the second database with
+``--pair``, then press :kbd:`9`:
+
+.. code-block:: bash
+
+    covsight view uvm.cdb --pair pss.cdb --names names.yaml --pss-space space.json
+
+.. literalinclude:: ../../../tests/tui/pictures/pairs-80x24.txt
+   :language: none
+
+The first database is A, the ``--pair`` one is B. ``--names`` pairs what the two name
+differently, and ``--pss-space`` tells the bins that a PSS model rules out; both are
+optional, and only this view uses them. :ref:`show-pairs` explains the columns and the
+two files. A narrow screen shows fewer columns.
+
+A row is a pair of covergroups. What has no partner is in no row: the lines above the
+rows count it after ``Not compared``. Bins that were hit although the model rules them
+out come before that, as ``CONTRADICTIONS``. :kbd:`v` lists both by name, with the
+infeasible bins and the notes.
+
+:kbd:`Enter` opens a pair and lists its bins with the hits in A and in B. The bins that
+only one side hits come first, and :kbd:`s` shows one kind at a time:
+
+.. literalinclude:: ../../../tests/tui/pictures/pairs-open-80x24.txt
+   :language: none
+
+The other views show database A.
 
 Scripts and Bug Reports
 =======================

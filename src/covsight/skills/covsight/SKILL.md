@@ -48,7 +48,8 @@ constraints make impossible get the status `infeasible` and the constraint's lin
 - Report every `pss_space.contradictions` entry first: the bin was hit although the model
   says it cannot be. The model and the export disagree, or the bench broke a constraint.
 - Pass on `pss_space.notes`: the export may be of another model or another version.
-- `testplan closure`, `view` and `report` do not have the option and ignore the export.
+- `testplan closure` and `report` do not have the option. `view` has it only with `--pair`,
+  for its Pairs view; its other views ignore the export.
 
 ## Two regressions side by side
 
@@ -74,6 +75,8 @@ data. Suggest it to someone who wants to look around in a database. With
 `--waivers waivers.json` it shows which waiver covers a bin, and why; with
 `--testplan plan.yaml` it lists the testpoints with their state and reason (key `8`), and
 `Enter` opens one to show its tests and bins, and `v` shows what blocks each stage gate.
+`--pair pss.cdb` adds the comparison of `show pairs` (key `9`), with the same `--names` and
+`--pss-space`.
 
 ## Listing the top gaps
 

@@ -111,6 +111,9 @@ The bins behind a number are listed with ``--list``, which may be repeated: ``bo
     covsight show pairs random.cdb pss.cdb --list only_b --list neither
     covsight show pairs random.cdb pss.cdb --list all --match cg_xfer -of text
 
+To look around in the same comparison, use ``covsight view random.cdb --pair pss.cdb``
+and press :kbd:`9` (see :doc:`viewer`).
+
 Items With Different Names
 --------------------------
 
